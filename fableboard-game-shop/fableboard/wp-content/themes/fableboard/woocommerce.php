@@ -1,0 +1,1 @@
+<?php get_header(); ?><div class="wrap woo"><?php if(function_exists('is_shop')&&(is_shop()||is_product_taxonomy()))get_product_search_form(); ?><?php woocommerce_content(); ?></div><?php get_footer(); ?>

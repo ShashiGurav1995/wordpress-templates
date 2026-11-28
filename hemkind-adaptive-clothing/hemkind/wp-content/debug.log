@@ -1,0 +1,11 @@
+[24-Nov-2026 17:10:50 UTC] PHP Deprecated:  File Theme without comments.php is <strong>deprecated</strong> since version 3.0.0 with no alternative available. Please include a comments.php template in your theme. in C:\wamp64\www\sites\hemkind-adaptive-clothing\hemkind\wp-includes\functions.php on line 6260
+[24-Nov-2026 17:10:50 UTC] PHP Stack trace:
+[24-Nov-2026 17:10:50 UTC] PHP   1. {main}() C:\wamp64\www\sites\hemkind-adaptive-clothing\hemkind\index.php:0
+[24-Nov-2026 17:10:50 UTC] PHP   2. require() C:\wamp64\www\sites\hemkind-adaptive-clothing\hemkind\index.php:17
+[24-Nov-2026 17:10:50 UTC] PHP   3. require_once() C:\wamp64\www\sites\hemkind-adaptive-clothing\hemkind\wp-blog-header.php:19
+[24-Nov-2026 17:10:50 UTC] PHP   4. include() C:\wamp64\www\sites\hemkind-adaptive-clothing\hemkind\wp-includes\template-loader.php:132
+[24-Nov-2026 17:10:51 UTC] PHP   5. comments_template($file = *uninitialized*, $separate_comments = *uninitialized*) C:\wamp64\www\sites\hemkind-adaptive-clothing\hemkind\wp-content\themes\hemkind\index.php:54
+[24-Nov-2026 17:10:51 UTC] PHP   6. require() C:\wamp64\www\sites\hemkind-adaptive-clothing\hemkind\wp-includes\comment-template.php:1629
+[24-Nov-2026 17:10:51 UTC] PHP   7. _deprecated_file($file = 'Theme without comments.php', $version = '3.0.0', $replacement = NULL, $message = 'Please include a comments.php template in your theme.') C:\wamp64\www\sites\hemkind-adaptive-clothing\hemkind\wp-includes\theme-compat\comments.php:9
+[24-Nov-2026 17:10:51 UTC] PHP   8. wp_trigger_error($function_name = '', $message = 'File Theme without comments.php is <strong>deprecated</strong> since version 3.0.0 with no alternative available. Please include a comments.php template in your theme.', $error_level = 16384) C:\wamp64\www\sites\hemkind-adaptive-clothing\hemkind\wp-includes\functions.php:5943
+[24-Nov-2026 17:10:51 UTC] PHP   9. trigger_error($message = 'File Theme without comments.php is <strong>deprecated</strong> since version 3.0.0 with no alternative available. Please include a comments.php template in your theme.', $error_level = 16384) C:\wamp64\www\sites\hemkind-adaptive-clothing\hemkind\wp-includes\functions.php:6260

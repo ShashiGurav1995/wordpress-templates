@@ -1,0 +1,17 @@
+[15-Nov-2026 13:45:40 UTC] Automatic updates starting...
+[15-Nov-2026 13:45:42 UTC] Automatic updates complete.
+[15-Nov-2026 14:50:33 UTC] PHP Fatal error:  Maximum execution time of 120 seconds exceeded in C:\wamp64\www\sites\brimloop-refill-store\brimloop\wp-includes\rest-api\endpoints\class-wp-rest-comments-controller.php on line 2195
+[15-Nov-2026 14:50:33 UTC] PHP Stack trace:
+[15-Nov-2026 14:50:33 UTC] PHP   1. {main}() C:\wamp64\www\sites\brimloop-refill-store\brimloop\wp-cron.php:0
+[15-Nov-2026 14:50:33 UTC] PHP   2. require_once() C:\wamp64\www\sites\brimloop-refill-store\brimloop\wp-cron.php:46
+[15-Nov-2026 14:50:33 UTC] PHP   3. require_once() C:\wamp64\www\sites\brimloop-refill-store\brimloop\wp-load.php:50
+[15-Nov-2026 14:50:33 UTC] PHP   4. require_once() C:\wamp64\www\sites\brimloop-refill-store\brimloop\wp-config.php:106
+[15-Nov-2026 14:50:33 UTC] PHP   5. require() C:\wamp64\www\sites\brimloop-refill-store\brimloop\wp-settings.php:339
+[19-Nov-2026 16:44:36 UTC] PHP Fatal error:  Maximum execution time of 120 seconds exceeded in C:\wamp64\www\sites\brimloop-refill-store\brimloop\wp-includes\class-wp-widget.php on line 29
+[19-Nov-2026 16:44:36 UTC] PHP Stack trace:
+[19-Nov-2026 16:44:36 UTC] PHP   1. {main}() C:\wamp64\www\sites\brimloop-refill-store\brimloop\index.php:0
+[19-Nov-2026 16:44:36 UTC] PHP   2. require() C:\wamp64\www\sites\brimloop-refill-store\brimloop\index.php:17
+[19-Nov-2026 16:44:36 UTC] PHP   3. require_once() C:\wamp64\www\sites\brimloop-refill-store\brimloop\wp-blog-header.php:13
+[19-Nov-2026 16:44:36 UTC] PHP   4. require_once() C:\wamp64\www\sites\brimloop-refill-store\brimloop\wp-load.php:50
+[19-Nov-2026 16:44:36 UTC] PHP   5. require_once() C:\wamp64\www\sites\brimloop-refill-store\brimloop\wp-config.php:106
+[19-Nov-2026 16:44:36 UTC] PHP   6. require() C:\wamp64\www\sites\brimloop-refill-store\brimloop\wp-settings.php:305

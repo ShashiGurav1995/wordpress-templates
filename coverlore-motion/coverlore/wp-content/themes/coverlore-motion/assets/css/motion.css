@@ -1,0 +1,150 @@
+/**
+ * Coverlore Motion – animation layer.
+ *
+ * Reveals use the independent `translate`/`scale` properties so they never fight the
+ * parent's `transform`-based hover lifts. Everything sits inside a no-preference media
+ * query; the parent already hard-stops animation for prefers-reduced-motion: reduce.
+ */
+
+:root {
+	--cm-ease: cubic-bezier(.2, .8, .2, 1);
+	--cm-spring: cubic-bezier(.3, 1.45, .5, 1);
+	--cm-dur: .7s;
+}
+
+/* Scroll progress line ------------------------------------------------------ */
+.cm-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 1000; pointer-events: none; }
+.cm-progress span {
+	display: block; height: 100%; transform: scaleX(var(--cm-p, 0)); transform-origin: 0 50%;
+	background: linear-gradient(90deg, var(--lime), var(--lav) 55%, var(--clay));
+}
+.admin-bar .cm-progress { top: 32px; }
+@media (max-width: 782px) { .admin-bar .cm-progress { top: 46px; } }
+
+@keyframes cm-rise { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
+@keyframes cm-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(-1.6deg); } }
+@keyframes cm-bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(10px) rotate(2deg); } }
+@keyframes cm-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+@keyframes cm-orbit { 0% { transform: translate(0, 0) scale(1); } 25% { transform: translate(-26px, 14px) scale(.9); } 50% { transform: translate(-60px, 22px) scale(.82); } 75% { transform: translate(-26px, 10px) scale(.92); } 100% { transform: translate(0, 0) scale(1); } }
+@keyframes cm-twinkle { 0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; } 45% { transform: scale(.55) rotate(45deg); opacity: .55; } 60% { transform: scale(1.15) rotate(60deg); opacity: 1; } }
+@keyframes cm-swing { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(9deg); } }
+@keyframes cm-spin { to { transform: rotate(360deg); } }
+@keyframes cm-wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes cm-pop { 0% { scale: .4; opacity: 0; } 70% { scale: 1.12; opacity: 1; } 100% { scale: 1; opacity: 1; } }
+@keyframes cm-bump { 0% { transform: scale(1); } 30% { transform: scale(1.45) rotate(-8deg); } 60% { transform: scale(.9) rotate(4deg); } 100% { transform: scale(1); } }
+@keyframes cm-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-10deg); } 75% { transform: rotate(8deg); } }
+@keyframes cm-shine { from { translate: -120% 0; } to { translate: 220% 0; } }
+@keyframes cm-draw { from { scale: 0 1; } to { scale: 1 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+
+	/* Hero ------------------------------------------------------------------ */
+	.hero__card { animation: cm-rise .9s var(--cm-ease) both; }
+	.hero__copy > * { animation: cm-rise .8s var(--cm-ease) both; }
+	.hero__copy > :nth-child(1) { animation-delay: .15s; }
+	.hero__copy > :nth-child(2) { animation-delay: .25s; }
+	.hero__copy > :nth-child(3) { animation-delay: .37s; }
+	.hero__copy > :nth-child(4) { animation-delay: .48s; }
+	.hero__copy > :nth-child(5) { animation-delay: .6s; }
+	.hero__art { animation: cm-wipe 1.1s .2s var(--cm-ease) both; }
+
+	.hero-art .ha-halo,
+	.hero-art .ha-case,
+	.hero-art .ha-phone,
+	.hero-art .ha-moon,
+	.hero-art .ha-spark,
+	.hero-art .ha-strap { transform-box: fill-box; transform-origin: 50% 50%; }
+	.hero-art .ha-halo { animation: cm-breathe 7s ease-in-out infinite; }
+	.hero-art .ha-case { animation: cm-float 6.5s ease-in-out infinite; translate: calc(var(--cm-mx, 0) * 14px) calc(var(--cm-my, 0) * 10px); transition: translate .6s var(--cm-ease); }
+	.hero-art .ha-phone { animation: cm-bob 5.2s ease-in-out -1.4s infinite; translate: calc(var(--cm-mx, 0) * -22px) calc(var(--cm-my, 0) * -14px); transition: translate .6s var(--cm-ease); }
+	.hero-art .ha-strap { transform-origin: 0 0; animation: cm-swing 5.2s ease-in-out -1.4s infinite; translate: calc(var(--cm-mx, 0) * -22px) calc(var(--cm-my, 0) * -14px); transition: translate .6s var(--cm-ease); }
+	.hero-art .ha-moon { animation: cm-orbit 9s ease-in-out infinite; }
+	.hero-art .ha-spark { animation: cm-twinkle 3.6s ease-in-out infinite; }
+	.hero-art .ha-spark--2 { animation-duration: 4.4s; animation-delay: -1.8s; }
+
+	/* Primary button shine. */
+	.button--dark, .button--lime, .single_add_to_cart_button { position: relative; overflow: hidden; isolation: isolate; }
+	.button--dark::after, .button--lime::after, .single_add_to_cart_button::after {
+		content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; z-index: -1; pointer-events: none;
+		background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .28), transparent); translate: -120% 0;
+	}
+	.button--dark:hover::after, .button--lime:hover::after, .single_add_to_cart_button:hover::after { animation: cm-shine .75s ease; }
+
+	/* Trust strip icons pop in. */
+	.trust-strip p .icon { animation: cm-pop .6s var(--cm-spring) both; }
+	.trust-strip p:nth-child(1) .icon { animation-delay: .7s; }
+	.trust-strip p:nth-child(2) .icon { animation-delay: .8s; }
+	.trust-strip p:nth-child(3) .icon { animation-delay: .9s; }
+	.trust-strip p:nth-child(4) .icon { animation-delay: 1s; }
+	.trust-strip p:hover .icon { animation: cm-wiggle .5s ease; }
+
+	/* Scroll reveals (JS adds [data-cm] and .is-in) ------------------------- */
+	.cm-js [data-cm] {
+		opacity: 0; translate: 0 26px;
+		transition: opacity var(--cm-dur) var(--cm-ease) var(--cm-d, 0s), translate var(--cm-dur) var(--cm-ease) var(--cm-d, 0s);
+	}
+	.cm-js [data-cm="left"] { translate: -34px 0; }
+	.cm-js [data-cm="right"] { translate: 34px 0; }
+	.cm-js [data-cm="zoom"] { translate: 0 0; scale: .94; transition-property: opacity, scale; }
+	.cm-js [data-cm].is-in { opacity: 1; translate: 0 0; scale: 1; }
+
+	/* Category tiles: artwork drifts inside the frame. */
+	.room-tile__art { transition: transform .9s var(--cm-ease); }
+	.room-tile:hover .room-tile__art { transform: scale(1.07) rotate(-1.5deg); }
+
+	/* Product cards: sticker lift with an offset ink shadow. */
+	.item-card { transition: transform .35s var(--cm-spring), box-shadow .35s var(--cm-ease); }
+	.item-card:hover { transform: translate(-3px, -5px) rotate(-.4deg); box-shadow: 6px 8px 0 var(--ink); }
+	.item-card:hover .item-card__badges .badge { animation: cm-wiggle .45s ease; }
+
+	/* How it works: the dashed studio ring turns slowly; numbers pop in. */
+	.how__ring { animation: cm-spin 40s linear infinite; }
+	.how__visual:hover .how__ring { animation-duration: 8s; }
+	.how-steps [data-cm] .how-num { display: inline-block; scale: .4; opacity: 0; }
+	.how-steps [data-cm].is-in .how-num { animation: cm-pop .6s var(--cm-spring) calc(var(--cm-d, 0s) + .15s) both; }
+
+	/* Device cards: swatch spins up like a dial. */
+	.device-card__swatch { transition: transform .6s var(--cm-spring), box-shadow .3s; }
+	.device-card:hover .device-card__swatch { transform: rotate(200deg) scale(1.12); box-shadow: 3px 3px 0 var(--ink); }
+	.device-card__swatch::after { content: ""; position: absolute; top: 4px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--ink); opacity: .55; }
+
+	/* Promise list: divider lines draw in. */
+	.mission__list li { position: relative; border-top-color: transparent; }
+	.mission__list li::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: rgba(251, 247, 239, .18); transform-origin: 0 50%; scale: 0 1; }
+	.cm-js .mission__list li.is-in::before { animation: cm-draw .9s var(--cm-ease) var(--cm-d, 0s) both; }
+	html:not(.cm-js) .mission__list li::before { scale: 1 1; }
+
+	/* Feature, review, journal, plan and session cards. */
+	.feature-card, .review-card, .post-card, .plan-card, .session-card, .guide-card { transition: transform .35s var(--cm-spring), box-shadow .35s var(--cm-ease); }
+	.feature-card:hover, .review-card:hover, .plan-card:hover, .session-card:hover, .guide-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+	.feature-card:hover > .icon { animation: cm-wiggle .55s ease; }
+	.post-card__media { overflow: hidden; }
+	.post-card__media img, .post-card__media svg { transition: transform .8s var(--cm-ease); }
+	.post-card:hover .post-card__media img, .post-card:hover .post-card__media svg { transform: scale(1.05); }
+
+	/* Page and shop headers rise in on load. */
+	.page-header, .landing-hero, .shop-header { animation: cm-rise .8s var(--cm-ease) both; }
+
+	/* Single product: the illustration settles in. */
+	.single-product .woocommerce-product-gallery { animation: cm-rise .9s var(--cm-ease) both; }
+	.single-product .summary { animation: cm-rise .9s .12s var(--cm-ease) both; }
+	.product-art--single svg { transition: transform .8s var(--cm-ease); }
+	.product-art--single:hover svg { transform: rotate(-2deg) scale(1.03); }
+
+	/* Free-shipping bar: JS sets the width after load so it sweeps across. */
+	.ship-bar__fill { transition: width 1.2s var(--cm-ease); }
+
+	/* Cart count bump after add-to-cart. */
+	.cart-count.cm-bump { animation: cm-bump .6s var(--cm-spring); }
+	.button.added, .add_to_cart_button.added { animation: cm-pop .5s var(--cm-spring); }
+
+
+	/* Footer columns. */
+	.site-footer .footer-col, .site-footer .footer-brand { transition: transform .3s var(--cm-ease); }
+}
+
+/* Reduced motion: make sure nothing is left hidden. */
+@media (prefers-reduced-motion: reduce) {
+	.cm-js [data-cm] { opacity: 1 !important; translate: none !important; scale: none !important; }
+	.cm-progress { display: none; }
+}

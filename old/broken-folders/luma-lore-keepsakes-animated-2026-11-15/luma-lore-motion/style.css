@@ -1,0 +1,9 @@
+/*
+Theme Name: Luma & Lore Motion
+Template: luma-lore
+Description: Animated child theme for Luma & Lore.
+Version: 1.0.0
+Text Domain: luma-lore-motion
+*/
+@keyframes luma-unfold{from{opacity:0;transform:perspective(500px) rotateX(-25deg) translateY(28px)}to{opacity:1;transform:none}}@keyframes luma-twinkle{0%,100%{opacity:.25;transform:scale(.65) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(90deg)}}@keyframes luma-float{0%,100%{transform:translateY(0) rotate(9deg)}50%{transform:translateY(-11px) rotate(4deg)}}
+@media(prefers-reduced-motion:no-preference){.hero-copy>*{opacity:0;transform-origin:top;animation:luma-unfold .75s cubic-bezier(.2,.8,.2,1) forwards}.hero-copy .eyebrow{animation-delay:.04s}.hero-copy h1{animation-delay:.12s}.hero-copy p{animation-delay:.22s}.hero-actions{animation-delay:.32s}.hero-note{animation-delay:.42s}.hero-photo{animation:luma-unfold .9s .1s both}.hero-tag{animation:luma-float 3.4s ease-in-out infinite}.brand-mark:before{content:'✦';position:absolute;left:23px;top:-11px;color:var(--gold);font:15px Georgia;animation:luma-twinkle 2.2s ease-in-out infinite}.category-card{transition:transform .4s cubic-bezier(.2,.8,.2,1)}.category-card:hover{transform:translateY(-9px) rotate(-1deg)}.category-card:nth-child(even):hover{transform:translateY(-9px) rotate(1deg)}.product-card{transition:transform .35s,filter .35s}.product-card:hover{transform:translateY(-8px);filter:drop-shadow(0 15px 14px rgba(85,58,89,.15))}.review{transition:transform .35s}.review:hover{transform:rotate(-1deg) translateY(-5px)}.review:nth-child(even):hover{transform:rotate(1deg) translateY(-5px)}}

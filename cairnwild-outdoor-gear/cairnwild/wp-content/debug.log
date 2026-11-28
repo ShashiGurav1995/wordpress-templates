@@ -1,0 +1,195 @@
+[15-Nov-2026 13:52:52 UTC] Automatic updates starting...
+[15-Nov-2026 13:52:54 UTC] Automatic updates complete.
+[15-Nov-2026 14:48:08 UTC] PHP Fatal error:  Maximum execution time of 120 seconds exceeded in C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\functions.php on line 5180
+[15-Nov-2026 14:48:08 UTC] PHP Stack trace:
+[15-Nov-2026 14:48:09 UTC] PHP   1. {main}() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\index.php:0
+[15-Nov-2026 14:48:09 UTC] PHP   2. require() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\index.php:17
+[15-Nov-2026 14:48:09 UTC] PHP   3. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-blog-header.php:19
+[15-Nov-2026 14:48:09 UTC] PHP   4. apply_filters($hook_name = 'template_include', $value = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template-loader.php:114
+[15-Nov-2026 14:48:09 UTC] PHP   5. WP_Hook->apply_filters($value = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php', $args = [0 => 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\plugin.php:206
+[15-Nov-2026 14:48:09 UTC] PHP   6. Automattic\WooCommerce\Internal\ComingSoon\ComingSoonRequestHandler->handle_template_include($template = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:353
+[15-Nov-2026 14:48:10 UTC] PHP   7. get_header($name = *uninitialized*, $args = *uninitialized*) C:\wamp64\www\sites\_shared\plugins\woocommerce\src\Internal\ComingSoon\ComingSoonRequestHandler.php:92
+[15-Nov-2026 14:48:10 UTC] PHP   8. locate_template($template_names = [0 => 'header.php'], $load = TRUE, $load_once = TRUE, $args = []) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:48
+[15-Nov-2026 14:48:10 UTC] PHP   9. load_template($_template_file = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/header.php', $load_once = TRUE, $args = []) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template.php:815
+[15-Nov-2026 14:48:10 UTC] PHP  10. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template.php:880
+[15-Nov-2026 14:48:10 UTC] PHP  11. wp_head() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-content\themes\cairnwild\header.php:19
+[15-Nov-2026 14:48:10 UTC] PHP  12. do_action($hook_name = 'wp_head') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:3441
+[15-Nov-2026 14:48:10 UTC] PHP  13. WP_Hook->do_action($args = [0 => '']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\plugin.php:523
+[15-Nov-2026 14:48:10 UTC] PHP  14. WP_Hook->apply_filters($value = '', $args = [0 => '']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:377
+[15-Nov-2026 14:48:10 UTC] PHP  15. wp_print_font_faces($fonts = '') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:353
+[15-Nov-2026 14:48:10 UTC] PHP  16. WP_Font_Face_Resolver::get_fonts_from_theme_json() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\fonts.php:46
+[15-Nov-2026 14:48:10 UTC] PHP  17. wp_get_global_settings($path = *uninitialized*, $context = *uninitialized*) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\fonts\class-wp-font-face-resolver.php:29
+[15-Nov-2026 14:48:10 UTC] PHP  18. WP_Theme_JSON_Resolver::get_merged_data($origin = 'custom') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\global-styles-and-settings.php:77
+[15-Nov-2026 14:48:10 UTC] PHP  19. WP_Theme_JSON->merge($incoming = class WP_Theme_JSON { protected $theme_json = ['version' => 3, 'styles' => [...]] }) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-theme-json-resolver.php:655
+[15-Nov-2026 14:48:10 UTC] PHP  20. _wp_array_get($input_array = ['version' => 3, 'styles' => ['blocks' => [...]]], $path = [0 => 'settings', 1 => 'spacing', 2 => 'spacingScale', 3 => 'default'], $default_value = NULL) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-theme-json.php:4349
+[15-Nov-2026 14:50:02 UTC] PHP Fatal error:  Maximum execution time of 120 seconds exceeded in C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-http-response.php on line 24
+[15-Nov-2026 14:50:02 UTC] PHP Stack trace:
+[15-Nov-2026 14:50:02 UTC] PHP   1. {main}() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\index.php:0
+[15-Nov-2026 14:50:02 UTC] PHP   2. require() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\index.php:17
+[15-Nov-2026 14:50:02 UTC] PHP   3. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-blog-header.php:13
+[15-Nov-2026 14:50:02 UTC] PHP   4. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-load.php:50
+[15-Nov-2026 14:50:02 UTC] PHP   5. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-config.php:106
+[15-Nov-2026 14:50:02 UTC] PHP   6. require() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-settings.php:288
+[15-Nov-2026 14:50:26 UTC] PHP Fatal error:  Maximum execution time of 120 seconds exceeded in C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\blocks\comment-author-name.php on line 69
+[15-Nov-2026 14:50:26 UTC] PHP Stack trace:
+[15-Nov-2026 14:50:26 UTC] PHP   1. {main}() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-cron.php:0
+[15-Nov-2026 14:50:26 UTC] PHP   2. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-cron.php:46
+[15-Nov-2026 14:50:26 UTC] PHP   3. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-load.php:50
+[15-Nov-2026 14:50:26 UTC] PHP   4. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-config.php:106
+[15-Nov-2026 14:50:26 UTC] PHP   5. require() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-settings.php:410
+[15-Nov-2026 14:50:26 UTC] PHP   6. require() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\blocks\index.php:18
+[15-Nov-2026 14:50:26 UTC] PHP   7. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\blocks\require-dynamic-blocks.php:14
+[15-Nov-2026 14:51:25 UTC] PHP Fatal error:  Maximum execution time of 120 seconds exceeded in C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-navigation-fallback.php on line 303
+[15-Nov-2026 14:51:25 UTC] PHP Stack trace:
+[15-Nov-2026 14:51:25 UTC] PHP   1. {main}() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\index.php:0
+[15-Nov-2026 14:51:25 UTC] PHP   2. require() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\index.php:17
+[15-Nov-2026 14:51:25 UTC] PHP   3. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-blog-header.php:13
+[15-Nov-2026 14:51:25 UTC] PHP   4. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-load.php:50
+[15-Nov-2026 14:51:25 UTC] PHP   5. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-config.php:106
+[15-Nov-2026 14:51:25 UTC] PHP   6. require() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-settings.php:403
+[15-Nov-2026 14:56:49 UTC] PHP Warning:  Undefined array key "SERVER_NAME" in C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php on line 4122
+[15-Nov-2026 14:56:49 UTC] PHP Stack trace:
+[15-Nov-2026 14:56:49 UTC] PHP   1. {main}() C:\Users\shash\AppData\Local\Temp\claude\5339e422fce16840\38c7ac4a-3b4e-486b-aee4-0866bb917154\scratchpad\trace.php:0
+[15-Nov-2026 14:56:49 UTC] PHP   2. require() C:\Users\shash\AppData\Local\Temp\claude\5339e422fce16840\38c7ac4a-3b4e-486b-aee4-0866bb917154\scratchpad\trace.php:8
+[15-Nov-2026 14:56:49 UTC] PHP   3. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-blog-header.php:19
+[15-Nov-2026 14:56:49 UTC] PHP   4. apply_filters($hook_name = 'template_include', $value = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template-loader.php:114
+[15-Nov-2026 14:56:49 UTC] PHP   5. WP_Hook->apply_filters($value = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php', $args = [0 => 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\plugin.php:206
+[15-Nov-2026 14:56:49 UTC] PHP   6. Automattic\WooCommerce\Internal\ComingSoon\ComingSoonRequestHandler->handle_template_include($template = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:353
+[15-Nov-2026 14:56:49 UTC] PHP   7. get_header($name = *uninitialized*, $args = *uninitialized*) C:\wamp64\www\sites\_shared\plugins\woocommerce\src\Internal\ComingSoon\ComingSoonRequestHandler.php:92
+[15-Nov-2026 14:56:49 UTC] PHP   8. locate_template($template_names = [0 => 'header.php'], $load = TRUE, $load_once = TRUE, $args = []) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:48
+[15-Nov-2026 14:56:49 UTC] PHP   9. load_template($_template_file = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/header.php', $load_once = TRUE, $args = []) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template.php:815
+[15-Nov-2026 14:56:49 UTC] PHP  10. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template.php:880
+[15-Nov-2026 14:56:49 UTC] PHP  11. wp_head() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-content\themes\cairnwild\header.php:19
+[15-Nov-2026 14:56:49 UTC] PHP  12. do_action($hook_name = 'wp_head') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:3441
+[15-Nov-2026 14:56:49 UTC] PHP  13. WP_Hook->do_action($args = [0 => '']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\plugin.php:523
+[15-Nov-2026 14:56:49 UTC] PHP  14. WP_Hook->apply_filters($value = '', $args = [0 => '']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:377
+[15-Nov-2026 14:56:49 UTC] PHP  15. wp_resource_hints('') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:353
+[15-Nov-2026 14:56:49 UTC] PHP  16. wp_dependencies_unique_hosts() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:3874
+[15-Nov-2026 14:56:49 UTC] PHP Warning:  Undefined array key "SERVER_NAME" in C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php on line 4122
+[15-Nov-2026 14:56:49 UTC] PHP Stack trace:
+[15-Nov-2026 14:56:49 UTC] PHP   1. {main}() C:\Users\shash\AppData\Local\Temp\claude\5339e422fce16840\38c7ac4a-3b4e-486b-aee4-0866bb917154\scratchpad\trace.php:0
+[15-Nov-2026 14:56:49 UTC] PHP   2. require() C:\Users\shash\AppData\Local\Temp\claude\5339e422fce16840\38c7ac4a-3b4e-486b-aee4-0866bb917154\scratchpad\trace.php:8
+[15-Nov-2026 14:56:49 UTC] PHP   3. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-blog-header.php:19
+[15-Nov-2026 14:56:49 UTC] PHP   4. apply_filters($hook_name = 'template_include', $value = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template-loader.php:114
+[15-Nov-2026 14:56:49 UTC] PHP   5. WP_Hook->apply_filters($value = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php', $args = [0 => 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\plugin.php:206
+[15-Nov-2026 14:56:49 UTC] PHP   6. Automattic\WooCommerce\Internal\ComingSoon\ComingSoonRequestHandler->handle_template_include($template = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:353
+[15-Nov-2026 14:56:49 UTC] PHP   7. get_header($name = *uninitialized*, $args = *uninitialized*) C:\wamp64\www\sites\_shared\plugins\woocommerce\src\Internal\ComingSoon\ComingSoonRequestHandler.php:92
+[15-Nov-2026 14:56:49 UTC] PHP   8. locate_template($template_names = [0 => 'header.php'], $load = TRUE, $load_once = TRUE, $args = []) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:48
+[15-Nov-2026 14:56:49 UTC] PHP   9. load_template($_template_file = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/header.php', $load_once = TRUE, $args = []) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template.php:815
+[15-Nov-2026 14:56:49 UTC] PHP  10. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template.php:880
+[15-Nov-2026 14:56:49 UTC] PHP  11. wp_head() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-content\themes\cairnwild\header.php:19
+[15-Nov-2026 14:56:49 UTC] PHP  12. do_action($hook_name = 'wp_head') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:3441
+[15-Nov-2026 14:56:49 UTC] PHP  13. WP_Hook->do_action($args = [0 => '']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\plugin.php:523
+[15-Nov-2026 14:56:49 UTC] PHP  14. WP_Hook->apply_filters($value = '', $args = [0 => '']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:377
+[15-Nov-2026 14:56:49 UTC] PHP  15. wp_resource_hints('') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:353
+[15-Nov-2026 14:56:49 UTC] PHP  16. wp_dependencies_unique_hosts() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:3874
+[15-Nov-2026 14:57:03 UTC] PHP Warning:  Undefined array key "SERVER_NAME" in C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php on line 4122
+[15-Nov-2026 14:57:03 UTC] PHP Stack trace:
+[15-Nov-2026 14:57:03 UTC] PHP   1. {main}() C:\Users\shash\AppData\Local\Temp\claude\5339e422fce16840\38c7ac4a-3b4e-486b-aee4-0866bb917154\scratchpad\trace.php:0
+[15-Nov-2026 14:57:03 UTC] PHP   2. require() C:\Users\shash\AppData\Local\Temp\claude\5339e422fce16840\38c7ac4a-3b4e-486b-aee4-0866bb917154\scratchpad\trace.php:8
+[15-Nov-2026 14:57:03 UTC] PHP   3. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-blog-header.php:19
+[15-Nov-2026 14:57:03 UTC] PHP   4. apply_filters($hook_name = 'template_include', $value = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template-loader.php:114
+[15-Nov-2026 14:57:03 UTC] PHP   5. WP_Hook->apply_filters($value = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php', $args = [0 => 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\plugin.php:206
+[15-Nov-2026 14:57:03 UTC] PHP   6. Automattic\WooCommerce\Internal\ComingSoon\ComingSoonRequestHandler->handle_template_include($template = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:353
+[15-Nov-2026 14:57:03 UTC] PHP   7. get_header($name = *uninitialized*, $args = *uninitialized*) C:\wamp64\www\sites\_shared\plugins\woocommerce\src\Internal\ComingSoon\ComingSoonRequestHandler.php:92
+[15-Nov-2026 14:57:03 UTC] PHP   8. locate_template($template_names = [0 => 'header.php'], $load = TRUE, $load_once = TRUE, $args = []) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:48
+[15-Nov-2026 14:57:03 UTC] PHP   9. load_template($_template_file = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/header.php', $load_once = TRUE, $args = []) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template.php:815
+[15-Nov-2026 14:57:03 UTC] PHP  10. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template.php:880
+[15-Nov-2026 14:57:03 UTC] PHP  11. wp_head() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-content\themes\cairnwild\header.php:19
+[15-Nov-2026 14:57:03 UTC] PHP  12. do_action($hook_name = 'wp_head') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:3441
+[15-Nov-2026 14:57:03 UTC] PHP  13. WP_Hook->do_action($args = [0 => '']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\plugin.php:523
+[15-Nov-2026 14:57:03 UTC] PHP  14. WP_Hook->apply_filters($value = '', $args = [0 => '']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:377
+[15-Nov-2026 14:57:03 UTC] PHP  15. wp_resource_hints('') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:353
+[15-Nov-2026 14:57:03 UTC] PHP  16. wp_dependencies_unique_hosts() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:3874
+[15-Nov-2026 14:57:03 UTC] PHP Warning:  Undefined array key "SERVER_NAME" in C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php on line 4122
+[15-Nov-2026 14:57:03 UTC] PHP Stack trace:
+[15-Nov-2026 14:57:03 UTC] PHP   1. {main}() C:\Users\shash\AppData\Local\Temp\claude\5339e422fce16840\38c7ac4a-3b4e-486b-aee4-0866bb917154\scratchpad\trace.php:0
+[15-Nov-2026 14:57:03 UTC] PHP   2. require() C:\Users\shash\AppData\Local\Temp\claude\5339e422fce16840\38c7ac4a-3b4e-486b-aee4-0866bb917154\scratchpad\trace.php:8
+[15-Nov-2026 14:57:03 UTC] PHP   3. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-blog-header.php:19
+[15-Nov-2026 14:57:03 UTC] PHP   4. apply_filters($hook_name = 'template_include', $value = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template-loader.php:114
+[15-Nov-2026 14:57:03 UTC] PHP   5. WP_Hook->apply_filters($value = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php', $args = [0 => 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\plugin.php:206
+[15-Nov-2026 14:57:03 UTC] PHP   6. Automattic\WooCommerce\Internal\ComingSoon\ComingSoonRequestHandler->handle_template_include($template = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:353
+[15-Nov-2026 14:57:03 UTC] PHP   7. get_header($name = *uninitialized*, $args = *uninitialized*) C:\wamp64\www\sites\_shared\plugins\woocommerce\src\Internal\ComingSoon\ComingSoonRequestHandler.php:92
+[15-Nov-2026 14:57:03 UTC] PHP   8. locate_template($template_names = [0 => 'header.php'], $load = TRUE, $load_once = TRUE, $args = []) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:48
+[15-Nov-2026 14:57:03 UTC] PHP   9. load_template($_template_file = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/header.php', $load_once = TRUE, $args = []) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template.php:815
+[15-Nov-2026 14:57:03 UTC] PHP  10. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template.php:880
+[15-Nov-2026 14:57:03 UTC] PHP  11. wp_head() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-content\themes\cairnwild\header.php:19
+[15-Nov-2026 14:57:03 UTC] PHP  12. do_action($hook_name = 'wp_head') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:3441
+[15-Nov-2026 14:57:03 UTC] PHP  13. WP_Hook->do_action($args = [0 => '']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\plugin.php:523
+[15-Nov-2026 14:57:03 UTC] PHP  14. WP_Hook->apply_filters($value = '', $args = [0 => '']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:377
+[15-Nov-2026 14:57:03 UTC] PHP  15. wp_resource_hints('') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:353
+[15-Nov-2026 14:57:03 UTC] PHP  16. wp_dependencies_unique_hosts() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:3874
+[15-Nov-2026 14:57:13 UTC] PHP Warning:  Undefined array key "SERVER_NAME" in C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php on line 4122
+[15-Nov-2026 14:57:13 UTC] PHP Stack trace:
+[15-Nov-2026 14:57:13 UTC] PHP   1. {main}() C:\Users\shash\AppData\Local\Temp\claude\5339e422fce16840\38c7ac4a-3b4e-486b-aee4-0866bb917154\scratchpad\trace.php:0
+[15-Nov-2026 14:57:13 UTC] PHP   2. require() C:\Users\shash\AppData\Local\Temp\claude\5339e422fce16840\38c7ac4a-3b4e-486b-aee4-0866bb917154\scratchpad\trace.php:8
+[15-Nov-2026 14:57:13 UTC] PHP   3. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-blog-header.php:19
+[15-Nov-2026 14:57:13 UTC] PHP   4. apply_filters($hook_name = 'template_include', $value = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template-loader.php:114
+[15-Nov-2026 14:57:13 UTC] PHP   5. WP_Hook->apply_filters($value = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php', $args = [0 => 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\plugin.php:206
+[15-Nov-2026 14:57:13 UTC] PHP   6. Automattic\WooCommerce\Internal\ComingSoon\ComingSoonRequestHandler->handle_template_include($template = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:353
+[15-Nov-2026 14:57:13 UTC] PHP   7. get_header($name = *uninitialized*, $args = *uninitialized*) C:\wamp64\www\sites\_shared\plugins\woocommerce\src\Internal\ComingSoon\ComingSoonRequestHandler.php:92
+[15-Nov-2026 14:57:13 UTC] PHP   8. locate_template($template_names = [0 => 'header.php'], $load = TRUE, $load_once = TRUE, $args = []) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:48
+[15-Nov-2026 14:57:13 UTC] PHP   9. load_template($_template_file = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/header.php', $load_once = TRUE, $args = []) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template.php:815
+[15-Nov-2026 14:57:13 UTC] PHP  10. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template.php:880
+[15-Nov-2026 14:57:13 UTC] PHP  11. wp_head() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-content\themes\cairnwild\header.php:19
+[15-Nov-2026 14:57:13 UTC] PHP  12. do_action($hook_name = 'wp_head') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:3441
+[15-Nov-2026 14:57:13 UTC] PHP  13. WP_Hook->do_action($args = [0 => '']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\plugin.php:523
+[15-Nov-2026 14:57:13 UTC] PHP  14. WP_Hook->apply_filters($value = '', $args = [0 => '']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:377
+[15-Nov-2026 14:57:13 UTC] PHP  15. wp_resource_hints('') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:353
+[15-Nov-2026 14:57:13 UTC] PHP  16. wp_dependencies_unique_hosts() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:3874
+[15-Nov-2026 14:57:13 UTC] PHP Warning:  Undefined array key "SERVER_NAME" in C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php on line 4122
+[15-Nov-2026 14:57:13 UTC] PHP Stack trace:
+[15-Nov-2026 14:57:13 UTC] PHP   1. {main}() C:\Users\shash\AppData\Local\Temp\claude\5339e422fce16840\38c7ac4a-3b4e-486b-aee4-0866bb917154\scratchpad\trace.php:0
+[15-Nov-2026 14:57:13 UTC] PHP   2. require() C:\Users\shash\AppData\Local\Temp\claude\5339e422fce16840\38c7ac4a-3b4e-486b-aee4-0866bb917154\scratchpad\trace.php:8
+[15-Nov-2026 14:57:13 UTC] PHP   3. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-blog-header.php:19
+[15-Nov-2026 14:57:13 UTC] PHP   4. apply_filters($hook_name = 'template_include', $value = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template-loader.php:114
+[15-Nov-2026 14:57:13 UTC] PHP   5. WP_Hook->apply_filters($value = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php', $args = [0 => 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\plugin.php:206
+[15-Nov-2026 14:57:13 UTC] PHP   6. Automattic\WooCommerce\Internal\ComingSoon\ComingSoonRequestHandler->handle_template_include($template = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:353
+[15-Nov-2026 14:57:13 UTC] PHP   7. get_header($name = *uninitialized*, $args = *uninitialized*) C:\wamp64\www\sites\_shared\plugins\woocommerce\src\Internal\ComingSoon\ComingSoonRequestHandler.php:92
+[15-Nov-2026 14:57:13 UTC] PHP   8. locate_template($template_names = [0 => 'header.php'], $load = TRUE, $load_once = TRUE, $args = []) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:48
+[15-Nov-2026 14:57:13 UTC] PHP   9. load_template($_template_file = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/header.php', $load_once = TRUE, $args = []) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template.php:815
+[15-Nov-2026 14:57:13 UTC] PHP  10. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template.php:880
+[15-Nov-2026 14:57:13 UTC] PHP  11. wp_head() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-content\themes\cairnwild\header.php:19
+[15-Nov-2026 14:57:13 UTC] PHP  12. do_action($hook_name = 'wp_head') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:3441
+[15-Nov-2026 14:57:13 UTC] PHP  13. WP_Hook->do_action($args = [0 => '']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\plugin.php:523
+[15-Nov-2026 14:57:13 UTC] PHP  14. WP_Hook->apply_filters($value = '', $args = [0 => '']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:377
+[15-Nov-2026 14:57:13 UTC] PHP  15. wp_resource_hints('') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:353
+[15-Nov-2026 14:57:13 UTC] PHP  16. wp_dependencies_unique_hosts() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:3874
+[15-Nov-2026 14:57:27 UTC] PHP Warning:  Undefined array key "SERVER_NAME" in C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php on line 4122
+[15-Nov-2026 14:57:27 UTC] PHP Stack trace:
+[15-Nov-2026 14:57:27 UTC] PHP   1. {main}() C:\Users\shash\AppData\Local\Temp\claude\5339e422fce16840\38c7ac4a-3b4e-486b-aee4-0866bb917154\scratchpad\trace.php:0
+[15-Nov-2026 14:57:27 UTC] PHP   2. require() C:\Users\shash\AppData\Local\Temp\claude\5339e422fce16840\38c7ac4a-3b4e-486b-aee4-0866bb917154\scratchpad\trace.php:8
+[15-Nov-2026 14:57:27 UTC] PHP   3. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-blog-header.php:19
+[15-Nov-2026 14:57:27 UTC] PHP   4. apply_filters($hook_name = 'template_include', $value = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template-loader.php:114
+[15-Nov-2026 14:57:27 UTC] PHP   5. WP_Hook->apply_filters($value = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php', $args = [0 => 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\plugin.php:206
+[15-Nov-2026 14:57:27 UTC] PHP   6. Automattic\WooCommerce\Internal\ComingSoon\ComingSoonRequestHandler->handle_template_include($template = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:353
+[15-Nov-2026 14:57:27 UTC] PHP   7. get_header($name = *uninitialized*, $args = *uninitialized*) C:\wamp64\www\sites\_shared\plugins\woocommerce\src\Internal\ComingSoon\ComingSoonRequestHandler.php:92
+[15-Nov-2026 14:57:27 UTC] PHP   8. locate_template($template_names = [0 => 'header.php'], $load = TRUE, $load_once = TRUE, $args = []) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:48
+[15-Nov-2026 14:57:27 UTC] PHP   9. load_template($_template_file = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/header.php', $load_once = TRUE, $args = []) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template.php:815
+[15-Nov-2026 14:57:27 UTC] PHP  10. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template.php:880
+[15-Nov-2026 14:57:27 UTC] PHP  11. wp_head() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-content\themes\cairnwild\header.php:19
+[15-Nov-2026 14:57:27 UTC] PHP  12. do_action($hook_name = 'wp_head') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:3441
+[15-Nov-2026 14:57:27 UTC] PHP  13. WP_Hook->do_action($args = [0 => '']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\plugin.php:523
+[15-Nov-2026 14:57:27 UTC] PHP  14. WP_Hook->apply_filters($value = '', $args = [0 => '']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:377
+[15-Nov-2026 14:57:27 UTC] PHP  15. wp_resource_hints('') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:353
+[15-Nov-2026 14:57:27 UTC] PHP  16. wp_dependencies_unique_hosts() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:3874
+[15-Nov-2026 14:57:27 UTC] PHP Warning:  Undefined array key "SERVER_NAME" in C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php on line 4122
+[15-Nov-2026 14:57:27 UTC] PHP Stack trace:
+[15-Nov-2026 14:57:27 UTC] PHP   1. {main}() C:\Users\shash\AppData\Local\Temp\claude\5339e422fce16840\38c7ac4a-3b4e-486b-aee4-0866bb917154\scratchpad\trace.php:0
+[15-Nov-2026 14:57:27 UTC] PHP   2. require() C:\Users\shash\AppData\Local\Temp\claude\5339e422fce16840\38c7ac4a-3b4e-486b-aee4-0866bb917154\scratchpad\trace.php:8
+[15-Nov-2026 14:57:27 UTC] PHP   3. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-blog-header.php:19
+[15-Nov-2026 14:57:27 UTC] PHP   4. apply_filters($hook_name = 'template_include', $value = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template-loader.php:114
+[15-Nov-2026 14:57:27 UTC] PHP   5. WP_Hook->apply_filters($value = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php', $args = [0 => 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\plugin.php:206
+[15-Nov-2026 14:57:27 UTC] PHP   6. Automattic\WooCommerce\Internal\ComingSoon\ComingSoonRequestHandler->handle_template_include($template = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/index.php') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:353
+[15-Nov-2026 14:57:27 UTC] PHP   7. get_header($name = *uninitialized*, $args = *uninitialized*) C:\wamp64\www\sites\_shared\plugins\woocommerce\src\Internal\ComingSoon\ComingSoonRequestHandler.php:92
+[15-Nov-2026 14:57:27 UTC] PHP   8. locate_template($template_names = [0 => 'header.php'], $load = TRUE, $load_once = TRUE, $args = []) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:48
+[15-Nov-2026 14:57:27 UTC] PHP   9. load_template($_template_file = 'C:\\wamp64\\www\\sites\\cairnwild-outdoor-gear\\cairnwild/wp-content/themes/cairnwild/header.php', $load_once = TRUE, $args = []) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template.php:815
+[15-Nov-2026 14:57:27 UTC] PHP  10. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\template.php:880
+[15-Nov-2026 14:57:27 UTC] PHP  11. wp_head() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-content\themes\cairnwild\header.php:19
+[15-Nov-2026 14:57:27 UTC] PHP  12. do_action($hook_name = 'wp_head') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:3441
+[15-Nov-2026 14:57:27 UTC] PHP  13. WP_Hook->do_action($args = [0 => '']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\plugin.php:523
+[15-Nov-2026 14:57:27 UTC] PHP  14. WP_Hook->apply_filters($value = '', $args = [0 => '']) C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:377
+[15-Nov-2026 14:57:27 UTC] PHP  15. wp_resource_hints('') C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\class-wp-hook.php:353
+[15-Nov-2026 14:57:27 UTC] PHP  16. wp_dependencies_unique_hosts() C:\wamp64\www\sites\cairnwild-outdoor-gear\cairnwild\wp-includes\general-template.php:3874
+[19-Nov-2026 16:42:58 UTC] Automatic updates starting...
+[19-Nov-2026 16:42:58 UTC] Automatic updates complete.

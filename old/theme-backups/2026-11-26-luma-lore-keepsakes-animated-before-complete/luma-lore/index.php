@@ -1,0 +1,1 @@
+<?php get_header(); ?><div class="wrap woo-page"><h1><?php single_post_title(); ?></h1><?php while ( have_posts() ) : the_post(); ?><article <?php post_class(); ?>><?php the_content(); ?></article><?php endwhile; ?></div><?php get_footer(); ?>

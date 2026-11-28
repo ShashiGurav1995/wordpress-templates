@@ -1,0 +1,7 @@
+<?php
+if(!defined('ABSPATH'))exit;
+function mossmorrow_setup(){add_theme_support('title-tag');add_theme_support('post-thumbnails');add_theme_support('woocommerce');add_theme_support('wc-product-gallery-zoom');register_nav_menus(array('primary'=>__('Primary menu','mossmorrow')));}add_action('after_setup_theme','mossmorrow_setup');
+function mossmorrow_assets(){wp_enqueue_style('mossmorrow-fonts','https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap',array(),null);wp_enqueue_style('mossmorrow',get_stylesheet_uri(),array('mossmorrow-fonts'),'1.0');wp_enqueue_script('mossmorrow',get_template_directory_uri().'/assets/theme.js',array(),'1.0',true);}add_action('wp_enqueue_scripts','mossmorrow_assets');
+function mossmorrow_count(){return function_exists('WC')&&WC()->cart?WC()->cart->get_cart_contents_count():0;}function mossmorrow_frag($f){$f['.cart-count']='<span class="cart-count">'.esc_html(mossmorrow_count()).'</span>';return $f;}add_filter('woocommerce_add_to_cart_fragments','mossmorrow_frag');
+function mossmorrow_menu(){echo '<ul><li><a href="'.esc_url(home_url('/shop')).'">Shop handmade</a></li><li><a href="#makers">Meet makers</a></li><li><a href="#stories">Stories</a></li></ul>';}
+function mossmorrow_meta(){if(is_front_page())echo '<meta name="description" content="Local makers, handmade decor and meaningful objects for a home with a story.">' . "\n";}add_action('wp_head','mossmorrow_meta',2);

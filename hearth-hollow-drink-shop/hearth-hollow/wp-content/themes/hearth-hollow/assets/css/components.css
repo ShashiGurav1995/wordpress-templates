@@ -1,0 +1,184 @@
+/* Hearth & Hollow — components added in 1.1: search, journal, forms, bookings, subscriptions, Find Your Cup. */
+
+/* Accessibility */
+.skip-link:focus{position:fixed!important;top:8px;left:8px;width:auto;height:auto;clip:auto;z-index:100;background:var(--ink);color:#fff;padding:10px 14px;white-space:normal}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+
+/* Header search */
+.header-search{border-top:1px solid var(--line);background:var(--paper);padding:14px 0}
+.header-search[hidden]{display:none}
+.hh-search-form{display:flex;gap:8px;max-width:640px}
+.hh-search-form input{flex:1;min-width:0;border:1px solid var(--line);background:#fff;padding:12px 14px;font:inherit}
+.hh-search-form button{border:0;background:var(--ink);color:#fff;font:800 12px var(--sans);padding:0 18px;cursor:pointer}
+.header-search .hh-search-form{margin:auto}
+.mobile-extra{border-top:1px solid var(--line);margin-top:8px!important;padding-top:6px!important}
+.mobile-extra li{font-weight:500!important}
+.announcement a{color:#fff}
+
+/* Page hero for inner pages */
+.page-hero{background:var(--mauve);padding:56px 0 50px}
+.page-hero h1{font-size:clamp(48px,6vw,80px);margin:12px 0 14px}
+.page-hero p{font-size:18px;max-width:620px;margin:0}
+.page-hero .hh-search-form{margin-top:22px}
+.narrow{max-width:760px}
+.wrap.narrow{width:min(760px,calc(100% - 48px))}
+
+/* Journal */
+.post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.journal-card>a{display:block;height:100%}
+.journal-card:hover h3{color:var(--rust)}
+.journal-image{overflow:hidden;background:var(--sage)}
+.journal-image img{transition:transform .35s}
+.journal-card:hover .journal-image img{transform:scale(1.04)}
+.journal-excerpt{font-size:14px;color:var(--quiet);margin:10px 0 0}
+.pagination{margin-top:40px}
+.pagination .nav-links{display:flex;gap:8px;flex-wrap:wrap}
+.pagination .page-numbers{padding:9px 13px;border:1px solid var(--line);background:var(--paper);font-size:13px;font-weight:700}
+.pagination .page-numbers.current{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hh-empty{font-size:18px;color:var(--quiet)}
+.page-hero--post{padding:44px 0 40px}
+.page-hero--post h1{font-size:clamp(42px,5.5vw,70px)}
+.post-meta{font-size:13px!important;font-weight:700;color:var(--espresso)}
+.post-hero-image{margin:-24px 0 36px;height:420px;overflow:hidden;border-radius:4px}
+.post-hero-image img{width:100%;height:100%;object-fit:cover}
+.entry-content{font-size:18px;line-height:1.65}
+.entry-content h2{font-size:38px;margin:40px 0 12px}
+.entry-content h3{font:500 28px var(--serif);margin:30px 0 10px}
+.entry-content a{color:var(--rust);text-decoration:underline;text-underline-offset:3px}
+.entry-content ul,.entry-content ol{padding-left:22px}
+.post-cta a{font-weight:800;text-decoration:underline}
+.post-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:40px 0;border-top:1px solid var(--line);padding-top:24px}
+.post-nav div:last-child{text-align:right}
+.post-nav a{font:500 22px/1.1 var(--serif)}
+.post-nav small{display:block;font:800 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--rust);margin-bottom:6px}
+.comments-area{border-top:1px solid var(--line);padding:30px 0 60px}
+.comment-list{list-style:none;padding:0}
+.comment-list .comment-body{background:var(--paper);padding:18px;margin-bottom:12px}
+.comment-list .avatar{border-radius:50%;float:left;margin-right:10px}
+.comment-respond input[type=text],.comment-respond input[type=email],.comment-respond input[type=url],.comment-respond textarea{width:100%;border:1px solid var(--line);background:var(--paper);padding:10px;font:inherit}
+.search-results{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.search-results a{display:block;background:var(--paper);padding:22px}
+.search-results h2{font-size:32px;margin:8px 0}
+.search-results p{margin:0;color:var(--quiet)}
+.hero--404{text-align:left;padding:80px 0}
+.hero--404 .hh-search-form{margin:26px 0 8px}
+
+/* Content pages (privacy, terms, contact…) */
+.content-page article{max-width:820px}
+.content-page .entry-content h2{font-size:34px}
+
+/* Forms (booking, contact, subscription) */
+.hh-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hh-form{display:grid;gap:22px;margin-top:24px}
+.hh-form label{display:block;font-size:12px;font-weight:800;letter-spacing:.03em;margin-bottom:6px}
+.hh-form input[type=text],.hh-form input[type=email],.hh-form input[type=tel],.hh-form select,.hh-form textarea{width:100%;border:1px solid var(--line);background:#fff;padding:12px;font:inherit;border-radius:2px}
+.hh-form p{margin:0}
+.hh-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hh-fieldset{border:1px solid var(--line);background:var(--paper);padding:18px 20px 20px;margin:0;border-radius:var(--radius)}
+.hh-fieldset legend{font:500 24px var(--serif);letter-spacing:-.03em;padding:0 6px}
+.hh-fieldset legend label{font:inherit;letter-spacing:inherit;margin:0}
+.hh-help{font-size:12px;color:var(--quiet);margin:10px 0 0!important}
+.hh-choices{display:grid;gap:8px}
+.hh-choices--row{grid-template-columns:repeat(3,1fr)}
+.hh-choice{position:relative;margin:0!important}
+.hh-choice input,.hh-slot input,.hh-sub-product input{position:absolute;opacity:0;pointer-events:none}
+.hh-choice span{display:block;border:1px solid var(--line);background:#fff;padding:12px 14px;font-size:14px;font-weight:700;cursor:pointer;text-align:left}
+.hh-choices--row .hh-choice span{text-align:center}
+.hh-choice input:checked+span,.hh-slot input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hh-choice input:focus-visible+span,.hh-slot input:focus-visible+span,.hh-sub-product input:focus-visible+.hh-sub-card{outline:2px solid var(--rust);outline-offset:2px}
+.hh-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;max-height:380px;overflow:auto;padding:2px}
+.hh-day{background:#fff;border:1px solid var(--line);padding:10px}
+.hh-day-label{font-size:12px;font-weight:800;margin-bottom:8px;color:var(--espresso)}
+.hh-slot{display:inline-block;margin:0 4px 4px 0!important;position:relative}
+.hh-slot span{display:block;border:1px solid var(--line);padding:5px 8px;font-size:12px;font-weight:700;cursor:pointer;background:var(--paper)}
+.hh-slot.is-taken span{text-decoration:line-through;color:#b3a79c;cursor:not-allowed;background:#f1ece2}
+.hh-check-row{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;margin-top:14px!important}
+.hh-check-row label{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:14px;margin:0;letter-spacing:0}
+.hh-check-row>span{font-size:12px;font-weight:800}
+.hh-form textarea{resize:vertical}
+.hh-form .hh-fieldset p+p{margin-top:14px}
+.hh-form .hh-grid p+p{margin-top:0}
+.tasting-intro .section-title{margin-bottom:22px}
+.tasting-intro .entry-content{font-size:17px}
+.hh-form .button{justify-self:start;cursor:pointer}
+.hh-notice{padding:14px 16px;margin:0 0 18px;font-size:15px;border-left:4px solid var(--rust);background:#f3ded7}
+.hh-notice--ok{border-color:#4f7a3a;background:#e4ecd9}
+.newsletter .hh-notice{background:rgba(255,255,255,.15);border-color:#fff;color:#fff;font-size:14px}
+.tasting-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:start}
+.tasting-aside{position:sticky;top:20px}
+.hearth-note--paper{background:var(--paper);border:1px solid var(--line)}
+
+/* Subscription builder */
+.hh-sub-products{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.hh-sub-product{position:relative;margin:0!important}
+.hh-sub-card{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);padding:10px;cursor:pointer;height:100%}
+.hh-sub-card img{width:56px;height:56px;object-fit:contain;background:#e9dfca;mix-blend-mode:multiply}
+.hh-sub-text strong{display:block;font-size:14px;letter-spacing:0}
+.hh-sub-text small{display:block;font-size:11px;color:var(--quiet);font-weight:500;letter-spacing:0;margin-top:2px}
+.hh-sub-price{font-size:13px;font-weight:800;letter-spacing:0}
+.hh-sub-product input:checked+.hh-sub-card{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--paper)}
+.hh-grind-field{margin-top:14px}
+.hh-grind-field[hidden]{display:none}
+.hh-sub-summary{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--sage);padding:18px 20px;border-radius:var(--radius);flex-wrap:wrap}
+.hh-sub-summary small{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--espresso)}
+.hh-sub-total{font:500 30px var(--serif)}
+.hh-sub-was{color:var(--quiet);font-size:14px;margin-left:6px}
+.hh-subscribe-link a{display:inline-block;font-size:13px;font-weight:800;color:var(--rust);text-decoration:underline;text-underline-offset:4px;margin:4px 0 14px}
+.hh-product-facts{list-style:none;padding:0;margin:0 0 14px;border-top:1px solid var(--line)}
+.hh-product-facts li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;gap:12px}
+.hh-product-facts span{min-width:92px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);padding-top:3px}
+
+/* My account subscriptions */
+.hh-subs-table .hh-inline-form{display:inline-block;margin:0 4px 4px 0}
+.hh-subs-table select{border:1px solid var(--line);padding:6px;background:#fff}
+.hh-status{display:inline-block;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;background:#ece6da}
+.hh-status--active{background:#dfe9d3;color:#2f5a22}.hh-status--paused{background:#f3e6c9;color:#7a5410}.hh-status--cancelled{background:#f3dcd6;color:#8a2c14}
+.woocommerce-MyAccount-navigation ul{list-style:none;padding:0}
+.woocommerce-MyAccount-navigation li a{display:block;padding:9px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
+.woocommerce-MyAccount-navigation li.is-active a{color:var(--rust)}
+
+/* Find Your Cup */
+.cup-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.cup-filter{border:1px solid var(--ink);background:transparent;padding:9px 14px;font:800 12px var(--sans);cursor:pointer;border-radius:30px}
+.cup-filter.is-active{background:var(--ink);color:#fff}
+.cup-table{background:var(--paper);border:1px solid var(--line)}
+.cup-row{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr;gap:16px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+.cup-row[hidden]{display:none}
+.cup-row--head{background:var(--sage);border-top:0;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.cup-love{font:500 22px/1.05 var(--serif);letter-spacing:-.03em}
+.cup-product a{display:flex;align-items:center;gap:12px}
+.cup-product img{width:52px;height:52px;object-fit:contain;background:#e9dfca;mix-blend-mode:multiply;flex:none}
+.cup-product strong{display:block;font-size:14px}
+.cup-product em{font-style:normal;font-size:13px;color:var(--quiet)}
+.cup-product a:hover strong{color:var(--rust)}
+
+/* WooCommerce extras */
+.woocommerce .star-rating span::before,.woocommerce p.stars a{color:var(--rust)}
+.quick-add.added{background:var(--rust)}
+.quick-add.loading{opacity:.5}
+.product-card .added_to_cart{position:absolute;right:44px;bottom:11px;font-size:11px;font-weight:800;text-decoration:underline}
+.hh-search-alt{margin-top:12px}
+.wc-block-components-button:not(.is-link),.wp-block-woocommerce-cart .wc-block-cart__submit-button{background:var(--ink)!important;color:#fff!important;border-radius:2px!important}
+.wc-block-components-notice-banner.is-info{border-color:var(--rust)}
+
+@media(max-width:800px){
+	.post-grid{grid-template-columns:1fr 1fr}
+	.tasting-layout{grid-template-columns:1fr}
+	.tasting-aside{position:static}
+	.cup-row{grid-template-columns:1fr 1fr;gap:8px 14px}
+	.cup-row--head{display:none}
+	.cup-love{grid-column:1/-1}
+	.cup-row [data-label]::before{content:attr(data-label) ": ";font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--rust)}
+	.cup-row [data-label]{font-size:13px}
+	.post-hero-image{height:280px}
+	.wrap.narrow{width:min(100% - 32px,760px)}
+}
+@media(max-width:560px){
+	.post-grid,.hh-grid{grid-template-columns:1fr}
+	.cup-row{grid-template-columns:1fr}
+	.post-nav{grid-template-columns:1fr}
+	.post-nav div:last-child{text-align:left}
+	.hh-fieldset{padding:14px}
+	.hh-sub-summary .button{width:100%}
+	.page-hero{padding:40px 0 36px}
+}

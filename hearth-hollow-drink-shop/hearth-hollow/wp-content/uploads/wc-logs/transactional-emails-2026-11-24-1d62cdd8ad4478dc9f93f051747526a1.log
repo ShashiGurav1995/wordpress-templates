@@ -1,0 +1,10 @@
+2026-11-24T14:26:38+00:00 WARNING Email "" failed to send: Could not instantiate mail function. CONTEXT: {"email_type":"","status":"failed","recipient":"guest"}
+2026-11-24T14:27:13+00:00 WARNING Email "" failed to send: Could not instantiate mail function. CONTEXT: {"email_type":"","status":"failed","recipient":"guest"}
+2026-11-24T14:27:16+00:00 WARNING Email "" failed to send: Could not instantiate mail function. CONTEXT: {"email_type":"","status":"failed","recipient":"guest"}
+2026-11-24T14:27:56+00:00 WARNING Email "" failed to send: Could not instantiate mail function. CONTEXT: {"email_type":"","status":"failed","recipient":"guest"}
+2026-11-24T14:29:34+00:00 WARNING Email "new_order" for order #101 failed to send: Could not instantiate mail function. CONTEXT: {"email_type":"new_order","status":"failed","recipient":"shashi","order":101}
+2026-11-24T14:29:38+00:00 WARNING Email "customer_processing_order" for order #101 failed to send: Could not instantiate mail function. CONTEXT: {"email_type":"customer_processing_order","status":"failed","recipient":"shashi","order":101}
+2026-11-24T14:32:41+00:00 WARNING Email "customer_invoice" for order #102 failed to send: Could not instantiate mail function. CONTEXT: {"email_type":"customer_invoice","status":"failed","recipient":"shashi","order":102}
+2026-11-24T14:38:26+00:00 WARNING Email "" failed to send: Could not instantiate mail function. CONTEXT: {"email_type":"","status":"failed","recipient":"guest"}
+2026-11-24T14:45:15+00:00 WARNING Email "cancelled_order" for order #101 failed to send: Could not instantiate mail function. CONTEXT: {"email_type":"cancelled_order","status":"failed","recipient":"shashi","order":101}
+2026-11-24T14:45:15+00:00 NOTICE Email "customer_cancelled_order" for order #101 not sent: email type is disabled CONTEXT: {"email_type":"customer_cancelled_order","status":"disabled","recipient":"shashi","order":101}

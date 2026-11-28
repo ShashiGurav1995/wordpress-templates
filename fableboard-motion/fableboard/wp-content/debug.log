@@ -1,0 +1,36 @@
+[19-Nov-2026 17:21:03 UTC] Automatic updates starting...
+[19-Nov-2026 17:21:05 UTC] Automatic updates complete.
+[19-Nov-2026 17:21:56 UTC] PHP Warning:  require_once(C:\wamp64\www\sites\fableboard-motion\fableboard\wp-content\plugins\fableboard-core/includes/game-facts.php): Failed to open stream: No such file or directory in C:\wamp64\www\sites\fableboard-motion\fableboard\wp-content\plugins\fableboard-core\fableboard-core.php on line 20
+[19-Nov-2026 17:21:56 UTC] PHP Stack trace:
+[19-Nov-2026 17:21:56 UTC] PHP   1. {main}() C:\wamp64\www\sites\fableboard-motion\fableboard\wp-cron.php:0
+[19-Nov-2026 17:21:56 UTC] PHP   2. require_once() C:\wamp64\www\sites\fableboard-motion\fableboard\wp-cron.php:46
+[19-Nov-2026 17:21:56 UTC] PHP   3. require_once() C:\wamp64\www\sites\fableboard-motion\fableboard\wp-load.php:50
+[19-Nov-2026 17:21:56 UTC] PHP   4. require_once() C:\wamp64\www\sites\fableboard-motion\fableboard\wp-config.php:41
+[19-Nov-2026 17:21:56 UTC] PHP   5. include_once() C:\wamp64\www\sites\fableboard-motion\fableboard\wp-settings.php:597
+[19-Nov-2026 17:21:56 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\wamp64\www\sites\fableboard-motion\fableboard\wp-content\plugins\fableboard-core/includes/game-facts.php' (include_path='.;C:\php\pear') in C:\wamp64\www\sites\fableboard-motion\fableboard\wp-content\plugins\fableboard-core\fableboard-core.php:20
+Stack trace:
+#0 C:\wamp64\www\sites\fableboard-motion\fableboard\wp-settings.php(597): include_once()
+#1 C:\wamp64\www\sites\fableboard-motion\fableboard\wp-config.php(41): require_once('C:\\wamp64\\www\\s...')
+#2 C:\wamp64\www\sites\fableboard-motion\fableboard\wp-load.php(50): require_once('C:\\wamp64\\www\\s...')
+#3 C:\wamp64\www\sites\fableboard-motion\fableboard\wp-cron.php(46): require_once('C:\\wamp64\\www\\s...')
+#4 {main}
+  thrown in C:\wamp64\www\sites\fableboard-motion\fableboard\wp-content\plugins\fableboard-core\fableboard-core.php on line 20
+[24-Nov-2026 14:23:41 UTC] Automatic updates starting...
+[24-Nov-2026 14:23:42 UTC]   Automatic plugin updates starting...
+[24-Nov-2026 14:23:42 UTC]   Automatic plugin updates complete.
+[24-Nov-2026 14:23:43 UTC] Automatic updates complete.
+[24-Nov-2026 14:32:47 UTC] PHP Fatal error:  Maximum execution time of 120 seconds exceeded in C:\wamp64\www\sites\fableboard-motion\fableboard\wp-includes\blocks\breadcrumbs.php on line 611
+[24-Nov-2026 14:32:47 UTC] PHP Stack trace:
+[24-Nov-2026 14:32:47 UTC] PHP   1. {main}() C:\wamp64\www\sites\fableboard-motion\fableboard\index.php:0
+[24-Nov-2026 14:32:47 UTC] PHP   2. require() C:\wamp64\www\sites\fableboard-motion\fableboard\index.php:17
+[24-Nov-2026 14:32:47 UTC] PHP   3. require_once() C:\wamp64\www\sites\fableboard-motion\fableboard\wp-blog-header.php:13
+[24-Nov-2026 14:32:47 UTC] PHP   4. require_once() C:\wamp64\www\sites\fableboard-motion\fableboard\wp-load.php:50
+[24-Nov-2026 14:32:47 UTC] PHP   5. require_once() C:\wamp64\www\sites\fableboard-motion\fableboard\wp-config.php:41
+[24-Nov-2026 14:32:47 UTC] PHP   6. require() C:\wamp64\www\sites\fableboard-motion\fableboard\wp-settings.php:410
+[24-Nov-2026 14:32:47 UTC] PHP   7. require() C:\wamp64\www\sites\fableboard-motion\fableboard\wp-includes\blocks\index.php:18
+[24-Nov-2026 14:32:47 UTC] PHP   8. require_once() C:\wamp64\www\sites\fableboard-motion\fableboard\wp-includes\blocks\require-dynamic-blocks.php:10
+[24-Nov-2026 14:41:56 UTC] FBDEBUG raw='C:/Program Files/Git/sites/fableboard-motion/fableboard/contact/' url='C:/Program Files/Git/sites/fableboard-motion/fableboard/contact/' validated=http://localhost/sites/fableboard-motion/fableboard/
+[26-Nov-2026 15:58:34 UTC] Automatic updates starting...
+[26-Nov-2026 15:58:35 UTC]   Automatic plugin updates starting...
+[26-Nov-2026 15:58:35 UTC]   Automatic plugin updates complete.
+[26-Nov-2026 15:58:36 UTC] Automatic updates complete.

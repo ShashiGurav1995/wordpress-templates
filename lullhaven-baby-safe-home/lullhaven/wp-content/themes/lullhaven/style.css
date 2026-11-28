@@ -1,0 +1,18 @@
+/*
+Theme Name:        Lullhaven
+Theme URI:         https://example.com/lullhaven
+Author:            Lullhaven
+Description:       A calm, conversion-focused WooCommerce theme for a baby-safe home products store. Search-first header, safety-standard filters, product safety passports, side-by-side comparison, free safety-consult booking, bundles & pricing, parent reviews, order tracking with a Shipped status, branded order emails and SEO landing pages. Pair with the Lullhaven Core plugin and WooCommerce.
+Version:           1.0.0
+Requires at least: 6.3
+Tested up to:      6.9
+Requires PHP:      7.4
+License:           GNU General Public License v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       lullhaven
+Tags:              e-commerce, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, block-styles, wide-blocks, accessibility-ready
+WC requires at least: 8.0
+WC tested up to:   10.3
+*/
+
+/* Styles live in assets/css/main.css (enqueued in inc/enqueue.php). */

@@ -1,0 +1,9 @@
+/*
+Theme Name: Moss & Mutt Motion
+Template: moss-mutt
+Description: Animated child theme for Moss & Mutt.
+Version: 1.0.0
+Text Domain: moss-mutt-motion
+*/
+@keyframes moss-rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}@keyframes moss-sway{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(8deg) translateY(-9px)}}@keyframes moss-orbit{to{transform:rotate(360deg)}}@keyframes moss-pop{0%,100%{transform:scale(1)}45%{transform:scale(1.08)}}
+@media(prefers-reduced-motion:no-preference){.hero-copy>*{opacity:0;animation:moss-rise .7s cubic-bezier(.2,.8,.2,1) forwards}.hero-copy .eyebrow{animation-delay:.05s}.hero-copy h1{animation-delay:.12s}.hero-copy p{animation-delay:.22s}.hero-actions{animation-delay:.32s}.hero-note{animation-delay:.42s}.hero-photo{animation:moss-rise .9s .1s both cubic-bezier(.2,.8,.2,1)}.hero-stamp{animation:moss-sway 3.5s ease-in-out infinite}.product-card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}.product-card:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:0 22px 36px rgba(23,58,51,.15)}.product-card:nth-child(even):hover{transform:translateY(-10px) rotate(1deg)}.category-card{transition:transform .35s}.category-card:hover{transform:translateY(-7px)}.brand-mark:before{content:'';position:absolute;inset:-7px;border:1px dashed var(--moss);border-radius:50%;animation:moss-orbit 9s linear infinite}.impact .button{animation:moss-pop 2.4s ease-in-out infinite}.review{transition:transform .3s}.review:hover{transform:translateY(-7px)}}

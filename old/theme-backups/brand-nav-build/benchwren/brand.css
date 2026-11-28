@@ -1,0 +1,36 @@
+/**
+ * Benchwren brand & navigation polish.
+ * Hex "workshop nut" badge, two-tone wordmark, kraft rail with a stitched edge.
+ */
+:root {
+	--bn-tilt: 30deg; /* a hex nut turning */
+	--bn-mark-shadow: rgba(31, 66, 55, .3);
+	--bn-word-size: 1.5rem;
+	--bn-word-track: -.015em;
+	--bn-word-b: var(--accent);
+	--bn-underline: linear-gradient(90deg, var(--brass), var(--accent));
+	--bn-tag: var(--pine);
+	--bn-footer-a: var(--paper);
+	--bn-footer-b: #f1a27f;
+	--bn-footer-tag: rgba(251, 247, 239, .6);
+
+	--bn-rail-bg: rgba(239, 227, 207, .55);
+	--bn-rail-border: 1px dashed var(--line-2);
+	--bn-link: var(--ink-2);
+	--bn-link-active: var(--ink);
+	--bn-ico: var(--pine);
+	--bn-ico-hover: var(--accent);
+	--bn-glider-bg: var(--card);
+	--bn-glider-shadow: 0 1px 2px rgba(29, 42, 36, .08), 0 4px 12px -4px rgba(29, 42, 36, .2), inset 0 0 0 1px rgba(201, 162, 74, .35);
+
+	--bn-card-r: 14px;
+	--bn-card-active-bg: var(--accent-l);
+	--bn-card-active-border: rgba(224, 86, 43, .45);
+	--bn-ico-bg: var(--pine-l);
+	--bn-ico-fg: var(--pine);
+}
+.brand:hover .brand-mark .bm-bird, .brand:focus-visible .brand-mark .bm-bird { transform: rotate(-30deg); }
+.brand-mark .bm-bird { transform-box: view-box; transform-origin: 24px 24px; transition: transform .45s cubic-bezier(.3, 1.5, .5, 1); }
+.drawer-nav .menu > li:nth-child(3n+2) .nav-ico { background: var(--accent-l); color: var(--accent-d); }
+.drawer-nav .menu > li:nth-child(3n+3) .nav-ico { background: var(--brass-l); color: #8a6a1f; }
+.drawer-panel { background: var(--paper) radial-gradient(circle at 100% 0, var(--brass-l), transparent 45%) no-repeat; }

@@ -1,0 +1,20 @@
+[15-Nov-2026 14:00:34 UTC] Automatic updates starting...
+[15-Nov-2026 14:00:36 UTC] Automatic updates complete.
+[19-Nov-2026 16:44:42 UTC] PHP Fatal error:  Maximum execution time of 120 seconds exceeded in C:\wamp64\www\sites\cairnwild-outdoor-gear-animated\cairnwild-motion\wp-includes\nav-menu.php on line 1349
+[19-Nov-2026 16:44:42 UTC] PHP Stack trace:
+[19-Nov-2026 16:44:42 UTC] PHP   1. {main}() C:\wamp64\www\sites\cairnwild-outdoor-gear-animated\cairnwild-motion\index.php:0
+[19-Nov-2026 16:44:42 UTC] PHP   2. require() C:\wamp64\www\sites\cairnwild-outdoor-gear-animated\cairnwild-motion\index.php:17
+[19-Nov-2026 16:44:42 UTC] PHP   3. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear-animated\cairnwild-motion\wp-blog-header.php:13
+[19-Nov-2026 16:44:42 UTC] PHP   4. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear-animated\cairnwild-motion\wp-load.php:50
+[19-Nov-2026 16:44:42 UTC] PHP   5. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear-animated\cairnwild-motion\wp-config.php:41
+[19-Nov-2026 16:44:42 UTC] PHP   6. require() C:\wamp64\www\sites\cairnwild-outdoor-gear-animated\cairnwild-motion\wp-settings.php:308
+[19-Nov-2026 16:45:43 UTC] PHP Fatal error:  Maximum execution time of 120 seconds exceeded in C:\wamp64\www\sites\cairnwild-outdoor-gear-animated\cairnwild-motion\wp-includes\style-engine\class-wp-style-engine.php on line 811
+[19-Nov-2026 16:45:43 UTC] PHP Stack trace:
+[19-Nov-2026 16:45:43 UTC] PHP   1. {main}() C:\wamp64\www\sites\cairnwild-outdoor-gear-animated\cairnwild-motion\index.php:0
+[19-Nov-2026 16:45:43 UTC] PHP   2. require() C:\wamp64\www\sites\cairnwild-outdoor-gear-animated\cairnwild-motion\index.php:17
+[19-Nov-2026 16:45:43 UTC] PHP   3. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear-animated\cairnwild-motion\wp-blog-header.php:13
+[19-Nov-2026 16:45:43 UTC] PHP   4. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear-animated\cairnwild-motion\wp-load.php:50
+[19-Nov-2026 16:45:43 UTC] PHP   5. require_once() C:\wamp64\www\sites\cairnwild-outdoor-gear-animated\cairnwild-motion\wp-config.php:41
+[19-Nov-2026 16:45:43 UTC] PHP   6. require() C:\wamp64\www\sites\cairnwild-outdoor-gear-animated\cairnwild-motion\wp-settings.php:438
+[19-Nov-2026 16:47:15 UTC] Automatic updates starting...
+[19-Nov-2026 16:47:20 UTC] Automatic updates complete.

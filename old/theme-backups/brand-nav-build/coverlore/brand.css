@@ -1,0 +1,49 @@
+/**
+ * Coverlore brand & navigation polish.
+ * Sticker badge (phone + orbit spark), italic accent wordmark, boxy rail with an offset-shadow block.
+ */
+:root {
+	--bn-tilt: -6deg;
+	--bn-mark-shadow: rgba(32, 30, 32, 0);
+	--bn-word-size: 1.72rem;
+	--bn-word-track: -.04em;
+	--bn-word-b: var(--accent);
+	--bn-underline: var(--ink);
+	--bn-tag: var(--ink-2);
+	--bn-footer-a: #fff;
+	--bn-footer-b: var(--clay);
+	--bn-footer-tag: rgba(255, 255, 255, .6);
+
+	--bn-rail-r: 6px;
+	--bn-pill-r: 4px;
+	--bn-rail-bg: var(--card);
+	--bn-rail-border: 2px solid var(--ink);
+	--bn-rail-shadow: 4px 4px 0 var(--ink);
+	--bn-link: var(--ink-2);
+	--bn-link-active: var(--ink);
+	--bn-ico: var(--ink-3);
+	--bn-ico-hover: var(--accent-d);
+	--bn-glider-bg: var(--lav);
+	--bn-glider-shadow: inset 0 0 0 1.5px var(--ink);
+
+	--bn-card-r: 4px;
+	--bn-card-border: 2px solid var(--ink);
+	--bn-card-hover-border: var(--ink);
+	--bn-card-hover-shadow: 4px 4px 0 var(--ink);
+	--bn-card-active-bg: var(--lav);
+	--bn-card-active-border: var(--ink);
+	--bn-ico-bg: var(--mint);
+	--bn-ico-fg: var(--ink);
+	--bn-ico-r: 4px;
+}
+.brand-word__b { font-style: italic; padding-right: .04em; }
+.brand-word::after { height: 3px; bottom: -5px; border-radius: 0; }
+.brand:hover .brand-mark, .brand:focus-visible .brand-mark { transform: rotate(var(--bn-tilt)) translate(-1px, -1px) scale(1.05); }
+.brand-mark .bm-orbit { transform-box: view-box; transform-origin: 24px 26px; transition: transform .6s cubic-bezier(.3, 1.4, .5, 1); }
+.brand:hover .brand-mark .bm-orbit { transform: rotate(-14deg); }
+.brand-tag { letter-spacing: .2em; }
+.primary-nav a { font-weight: 700; }
+.drawer-nav .menu > li:nth-child(3n+2) .nav-ico { background: var(--lav); }
+.drawer-nav .menu > li:nth-child(3n+3) .nav-ico { background: var(--accent-l); }
+.drawer-nav .menu > li > a:hover, .drawer-nav .menu > li > a:focus-visible { transform: translate(-2px, -2px); }
+.drawer-panel { border-right: 2px solid var(--ink); }

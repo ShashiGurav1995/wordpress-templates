@@ -1,0 +1,399 @@
+/* ==========================================================================
+   Cairnwild Motion: "Trail" animation layer
+   Everything animated is scoped to html.cw-motion (set before paint only when the
+   visitor allows motion). html.cw-calm gets the plain theme.
+   ========================================================================== */
+
+@property --cw-ring { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+/* --------------------------------------------------------------------------
+   0. Calm-trail toggle (always available)
+   -------------------------------------------------------------------------- */
+.cw-calm-toggle { position: fixed; left: 14px; bottom: 14px; z-index: 85; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(251, 249, 244, .94); color: var(--basalt); font: 600 .76rem/1 var(--font-body); cursor: pointer; box-shadow: var(--shadow); backdrop-filter: blur(8px); }
+.cw-calm-toggle__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--moss); box-shadow: 0 0 0 3px rgba(77, 122, 94, .2); }
+.cw-calm-toggle__off { display: none; }
+html.cw-calm .cw-calm-toggle__on { display: none; }
+html.cw-calm .cw-calm-toggle__off { display: inline; }
+html.cw-calm .cw-calm-toggle__dot { background: var(--stone); box-shadow: none; }
+html.cw-calm .cw-intro, html.cw-calm .cw-fog-veil, html:not(.cw-motion) .cw-intro, html:not(.cw-motion) .cw-fog-veil { display: none !important; }
+
+/* --------------------------------------------------------------------------
+   1. Intro: topo flood → cairn stacks → ridge curtain lifts
+   -------------------------------------------------------------------------- */
+.cw-intro { display: none; }
+html.cw-intro-on body { overflow: hidden; }
+html.cw-intro-on .cw-intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 10000; background: radial-gradient(120% 90% at 50% 40%, #24463a 0%, #142a21 55%, #0d1c16 100%); color: var(--sand); animation: cw-intro-failsafe .01s 7s forwards; }
+.cw-intro::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 110px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 110' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V40L1130 78 1060 30 990 70 930 18 860 84 790 36 720 66 650 12 580 74 520 40 450 92 380 28 310 64 250 22 180 80 110 44 50 70 0 34Z' fill='%23142a21'/%3E%3C/svg%3E") center top / 100% 100% no-repeat; }
+.cw-intro__topo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cw-intro__stage { position: relative; display: grid; justify-items: center; gap: 6px; text-align: center; }
+.cw-intro__cairn { width: min(240px, 52vw); height: auto; overflow: visible; }
+.cw-i-sun { transform-box: fill-box; transform-origin: center; opacity: 0; animation: cw-i-sunrise 1.1s .25s cubic-bezier(.2, .9, .2, 1) forwards; }
+.cw-i-ridge { stroke-dasharray: 260; stroke-dashoffset: 260; animation: cw-i-draw 1s .45s ease-out forwards; }
+.cw-i-snow { opacity: 0; animation: cw-fade-in .4s 1.2s forwards; }
+.cw-i-ground { stroke-dasharray: 112; stroke-dashoffset: 112; animation: cw-i-draw .5s .55s ease-out forwards; }
+.cw-i-stone { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; }
+.cw-i-stone--1 { animation: cw-i-stone-drop .62s .85s cubic-bezier(.3, 0, .4, 1) forwards; }
+.cw-i-stone--2 { animation: cw-i-stone-drop .62s 1.15s cubic-bezier(.3, 0, .4, 1) forwards; }
+.cw-i-stone--3 { animation: cw-i-stone-drop .62s 1.45s cubic-bezier(.3, 0, .4, 1) forwards; }
+.cw-intro__word { margin: 4px 0 0; font: 900 clamp(2.4rem, 8vw, 5rem)/1 var(--font-head); letter-spacing: -.04em; display: flex; overflow: hidden; padding-bottom: .08em; }
+.cw-intro__word span { display: inline-block; transform: translateY(110%) rotate(8deg); animation: cw-i-letter .7s calc(1.7s + var(--i) * 55ms) cubic-bezier(.2, .9, .2, 1.1) forwards; }
+.cw-intro__coords { margin: 0; font: 600 .78rem/1 var(--font-body); letter-spacing: .5em; text-transform: uppercase; color: var(--lichen); opacity: 0; animation: cw-i-coords 1s 2.2s ease-out forwards; }
+.cw-intro__skip { position: absolute; right: 22px; bottom: 22px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(201, 211, 180, .4); background: transparent; color: var(--sand); font: 600 .8rem var(--font-body); cursor: pointer; }
+.cw-intro__skip:hover { background: rgba(255, 255, 255, .08); }
+.cw-intro.is-leaving { animation: cw-intro-lift 1s cubic-bezier(.75, 0, .2, 1) forwards; }
+.cw-intro.is-leaving .cw-intro__stage { animation: cw-intro-stage-out .7s ease-in forwards; }
+@keyframes cw-i-sunrise { from { opacity: 0; transform: translateY(40px) scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes cw-i-draw { to { stroke-dashoffset: 0; } }
+@keyframes cw-i-stone-drop { 0% { opacity: 0; transform: translateY(-120px) rotate(-14deg); } 55% { opacity: 1; transform: translateY(0) scale(1.12, .82); } 72% { transform: translateY(-9px) scale(.95, 1.06) rotate(3deg); } 86% { transform: translateY(0) scale(1.03, .97) rotate(-1deg); } 100% { opacity: 1; transform: none; } }
+@keyframes cw-i-letter { to { transform: none; } }
+@keyframes cw-i-coords { from { opacity: 0; letter-spacing: 1.2em; } to { opacity: 1; letter-spacing: .32em; } }
+@keyframes cw-intro-lift { to { transform: translateY(calc(-100% - 120px)); } }
+@keyframes cw-intro-stage-out { to { transform: translateY(-60px) scale(.94); opacity: 0; } }
+@keyframes cw-intro-failsafe { to { visibility: hidden; pointer-events: none; } }
+@keyframes cw-fade-in { to { opacity: 1; } }
+
+/* --------------------------------------------------------------------------
+   2. Fog page transitions
+   -------------------------------------------------------------------------- */
+.cw-fog-veil { position: fixed; inset: 0; z-index: 9990; pointer-events: none; opacity: 0; overflow: hidden; }
+.cw-fog-veil i { position: absolute; width: 90vmax; height: 70vmax; border-radius: 50%; background: radial-gradient(closest-side, rgba(243, 237, 225, .98), rgba(243, 237, 225, .85) 55%, rgba(243, 237, 225, 0)); filter: blur(18px); transform: translateX(-130vw); }
+.cw-fog-veil i:nth-child(1) { top: -20vmax; left: -10vmax; }
+.cw-fog-veil i:nth-child(2) { top: 20vh; left: 10vw; width: 110vmax; }
+.cw-fog-veil i:nth-child(3) { bottom: -30vmax; left: -20vmax; }
+.cw-fog-veil i:nth-child(4) { top: -10vmax; right: -30vmax; height: 90vmax; }
+html.cw-motion .cw-fog-veil.is-leaving { opacity: 1; }
+html.cw-motion .cw-fog-veil.is-leaving i { animation: cw-fog-in .55s cubic-bezier(.6, 0, .3, 1) forwards; }
+html.cw-motion .cw-fog-veil.is-leaving i:nth-child(2) { animation-delay: .05s; }
+html.cw-motion .cw-fog-veil.is-leaving i:nth-child(3) { animation-delay: .1s; }
+html.cw-motion .cw-fog-veil.is-leaving i:nth-child(4) { animation-delay: .02s; }
+html.cw-arrive .cw-fog-veil { opacity: 1; animation: cw-intro-failsafe .01s 1.8s forwards; }
+html.cw-arrive .cw-fog-veil i { transform: none; }
+html.cw-motion .cw-fog-veil.is-clearing i { animation: cw-fog-out 1s cubic-bezier(.5, 0, .2, 1) forwards; }
+html.cw-motion .cw-fog-veil.is-clearing i:nth-child(odd) { animation-duration: 1.2s; }
+@keyframes cw-fog-in { from { transform: translateX(-130vw) scale(.8); } to { transform: none; } }
+@keyframes cw-fog-out { from { transform: none; opacity: 1; } to { transform: translateX(130vw) scale(1.3); opacity: 0; } }
+
+/* --------------------------------------------------------------------------
+   3. Header: logo balance, dashed trail underline, elevation progress bar
+   -------------------------------------------------------------------------- */
+html.cw-motion .logo-mark ellipse, html.cw-motion .logo-mark circle:not(:first-child) { transform-box: fill-box; transform-origin: 50% 100%; }
+html.cw-motion .brand:hover .logo-mark ellipse:nth-of-type(1) { animation: cw-balance .9s ease-in-out; }
+html.cw-motion .brand:hover .logo-mark ellipse:nth-of-type(2) { animation: cw-balance .9s .06s ease-in-out reverse; }
+html.cw-motion .brand:hover .logo-mark ellipse:nth-of-type(3) { animation: cw-balance .9s .12s ease-in-out; }
+html.cw-motion .logo-mark circle:not(:first-child) { animation: cw-sun-bob 4s ease-in-out infinite; }
+@keyframes cw-balance { 0%, 100% { transform: none; } 25% { transform: rotate(-7deg) translateX(-1px); } 60% { transform: rotate(5deg) translateX(1px); } 80% { transform: rotate(-2deg); } }
+@keyframes cw-sun-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
+
+html.cw-motion .category-nav a { position: relative; border-bottom-color: transparent !important; }
+html.cw-motion .category-nav a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; background: repeating-linear-gradient(90deg, var(--ember) 0 6px, transparent 6px 10px); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2, .9, .2, 1); }
+html.cw-motion .category-nav a:hover::after, html.cw-motion .category-nav .is-current > a::after, html.cw-motion .category-nav .current-menu-item > a::after { transform: scaleX(1); animation: cw-march 1s linear infinite; }
+@keyframes cw-march { to { background-position: 20px 0; } }
+
+.cw-elev { display: none; }
+html.cw-motion .cw-elev { display: block; position: relative; height: 24px; overflow: hidden; border-top: 1px solid var(--line); background: var(--cw-sky, #f3ede1); transition: background .3s linear; }
+html.cw-motion .cw-elev svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+html.cw-motion .cw-elev__base { fill: rgba(30, 58, 47, .14); }
+html.cw-motion .cw-elev__done { fill: rgba(226, 98, 43, .55); }
+html.cw-motion .cw-elev__line { fill: none; stroke: var(--pine); stroke-width: 1.4; vector-effect: non-scaling-stroke; opacity: .5; }
+html.cw-motion .cw-elev__hiker { position: absolute; top: 0; left: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 0 3px rgba(255, 255, 255, .8), 0 0 12px rgba(226, 98, 43, .8); will-change: transform; }
+html.cw-motion .cw-elev__label { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font: 700 .66rem/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--cw-sky-ink, var(--pine)); font-variant-numeric: tabular-nums; }
+html.cw-motion .cw-elev__celestial { position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; left: var(--cw-sun-x, 10%); background: var(--cw-sun, #e2622b); box-shadow: 0 0 14px var(--cw-sun, #e2622b); transition: background .3s linear; }
+
+/* --------------------------------------------------------------------------
+   4. Trail rail (wide screens): path draws as you scroll, cairns stack at waypoints
+   -------------------------------------------------------------------------- */
+.cw-rail { display: none; }
+html.cw-motion .cw-rail { display: block; position: absolute; top: 0; left: 0; width: 64px; pointer-events: none; z-index: 4; }
+html.cw-motion .cw-rail svg { width: 100%; height: 100%; overflow: visible; }
+html.cw-motion .cw-rail__base { fill: none; stroke: rgba(30, 58, 47, .22); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+html.cw-motion .cw-rail__walk { fill: none; stroke: var(--ember); stroke-width: 2.6; stroke-linecap: round; }
+html.cw-motion .cw-rail__hiker { fill: var(--ember); stroke: #fff; stroke-width: 2.5; }
+html.cw-motion .cw-rail__wp ellipse { fill: var(--line); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), fill .3s; transform-box: fill-box; transform-origin: 50% 100%; }
+html.cw-motion .cw-rail__wp ellipse:nth-child(2) { transform: translateY(-14px); opacity: 0; transition-delay: .1s; }
+html.cw-motion .cw-rail__wp ellipse:nth-child(3) { transform: translateY(-24px); opacity: 0; transition-delay: .2s; }
+html.cw-motion .cw-rail__wp.is-reached ellipse { fill: var(--pine); transform: none; opacity: 1; }
+@media (max-width: 1359px) { html.cw-motion .cw-rail { display: none; } }
+
+/* --------------------------------------------------------------------------
+   5. Generic "fog lift" reveal + switchback product entrances
+   -------------------------------------------------------------------------- */
+html.cw-motion .cw-fog { opacity: 0; filter: blur(10px); transform: translateY(26px) scale(.985); -webkit-mask-image: linear-gradient(to top, #000 45%, transparent 75%); mask-image: linear-gradient(to top, #000 45%, transparent 75%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 0; mask-position: 0 0; transition: opacity .9s ease, filter 1.1s ease, transform 1.1s cubic-bezier(.2, .8, .2, 1), -webkit-mask-position 1.2s ease, mask-position 1.2s ease; transition-delay: calc(var(--i, 0) * 90ms); }
+html.cw-motion .cw-fog.is-in { opacity: 1; filter: none; transform: none; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+html.cw-motion .cw-fog.is-done { -webkit-mask-image: none; mask-image: none; filter: none; }
+
+html.cw-motion .cw-switch { opacity: 0; }
+html.cw-motion .cw-switch.is-in { animation: cw-switch-l 1s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+html.cw-motion .cw-switch--r.is-in { animation-name: cw-switch-r; }
+@keyframes cw-switch-l { 0% { opacity: 0; transform: translate(-60px, 70px) rotate(-6deg); } 50% { opacity: 1; transform: translate(18px, 22px) rotate(2deg); } 100% { opacity: 1; transform: none; } }
+@keyframes cw-switch-r { 0% { opacity: 0; transform: translate(60px, 70px) rotate(6deg); } 50% { opacity: 1; transform: translate(-18px, 22px) rotate(-2deg); } 100% { opacity: 1; transform: none; } }
+
+/* Headings revealed by a rising ridge-line mask */
+html.cw-motion .cw-ridge-word { display: inline-block; white-space: nowrap; }
+html.cw-motion .cw-ridge-word > span { display: inline-block; -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 300' preserveAspectRatio='none'%3E%3Cpath d='M0 300V160L8 140 15 152 24 128 33 146 42 120 52 142 60 132 70 150 80 124 90 145 100 136V300Z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 300' preserveAspectRatio='none'%3E%3Cpath d='M0 300V160L8 140 15 152 24 128 33 146 42 120 52 142 60 132 70 150 80 124 90 145 100 136V300Z'/%3E%3C/svg%3E"); -webkit-mask-size: 100% 300%; mask-size: 100% 300%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 0; mask-position: 0 0; transform: translateY(.35em); }
+html.cw-motion .is-ridged .cw-ridge-word > span { animation: cw-ridge-rise 1.05s cubic-bezier(.2, .8, .2, 1) forwards; animation-delay: calc(var(--i, 0) * 85ms + var(--cw-delay, 0ms)); }
+html.cw-motion .cw-ridge-done .cw-ridge-word > span { -webkit-mask-image: none; mask-image: none; transform: none; animation: none; }
+@keyframes cw-ridge-rise { to { -webkit-mask-position: 0 100%; mask-position: 0 100%; transform: none; } }
+
+/* --------------------------------------------------------------------------
+   6. Hero: live topo canvas, parallax ridges, 3D media, weather, trail underline
+   -------------------------------------------------------------------------- */
+html.cw-motion .hero { background-image: none; padding-bottom: 150px; isolation: isolate; }
+html.cw-motion .hero-grid { position: relative; z-index: 2; }
+html.cw-motion .cw-hero-topo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+html.cw-motion .cw-ridges { position: absolute; left: 0; right: 0; bottom: -1px; height: 170px; z-index: 1; pointer-events: none; }
+html.cw-motion .cw-ridges svg { position: absolute; left: -5%; width: 110%; bottom: 0; height: 100%; will-change: transform; }
+html.cw-motion .hero em { position: relative; display: inline-block; }
+html.cw-motion .cw-blaze-wrap { position: absolute; left: 0; right: 0; bottom: -.14em; height: .3em; pointer-events: none; clip-path: inset(0 100% 0 0); transition: clip-path 1.3s cubic-bezier(.6, 0, .2, 1); transition-delay: calc(var(--cw-delay, 0ms) + 900ms); }
+html.cw-motion .is-ridged .cw-blaze-wrap { clip-path: inset(-20% -2% -20% 0); }
+html.cw-motion .cw-blaze { display: block; width: 100%; height: 100%; overflow: visible; }
+html.cw-motion .cw-blaze path { fill: none; stroke: var(--ember); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 10 9; vector-effect: non-scaling-stroke; animation: cw-march-dash 1.4s linear infinite; }
+@keyframes cw-march-dash { to { stroke-dashoffset: -19; } }
+
+html.cw-motion .hero-media { perspective: 1100px; }
+html.cw-motion .cw-tilt { position: relative; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2, .8, .2, 1); will-change: transform; }
+html.cw-motion .cw-tilt img { transform: translateZ(0); }
+html.cw-motion .cw-tilt .hero-badge--rating { transform: translateZ(70px); }
+html.cw-motion .cw-tilt .hero-badge--miles { transform: translateZ(110px); }
+html.cw-motion .cw-tilt .cw-weather-ui { transform: translateZ(50px); }
+html.cw-motion .hero-badge { animation: cw-float 6s ease-in-out infinite; }
+html.cw-motion .hero-badge--miles { animation-delay: -3s; }
+@keyframes cw-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+html.cw-motion .cw-weather { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: var(--radius-lg); pointer-events: none; }
+html.cw-motion .cw-weather-ui { position: absolute; left: 16px; top: 16px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+html.cw-motion .cw-weather-ui small { font: 700 .66rem/1 var(--font-head); letter-spacing: .14em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+html.cw-motion .cw-weather-ui div { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(20, 42, 33, .62); backdrop-filter: blur(8px); }
+html.cw-motion .cw-weather-ui button { border: 0; border-radius: 999px; padding: 6px 11px; background: transparent; color: #e7ebe6; font: 700 .74rem/1 var(--font-body); cursor: pointer; transition: background .2s, color .2s; }
+html.cw-motion .cw-weather-ui button[aria-pressed="true"] { background: var(--sand); color: var(--pine); }
+
+html.cw-motion .trip-finder .trip-finder__title .icon { transition: transform 1.2s cubic-bezier(.2, 1.6, .4, 1); }
+html.cw-motion .trip-finder.is-plotting .trip-finder__title .icon { transform: rotate(var(--cw-spin, 540deg)); }
+html.cw-motion .trip-finder .btn { position: relative; overflow: hidden; }
+html.cw-motion .trip-finder.is-plotting .btn::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 8px; height: 2px; background: repeating-linear-gradient(90deg, #fff 0 4px, transparent 4px 9px); animation: cw-march .6s linear infinite; }
+
+/* Trust strip icons hop on reveal */
+html.cw-motion .trust-item.is-in .icon { animation: cw-hop .8s cubic-bezier(.3, 1.8, .5, 1) both; animation-delay: calc(var(--i, 0) * 120ms + .2s); }
+@keyframes cw-hop { 0% { transform: translateY(14px) scale(.6); opacity: 0; } 60% { transform: translateY(-6px) scale(1.1); opacity: 1; } 100% { transform: none; } }
+
+/* --------------------------------------------------------------------------
+   7. Category tiles: orbit-out entrance + rotating compass bezel
+   -------------------------------------------------------------------------- */
+html.cw-motion .cat-card { position: relative; transition: transform 1.1s cubic-bezier(.2, .9, .25, 1.05), opacity .8s ease; transition-delay: calc(var(--i, 0) * 60ms); }
+html.cw-motion .cat-grid.is-pre .cat-card { opacity: 0; transform: translate(var(--ox, 0), var(--oy, 0)) rotate(-200deg) scale(.25); }
+html.cw-motion .cw-bezel { position: absolute; top: -8px; left: -8px; width: calc(100% + 16px); aspect-ratio: 1; pointer-events: none; transition: transform 1s cubic-bezier(.2, 1.4, .4, 1); color: var(--pine); }
+html.cw-motion .cw-bezel text { font-family: var(--font-head); font-weight: 800; fill: var(--ember); }
+html.cw-motion .cat-card:hover .cw-bezel, html.cw-motion .cat-card:focus-visible .cw-bezel { transform: rotate(90deg); }
+html.cw-motion .cat-card .cat-card__img { transition: transform .5s cubic-bezier(.2, 1.4, .4, 1), box-shadow .3s; }
+html.cw-motion .cat-card:hover .cat-card__img { transform: translateY(-6px) scale(1.04); box-shadow: 0 18px 30px -14px rgba(20, 42, 33, .5); }
+
+/* --------------------------------------------------------------------------
+   8. Product cards: elevation rings under cursor, headlamp night hike, pack toss
+   -------------------------------------------------------------------------- */
+html.cw-motion .woocommerce ul.products li.product, html.cw-motion .cw-card { transition: box-shadow .3s ease, transform .45s cubic-bezier(.2, 1.4, .4, 1); }
+html.cw-motion .woocommerce ul.products li.product:hover, html.cw-motion .cw-card:hover { transform: translateY(-6px); }
+html.cw-motion .cw-rings { position: absolute; top: 12px; left: 12px; right: 12px; aspect-ratio: 1; border-radius: 12px; pointer-events: none; z-index: 1; opacity: 0; transition: opacity .35s ease; background: repeating-radial-gradient(circle at var(--mx, 50%) var(--my, 50%), transparent 0, transparent var(--cw-ring), rgba(255, 255, 255, .7) calc(var(--cw-ring) + 1px), transparent calc(var(--cw-ring) + 2.5px), transparent calc(var(--cw-ring) + 18px)); -webkit-mask-image: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #000 0, transparent 150px); mask-image: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #000 0, transparent 150px); mix-blend-mode: overlay; animation: cw-ring-out 1.4s linear infinite; }
+html.cw-motion li.product:hover .cw-rings, html.cw-motion .cw-card:hover .cw-rings { opacity: 1; }
+html.cw-motion .woocommerce ul.products li.product a img, html.cw-motion .cw-card img { transition: transform .6s cubic-bezier(.2, .8, .2, 1), filter .4s; }
+html.cw-motion li.product:hover a img, html.cw-motion .cw-card:hover img { transform: scale(1.03); filter: saturate(1.15) contrast(1.05); }
+@keyframes cw-ring-out { to { --cw-ring: 18px; } }
+
+html.cw-motion .cw-night-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--basalt); background: transparent; color: var(--basalt); font: 700 .85rem var(--font-head); cursor: pointer; transition: background .2s, color .2s; }
+html.cw-motion .cw-night-btn .icon { width: 18px; height: 18px; }
+html.cw-motion .cw-night-btn[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--basalt); box-shadow: 0 0 22px rgba(229, 168, 35, .6); }
+html.cw-motion .cw-night-zone { position: relative; transition: background-color .6s ease; }
+html.cw-motion .cw-night-zone::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .6s ease; background: radial-gradient(circle 210px at var(--lx, 50%) var(--ly, 40%), rgba(255, 236, 190, .12) 0, rgba(255, 236, 190, .05) 120px, rgba(7, 14, 11, .9) 240px); }
+html.cw-motion .cw-night-zone.is-night { background-color: #0b1511; }
+html.cw-motion .cw-night-zone.is-night::after { opacity: 1; }
+html.cw-motion .cw-night-zone.is-night .section-head { position: relative; z-index: 3; }
+html.cw-motion .cw-night-zone.is-night .section-head h2, html.cw-motion .cw-night-zone.is-night .section-head p, html.cw-motion .cw-night-zone.is-night .section-head a { color: #e9e4d8; }
+html.cw-motion .cw-night-zone.is-night .cw-night-btn:not([aria-pressed="true"]) { color: #e9e4d8; border-color: #e9e4d8; }
+
+html.cw-motion .cw-toss { position: fixed; z-index: 120; margin: 0; border-radius: 14px; pointer-events: none; object-fit: cover; box-shadow: 0 20px 40px -10px rgba(0, 0, 0, .45); will-change: transform; }
+html.cw-motion .header-action--cart.is-stuffed .icon { animation: cw-stuff .7s cubic-bezier(.3, 1.8, .5, 1); }
+html.cw-motion .cart-count.cw-swing { transform-origin: 50% -6px; animation: cw-biner 1.3s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes cw-stuff { 0% { transform: scale(1); } 30% { transform: scale(1.35, .75) translateY(3px); } 55% { transform: scale(.85, 1.2) translateY(-3px); } 100% { transform: none; } }
+@keyframes cw-biner { 0% { transform: rotate(0) scale(1.5); } 20% { transform: rotate(28deg) scale(1.1); } 40% { transform: rotate(-20deg); } 60% { transform: rotate(12deg); } 80% { transform: rotate(-5deg); } 100% { transform: none; } }
+
+/* Cart drawer opens like a tent door */
+html.cw-motion .cw-drawer__panel { transform: none; clip-path: polygon(50% 0, 50% 0, 56% 100%, 44% 100%); transition: clip-path .7s cubic-bezier(.7, 0, .2, 1), visibility 0s .7s; visibility: hidden; }
+html.cw-motion .cw-drawer.is-open .cw-drawer__panel { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); visibility: visible; transition: clip-path .75s cubic-bezier(.7, 0, .2, 1), visibility 0s; }
+html.cw-motion .cw-drawer.is-open .woocommerce-mini-cart-item { animation: cw-pack-in .6s cubic-bezier(.2, .9, .3, 1.2) both; }
+html.cw-motion .cw-drawer.is-open .woocommerce-mini-cart-item:nth-child(2) { animation-delay: .38s; }
+html.cw-motion .cw-drawer.is-open .woocommerce-mini-cart-item:nth-child(n+3) { animation-delay: .46s; }
+html.cw-motion .cw-drawer.is-open .woocommerce-mini-cart-item:first-child { animation-delay: .3s; }
+@keyframes cw-pack-in { from { opacity: 0; transform: translateX(40px) rotate(3deg); } to { opacity: 1; transform: none; } }
+html.cw-motion .cw-ship-meter__fill { position: relative; overflow: hidden; }
+html.cw-motion .cw-ship-meter__fill::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .35) 0 6px, transparent 6px 14px); animation: cw-march .8s linear infinite; }
+
+/* --------------------------------------------------------------------------
+   9. Promo cards: ember canvas, balance scale, focus pull
+   -------------------------------------------------------------------------- */
+html.cw-motion .promo-card > div { position: relative; z-index: 2; }
+html.cw-motion .cw-embers { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; mix-blend-mode: screen; }
+html.cw-motion .promo-card img { filter: blur(14px) saturate(.6); transform: scale(1.15); transition: filter 1.4s ease, transform 1.6s cubic-bezier(.2, .8, .2, 1); }
+html.cw-motion .promo-card.is-in img { filter: none; transform: none; }
+html.cw-motion .promo-card.is-in:hover img { transform: scale(1.06); }
+html.cw-motion .cw-scale { position: absolute; top: 22px; right: 22px; z-index: 2; width: 92px; height: 70px; color: #fff; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .4)); }
+html.cw-motion .cw-scale__beam { transform-origin: 46px 20px; transform: rotate(-12deg); transition: transform 1.1s cubic-bezier(.3, 1.8, .5, 1); }
+html.cw-motion .cw-scale__pan { transition: transform 1.1s cubic-bezier(.3, 1.8, .5, 1); }
+html.cw-motion .cw-scale__pan--l { transform: translate(0, 8px); }
+html.cw-motion .cw-scale__pan--r { transform: translate(0, -8px); }
+html.cw-motion .promo-card:hover .cw-scale__beam { transform: rotate(0); }
+html.cw-motion .promo-card:hover .cw-scale__pan { transform: none; }
+
+/* --------------------------------------------------------------------------
+   10. Bundles: items get packed, meter fills, save tag swings in
+   -------------------------------------------------------------------------- */
+html.cw-motion .bundle__list li { opacity: .25; transform: translateX(26px); transition: opacity .4s, transform .5s cubic-bezier(.2, 1.4, .4, 1); }
+html.cw-motion .bundle__list li .icon path { stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset .4s ease .15s; }
+html.cw-motion .bundle__list li.is-packed { opacity: 1; transform: none; }
+html.cw-motion .bundle__list li.is-packed .icon path { stroke-dashoffset: 0; }
+html.cw-motion .cw-pack-meter { display: grid; gap: 6px; font: 700 .74rem/1 var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: var(--stone); }
+html.cw-motion .cw-pack-meter span:first-child { display: flex; justify-content: space-between; }
+html.cw-motion .cw-pack-meter b { color: var(--pine); font-variant-numeric: tabular-nums; }
+html.cw-motion .cw-pack-meter i { display: block; height: 7px; border-radius: 99px; background: var(--sand); overflow: hidden; }
+html.cw-motion .cw-pack-meter i::before { content: ""; display: block; height: 100%; width: var(--fill, 0%); border-radius: inherit; background: linear-gradient(90deg, var(--moss), var(--ember)); transition: width .45s cubic-bezier(.2, .8, .2, 1); }
+html.cw-motion .bundle__save { transform-origin: 50% -18px; opacity: 0; }
+html.cw-motion .bundle__save::before { content: ""; position: absolute; left: 50%; top: -18px; width: 1.5px; height: 18px; background: rgba(255, 255, 255, .9); }
+html.cw-motion .bundle.is-packed-all .bundle__save { animation: cw-tag-swing 1.5s cubic-bezier(.3, 1.3, .5, 1) forwards; }
+@keyframes cw-tag-swing { 0% { opacity: 0; transform: translateY(-40px) rotate(0); } 25% { opacity: 1; transform: translateY(0) rotate(22deg); } 45% { transform: rotate(-14deg); } 65% { transform: rotate(8deg); } 82% { transform: rotate(-3deg); } 100% { opacity: 1; transform: none; } }
+html.cw-motion .bundle__price del { position: relative; text-decoration: none; }
+html.cw-motion .bundle__price del::after { content: ""; position: absolute; left: -2px; right: -2px; top: 52%; height: 2px; background: var(--ember); transform: scaleX(0); transform-origin: left; transition: transform .5s ease .2s; }
+html.cw-motion .bundle.is-packed-all .bundle__price del::after { transform: scaleX(1); }
+
+/* --------------------------------------------------------------------------
+   11. Refuel: heat-haze flame
+   -------------------------------------------------------------------------- */
+html.cw-motion .refuel__icon { animation: cw-glow 2.4s ease-in-out infinite; }
+html.cw-motion .refuel__icon .icon { filter: url(#cw-heat); fill: rgba(255, 210, 120, .35); }
+@keyframes cw-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(226, 98, 43, .5), 0 0 30px rgba(226, 98, 43, .5); } 50% { box-shadow: 0 0 0 14px rgba(226, 98, 43, 0), 0 0 60px rgba(255, 170, 60, .8); } }
+html.cw-motion .refuel::after { animation: cw-topo-drift 30s linear infinite; }
+@keyframes cw-topo-drift { to { background-position: 400px 200px; } }
+
+/* --------------------------------------------------------------------------
+   12. Compare tables: paint-blaze rows, weight bars, slapped tags
+   -------------------------------------------------------------------------- */
+html.cw-motion .cw-blaze-rows tr > * { clip-path: inset(0 100% 0 0); transition: clip-path .8s cubic-bezier(.7, 0, .2, 1); transition-delay: calc(var(--i, 0) * 110ms); }
+html.cw-motion .cw-blaze-rows.is-in tr > * { clip-path: inset(0 0 0 0); }
+html.cw-motion .cw-blaze-rows .tag-best { display: inline-block; transform: scale(0) rotate(-20deg); }
+html.cw-motion .cw-blaze-rows.is-in .tag-best { animation: cw-slap .6s cubic-bezier(.3, 1.8, .5, 1) forwards; animation-delay: 1.1s; }
+@keyframes cw-slap { 0% { transform: scale(2.2) rotate(-25deg); opacity: 0; } 60% { transform: scale(.9) rotate(4deg); opacity: 1; } 100% { transform: rotate(-3deg); opacity: 1; } }
+html.cw-motion .cw-wbar { display: block; height: 6px; margin-top: 8px; border-radius: 99px; background: var(--sand); overflow: hidden; max-width: 180px; }
+html.cw-motion .cw-wbar::before { content: ""; display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--moss), var(--pine)); transition: width 1.2s cubic-bezier(.2, .8, .2, 1) 1s; }
+html.cw-motion .cw-blaze-rows.is-in .cw-wbar::before { width: var(--w, 0%); }
+
+/* --------------------------------------------------------------------------
+   13. Field notes: photos develop, then fan out on hover
+   -------------------------------------------------------------------------- */
+html.cw-motion .list-card__stack img { filter: sepia(.9) blur(6px) brightness(1.5); transition: filter 1.6s ease, transform .6s cubic-bezier(.2, 1.4, .4, 1); transition-delay: calc(var(--j, 0) * 220ms + var(--i, 0) * 150ms), 0s; }
+html.cw-motion .list-card.is-in .list-card__stack img { filter: none; }
+html.cw-motion .list-card:hover .list-card__stack img:nth-child(1) { transform: rotate(-4deg) translateX(-6px) scale(1.02); }
+html.cw-motion .list-card:hover .list-card__stack img:nth-child(2) { transform: rotate(7deg) translate(10px, -8px); }
+html.cw-motion .list-card:hover .list-card__stack img:nth-child(3) { transform: rotate(-6deg) translate(12px, 8px); }
+html.cw-motion .curator__avatar { position: relative; }
+html.cw-motion .curator__avatar::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px dashed var(--ember); opacity: 0; transition: opacity .3s; animation: cw-spin 8s linear infinite; }
+html.cw-motion .list-card:hover .curator__avatar::after { opacity: 1; }
+@keyframes cw-spin { to { transform: rotate(360deg); } }
+
+/* --------------------------------------------------------------------------
+   14. Reviews: altimeter gauge, river bars, igniting stars
+   -------------------------------------------------------------------------- */
+html.cw-motion .cw-gauge { width: 150px; height: 84px; display: block; margin-bottom: 4px; overflow: visible; }
+html.cw-motion .cw-gauge__track { fill: none; stroke: var(--sand); stroke-width: 10; stroke-linecap: round; }
+html.cw-motion .cw-gauge__fill { fill: none; stroke: url(#cw-gauge-grad); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 200; stroke-dashoffset: 200; transition: stroke-dashoffset 1.8s cubic-bezier(.2, .8, .2, 1); }
+html.cw-motion .cw-gauge__needle { transform-origin: 75px 75px; transform: rotate(-90deg); transition: transform 1.8s cubic-bezier(.3, 1.4, .5, 1); }
+html.cw-motion .rating-bar__fill { width: 0 !important; transition: width 1.6s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 120ms + .3s); background: repeating-linear-gradient(100deg, #e5a823 0 10px, #f0c14b 10px 20px) !important; background-size: 40px 100% !important; animation: cw-river 1.2s linear infinite; }
+html.cw-motion .rating-summary.is-in .rating-bar__fill { width: var(--w) !important; }
+@keyframes cw-river { to { background-position: 40px 0; } }
+html.cw-motion .cw-star { display: inline-block; opacity: .2; transform: scale(.4); }
+html.cw-motion .is-in .cw-star { animation: cw-ignite .7s ease-out forwards; animation-delay: calc(var(--s) * 110ms + var(--i, 0) * 150ms + .2s); }
+@keyframes cw-ignite { 0% { opacity: .2; transform: scale(.4); text-shadow: none; } 50% { opacity: 1; transform: scale(1.5) rotate(15deg); text-shadow: 0 0 14px #ffb648, 0 -6px 18px #e2622b; } 100% { opacity: 1; transform: none; text-shadow: 0 0 6px rgba(229, 168, 35, .5); } }
+
+/* --------------------------------------------------------------------------
+   15. Values: sunrise icons + stat sparklines
+   -------------------------------------------------------------------------- */
+html.cw-motion .value { position: relative; overflow: hidden; }
+html.cw-motion .value::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 74px; background: linear-gradient(180deg, rgba(226, 98, 43, 0), rgba(226, 98, 43, .12)); opacity: 0; transition: opacity 1.2s ease .3s; }
+html.cw-motion .value .icon { position: relative; transform: translateY(46px); opacity: 0; transition: transform 1.2s cubic-bezier(.2, .9, .2, 1.1), opacity .8s; transition-delay: calc(var(--i, 0) * 150ms + .2s); }
+html.cw-motion .value.is-in::before { opacity: 1; }
+html.cw-motion .value.is-in .icon { transform: none; opacity: 1; }
+html.cw-motion .value:hover .icon { animation: cw-hop .8s cubic-bezier(.3, 1.8, .5, 1); }
+html.cw-motion .cw-spark { display: block; width: 100%; max-width: 220px; height: 32px; margin-top: 8px; overflow: visible; }
+html.cw-motion .cw-spark path { fill: none; stroke: var(--ember); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 2s ease .3s; }
+html.cw-motion .cw-spark circle { fill: var(--ember); opacity: 0; transition: opacity .3s 2.2s; }
+html.cw-motion .stat.is-in .cw-spark path { stroke-dashoffset: 0; }
+html.cw-motion .stat.is-in .cw-spark circle { opacity: 1; }
+
+/* FAQ */
+html.cw-motion .faq summary::after { transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+html.cw-motion .faq details[open] summary::after { content: "+"; transform: rotate(135deg); }
+html.cw-motion .faq details { transition: border-color .3s, box-shadow .3s; }
+html.cw-motion .faq details[open] { border-color: var(--moss); box-shadow: var(--shadow); }
+html.cw-motion .faq details p { border-left: 2px dashed var(--lichen); padding-left: 14px; }
+
+/* --------------------------------------------------------------------------
+   16. Newsletter starfield
+   -------------------------------------------------------------------------- */
+html.cw-motion .cw-stars { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+html.cw-motion .newsletter > img { animation: cw-kenburns 30s ease-in-out infinite alternate; }
+@keyframes cw-kenburns { from { transform: scale(1); } to { transform: scale(1.12) translate(-2%, -2%); } }
+html.cw-motion .newsletter-form.is-launching .btn { animation: cw-stuff .5s ease; }
+
+/* --------------------------------------------------------------------------
+   17. Cursor footprints + click cairns
+   -------------------------------------------------------------------------- */
+.cw-step, .cw-pop-cairn { display: none; }
+html.cw-motion .cw-step { display: block; position: fixed; left: 0; top: 0; z-index: 9000; width: 10px; height: 16px; margin: -8px 0 0 -5px; pointer-events: none; opacity: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M5 0C2.2 0 1 2.4 1 5c0 2.4 1 4 1.4 5h5.2C8 9 9 7.4 9 5c0-2.6-1.2-5-4-5Z' fill='%231e3a2f'/%3E%3Cellipse cx='5' cy='13.4' rx='2.6' ry='2.4' fill='%231e3a2f'/%3E%3C/svg%3E") center / contain no-repeat; }
+html.cw-motion .cw-step.is-on { animation: cw-step 1.3s ease-out forwards; }
+@keyframes cw-step { 0% { opacity: .38; } 100% { opacity: 0; } }
+html.cw-motion .cw-pop-cairn { display: block; position: fixed; z-index: 9001; width: 26px; height: 26px; margin: -24px 0 0 -13px; pointer-events: none; }
+html.cw-motion .cw-pop-cairn i { position: absolute; left: 50%; border-radius: 50%; background: var(--ember); transform: translateX(-50%); animation: cw-pop-stone .9s cubic-bezier(.3, 1.6, .5, 1) both; }
+html.cw-motion .cw-pop-cairn i:nth-child(1) { bottom: 0; width: 22px; height: 8px; }
+html.cw-motion .cw-pop-cairn i:nth-child(2) { bottom: 7px; width: 15px; height: 7px; animation-delay: .08s; background: var(--moss); }
+html.cw-motion .cw-pop-cairn i:nth-child(3) { bottom: 13px; width: 9px; height: 6px; animation-delay: .16s; background: var(--pine); }
+html.cw-motion .cw-pop-cairn.is-out { animation: cw-fade-out .5s ease forwards; }
+@keyframes cw-pop-stone { from { opacity: 0; transform: translate(-50%, -16px) scale(.3); } to { opacity: 1; transform: translateX(-50%); } }
+@keyframes cw-fade-out { to { opacity: 0; transform: translateY(-10px); } }
+
+/* --------------------------------------------------------------------------
+   18. Shop, product page, plugin widgets
+   -------------------------------------------------------------------------- */
+html.cw-motion .subcat-chips .chip { animation: cw-stone-hop .7s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(var(--i, 0) * 70ms + .4s); }
+@keyframes cw-stone-hop { 0% { opacity: 0; transform: translateY(24px) scale(.7); } 60% { opacity: 1; transform: translateY(-5px) scale(1.05); } 100% { transform: none; } }
+html.cw-motion .filter-link { position: relative; overflow: hidden; }
+html.cw-motion .filter-link::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--ember); transform: scaleY(0); transition: transform .3s ease; }
+html.cw-motion .filter-link:hover::before { transform: scaleY(1); }
+html.cw-motion .filter-link.is-active .box { animation: cw-hop .6s cubic-bezier(.3, 1.8, .5, 1); }
+html.cw-motion .shop-hero__img { animation: cw-orbit-in 1.2s cubic-bezier(.2, .9, .2, 1.1) both .2s; }
+@keyframes cw-orbit-in { from { opacity: 0; transform: rotate(-120deg) scale(.4); } to { opacity: 1; transform: none; } }
+
+html.cw-motion .woocommerce div.product div.images { animation: cw-focus-pull 1.4s ease both; }
+@keyframes cw-focus-pull { from { filter: blur(16px) saturate(.4); opacity: .3; transform: scale(1.04); } to { filter: none; opacity: 1; transform: none; } }
+html.cw-motion .cw-spec-chips li { position: relative; overflow: hidden; animation: cw-stone-hop .7s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(var(--i, 0) * 90ms + .5s); }
+html.cw-motion .cw-spec-chips li::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: linear-gradient(90deg, var(--moss), var(--ember)); transform: scaleX(0); transform-origin: left; animation: cw-gauge-x 1s ease forwards; animation-delay: calc(var(--i, 0) * 90ms + 1s); }
+@keyframes cw-gauge-x { to { transform: scaleX(1); } }
+html.cw-motion .single_add_to_cart_button { position: relative; overflow: hidden; }
+html.cw-motion .single_add_to_cart_button.cw-clip::after { content: ""; position: absolute; right: 18px; top: 50%; width: 18px; height: 26px; margin-top: -13px; border: 3px solid #fff; border-radius: 9px; border-right-color: transparent; animation: cw-biner-clip .7s ease forwards; }
+@keyframes cw-biner-clip { 0% { transform: rotate(-90deg) scale(.4); opacity: 0; } 60% { transform: rotate(10deg) scale(1.1); opacity: 1; } 100% { transform: none; border-right-color: #fff; opacity: 1; } }
+html.cw-motion .cw-tested { animation: cw-hop .8s cubic-bezier(.3, 1.8, .5, 1) both .3s; }
+
+html.cw-motion .cw-compare-tray:not([hidden]) { animation: cw-summit .8s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes cw-summit { from { transform: translate(-50%, 120%) rotate(-4deg); } to { transform: translate(-50%, 0); } }
+html.cw-motion [data-cw-count].cw-flip, html.cw-motion [data-cw-estimate].cw-flip { display: inline-block; animation: cw-flip-num .45s ease; }
+@keyframes cw-flip-num { 0% { transform: rotateX(90deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+html.cw-motion .cw-compare-toggle.is-active .cw-compare-box { animation: cw-hop .55s cubic-bezier(.3, 1.8, .5, 1); box-shadow: 0 0 0 0 rgba(226, 98, 43, .6); }
+html.cw-motion .cw-price-card.is-popular .cw-price-card__flag { transform-origin: 0 50%; animation: cw-flag-wave 2.4s ease-in-out infinite; }
+@keyframes cw-flag-wave { 0%, 100% { transform: skewY(0); } 25% { transform: skewY(-3deg) scaleX(1.03); } 75% { transform: skewY(2deg); } }
+html.cw-motion .cw-timeline li span { transform: scale(0); animation: cw-hop .6s cubic-bezier(.3, 1.8, .5, 1) forwards; animation-delay: calc(var(--i, 0) * 250ms + .2s); }
+html.cw-motion .cw-timeline::before { transform: scaleX(0); transform-origin: left; animation: cw-gauge-x 1.2s ease forwards .2s; }
+
+/* Small screens: keep it lighter */
+@media (max-width: 760px) {
+	html.cw-motion .cw-ridges { height: 100px; }
+	html.cw-motion .hero { padding-bottom: 110px; }
+	html.cw-motion .cw-weather-ui small { display: none; }
+	html.cw-motion .cw-bezel { display: none; }
+	html.cw-motion .cw-calm-toggle { bottom: 10px; left: 10px; }
+}
+@media (hover: none) {
+	html.cw-motion .cw-rings { display: none; }
+}

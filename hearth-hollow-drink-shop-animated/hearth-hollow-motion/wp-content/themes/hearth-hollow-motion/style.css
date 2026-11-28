@@ -1,0 +1,70 @@
+/*
+Theme Name: Hearth & Hollow Motion
+Template: hearth-hollow
+Description: Animated child theme for Hearth & Hollow: clipped type reveals, soft steam, glow effects and pour-style scroll entrances. Respects prefers-reduced-motion.
+Version: 1.1.1
+Text Domain: hearth-hollow-motion
+*/
+
+/* Always-on (not motion): quick-add feedback from WooCommerce's AJAX add-to-cart. */
+.product-card .added_to_cart{display:none}
+.quick-add.loading{font-size:0}
+.quick-add.loading:after{content:'';width:13px;height:13px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:hearth-spin .7s linear infinite}
+.quick-add.added{font-size:0;background:var(--rust)}
+.quick-add.added:after{content:'✓';font-size:15px}
+@keyframes hearth-spin{to{rotate:360deg}}
+
+@keyframes hearth-arrive{from{opacity:0;clip-path:inset(0 100% 0 0);translate:-20px 0}to{opacity:1;clip-path:inset(-20% -10% -20% 0);translate:0 0}}
+@keyframes hearth-steam{0%,100%{translate:0 8px;scale:.8 1;opacity:.15}50%{translate:0 -15px;scale:1.15 1;opacity:.6}}
+@keyframes hearth-glow{0%,100%{box-shadow:0 0 0 rgba(184,90,55,0)}50%{box-shadow:0 0 32px rgba(184,90,55,.32)}}
+@keyframes hearth-settle{from{scale:1.09}to{scale:1}}
+@keyframes hearth-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes hearth-bump{0%,100%{scale:1}40%{scale:1.45}}
+@keyframes hearth-drip{0%{translate:0 -6px;opacity:0}30%{opacity:1}100%{translate:0 14px;opacity:0}}
+
+@media (prefers-reduced-motion:no-preference){
+	/* Hero: clipped type reveal, settling photo, rising steam, floating card. */
+	.hh-motion .hero-copy>*{opacity:0;animation:hearth-arrive .85s cubic-bezier(.2,.7,.2,1) forwards}
+	.hh-motion .hero-copy .eyebrow{animation-delay:.08s}
+	.hh-motion .hero-copy h1{animation-delay:.18s}
+	.hh-motion .hero-copy p{animation-delay:.3s}
+	.hh-motion .hero-copy .hero-actions{animation-delay:.42s}
+	.hh-motion .hero-copy .hero-meta{animation-delay:.54s}
+	.hero-image img{animation:hearth-settle 2.4s cubic-bezier(.2,.7,.2,1) both;translate:0 var(--hh-parallax,0px)}
+	.hero-image:before,.hero-image:after{content:'';position:absolute;z-index:1;width:25px;height:90px;border:2px solid rgba(255,255,255,.75);border-bottom:0;border-radius:50% 50% 0 0;left:36%;bottom:30%;pointer-events:none;animation:hearth-steam 3.2s ease-in-out infinite}
+	.hero-image:after{left:49%;bottom:27%;height:110px;animation-delay:1.2s}
+	.hero-card{animation:hearth-float 5s ease-in-out 1.2s infinite}
+
+	/* Pour-style scroll entrances (classes added by motion.js). */
+	.hh-motion .hh-reveal{opacity:0;translate:0 28px;scale:.975;transition:opacity .7s ease,translate .9s cubic-bezier(.2,.8,.2,1),scale .9s cubic-bezier(.2,.8,.2,1),transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s;transition-delay:var(--hh-d,0s),var(--hh-d,0s),var(--hh-d,0s),0s,0s}
+	.hh-motion .hh-reveal.is-poured{opacity:1;translate:0 0;scale:1}
+	.hh-motion .hh-clip{clip-path:inset(0 0 100% 0);translate:0 .35em;transition:clip-path 1.05s cubic-bezier(.2,.8,.2,1),translate 1.05s cubic-bezier(.2,.8,.2,1)}
+	.hh-motion .hh-clip.is-poured{clip-path:inset(-25% -5% -25% -5%);translate:0 0}
+	.hh-motion .story-list li.hh-reveal{translate:-24px 0}
+	.hh-motion .story-list li.hh-reveal.is-poured{translate:0 0}
+
+	/* Hover: lift, glow and slow zooms. */
+	.product-card{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+	.product-card:hover{transform:translateY(-8px)}
+	.product-card:hover .product-image{animation:hearth-glow 1.8s ease-in-out infinite}
+	.price-card,.review{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+	.price-card:hover,.review:hover{transform:translateY(-5px);box-shadow:0 18px 40px -24px rgba(39,26,22,.45)}
+	.story-photo{overflow:hidden}
+	.story-photo img{transition:scale 1.3s cubic-bezier(.2,.8,.2,1)}
+	.story:hover .story-photo img{scale:1.07}
+	.subscription .button,.hh-quote{animation:hearth-glow 2.8s ease-in-out infinite}
+	.text-link{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s,color .2s}
+	.text-link:hover{background-size:100% 1px}
+	.brand-mark{transition:rotate .5s cubic-bezier(.2,.8,.2,1)}
+	.brand:hover .brand-mark{rotate:20deg}
+
+	/* A drip of coffee down the newsletter button and a bump on the cart count. */
+	.email-form button{position:relative}
+	.email-form button:hover:after{content:'';position:absolute;right:50%;bottom:-6px;width:4px;height:6px;border-radius:0 0 4px 4px;background:#fff;animation:hearth-drip 1.2s ease-in infinite}
+	.cart-count.is-bumped{animation:hearth-bump .5s cubic-bezier(.2,.8,.2,1)}
+
+	/* Pour line: scroll progress that fills like a cup. */
+	.hh-pour-line{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--espresso),var(--rust));transform-origin:0 50%;scale:var(--hh-progress,0) 1;z-index:60;pointer-events:none}
+	.admin-bar .hh-pour-line{top:32px}
+}
+@media (max-width:782px){.admin-bar .hh-pour-line{top:46px}}

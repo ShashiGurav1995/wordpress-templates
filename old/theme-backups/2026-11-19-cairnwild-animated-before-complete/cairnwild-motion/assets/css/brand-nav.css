@@ -1,0 +1,105 @@
+/**
+ * Cairnwild brand & navigation polish.
+ * Stitched trail-patch logo, two-tone wordmark, icon chips in the category strip.
+ */
+
+/* ---- Logo lockup ---- */
+.brand { gap: 11px; }
+.brand .logo-mark {
+	width: 48px; height: 48px; flex: none; overflow: visible;
+	filter: drop-shadow(0 5px 8px rgba(20, 42, 33, .28));
+	transition: transform .45s cubic-bezier(.3, 1.5, .5, 1), filter .3s ease;
+}
+.brand:hover .logo-mark, .brand:focus-visible .logo-mark { transform: rotate(-7deg) translateY(-2px); filter: drop-shadow(0 9px 12px rgba(20, 42, 33, .32)); }
+.brand .logo-text { gap: 5px; }
+.brand .logo-name { position: relative; justify-self: start; font-size: 1.62rem; line-height: .95; letter-spacing: -.045em; }
+.brand .logo-name__b { color: var(--ember); }
+.brand .logo-name::after {
+	content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px;
+	background: repeating-linear-gradient(90deg, var(--ember) 0 6px, transparent 6px 10px);
+	transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2, .9, .2, 1);
+}
+.brand:hover .logo-name::after, .brand:focus-visible .logo-name::after { transform: scaleX(1); }
+.brand .logo-tag {
+	display: flex; align-items: center; gap: 6px; margin-top: 0;
+	font-size: .58rem; font-weight: 800; letter-spacing: .3em; color: var(--moss);
+}
+.brand .logo-tag::before { content: ""; width: 14px; height: 2px; border-radius: 2px; background: var(--ember); flex: none; }
+.footer-brand .brand .logo-name__a { color: var(--white); }
+.footer-brand .brand .logo-name__b { color: #ff8a55; }
+.footer-brand .logo-tag { color: var(--lichen); }
+@media (min-width: 1000px) {
+	.site-header .brand .logo-tag { max-height: 1em; overflow: hidden; transition: max-height .3s ease, opacity .25s ease, margin .3s ease; }
+	.site-header.is-scrolled .header-main .brand .logo-tag { max-height: 0; opacity: 0; margin-top: -5px; }
+	.site-header.is-scrolled .header-main .brand .logo-mark { transform: scale(.88); }
+	.site-header.is-scrolled .header-main .brand:hover .logo-mark { transform: rotate(-7deg) scale(.94); }
+}
+@media (max-width: 520px) {
+	.brand .logo-mark { width: 40px; height: 40px; }
+	.brand .logo-name { font-size: 1.35rem; }
+	.site-header .brand .logo-tag { display: none; }
+}
+
+/* ---- Category strip: icon chips ---- */
+.category-nav {
+	border-top: 1px solid var(--line);
+	background: linear-gradient(180deg, rgba(227, 235, 226, .6), rgba(251, 249, 244, 0));
+}
+.category-nav ul { gap: 4px; padding: 8px 0; align-items: center; }
+.category-nav ul.bn-fade-r { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.category-nav ul.bn-fade-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%); mask-image: linear-gradient(90deg, transparent, #000 15%); }
+.category-nav ul.bn-fade-l.bn-fade-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.category-nav a {
+	display: inline-flex; align-items: center; gap: 7px;
+	padding: 6px 12px 6px 7px; border: 1px solid transparent; border-bottom-width: 1px; border-radius: 999px;
+	font-family: var(--font-head); font-size: .84rem; font-weight: 700; letter-spacing: -.005em;
+	color: var(--basalt); transition: background-color .2s, border-color .2s, color .2s, transform .25s cubic-bezier(.3, 1.5, .5, 1), box-shadow .2s;
+}
+.category-nav .nav-ico {
+	display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+	background: var(--pine-100); color: var(--moss); transition: background-color .2s, color .2s, transform .3s cubic-bezier(.3, 1.6, .5, 1);
+}
+.category-nav .nav-ico .icon { width: 15px; height: 15px; }
+.category-nav a:hover, .category-nav a:focus-visible {
+	background: var(--white); border-color: var(--line); color: var(--basalt);
+	box-shadow: 0 6px 14px -10px rgba(20, 42, 33, .5); transform: translateY(-1px);
+}
+.category-nav a:hover .nav-ico { background: var(--ember-100); color: var(--ember-600); transform: rotate(-10deg) scale(1.08); }
+.category-nav .current-menu-item > a, .category-nav .is-current > a,
+.category-nav .current-menu-item > a:hover, .category-nav .is-current > a:hover { background: var(--pine); border-color: var(--pine); color: var(--sand); }
+.category-nav .current-menu-item > a .nav-ico, .category-nav .is-current > a .nav-ico { background: rgba(255, 255, 255, .14); color: var(--lichen); }
+.category-nav .is-highlight { margin-right: 4px; padding-right: 8px; border-right: 1px solid var(--line); }
+.category-nav .is-highlight > a { background: var(--ember-100); border-color: rgba(226, 98, 43, .35); color: var(--ember-600); }
+.category-nav .is-highlight .nav-ico { background: var(--ember); color: var(--white); }
+.category-nav .is-highlight > a:hover { background: var(--ember); border-color: var(--ember); color: var(--white); }
+.category-nav .is-highlight > a:hover .nav-ico { background: var(--white); color: var(--ember-600); }
+.category-nav .is-service > a { color: var(--stone); }
+
+/* Motion build: keep the marching trail line inside the chip */
+html.cw-motion .category-nav a::after { left: 37px; right: 12px; bottom: 3px; }
+html.cw-motion .category-nav .is-current > a::after, html.cw-motion .category-nav .current-menu-item > a::after, html.cw-motion .category-nav .is-highlight > a::after { opacity: 0; }
+
+/* ---- Mobile menu: icon cards that slide in ---- */
+.mobile-nav__panel { background: var(--paper) var(--topo); }
+.mobile-nav__panel .menu { display: grid; gap: 7px; }
+.mobile-nav__panel .menu > li > a {
+	display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px;
+	background: var(--white); transition: transform .25s cubic-bezier(.3, 1.4, .5, 1), border-color .2s, box-shadow .2s;
+}
+.mobile-nav__panel .menu > li > a::after {
+	content: ""; margin-left: auto; width: 8px; height: 8px; flex: none;
+	border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); opacity: .35;
+}
+.mobile-nav__panel .menu > li > a:hover { transform: translateX(4px); border-color: var(--moss); box-shadow: var(--shadow); }
+.mobile-nav__panel .menu .nav-ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--pine-100); color: var(--pine); flex: none; }
+.mobile-nav__panel .menu .nav-ico .icon { width: 19px; height: 19px; }
+.mobile-nav__panel .menu .is-highlight > a { border-color: rgba(226, 98, 43, .4); background: var(--ember-100); color: var(--ember-600); }
+.mobile-nav__panel .menu .is-highlight .nav-ico { background: var(--ember); color: var(--white); }
+.mobile-nav__panel .menu .is-current > a { border-color: var(--pine); }
+.mobile-nav:not([hidden]) .mobile-nav__panel .menu > li { animation: bn-drawer-in .45s calc(var(--bn-i, 0) * 40ms + .05s) cubic-bezier(.25, 1.2, .5, 1) both; }
+@keyframes bn-drawer-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+	.brand .logo-mark, .brand .logo-name::after, .category-nav a, .category-nav .nav-ico { transition: none; }
+	.mobile-nav:not([hidden]) .mobile-nav__panel .menu > li { animation: none; }
+}

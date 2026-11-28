@@ -1,0 +1,19 @@
+<?php
+/**
+ * Plugin Name: Fableboard Core
+ * Description: Game facts and Game Table booking administration for Fableboard.
+ * Version: 1.0.0
+ */
+if(!defined('ABSPATH'))exit;
+function fableboard_booking_cpt(){register_post_type('fableboard_booking',array('labels'=>array('name'=>'Game Table Bookings','singular_name'=>'Game Table Booking'),'public'=>false,'show_ui'=>true,'menu_icon'=>'dashicons-calendar-alt','supports'=>array('title','editor','custom-fields')));}
+add_action('init','fableboard_booking_cpt');
+function fableboard_game_fields(){if(!function_exists('woocommerce_wp_text_input'))return;echo '<div class="options_group">';woocommerce_wp_text_input(array('id'=>'_fableboard_players','label'=>'Players','description'=>'Example: 2–4 players','desc_tip'=>true));woocommerce_wp_text_input(array('id'=>'_fableboard_playtime','label'=>'Play time','description'=>'Example: 45–60 minutes','desc_tip'=>true));woocommerce_wp_text_input(array('id'=>'_fableboard_age','label'=>'Suggested age','description'=>'Example: Ages 10+','desc_tip'=>true));echo '</div>';}
+add_action('woocommerce_product_options_general_product_data','fableboard_game_fields');
+function fableboard_save_fields($id){foreach(array('_fableboard_players','_fableboard_playtime','_fableboard_age')as $key)if(isset($_POST[$key]))update_post_meta($id,$key,sanitize_text_field(wp_unslash($_POST[$key])));}
+add_action('woocommerce_process_product_meta','fableboard_save_fields');
+function fableboard_game_facts(){global $product;if(!$product)return;$facts=array('Players'=>get_post_meta($product->get_id(),'_fableboard_players',true),'Play time'=>get_post_meta($product->get_id(),'_fableboard_playtime',true),'Suggested age'=>get_post_meta($product->get_id(),'_fableboard_age',true));$facts=array_filter($facts);if(!$facts)return;echo '<section class="fableboard-facts"><h2>At a glance</h2><ul>';foreach($facts as $label=>$value)echo '<li><strong>'.esc_html($label).':</strong> '.esc_html($value).'</li>';echo '</ul></section>';}
+add_action('woocommerce_after_add_to_cart_form','fableboard_game_facts');
+function fableboard_booking_form(){$done=isset($_GET['booking'])&&'received'===$_GET['booking']?'<p class="fableboard-booking-received" role="status"><strong>Thanks! Your table request has been received.</strong> We'."'".'ll email you to confirm the time.</p>':'';return $done.'<form method="post" class="fableboard-booking">'.wp_nonce_field('fableboard_booking','fableboard_nonce',true,false).'<p><label>Name<br><input required name="fableboard_name"></label></p><p><label>Email<br><input required type="email" name="fableboard_email"></label></p><p><label>Group size<br><input required name="fableboard_group"></label></p><p><label>What would you like to play?<br><textarea name="fableboard_note"></textarea></label></p><button name="fableboard_submit" value="1">Request table</button></form>';}
+add_shortcode('fableboard_table_booking','fableboard_booking_form');
+function fableboard_submit_booking(){if(empty($_POST['fableboard_submit'])||empty($_POST['fableboard_name'])||empty($_POST['fableboard_email']))return;if(empty($_POST['fableboard_nonce'])||!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['fableboard_nonce'])),'fableboard_booking'))return;$id=wp_insert_post(array('post_type'=>'fableboard_booking','post_status'=>'publish','post_title'=>sanitize_text_field(wp_unslash($_POST['fableboard_name'])).' — '.current_time('Y-m-d H:i'),'post_content'=>sanitize_textarea_field(wp_unslash($_POST['fableboard_note']??''))));if($id&&!is_wp_error($id)){update_post_meta($id,'_fableboard_email',sanitize_email(wp_unslash($_POST['fableboard_email'])));update_post_meta($id,'_fableboard_group',sanitize_text_field(wp_unslash($_POST['fableboard_group'])));wp_safe_redirect(add_query_arg('booking','received',wp_get_referer()?:home_url('/')));exit;}}
+add_action('template_redirect','fableboard_submit_booking');

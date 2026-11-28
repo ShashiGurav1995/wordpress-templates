@@ -1,0 +1,80 @@
+/* Morrow Bath Core: forms, alerts, account tab, reminders. Uses the theme's CSS variables. */
+.mb-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.mb-alert{padding:14px 18px;margin:0 0 20px;border-left:4px solid var(--moss,#839c6f);background:var(--white,#fffefa);font-size:14px}
+.mb-alert ul{margin:6px 0 0 18px;padding:0}
+.mb-alert--error{border-left-color:#c0532d;background:#fff4ee}
+.mb-alert--success{border-left-color:var(--ink,#18423c);background:#f1f7e6}
+.mb-form label{display:block;margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.mb-form input[type=text],.mb-form input[type=email],.mb-form input[type=tel],.mb-form input[type=date],.mb-form select,.mb-form textarea{width:100%;padding:12px;border:1px solid var(--line,#d8ded4);background:var(--white,#fffefa);font:inherit;color:inherit;border-radius:0}
+.mb-form input:focus,.mb-form select:focus,.mb-form textarea:focus{outline:2px solid var(--peach,#ecae86);outline-offset:1px}
+.mb-form p{margin:0 0 16px}
+.mb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}
+.mb-hint,.mb-optional{display:block;margin-top:5px;font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;color:#60746b}
+.mb-optional{display:inline;margin:0}
+.mb-small{font-size:12px;color:#60746b;margin-top:12px!important}
+.mb-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px;padding:0;border:0}
+.mb-choices legend{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.mb-choice{position:relative;margin:0!important;cursor:pointer;text-transform:none!important;letter-spacing:0!important}
+.mb-choice input{position:absolute;opacity:0}
+.mb-choice span{display:block;height:100%;padding:16px;background:var(--white,#fffefa);border:1.5px solid transparent;transition:.2s}
+.mb-choice b{display:block;font:400 21px/1.1 var(--display,Georgia,serif);letter-spacing:-.03em}
+.mb-choice small{display:block;margin-top:6px;font-size:12px;font-weight:500;color:#60746b}
+.mb-choice input:checked+span{border-color:var(--ink,#18423c);box-shadow:4px 5px 0 rgba(24,66,60,.12)}
+.mb-choice input:focus-visible+span{outline:2px solid var(--peach,#ecae86);outline-offset:2px}
+.mb-consult{flex:1;min-width:0}
+.consult-form .mb-consult{margin-top:22px}
+#mb_time_slot option:disabled{color:#aab3ad}
+/* Contact */
+.mb-contact{max-width:860px;margin-top:28px}
+.mb-contact .mb-grid{grid-template-columns:1fr 1fr}
+/* Newsletter (home section + inline) */
+.mb-newsletter-form{width:min(100%,420px);display:flex;flex-wrap:wrap;position:relative;border-bottom:1px solid #d4e0ca}
+.mb-newsletter-form input[type=email]{min-width:0;flex:1;background:none;border:0;color:#fff;padding:11px 0;outline:0;font:inherit}
+.mb-newsletter-form input::placeholder{color:#e3eadc}
+.mb-newsletter-form button{border:0;background:none;color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.mb-newsletter-form small{position:absolute;top:48px;left:0;font-size:11px;color:#e2ebda}
+.mb-newsletter-form .mb-nl-msg--error{color:#ffd9c7}
+.mb-newsletter-inline{padding:28px;background:var(--moss,#839c6f);margin:24px 0}
+/* Banner for one-click actions */
+.mb-banner{background:var(--lime,#d2e59e);color:var(--ink,#18423c);font-size:13px;font-weight:600;padding:12px 0;text-align:center}
+/* Refill reminder (product page) */
+.mb-reminder{margin:6px 0 24px;padding:16px 18px;background:#edf2e7}
+.mb-reminder summary{cursor:pointer;font-weight:700;font-size:13px;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.mb-reminder summary::-webkit-details-marker{display:none}
+.mb-reminder summary small{font-weight:400;color:#60746b}
+.mb-reminder-form{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mb-reminder-form input[type=email]{flex:1 1 180px;width:auto}
+.mb-reminder-form select{flex:0 1 160px;width:auto}
+.mb-reminder-form .button{padding:12px 16px}
+.mb-reminder .mb-small{margin:8px 0 0!important}
+/* Product meta */
+.mb-product-meta{display:flex;flex-wrap:wrap;gap:8px 14px;margin:-6px 0 14px;font-size:13px;color:#60746b}
+.mb-refillable{color:var(--ink,#18423c);font-weight:700}
+.mb-loop-meta{display:block;padding:0 14px;margin-top:4px;font-size:11px;color:#61766b}
+.mb-refill-tab{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.mb-refill-tab h2{font:400 26px var(--display,Georgia,serif)!important;margin:0 0 10px}
+/* Cart / checkout */
+.mb-freeship{margin:0 0 22px;padding:14px 18px;background:var(--white,#fffefa);border:1px solid var(--line,#d8ded4)}
+.mb-freeship p{margin:0 0 9px;font-size:13px}
+.mb-freeship-bar{display:block;height:6px;background:#e4eadd}
+.mb-freeship-bar i{display:block;height:100%;background:var(--moss,#839c6f);transition:width .4s}
+.mb-cart-note{font-size:12px;color:#60746b;margin-top:14px}
+.mb-cart-note a{text-decoration:underline}
+.mb-checkout-optin{font-size:13px;margin:0 0 10px!important}
+/* Account */
+.mb-account h2{font:400 30px var(--display,Georgia,serif);margin:0 0 14px}
+.mb-account h2:not(:first-child){margin-top:36px}
+.mb-table td{vertical-align:middle}
+.mb-table select{padding:6px;border:1px solid var(--line,#d8ded4);background:var(--white,#fffefa);font:inherit}
+.mb-inline-form{display:inline-flex;gap:6px;align-items:center;margin:2px 4px 2px 0}
+.mb-actions{white-space:nowrap}
+.woocommerce .mb-ghost,.woocommerce button.button.mb-ghost{background:transparent;color:var(--ink,#18423c)!important;padding:8px 12px;font-size:10px}
+.woocommerce .mb-ghost:hover{background:var(--ink,#18423c);color:#fff!important}
+.js .mb-noscript{display:none}
+.mb-pill{display:inline-block;padding:3px 9px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#eef1ea}
+.mb-pill--active,.mb-pill--confirmed{background:#dbeec5}
+.mb-pill--pending,.mb-pill--paused{background:#f8e7c4}
+.mb-pill--cancelled,.mb-pill--stopped{background:#f6d9cf}
+.mb-empty{padding:16px 18px;background:var(--white,#fffefa)}
+@media(max-width:900px){.mb-grid{grid-template-columns:1fr 1fr}.mb-choices{grid-template-columns:1fr}.mb-refill-tab{grid-template-columns:1fr;gap:10px}}
+@media(max-width:580px){.mb-grid,.mb-contact .mb-grid{grid-template-columns:1fr}.mb-reminder-form select,.mb-reminder-form .button{flex:1 1 100%}}

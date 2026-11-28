@@ -1,0 +1,701 @@
+/*
+ * Crumbwright Motion — the "bakehouse physics" animation layer.
+ *
+ * Gating (set by the inline <head> gate in functions.php):
+ *   html.cw-motion    motion is allowed (no reduced-motion preference, not paused by the visitor)
+ *   html.cw-armed     content is staged (pre-hidden) until it scrolls into view; removed by the fail-safe
+ *   html.cw-intro     the once-per-session "preheat" oven intro is playing
+ *   html.cw-arriving  the oven door drops open after an in-site page change
+ * Nothing in this file applies without html.cw-motion, so reduced-motion visitors see the static theme.
+ */
+
+@property --cwm-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --cwm-t { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* Injected decorations disappear the moment motion is paused. */
+html:not(.cw-motion) .cwm-decor { display: none !important; }
+.cwm-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ==========================================================================
+   1. Staging: content waits off-stage until it scrolls into view
+   ========================================================================== */
+html.cw-armed :is(
+	.cw-hero h1, .cw-landing-hero h1, .cw-archive-head h1, .cw-page-head h1, .product_title,
+	.cw-section-head h2, .cw-eyebrow, .cw-lede, .cw-verdict,
+	.cw-hero__ctas .cw-btn, .cw-hero__proof li, .cw-checklist li, .cw-product-trust li,
+	.cw-hero__tile, .cw-hero__tag,
+	ul.products li.product, .cw-unit-card, .cw-track-card, .cw-review-summary, .cw-booking__form fieldset,
+	.cw-depts li, .cw-bakes li, .cw-list-card, .cw-newsletter-band .cw-newsletter,
+	.cw-origins article, .cw-aside-card, .cw-glossary div, .cw-review-card,
+	.cw-plan, .woocommerce-product-gallery, .cw-stats p, .cw-post-card, .cw-vs,
+	.cw-sessions li, .cw-band__steps li, .cw-faq details,
+	.cw-tier-table tbody tr, .cw-compare-table tbody tr,
+	.cw-spec-chips div, .cw-bulk li, .cw-chip
+):not(.is-in) { opacity: 0; }
+
+/* Stagger: --i is set per item by motion.js. "backwards" fill keeps hover states working afterwards. */
+html.cw-motion [data-cwm].is-in { animation-fill-mode: backwards; animation-delay: calc(var(--i, 0) * 90ms); }
+
+/* ==========================================================================
+   2. Reveal vocabulary — every content type bakes in differently
+   ========================================================================== */
+
+/* Proof: dough squashes, over-rises and settles (products, cards, forms). */
+html.cw-motion [data-cwm="proof"].is-in { animation: cwm-proof .95s cubic-bezier(.2, .8, .2, 1) backwards; transform-origin: 50% 100%; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes cwm-proof {
+	0% { opacity: 0; transform: translateY(46px) scale(.92, .5); }
+	38% { opacity: 1; transform: translateY(-8px) scale(1.04, 1.12); }
+	58% { transform: translateY(2px) scale(.97, .94); }
+	76% { transform: translateY(-1px) scale(1.01, 1.03); }
+	100% { opacity: 1; transform: none; }
+}
+
+/* Words proof one by one (page titles). */
+html.cw-motion .cwm-w { display: inline-block; }
+html.cw-motion .is-in > .cwm-w, html.cw-motion .is-in > .cwm-accent > .cwm-w {
+	animation: cwm-proof-word .95s cubic-bezier(.2, .8, .2, 1) backwards;
+	animation-delay: calc(var(--i, 0) * 110ms + 120ms);
+	transform-origin: 50% 100%;
+}
+@keyframes cwm-proof-word {
+	0% { opacity: 0; transform: translateY(.45em) scale(1, .2); }
+	45% { opacity: 1; transform: translateY(-.05em) scale(.96, 1.14); }
+	65% { transform: scale(1.02, .95); }
+	82% { transform: scale(1, 1.02); }
+	100% { opacity: 1; transform: none; }
+}
+
+/* Hero accent word: caramel, with a ganache drip that pours under it. */
+html.cw-motion .cwm-accent { position: relative; display: inline-block; color: var(--cw-rust); white-space: nowrap; }
+.cwm-ganache { position: absolute; left: -2%; width: 104%; top: 88%; height: .42em; overflow: visible; pointer-events: none; }
+.cwm-ganache rect, .cwm-drip rect, .cwm-ganache circle, .cwm-drip circle { fill: var(--cw-cocoa-2); }
+.cwm-ganache .b, .cwm-drip .b { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); }
+.cwm-ganache .d, .cwm-drip .d { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); }
+.cwm-ganache .o, .cwm-drip .o { opacity: 0; transform-box: fill-box; transform-origin: 50% 0; }
+.is-in .cwm-ganache .b { animation: cwm-bar .6s cubic-bezier(.6, .05, .3, 1) 1.05s forwards; }
+.is-in .cwm-ganache .d { animation: cwm-drip 1.3s cubic-bezier(.5, 0, .3, 1) forwards; animation-delay: calc(1.4s + var(--k, 0) * .14s); }
+.is-in .cwm-ganache .o { animation: cwm-droplet 6s ease-in 3.2s infinite; }
+@keyframes cwm-bar { to { transform: scaleX(1); } }
+@keyframes cwm-drip { 0% { transform: scaleY(0); } 70% { transform: scaleY(1.12); } 100% { transform: scaleY(1); } }
+@keyframes cwm-droplet {
+	0%, 78% { opacity: 0; transform: translateY(0) scale(.6); }
+	82% { opacity: 1; transform: translateY(0) scale(1); }
+	100% { opacity: 0; transform: translateY(260%) scale(.8, 1.3); }
+}
+
+/* Pour: section headings fill with chocolate from the top, then drips hang beneath. */
+html.cw-motion [data-cwm="pour"].is-in, html.cw-motion .cwm-pour-now {
+	background: linear-gradient(180deg, var(--cw-cocoa) 0 50%, rgba(59, 36, 26, .1) 50% 100%);
+	background-size: 100% 200%;
+	background-position: 0 0;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	animation: cwm-pour 1.15s cubic-bezier(.6, .05, .3, 1) backwards;
+}
+html.cw-motion .cwm-pour-now { background-image: linear-gradient(180deg, var(--cw-cocoa) 0 50%, rgba(59, 36, 26, .12) 50% 100%); animation-duration: .8s; }
+@keyframes cwm-pour { from { background-position: 0 100%; } to { background-position: 0 0; } }
+.cwm-drip { display: block; width: 150px; height: 26px; margin-top: 4px; overflow: visible; }
+.cw-band .cwm-drip rect, .cw-band .cwm-drip circle { fill: var(--cw-butter); }
+.is-in + .cwm-drip .b { animation: cwm-bar .55s cubic-bezier(.6, .05, .3, 1) .55s forwards; }
+.is-in + .cwm-drip .d { animation: cwm-drip 1.2s cubic-bezier(.5, 0, .3, 1) forwards; animation-delay: calc(.8s + var(--k, 0) * .12s); }
+.is-in + .cwm-drip .o { animation: cwm-droplet 7s ease-in 2.6s infinite; }
+
+/* Popcorn: eyebrow letters and chips pop in random order. */
+html.cw-motion .cwm-ch { display: inline-block; white-space: pre; }
+html.cw-motion .is-in .cwm-ch { animation: cwm-popcorn .55s cubic-bezier(.3, 1.8, .5, 1) backwards; animation-delay: var(--d, 0s); }
+html.cw-motion [data-cwm="pop"].is-in { animation: cwm-popcorn .5s cubic-bezier(.3, 1.8, .5, 1) backwards; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes cwm-popcorn {
+	0% { opacity: 0; transform: scale(0) rotate(var(--r, 20deg)); }
+	60% { opacity: 1; transform: scale(1.35) rotate(0); }
+	100% { opacity: 1; transform: none; }
+}
+
+/* Knead: paragraphs are pushed and stretched like dough, then relax. */
+html.cw-motion [data-cwm="knead"].is-in { animation: cwm-knead 1s cubic-bezier(.2, .8, .2, 1) backwards; transform-origin: 0 100%; animation-delay: calc(var(--i, 0) * 90ms + .35s); }
+@keyframes cwm-knead {
+	0% { opacity: 0; transform: skewX(-16deg) scaleX(1.08); }
+	55% { opacity: 1; transform: skewX(6deg) scaleX(.98); }
+	78% { transform: skewX(-2deg); }
+	100% { opacity: 1; transform: none; }
+}
+
+/* Squish: hero buttons drop in like a ball of dough. */
+html.cw-motion [data-cwm="squish"].is-in { animation: cwm-squish .9s cubic-bezier(.2, .8, .2, 1) backwards; transform-origin: 50% 100%; animation-delay: calc(var(--i, 0) * 120ms + .7s); }
+@keyframes cwm-squish {
+	0% { opacity: 0; transform: translateY(-30px) scale(.6, 1.3); }
+	40% { opacity: 1; transform: translateY(0) scale(1.35, .62); }
+	62% { transform: scale(.9, 1.12); }
+	80% { transform: scale(1.04, .97); }
+	100% { opacity: 1; transform: none; }
+}
+
+/* Sprinkle: small items fall like sugar sprinkles and bounce. */
+html.cw-motion [data-cwm="sprinkle"].is-in { animation: cwm-sprinkle .7s cubic-bezier(.3, 1.4, .5, 1) backwards; animation-delay: calc(var(--i, 0) * 90ms + .2s); }
+@keyframes cwm-sprinkle {
+	0% { opacity: 0; transform: translateY(-26px) rotate(var(--r, -20deg)) scale(.6); }
+	60% { opacity: 1; transform: translateY(3px) rotate(0) scale(1.05); }
+	100% { opacity: 1; transform: none; }
+}
+
+/* Rack: hero tiles slide out of a hot oven, from deep in the frame. */
+html.cw-motion [data-cwm="rack"].is-in { animation: cwm-rack 1.15s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 160ms + .3s); }
+@keyframes cwm-rack {
+	0% { opacity: 0; transform: perspective(900px) translateZ(-520px) rotateX(36deg) translateY(90px); box-shadow: 0 0 0 rgba(255, 150, 60, 0); }
+	65% { opacity: 1; transform: perspective(900px) translateZ(22px) rotateX(-3deg); box-shadow: 0 0 80px rgba(255, 150, 60, .55); }
+	100% { opacity: 1; transform: none; }
+}
+
+/* Sticker: the price tag peels on from its corner. */
+html.cw-motion [data-cwm="sticker"].is-in { animation: cwm-sticker 1.1s cubic-bezier(.3, 1.3, .5, 1) 1.15s backwards; transform-origin: 0 0; }
+@keyframes cwm-sticker {
+	0% { opacity: 0; transform: rotate(-28deg) scale(.5); clip-path: polygon(0 0, 0 0, 0 0, 0 0); }
+	40% { opacity: 1; clip-path: polygon(0 0, 140% 0, 140% 0, 0 140%); }
+	70% { transform: rotate(3deg) scale(1.03); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+	100% { opacity: 1; transform: none; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+html.cw-motion .cw-hero__tag { transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+html.cw-motion .cw-hero__tag:hover { transform: rotate(-3deg) scale(1.04); }
+
+/* Roll: department circles roll in like cookies. */
+html.cw-motion [data-cwm="roll"].is-in { animation: cwm-fade .5s ease backwards; animation-delay: calc(var(--i, 0) * 80ms); }
+html.cw-motion [data-cwm="roll"].is-in .cw-depts__media { animation: cwm-roll 1.05s cubic-bezier(.25, .9, .3, 1) backwards; animation-delay: calc(var(--i, 0) * 80ms); }
+@keyframes cwm-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cwm-roll {
+	0% { transform: translateX(-160%) rotate(-420deg); }
+	70% { transform: translateX(8%) rotate(18deg); }
+	86% { transform: translateX(-3%) rotate(-6deg); }
+	100% { transform: none; }
+}
+
+/* Cutter: bake tiles are stamped out, and the dashed cookie cutter lifts away. */
+html.cw-motion .cw-bakes a { position: relative; }
+html.cw-motion [data-cwm="cutter"].is-in { animation: cwm-cutter .85s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 90ms); }
+html.cw-motion [data-cwm="cutter"] a::after {
+	content: ""; position: absolute; inset: -7px; border: 2px dashed var(--cw-caramel); border-radius: 24px; opacity: 0; pointer-events: none;
+}
+html.cw-motion [data-cwm="cutter"].is-in a::after { animation: cwm-cutter-lift 1s ease-out backwards; animation-delay: calc(var(--i, 0) * 90ms + .3s); }
+@keyframes cwm-cutter {
+	0% { opacity: 0; transform: scale(1.32) rotate(-4deg); }
+	50% { opacity: 1; transform: scale(.95, .9); }
+	72% { transform: scale(1.03, 1.02); }
+	100% { opacity: 1; transform: none; }
+}
+@keyframes cwm-cutter-lift { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-18px) scale(1.12); } }
+
+/* Pin: a sheet of dough covers the card, and a rolling pin rolls it away. */
+html.cw-motion [data-cwm="pin"] { position: relative; --cwm-sheet: var(--cw-paper); }
+html.cw-motion .cw-newsletter-band [data-cwm="pin"] { --cwm-sheet: var(--cw-cream); }
+html.cw-motion [data-cwm="pin"]::before {
+	content: ""; position: absolute; inset: -2px; z-index: 3; border-radius: inherit; pointer-events: none;
+	background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, .9) 0 1.5px, transparent 2px) 0 0 / 22px 22px,
+		radial-gradient(circle at 70% 60%, rgba(200, 160, 110, .35) 0 1px, transparent 1.5px) 0 0 / 17px 17px, var(--cwm-sheet);
+	transform-origin: 100% 50%; transform: scaleX(0);
+}
+html.cw-motion [data-cwm="pin"]::after {
+	content: ""; position: absolute; top: -12px; bottom: -12px; left: -12px; width: 24px; z-index: 4; border-radius: 12px; opacity: 0; pointer-events: none;
+	background: repeating-linear-gradient(180deg, rgba(0, 0, 0, .06) 0 3px, transparent 3px 14px), linear-gradient(90deg, #9b673c, #e8b984 45%, #c48a55 70%, #8f5c33);
+	box-shadow: 0 6px 14px rgba(59, 36, 26, .25);
+}
+html.cw-motion [data-cwm="pin"].is-in::before { animation: cwm-sheet 1.05s cubic-bezier(.6, .05, .3, 1) backwards; animation-delay: calc(var(--i, 0) * 140ms); }
+html.cw-motion [data-cwm="pin"].is-in::after { animation: cwm-pin 1.05s cubic-bezier(.6, .05, .3, 1) backwards, cwm-pin-roll .35s linear 3 backwards; animation-delay: calc(var(--i, 0) * 140ms); }
+@keyframes cwm-sheet { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes cwm-pin {
+	0% { left: -12px; opacity: 1; }
+	90% { left: calc(100% - 12px); opacity: 1; }
+	100% { left: calc(100% - 12px); opacity: 0; }
+}
+@keyframes cwm-pin-roll { from { background-position: 0 0, 0 0; } to { background-position: 0 14px, 0 0; } }
+
+/* Stamp: cards are stamped down, with a postmark ring that fades. */
+html.cw-motion [data-cwm="stamp"] { position: relative; }
+html.cw-motion [data-cwm="stamp"].is-in { animation: cwm-stamp .8s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 110ms); }
+html.cw-motion [data-cwm="stamp"]::after {
+	content: ""; position: absolute; right: 12px; top: 12px; width: 54px; height: 54px; border-radius: 50%; opacity: 0; pointer-events: none;
+	border: 2px solid rgba(164, 85, 42, .55);
+	background: repeating-linear-gradient(0deg, transparent 0 6px, rgba(164, 85, 42, .3) 6px 7px);
+}
+html.cw-motion [data-cwm="stamp"].is-in::after { animation: cwm-postmark 1.6s ease-out backwards; animation-delay: calc(var(--i, 0) * 110ms + .25s); }
+@keyframes cwm-stamp {
+	0% { opacity: 0; transform: scale(1.7) rotate(-14deg); }
+	55% { opacity: 1; transform: scale(.93) rotate(2deg); }
+	75% { transform: scale(1.03) rotate(-1deg); }
+	100% { opacity: 1; transform: none; }
+}
+@keyframes cwm-postmark {
+	0% { opacity: 0; transform: scale(1.8) rotate(-40deg); }
+	25% { opacity: .9; transform: scale(1) rotate(-10deg); }
+	100% { opacity: 0; transform: scale(1) rotate(-10deg); }
+}
+
+/* Receipt: reviews print line by line like an order ticket. */
+html.cw-motion [data-cwm="receipt"].is-in { animation: cwm-receipt 1.1s steps(11, end) backwards; animation-delay: calc(var(--i, 0) * 160ms); }
+@keyframes cwm-receipt {
+	0% { opacity: 1; clip-path: inset(0 0 100% 0); transform: translateY(-14px); }
+	100% { opacity: 1; clip-path: inset(0 0 0 0); transform: none; }
+}
+
+/* Oven: plans and the product gallery slide out of a glowing oven. */
+html.cw-motion [data-cwm="oven"].is-in { animation: cwm-oven 1.1s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 140ms); }
+@keyframes cwm-oven {
+	0% { opacity: 0; transform: perspective(900px) translateZ(-400px) rotateX(22deg) translateY(50px); box-shadow: 0 0 0 rgba(242, 160, 70, 0); }
+	70% { opacity: 1; transform: perspective(900px) translateZ(12px) rotateX(-2deg); box-shadow: 0 0 70px rgba(242, 160, 70, .55); }
+	100% { opacity: 1; transform: none; }
+}
+
+/* Door: journal cards swing up on a bottom hinge, like an oven door closing. */
+html.cw-motion [data-cwm="door"].is-in { animation: cwm-door 1s cubic-bezier(.2, .8, .2, 1) backwards; transform-origin: 50% 100%; animation-delay: calc(var(--i, 0) * 130ms); }
+@keyframes cwm-door {
+	0% { opacity: 0; transform: perspective(900px) rotateX(-85deg); }
+	60% { opacity: 1; transform: perspective(900px) rotateX(10deg); }
+	80% { transform: perspective(900px) rotateX(-4deg); }
+	100% { opacity: 1; transform: none; }
+}
+
+/* Clash: the two sides of a comparison collide and the "vs" badge pops. */
+html.cw-motion [data-cwm="clash"].is-in { animation: cwm-fade .3s ease backwards, cwm-impact .45s ease-out backwards; animation-delay: calc(var(--i, 0) * 150ms), calc(var(--i, 0) * 150ms + .5s); }
+html.cw-motion [data-cwm="clash"].is-in > span:first-child { animation: cwm-from-l .6s cubic-bezier(.3, 1.4, .5, 1) backwards; animation-delay: calc(var(--i, 0) * 150ms); }
+html.cw-motion [data-cwm="clash"].is-in > span:last-child { animation: cwm-from-r .6s cubic-bezier(.3, 1.4, .5, 1) backwards; animation-delay: calc(var(--i, 0) * 150ms); }
+html.cw-motion [data-cwm="clash"].is-in > em { animation: cwm-badge .55s cubic-bezier(.3, 1.8, .5, 1) backwards; animation-delay: calc(var(--i, 0) * 150ms + .45s); }
+@keyframes cwm-from-l { from { opacity: 0; transform: translateX(-70px); } to { opacity: 1; transform: none; } }
+@keyframes cwm-from-r { from { opacity: 0; transform: translateX(70px); } to { opacity: 1; transform: none; } }
+@keyframes cwm-badge { 0% { transform: scale(0) rotate(-90deg); } 60% { transform: scale(1.6) rotate(8deg); } 100% { transform: none; } }
+@keyframes cwm-impact { 0%, 100% { transform: none; } 25% { transform: translateX(-5px) rotate(-1deg); } 50% { transform: translateX(4px) rotate(1deg); } 75% { transform: translateX(-2px); } }
+
+/* Belt: sessions and steps ride in on a conveyor, with a little bob. */
+html.cw-motion [data-cwm="belt"].is-in { animation: cwm-belt-in .75s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes cwm-belt-in {
+	0% { opacity: 0; transform: translateX(90px); }
+	30% { opacity: 1; transform: translateX(60px) translateY(-5px); }
+	55% { transform: translateX(30px) translateY(0); }
+	78% { transform: translateX(-6px) translateY(-3px); }
+	100% { opacity: 1; transform: none; }
+}
+
+/* Whisk: FAQ rows whirl in. */
+html.cw-motion [data-cwm="whisk"].is-in { animation: cwm-whisk .75s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 80ms); }
+@keyframes cwm-whisk {
+	0% { opacity: 0; transform: translateY(18px) rotate(-3deg); }
+	60% { opacity: 1; transform: translateY(-3px) rotate(1.5deg); }
+	80% { transform: rotate(-.5deg); }
+	100% { opacity: 1; transform: none; }
+}
+
+/* Lattice: table rows weave in from alternate sides, like a pie lattice. */
+html.cw-motion [data-cwm="lattice"].is-in { animation: cwm-weave-l .7s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 70ms); }
+html.cw-motion [data-cwm="lattice-r"].is-in { animation: cwm-weave-r .7s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes cwm-weave-l { from { opacity: 0; transform: translateX(-48px) skewX(10deg); } to { opacity: 1; transform: none; } }
+@keyframes cwm-weave-r { from { opacity: 0; transform: translateX(48px) skewX(-10deg); } to { opacity: 1; transform: none; } }
+
+/* Measure: spec chips fill like a measuring cup, then clear. */
+html.cw-motion [data-cwm="measure"] { position: relative; overflow: hidden; }
+html.cw-motion [data-cwm="measure"]::after {
+	content: ""; position: absolute; inset: -10px 0 0; opacity: 0; pointer-events: none;
+	background: radial-gradient(14px 8px at 10px 10px, var(--cw-butter) 98%, transparent) 0 0 / 22px 20px repeat-x, linear-gradient(var(--cw-butter), var(--cw-butter)) 0 10px / 100% 100% no-repeat;
+}
+html.cw-motion [data-cwm="measure"].is-in { animation: cwm-fade .3s ease backwards; animation-delay: calc(var(--i, 0) * 120ms); }
+html.cw-motion [data-cwm="measure"].is-in::after { animation: cwm-measure 1.3s ease-in-out backwards; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes cwm-measure {
+	0% { opacity: 1; transform: translateY(100%); }
+	55% { opacity: .95; transform: translateY(0); background-position: 30px 0, 0 10px; }
+	100% { opacity: 0; transform: translateY(0); }
+}
+
+/* Stack: bulk tiers drop like a stack of cookies. */
+html.cw-motion [data-cwm="stack"].is-in { animation: cwm-stack .8s cubic-bezier(.2, .8, .2, 1) backwards; transform-origin: 50% 100%; animation-delay: calc(var(--i, 0) * 140ms + .2s); }
+@keyframes cwm-stack {
+	0% { opacity: 0; transform: translateY(-70px) rotate(var(--r, 4deg)); }
+	55% { opacity: 1; transform: translateY(6px) rotate(0) scale(1.04, .9); }
+	75% { transform: translateY(-3px); }
+	100% { opacity: 1; transform: none; }
+}
+
+/* Scale: stats get a kitchen-scale gauge that settles with the number. */
+html.cw-motion [data-cwm="scale"].is-in { animation: cwm-fade .4s ease backwards; animation-delay: calc(var(--i, 0) * 120ms); }
+.cwm-gauge { width: 54px; height: 30px; margin-bottom: 4px; overflow: visible; }
+.cwm-gauge path { fill: none; stroke: var(--cw-cocoa); stroke-width: 3; stroke-linecap: round; }
+.cwm-gauge .t { stroke-width: 1.5; stroke-dasharray: 1 6; }
+.cwm-gauge line { stroke: var(--cw-rust); stroke-width: 3; stroke-linecap: round; transform-box: view-box; transform-origin: 30px 30px; transform: rotate(-80deg); }
+.cwm-gauge circle { fill: var(--cw-cocoa); }
+
+/* Unit prices balance like a pan scale when their card arrives. */
+html.cw-motion li.product.is-in .cw-unit-price { display: inline-block; transform-origin: 50% 100%; animation: cwm-balance 1.5s ease-out backwards; animation-delay: calc(var(--i, 0) * 90ms + .75s); }
+@keyframes cwm-balance {
+	0% { transform: rotate(-14deg); } 22% { transform: rotate(10deg); } 42% { transform: rotate(-6deg); }
+	62% { transform: rotate(3deg); } 80% { transform: rotate(-1deg); } 100% { transform: none; }
+}
+
+/* ==========================================================================
+   3. Hero: flour, steam and interactive tiles
+   ========================================================================== */
+html.cw-motion .cw-hero { position: relative; overflow: hidden; }
+html.cw-motion .cw-hero > .cw-wrap { position: relative; z-index: 1; }
+.cwm-flour { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+html.cw-motion .cw-hero__tile { position: relative; }
+html.cw-motion .cw-hero__tile svg { transition: transform .6s cubic-bezier(.3, 1.5, .5, 1); }
+html.cw-motion .cw-hero__tile--a:hover svg { transform: scale(1.02, .93) skewX(-3deg); transform-origin: 50% 100%; }
+html.cw-motion .cw-hero__tile--a::after {
+	content: ""; position: absolute; left: 46%; top: 62%; width: 10px; height: 0; border-radius: 0 0 6px 6px; background: var(--cw-cocoa-2);
+	transition: height .9s cubic-bezier(.5, 0, .3, 1);
+}
+html.cw-motion .cw-hero__tile--a:hover::after { height: 46px; }
+html.cw-motion .cw-hero__tile--b:hover svg { transform: rotate(-9deg); transform-origin: 40% 85%; }
+html.cw-motion .cw-hero__tile--b::after {
+	content: ""; position: absolute; left: 41%; top: 44%; width: 9px; height: 12px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #6b3a1d; opacity: 0;
+}
+html.cw-motion .cw-hero__tile--b:hover::after { animation: cwm-vanilla-drop 1.2s ease-in .25s infinite; }
+@keyframes cwm-vanilla-drop { 0% { opacity: 0; transform: none; } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(90px) scaleY(1.4); } }
+html.cw-motion .cw-hero__tile--c { cursor: pointer; }
+html.cw-motion .cw-hero__tile--c.is-puff svg { animation: cwm-sack-puff .55s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 50% 100%; }
+@keyframes cwm-sack-puff { 0% { transform: none; } 35% { transform: scale(1.08, .86); } 65% { transform: scale(.96, 1.06); } 100% { transform: none; } }
+
+/* Steam wisps (SVG turbulence makes them curl). */
+.cwm-steam { position: absolute; left: 28%; width: 44%; bottom: 46%; height: 70%; pointer-events: none; z-index: 2; filter: url(#cwm-steam-f); }
+.cwm-steam i {
+	position: absolute; bottom: 0; width: 24px; height: 64px; border-radius: 50%; opacity: 0;
+	background: radial-gradient(closest-side, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0));
+	animation: cwm-steam 3.6s ease-in infinite;
+}
+.cwm-steam i:nth-child(1) { left: 8%; }
+.cwm-steam i:nth-child(2) { left: 40%; animation-delay: 1.2s; }
+.cwm-steam i:nth-child(3) { left: 70%; animation-delay: 2.4s; }
+@keyframes cwm-steam {
+	0% { opacity: 0; transform: translateY(0) scale(.6, .8); }
+	20% { opacity: .9; }
+	100% { opacity: 0; transform: translate(12px, -130%) scale(1.7, 1.9); }
+}
+.cw-hero__tile--b .cwm-steam { bottom: 62%; left: 30%; }
+
+/* ==========================================================================
+   4. Product cards: steam or frost, breathing dough, bake-timer add to cart
+   ========================================================================== */
+html.cw-motion .cw-card__media { position: relative; }
+html.cw-motion .cw-card .cwm-steam { display: none; bottom: 40%; }
+html.cw-motion .cw-card:hover .cwm-steam, html.cw-motion .cw-card.is-baked .cwm-steam { display: block; }
+html.cw-motion .cw-card:hover .cw-card__media svg { transform: none; animation: cwm-breathe 1.8s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes cwm-breathe { 0%, 100% { transform: scale(1.02); } 50% { transform: scale(1.05, 1.09); } }
+
+/* Heat-sensitive products frost over instead of steaming. */
+html.cw-motion .cw-card:has(.cw-card__cool) .cw-card__media::after, html.cw-motion .cwm-frosty::after {
+	content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transform: scale(1.1);
+	transition: opacity .7s ease, transform .7s ease;
+	background:
+		radial-gradient(ellipse at center, transparent 42%, rgba(214, 236, 250, .82) 100%),
+		radial-gradient(circle at 20% 30%, rgba(255, 255, 255, .95) 0 1.5px, transparent 2px) 0 0 / 34px 34px,
+		radial-gradient(circle at 70% 60%, rgba(255, 255, 255, .9) 0 1px, transparent 1.6px) 0 0 / 23px 23px;
+}
+html.cw-motion .cw-card:has(.cw-card__cool):hover .cw-card__media::after { opacity: 1; transform: none; }
+html.cw-motion .cw-card__cool .cw-icon { transition: transform .9s cubic-bezier(.3, 1.4, .5, 1); }
+html.cw-motion .cw-card:hover .cw-card__cool { box-shadow: 0 0 0 6px rgba(63, 127, 168, .15), 0 2px 8px rgba(0, 0, 0, .1); }
+html.cw-motion .cw-card:hover .cw-card__cool .cw-icon { transform: rotate(180deg) scale(1.15); }
+html.cw-motion .cwm-frosty { position: relative; }
+html.cw-motion .cwm-frosty::after { animation: cwm-frost-breathe 5s ease-in-out infinite; }
+@keyframes cwm-frost-breathe { 0%, 100% { opacity: .35; transform: scale(1.04); } 50% { opacity: .85; transform: none; } }
+html.cw-motion .cw-illustrated-gallery { position: relative; }
+html.cw-motion .cw-illustrated-gallery .cwm-steam { bottom: 52%; }
+
+/* Bake timer: the add-to-cart button becomes a kitchen timer, then dings. */
+.cwm-timer {
+	position: absolute; right: 9px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; z-index: 1;
+	background: conic-gradient(currentColor var(--cwm-t), rgba(255, 255, 255, .25) 0);
+	-webkit-mask: radial-gradient(circle, transparent 4px, #000 4.5px); mask: radial-gradient(circle, transparent 4px, #000 4.5px);
+	animation: cwm-timer 1.1s linear infinite;
+}
+html.cw-motion .is-baking { padding-right: 36px !important; }
+@keyframes cwm-timer { from { --cwm-t: 0deg; } to { --cwm-t: 360deg; } }
+html.cw-motion .is-ding { animation: cwm-ding .75s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes cwm-ding {
+	0% { transform: none; } 15% { transform: scale(1.1) rotate(-8deg); } 30% { transform: scale(1.08) rotate(7deg); }
+	45% { transform: rotate(-4deg); } 60% { transform: rotate(2deg); } 100% { transform: none; }
+}
+html.cw-motion .cw-card.is-baked .cw-card__media svg, html.cw-motion .cw-card.is-baked .cw-card__media img { animation: cwm-bake 1.5s ease-out; }
+@keyframes cwm-bake {
+	0% { filter: none; }
+	35% { filter: sepia(.6) saturate(1.7) brightness(1.08) drop-shadow(0 0 18px rgba(255, 170, 60, .9)); }
+	100% { filter: none; }
+}
+html.cw-motion .cw-header__cart.is-jelly .cw-icon { animation: cwm-jelly .9s ease; }
+html.cw-motion .cw-header__cart.is-jelly .cw-cart-count { animation: cwm-count-rise .7s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes cwm-jelly {
+	0% { transform: none; } 20% { transform: scale(1.3, .7); } 40% { transform: scale(.75, 1.25); }
+	60% { transform: scale(1.15, .85); } 80% { transform: scale(.95, 1.05); } 100% { transform: none; }
+}
+@keyframes cwm-count-rise { 0% { transform: translateY(8px) scale(.4); } 60% { transform: translateY(-4px) scale(1.35); } 100% { transform: none; } }
+
+/* Compare toggle: the icon flips when switched on. */
+html.cw-motion .cw-compare-toggle.is-on .cw-icon { animation: cwm-flip-pop .55s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes cwm-flip-pop { 0% { transform: scale(.4) rotate(-180deg); } 100% { transform: none; } }
+
+/* ==========================================================================
+   5. Buttons: glaze pours over on hover, dough squish on press
+   ========================================================================== */
+html.cw-motion :is(.cw-btn, .woocommerce a.button, .woocommerce button.button) {
+	position: relative; overflow: hidden; isolation: isolate; --cwm-glaze: var(--cw-caramel);
+}
+html.cw-motion :is(.cw-btn, .woocommerce a.button, .woocommerce button.button)::before {
+	content: ""; position: absolute; left: -2px; right: -2px; top: 0; height: 180%; z-index: -1; pointer-events: none;
+	background: var(--cwm-glaze);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 76' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V44H97C97 66 89 66 89 44H84C84 60 76 60 76 44H67C67 68 59 68 59 44H51C51 57 43 57 43 44H34C34 73 26 73 26 44H16C16 62 8 62 8 44H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 76' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V44H97C97 66 89 66 89 44H84C84 60 76 60 76 44H67C67 68 59 68 59 44H51C51 57 43 57 43 44H34C34 73 26 73 26 44H16C16 62 8 62 8 44H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+	transform: translateY(-101%);
+	transition: transform .55s cubic-bezier(.6, .05, .3, 1);
+}
+html.cw-motion :is(.cw-btn, .woocommerce a.button, .woocommerce button.button):is(:hover, :focus-visible)::before { transform: translateY(-2%); }
+/* Keep the base colour under the glaze so the pour is what you see. */
+html.cw-motion :is(.cw-btn, .woocommerce a.button, .woocommerce button.button):hover { background: var(--cw-cocoa); border-color: var(--cw-cocoa); color: #fff; }
+html.cw-motion :is(.woocommerce a.button.alt, .woocommerce button.button.alt, .woocommerce .checkout-button, #place_order, div.product form.cart .single_add_to_cart_button) { --cwm-glaze: var(--cw-cocoa); }
+html.cw-motion :is(.woocommerce a.button.alt, .woocommerce button.button.alt, .woocommerce .checkout-button, #place_order, div.product form.cart .single_add_to_cart_button):hover { background: var(--cw-caramel); border-color: var(--cw-caramel); }
+html.cw-motion .cw-btn--ghost { --cwm-glaze: var(--cw-cocoa); }
+html.cw-motion .cw-btn--ghost:hover { background: transparent; color: var(--cw-cream); }
+html.cw-motion .cw-btn--light { --cwm-glaze: var(--cw-cocoa); }
+html.cw-motion .cw-btn--light:hover { background: var(--cw-butter); border-color: var(--cw-butter); color: var(--cw-cream); }
+html.cw-motion :is(.cw-btn, .woocommerce a.button, .woocommerce button.button):active { transform: scale(1.05, .9); transition-duration: .08s; }
+
+/* Category bar: a piped-frosting squiggle draws under the hovered link. */
+html.cw-motion .cw-catbar__menu a { position: relative; border-bottom-color: transparent !important; }
+html.cw-motion .cw-catbar__menu a::after {
+	content: ""; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 7px; pointer-events: none;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 7'%3E%3Cpath d='M0 3.5C3.5 0 3.5 7 7 3.5S10.5 0 14 3.5' fill='none' stroke='%23c8743a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 14px 7px repeat-x;
+	clip-path: inset(0 100% 0 0); transition: clip-path .5s cubic-bezier(.6, .05, .3, 1);
+}
+html.cw-motion .cw-catbar__menu a:hover::after, html.cw-motion .cw-catbar__menu .current-menu-item > a::after { clip-path: inset(0 0 0 0); }
+html.cw-motion .cw-catbar.is-open .cw-catbar__menu > li { animation: cwm-belt-in .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+html.cw-motion .cw-catbar.is-open .cw-catbar__menu > li:nth-child(2) { animation-delay: .05s; }
+html.cw-motion .cw-catbar.is-open .cw-catbar__menu > li:nth-child(3) { animation-delay: .1s; }
+html.cw-motion .cw-catbar.is-open .cw-catbar__menu > li:nth-child(4) { animation-delay: .15s; }
+html.cw-motion .cw-catbar.is-open .cw-catbar__menu > li:nth-child(5) { animation-delay: .2s; }
+html.cw-motion .cw-catbar.is-open .cw-catbar__menu > li:nth-child(n+6) { animation-delay: .25s; }
+
+/* ==========================================================================
+   6. Header: logo kernels, crust that browns as you read, announcement pie-wipe
+   ========================================================================== */
+html.cw-motion .cw-header .cw-mark ellipse { animation: cwm-fade .45s ease-out backwards; }
+html.cw-motion .cw-header .cw-mark ellipse:nth-of-type(2) { animation-delay: .08s; }
+html.cw-motion .cw-header .cw-mark ellipse:nth-of-type(3) { animation-delay: .16s; }
+html.cw-motion .cw-header .cw-mark ellipse:nth-of-type(4) { animation-delay: .24s; }
+html.cw-motion .cw-header .cw-mark ellipse:nth-of-type(5) { animation-delay: .32s; }
+html.cw-motion .cw-header .cw-mark ellipse:nth-of-type(6) { animation-delay: .40s; }
+html.cw-motion .cw-header .cw-mark ellipse:nth-of-type(7) { animation-delay: .48s; }
+html.cw-motion .cw-header .cw-mark ellipse:nth-of-type(8) { animation-delay: .56s; }
+html.cw-motion .cw-mark > path:last-child { animation: cwm-twinkle 5s ease-in-out 1.5s infinite; }
+@keyframes cwm-twinkle { 0%, 86%, 100% { opacity: 1; } 90% { opacity: .15; } 94% { opacity: 1; } 97% { opacity: .4; } }
+html.cw-motion .cw-brand:hover .cw-mark { animation: cwm-sway .9s ease-in-out; transform-origin: 50% 90%; }
+@keyframes cwm-sway { 0%, 100% { transform: none; } 25% { transform: rotate(-9deg); } 55% { transform: rotate(6deg); } 80% { transform: rotate(-2deg); } }
+
+html.cw-motion .cw-header::after {
+	content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none;
+	background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--cw-cocoa-2) calc(var(--cwm-p, 0) * 100%), var(--cw-butter)) 15% 85%, transparent);
+	opacity: calc(.25 + var(--cwm-p, 0) * .75);
+}
+
+html.cw-motion .cw-announce p.cwm-wipe {
+	-webkit-mask: conic-gradient(from -90deg at 50% 50%, #000 var(--cwm-a), transparent 0);
+	mask: conic-gradient(from -90deg at 50% 50%, #000 var(--cwm-a), transparent 0);
+	animation: cwm-wipe .9s cubic-bezier(.6, .05, .3, 1) forwards;
+}
+@keyframes cwm-wipe { from { --cwm-a: 0deg; } to { --cwm-a: 360deg; } }
+
+/* ==========================================================================
+   7. Section edges: batter waves (drawn by motion.js)
+   ========================================================================== */
+html.cw-motion :is(.cw-band, .cw-stats, .cw-footer, .cw-section--tint) { position: relative; }
+.cwm-wave { position: absolute; left: 0; top: -1px; width: 100%; height: 22px; z-index: 2; pointer-events: none; display: block; }
+
+/* ==========================================================================
+   8. Plans, booking, FAQ, histogram, order progress, tray, drawer
+   ========================================================================== */
+html.cw-motion .cw-plan.cwm-jiggle { animation: cwm-jiggle .55s ease; }
+@keyframes cwm-jiggle { 0%, 100% { transform: none; } 30% { transform: scale(1.02, .97); } 60% { transform: scale(.99, 1.02); } }
+html.cw-motion .cw-plan.is-featured { animation: cwm-glow 3.6s ease-in-out 1.2s infinite; }
+@keyframes cwm-glow { 0%, 100% { box-shadow: var(--cw-shadow); } 50% { box-shadow: 0 0 0 2px rgba(200, 116, 58, .25), 0 18px 60px rgba(242, 160, 70, .45); } }
+html.cw-motion .cw-plan.is-featured::after {
+	content: ""; position: absolute; left: 18%; right: 18%; top: -58px; height: 52px; pointer-events: none; filter: url(#cwm-steam-f);
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 50'%3E%3Cg fill='none' stroke='%23c8743a' stroke-width='3' stroke-linecap='round' opacity='.55'%3E%3Cpath d='M30 48c-8-10 8-16 0-26s8-16 0-20'/%3E%3Cpath d='M60 48c-8-10 8-16 0-26s8-16 0-20'/%3E%3Cpath d='M90 48c-8-10 8-16 0-26s8-16 0-20'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+	animation: cwm-heat 2.8s ease-in-out infinite;
+}
+@keyframes cwm-heat { 0% { opacity: 0; transform: translateY(14px) scaleY(.8); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px) scaleY(1.1); } }
+
+html.cw-motion .cw-service { isolation: isolate; }
+html.cw-motion .cw-service:has(input:checked)::before {
+	content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+	background-image: radial-gradient(circle, rgba(242, 196, 109, .6) 0 3px, transparent 3.5px), radial-gradient(circle, rgba(200, 116, 58, .35) 0 2px, transparent 2.5px);
+	background-size: 38px 46px, 26px 34px; background-position: 0 0, 13px 7px;
+	animation: cwm-bubbles 3.2s linear infinite;
+}
+@keyframes cwm-bubbles { to { background-position: 0 -46px, 13px -27px; } }
+
+html.cw-motion .cw-faq summary::after { transition: transform .6s cubic-bezier(.3, 1.5, .5, 1), background .3s; }
+html.cw-motion .cw-faq details[open] summary::after { transform: translateY(-50%) rotate(405deg); }
+html.cw-motion .cw-faq details[open] > div { animation: cwm-faq-pour .55s cubic-bezier(.2, .8, .2, 1); }
+@keyframes cwm-faq-pour { from { clip-path: inset(0 0 100% 0); transform: translateY(-6px); } to { clip-path: inset(0); transform: none; } }
+
+html.cw-motion .cw-histogram:not(.is-in) .cw-histogram__bar::after { width: 0; }
+html.cw-motion .cw-histogram .cw-histogram__bar::after {
+	transition: width 1.4s cubic-bezier(.6, .05, .3, 1); transition-delay: calc(var(--i, 0) * 120ms);
+	box-shadow: 3px 0 0 rgba(242, 196, 109, .9);
+}
+
+/* Order tracker: a moving conveyor belt, dots that fill like rising dough, a ringing bell. */
+html.cw-motion .cw-progress li.is-done::after {
+	height: 6px; top: 14px; border-radius: 3px;
+	background: repeating-linear-gradient(90deg, var(--cw-caramel) 0 10px, var(--cw-butter) 10px 20px) 0 0 / 40px 100%;
+	animation: cwm-belt 1s linear infinite;
+}
+@keyframes cwm-belt { to { background-position: 40px 0; } }
+html.cw-motion .cw-progress.is-in li.is-done::before {
+	background: #fff linear-gradient(var(--cw-caramel), var(--cw-caramel)) 50% 100% / 100% 100% no-repeat;
+	animation: cwm-dough-fill .9s ease-out backwards; animation-delay: calc(var(--i, 0) * .35s);
+}
+@keyframes cwm-dough-fill { from { background-size: 100% 0; color: transparent; } to { background-size: 100% 100%; } }
+html.cw-motion .cw-progress li.is-current::before { animation: cwm-dough-fill .9s ease-out backwards, cwm-bell 2.6s ease-in-out 1.6s infinite; }
+@keyframes cwm-bell {
+	0%, 70%, 100% { transform: translateX(-50%); }
+	74% { transform: translateX(-50%) rotate(-14deg); } 78% { transform: translateX(-50%) rotate(12deg); }
+	82% { transform: translateX(-50%) rotate(-8deg); } 86% { transform: translateX(-50%) rotate(4deg); }
+}
+
+html.cw-motion .cw-compare-tray:not([hidden]) { animation: cwm-toast .7s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes cwm-toast { 0% { transform: translateY(110%); } 55% { transform: translateY(-22px); } 75% { transform: translateY(4px); } 100% { transform: none; } }
+html.cw-motion .cw-compare-tray__list li { animation: cwm-popcorn .45s cubic-bezier(.3, 1.8, .5, 1) backwards; }
+
+html.cw-motion .cw-filters.is-open { animation: cwm-heat-edge 1.4s ease-out; }
+@keyframes cwm-heat-edge { 0% { box-shadow: 30px 0 70px rgba(255, 150, 50, .75); } 100% { box-shadow: 0 0 40px rgba(0, 0, 0, .2); } }
+html.cw-motion .cw-filters.is-open .cw-filter-group { animation: cwm-belt-in .55s cubic-bezier(.2, .8, .2, 1) backwards; }
+html.cw-motion .cw-filters.is-open .cw-filter-group:nth-of-type(2) { animation-delay: .06s; }
+html.cw-motion .cw-filters.is-open .cw-filter-group:nth-of-type(3) { animation-delay: .12s; }
+html.cw-motion .cw-filters.is-open .cw-filter-group:nth-of-type(n+4) { animation-delay: .18s; }
+
+html.cw-motion :is(.woocommerce-message, .woocommerce-info, .woocommerce-error, .cw-notice) { animation: cwm-squish-in .7s cubic-bezier(.2, .8, .2, 1); transform-origin: 50% 0; }
+@keyframes cwm-squish-in { 0% { opacity: 0; transform: scale(1, .3); } 55% { opacity: 1; transform: scale(1, 1.08); } 100% { transform: none; } }
+
+/* ==========================================================================
+   9. Proofing-jar scroll gauge, piping-bag trail, footer loaves
+   ========================================================================== */
+.cwm-jar {
+	position: fixed; right: 18px; bottom: 18px; z-index: 70; width: 58px; height: 70px; padding: 0; border: 0; background: none; cursor: pointer;
+	opacity: 0; transform: translateY(20px) scale(.8); transition: opacity .4s, transform .5s cubic-bezier(.3, 1.6, .5, 1), bottom .4s;
+	filter: drop-shadow(0 6px 12px rgba(59, 36, 26, .25));
+}
+.cwm-jar.is-shown { opacity: 1; transform: none; }
+body.has-compare-tray .cwm-jar { bottom: 92px; }
+.cwm-jar svg { width: 100%; height: 100%; overflow: visible; }
+.cwm-jar__dough { transition: transform .25s ease-out; }
+.cwm-jar__dough circle { fill: rgba(255, 255, 255, .7); transform-box: fill-box; transform-origin: center; animation: cwm-jar-bubble 2.4s ease-in infinite; }
+.cwm-jar__dough circle:nth-of-type(2) { animation-delay: .8s; }
+.cwm-jar__dough circle:nth-of-type(3) { animation-delay: 1.6s; }
+@keyframes cwm-jar-bubble { 0% { opacity: 0; transform: translateY(8px) scale(.5); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px) scale(1.2); } }
+.cwm-jar__lid { transform-box: fill-box; transform-origin: 0 100%; transition: transform .5s cubic-bezier(.3, 1.8, .5, 1); }
+.cwm-jar.is-ready .cwm-jar__lid { transform: translate(-4px, -9px) rotate(-24deg); }
+.cwm-jar.is-ready .cwm-jar__dome { animation: cwm-dome 1.6s ease-in-out infinite; }
+.cwm-jar__dome { transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes cwm-dome { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.04, 1.15); } }
+.cwm-jar__label {
+	position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%) translateX(6px); white-space: nowrap; pointer-events: none;
+	padding: 5px 10px; border-radius: 999px; background: var(--cw-cocoa); color: var(--cw-cream); font: 600 .74rem/1.2 var(--cw-sans);
+	opacity: 0; transition: opacity .25s, transform .25s;
+}
+.cwm-jar:hover .cwm-jar__label, .cwm-jar:focus-visible .cwm-jar__label, .cwm-jar.is-ready .cwm-jar__label { opacity: 1; transform: translateY(-50%); }
+@media (max-width: 700px) { .cwm-jar { width: 46px; height: 56px; right: 12px; bottom: 12px; } .cwm-jar__label { display: none; } }
+
+.cwm-pipe { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9990; }
+
+.cwm-loaves { display: flex; justify-content: space-around; align-items: flex-end; gap: 8px; max-width: var(--cw-wrap); margin: 0 auto; padding: 34px var(--cw-gutter) 0; position: relative; }
+.cwm-loaves svg { width: clamp(52px, 11vw, 120px); height: auto; overflow: visible; transform: scale(1, .55); transform-origin: 50% 100%; transition: transform 1.2s cubic-bezier(.3, 1.5, .5, 1); transition-delay: calc(var(--i, 0) * .18s); }
+.cwm-loaves .crust { fill: #f4e4c4; stroke: #1f130d; stroke-width: 2.5; transition: fill 1.8s ease; transition-delay: calc(var(--i, 0) * .18s + .2s); }
+.cwm-loaves .score { fill: none; stroke: #fbe7c2; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 80; stroke-dashoffset: 80; transition: stroke-dashoffset 1s ease; transition-delay: calc(var(--i, 0) * .18s + 1s); }
+.cwm-loaves .shadow { fill: #000; opacity: .25; }
+.cwm-loaves.is-in svg { transform: none; }
+.cwm-loaves.is-in .crust { fill: var(--cwm-done, #c8743a); }
+.cwm-loaves.is-in .score { stroke-dashoffset: 0; }
+.cwm-loaves .cwm-steam { bottom: 30%; left: 10%; width: 80%; height: 120%; }
+.cwm-loaves .cwm-steam i { background: radial-gradient(closest-side, rgba(255, 240, 220, .55), rgba(255, 240, 220, 0)); }
+@media (max-width: 600px) { .cwm-loaves svg:nth-child(n+5) { display: none; } }
+
+.cw-motion-toggle {
+	background: none; border: 1px solid rgba(255, 255, 255, .25); color: #f7e7c4; border-radius: 999px; padding: 6px 14px;
+	font: 600 .8rem/1.2 var(--cw-sans); cursor: pointer;
+}
+.cw-motion-toggle:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+
+/* ==========================================================================
+   10. Preheat intro, page-change oven door
+   ========================================================================== */
+.cw-intro-oven { display: none; }
+html.cw-intro body { overflow: hidden; }
+html.cw-intro .cw-intro-oven {
+	display: grid; place-items: center; position: fixed; inset: 0; z-index: 10000; cursor: pointer;
+	background: radial-gradient(circle at 50% 42%, #5a3322, #1e120c 72%);
+	animation: cwm-intro-bg .6s ease 2.75s forwards, cwm-intro-failsafe .01s linear 4s forwards;
+	perspective: 1400px;
+}
+html.cw-intro .cw-intro-oven.is-skip { animation: cwm-intro-bg .28s ease forwards; }
+@keyframes cwm-intro-bg { to { background-color: transparent; background-image: none; opacity: 0; } }
+@keyframes cwm-intro-failsafe { to { visibility: hidden; } }
+.cw-intro-oven__door {
+	width: min(420px, 86vw); padding: 20px 22px 18px; border-radius: 28px; display: grid; gap: 14px;
+	background: linear-gradient(180deg, #6a3d27, #3b241a 60%, #2c1a12);
+	box-shadow: inset 0 2px 0 rgba(255, 255, 255, .1), 0 40px 90px rgba(0, 0, 0, .55);
+	transform-origin: 50% 100%;
+	animation: cwm-door-in .7s cubic-bezier(.2, .8, .2, 1) backwards, cwm-door-shake .45s ease 2.1s, cwm-door-drop .75s cubic-bezier(.7, 0, .3, 1) 2.6s forwards;
+}
+.cw-intro-oven.is-skip .cw-intro-oven__door { animation: cwm-door-drop .3s cubic-bezier(.7, 0, .3, 1) forwards; }
+@keyframes cwm-door-in { from { opacity: 0; transform: translateY(30px) scale(.94); } }
+@keyframes cwm-door-shake { 25% { transform: translateX(-4px) rotate(-.6deg); } 50% { transform: translateX(4px) rotate(.6deg); } 75% { transform: translateX(-2px); } }
+@keyframes cwm-door-drop { to { transform: rotateX(-96deg); opacity: 0; } }
+.cw-intro-oven__plate { margin: 0; text-align: center; font: 400 clamp(1.5rem, 5vw, 2rem)/1 var(--cw-serif); letter-spacing: .02em; }
+.cw-intro-oven__plate span { display: inline-block; color: #f4e4c4; animation: cwm-letter-bake 1.6s ease forwards; animation-delay: calc(.35s + var(--i) * 70ms); }
+@keyframes cwm-letter-bake { 0% { color: #f4e4c4; transform: translateY(6px) scale(1, .7); } 40% { transform: translateY(-3px) scale(1, 1.1); } 70% { transform: none; } 100% { color: var(--cw-butter); transform: none; } }
+.cw-intro-oven__window {
+	position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; border: 4px solid #1a0f0a;
+	background: radial-gradient(ellipse at 50% 85%, #2b170e, #0d0705 75%);
+	box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .06);
+}
+.cw-intro-oven__window::before {
+	content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none;
+	background: radial-gradient(ellipse at 50% 80%, rgba(255, 150, 50, .85), rgba(220, 80, 20, .35) 45%, transparent 75%);
+	animation: cwm-fade 1.6s ease .2s forwards;
+}
+.cw-intro-oven__window::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255, 255, 255, .14), transparent 35%); pointer-events: none; }
+.cw-intro-oven__element { position: absolute; left: 8%; right: 8%; top: 9%; height: 5px; border-radius: 3px; background: #3a1a10; animation: cwm-element 1.4s ease .1s forwards; }
+.cw-intro-oven__element.is-bottom { top: auto; bottom: 7%; }
+@keyframes cwm-element { to { background: #ff8a2a; box-shadow: 0 0 12px 3px rgba(255, 120, 30, .9), 0 0 30px rgba(255, 90, 20, .6); } }
+.cw-intro-oven__loaf { position: absolute; left: 14%; right: 14%; bottom: 10%; width: 72%; overflow: visible; }
+.cw-intro-oven__dough { fill: #f4e4c4; stroke: #1a0f0a; stroke-width: 2; transform-box: fill-box; transform-origin: 50% 100%; animation: cwm-loaf 1.7s cubic-bezier(.3, .9, .4, 1) .35s backwards, cwm-brown 1.6s ease .6s forwards; }
+@keyframes cwm-loaf { from { transform: scale(.82, .4); } 70% { transform: scale(1.03, 1.06); } to { transform: none; } }
+@keyframes cwm-brown { to { fill: #c8743a; } }
+.cw-intro-oven__score { fill: none; stroke: #f8e3bd; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 120; stroke-dashoffset: 120; animation: cwm-score .8s ease 1.3s forwards; }
+@keyframes cwm-score { to { stroke-dashoffset: 0; } }
+.cw-intro-oven__ding {
+	position: absolute; right: 8%; top: 16%; padding: 4px 12px; border-radius: 999px; background: var(--cw-butter); color: var(--cw-cocoa);
+	font: 700 .95rem/1.2 var(--cw-sans); opacity: 0; transform: scale(0) rotate(-20deg);
+	animation: cwm-ding-pop .6s cubic-bezier(.3, 1.8, .5, 1) 2.05s forwards;
+}
+@keyframes cwm-ding-pop { to { opacity: 1; transform: rotate(6deg); } }
+.cw-intro-oven__panel { display: grid; grid-template-columns: 52px 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; }
+.cw-intro-oven__dial { grid-row: 1 / 3; width: 52px; height: 52px; }
+.cw-intro-oven__needle { transform-box: view-box; transform-origin: 30px 30px; transform: rotate(-130deg); animation: cwm-needle 1.9s cubic-bezier(.3, .9, .4, 1) .15s forwards; }
+@keyframes cwm-needle { 70% { transform: rotate(118deg); } 85% { transform: rotate(100deg); } to { transform: rotate(108deg); } }
+.cw-intro-oven__temp { font: 400 1.6rem/1 var(--cw-serif); color: #fff; font-variant-numeric: tabular-nums; }
+.cw-intro-oven__hint { font: 500 .78rem/1.3 var(--cw-sans); color: #d9c3a5; }
+
+/* Page changes: the oven door closes over the old page, and drops open on the new one. */
+html.cw-arriving body::after {
+	content: ""; position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+	background: radial-gradient(ellipse at 50% 75%, rgba(255, 150, 60, .35), transparent 60%), var(--cw-cocoa);
+	transform-origin: 50% 100%;
+	animation: cwm-arrive .75s cubic-bezier(.7, 0, .3, 1) .05s forwards;
+}
+@keyframes cwm-arrive { from { transform: perspective(1400px) rotateX(0); } to { transform: perspective(1400px) rotateX(-92deg); opacity: 0; visibility: hidden; } }
+.cwm-leave {
+	position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+	background: radial-gradient(ellipse at 50% 75%, rgba(255, 150, 60, .35), transparent 60%), var(--cw-cocoa);
+	transform-origin: 50% 100%;
+	animation: cwm-leave .34s cubic-bezier(.7, 0, .3, 1) forwards;
+}
+@keyframes cwm-leave { from { transform: perspective(1400px) rotateX(-92deg); opacity: .4; } to { transform: perspective(1400px) rotateX(0); opacity: 1; } }
+
+/* A safety net for anyone whose preference changes mid-visit. */
+@media (prefers-reduced-motion: reduce) {
+	.cwm-decor, .cw-intro-oven, .cwm-leave { display: none !important; }
+	html.cw-motion * { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,186 @@
+/* Fableboard components — forms, newsletter, stories, search and WooCommerce polish.
+   Uses the tokens defined in style.css (:root). */
+
+/* Accessibility */
+.screen-reader-text{border:0;clip:rect(1px,1px,1px,1px);clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute!important;width:1px;word-wrap:normal!important}
+.skip-link:focus{clip:auto;clip-path:none;height:auto;width:auto;left:12px;top:12px;z-index:100;background:var(--sun);color:var(--ink);padding:10px 14px;font-weight:bold}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.fb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Header */
+button.tool{background:none;border:0;font:inherit;font-size:13px;color:inherit;cursor:pointer;padding:0}
+.search-panel{border-top:1px solid var(--line);background:#fff;padding:16px 0}
+.site-search{display:flex;gap:8px;max-width:640px;margin:0 auto}
+.site-search input[type=search]{flex:1}
+.site-search .button{margin:0}
+.notice b{font-weight:bold}
+.mobile-extra{margin-top:10px!important;padding-top:10px!important;border-top:1px solid var(--line)!important}
+.nav .current-menu-item>a,.nav a:hover{box-shadow:inset 0 -2px 0 var(--coral)}
+
+/* Front page */
+.cat-count{position:absolute;left:20px;top:20px;font-size:11px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
+.category{transition:transform .2s ease}
+.category:hover{transform:translateY(-4px)}
+.category:hover .token{transform:rotate(-6deg)}
+.token{transition:transform .3s ease}
+.product .add{cursor:pointer;transition:background .2s}
+.product .add:hover{background:var(--sun)}
+.product .add.loading{opacity:.5}
+.product .added_to_cart{display:none}
+.product-img img{transition:transform .4s ease}
+.product:hover .product-img img{transform:scale(1.04)}
+.story-card a{display:block;height:100%}
+.story-card .text-link{display:inline-block;margin-top:14px}
+.story-img--blank{background:repeating-linear-gradient(45deg,rgba(24,49,45,.08) 0 14px,transparent 14px 28px)}
+.story-img{transition:filter .3s}
+.story-card:hover .story-img{filter:saturate(1.15)}
+
+/* Newsletter strip */
+.letter{background:var(--coral);color:var(--ink);padding:56px 0}
+.letter-in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.letter h2{font:normal 38px/1 var(--serif);letter-spacing:-.04em;margin:0 0 8px}
+.letter p{margin:0}
+.fb-newsletter-form{display:flex;gap:8px}
+.fb-newsletter-form input[type=email]{flex:1;min-width:0;border-color:var(--ink)}
+.fb-newsletter-form .button{margin:0;white-space:nowrap}
+.letter .fb-alert{background:var(--paper)}
+.fb-newsletter code{background:var(--sun);padding:2px 6px;font-weight:bold}
+
+/* Footer */
+.footer-address{font-size:12px!important;color:#c6cbc8!important}
+.footer a:hover{color:var(--sun)}
+.copyright{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+.copyright .legal{display:flex;gap:16px}
+.copyright .legal a{text-decoration:underline}
+
+/* Forms (booking, contact, Woo) */
+.fb-form{background:#fff;border:1px solid var(--line);padding:28px;max-width:760px;margin:24px 0;box-shadow:10px 10px 0 var(--mint)}
+.fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.fb-field{margin:0 0 16px}
+.fb-field label{display:block;font-weight:bold;font-size:13px;margin-bottom:6px}
+.fb-field label span{color:var(--coral)}
+.fb-help{display:block;font-size:12px;color:#595d59;margin-top:5px}
+.fb-help--warn{color:#9a3412;font-weight:bold}
+.fb-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:4px 0 0}
+.fb-actions .button{margin:0;cursor:pointer}
+.fb-actions small{color:#595d59}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=search],input[type=number],input[type=password],input:not([type]),select,textarea{width:100%;font:15px var(--sans);color:var(--ink);background:#fff;border:1px solid #bdb3a5;border-radius:0;padding:11px 12px}
+textarea{resize:vertical;min-height:110px}
+.button,button.button{cursor:pointer}
+.fb-alert{border-left:4px solid var(--ink);background:var(--paper);padding:14px 16px;margin:0 0 18px}
+.fb-alert ul{margin:6px 0 0;padding-left:18px}
+.fb-alert--error{border-color:#c2410c;background:#fff1eb}
+.fb-alert--success{border-color:#3f7d4f;background:#eaf5ec}
+.fb-steps{list-style:none;padding:0;margin:28px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fb-steps li{background:var(--mint);padding:18px}
+.fb-steps li:nth-child(2){background:#f3d07d}.fb-steps li:nth-child(3){background:#f2c9b6}.fb-steps li:nth-child(4){background:#d4d4ed}
+.fb-steps b{display:block;font:26px/1 var(--serif);margin-bottom:6px}
+.fb-steps span{font-size:13px}
+
+/* Page & post content */
+.entry{max-width:860px}
+.entry-content{font-size:16px;line-height:1.65}
+.entry-content>*{max-width:720px}
+.entry-content h2{font:normal 32px/1.05 var(--serif);letter-spacing:-.03em;margin:36px 0 10px}
+.entry-content h3{font:normal 24px/1.1 var(--serif);margin:28px 0 8px}
+.entry-content a{text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:3px}
+.entry-content .wp-block-columns{max-width:none;background:#fff;border:1px solid var(--line);padding:20px;gap:20px}
+.entry-content .wp-block-columns p{margin:0;font-size:14px}
+.entry-content .fb-form,.entry-content .fb-steps,.entry-content .woocommerce{max-width:none}
+.entry-head .eyebrow{color:#595d59}
+.entry-hero{margin:0 0 30px}
+.entry-hero img{width:100%;max-height:520px;object-fit:cover}
+.post-nav{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-weight:bold;font-size:14px}
+.archive-head{margin-bottom:28px}
+.archive-head .site-search{margin:0}
+.archive-desc{max-width:620px;color:#595d59}
+.post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.post-card{background:#fff;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.post-card:hover{transform:translateY(-3px);box-shadow:8px 8px 0 var(--mint)}
+.post-card a{display:block;height:100%}
+.post-card-img{width:100%;height:220px;object-fit:cover}
+.post-card-copy{padding:20px}
+.post-card h2{font:normal 26px/1.02 var(--serif);letter-spacing:-.03em;margin:0 0 10px}
+.post-card p{font-size:14px;color:#454a46;margin:0}
+.nav-links{display:flex;gap:10px;margin-top:30px}
+.nav-links .page-numbers{padding:6px 12px;border:1px solid var(--line);background:#fff}
+.nav-links .current{background:var(--ink);color:#fff}
+
+/* WooCommerce */
+.woocommerce-products-header__title.page-title,.woocommerce h1.page-title{font:normal clamp(40px,5vw,64px)/.95 var(--serif);letter-spacing:-.05em;margin:0 0 14px}
+.term-description{max-width:620px;color:#454a46}
+.woocommerce-product-search{display:flex;gap:8px;max-width:480px;margin-bottom:22px}
+.woocommerce-product-search button{background:var(--ink);color:#fff;border:0;padding:0 18px;font-weight:bold;cursor:pointer}
+.woocommerce .woocommerce-result-count{font-size:13px;color:#595d59}
+.woocommerce .woocommerce-ordering select{width:auto;padding:8px 10px}
+.woocommerce ul.products li.product a img{background:#e3dcd3;margin-bottom:10px}
+.woocommerce ul.products li.product .woocommerce-loop-product__title{font:normal 21px/1.05 var(--serif);padding:0;letter-spacing:-.02em}
+.fb-loop-facts{font-size:12px;color:#595d59;margin:4px 0 6px}
+.woocommerce ul.products li.product .price,.woocommerce div.product p.price,.woocommerce div.product span.price{color:var(--ink);font-weight:bold}
+.woocommerce ul.products li.product .price del,.woocommerce div.product p.price del{opacity:.55}
+.woocommerce .star-rating span::before,.woocommerce p.stars a{color:#d99a1e}
+.woocommerce ul.products li.product .button{margin-top:6px}
+.woocommerce a.button:hover,.woocommerce button.button:hover{background:var(--coral);color:var(--ink)}
+.woocommerce a.button.alt,.woocommerce button.button.alt{background:var(--coral);color:var(--ink)}
+.woocommerce a.added_to_cart{display:inline-block;margin:8px 0 0 8px;font-size:13px;font-weight:bold;text-decoration:underline}
+.woocommerce div.product div.images img{background:#e3dcd3}
+.woocommerce div.product .woocommerce-product-details__short-description{font-size:17px}
+.woocommerce div.product form.cart .button{padding:15px 26px}
+.woocommerce .quantity .qty{width:72px;padding:12px 6px}
+.fableboard-facts{background:var(--mint);padding:18px 20px;margin:22px 0;max-width:420px}
+.fableboard-facts h2{font:normal 22px var(--serif);margin:0 0 10px}
+.fableboard-facts ul{list-style:none;margin:0;padding:0}
+.fableboard-facts li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(24,49,45,.18);padding:7px 0;font-size:14px}
+.woocommerce div.product .woocommerce-tabs ul.tabs li{background:var(--paper);border-color:var(--line);border-radius:0}
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active{background:#fff}
+.woocommerce-message,.woocommerce-info,.woocommerce-error{border-top-color:var(--coral)!important;background:#fff}
+.woocommerce-message::before,.woocommerce-info::before{color:var(--coral)!important}
+.woocommerce span.onsale{top:10px;left:10px;margin:0}
+.woocommerce-account .woocommerce-MyAccount-navigation ul{list-style:none;padding:0;border:1px solid var(--line);background:#fff}
+.woocommerce-account .woocommerce-MyAccount-navigation li a{display:block;padding:11px 14px;border-bottom:1px solid var(--line);font-weight:bold;font-size:14px}
+.woocommerce-account .woocommerce-MyAccount-navigation li.is-active a{background:var(--sun)}
+.woocommerce form.login,.woocommerce form.register,.woocommerce form.track_order{background:#fff;border:1px solid var(--line)!important;border-radius:0!important;padding:24px!important}
+.woocommerce form .form-row label{font-weight:bold;font-size:13px}
+.fb-status{display:inline-block;padding:2px 9px;font-size:12px;font-weight:bold;background:#eee}
+.fb-status--pending{background:#fcf0c3}.fb-status--confirmed{background:#d7f0dd}.fb-status--cancelled{background:#f8d7da}
+/* Cart & checkout blocks */
+.wc-block-components-button:not(.is-link),.wp-element-button.wc-block-cart__submit-button,.wc-block-components-checkout-place-order-button{background:var(--ink)!important;color:#fff!important;border-radius:0!important}
+.wc-block-components-button:not(.is-link):hover{background:var(--coral)!important;color:var(--ink)!important}
+.wc-block-components-text-input input,.wc-block-components-select select,.wc-blocks-components-select__select{border-radius:0!important}
+.wp-block-woocommerce-cart,.wp-block-woocommerce-checkout{margin-top:10px}
+.wc-block-components-product-name{font-weight:bold}
+
+@media(max-width:800px){
+	.letter-in{grid-template-columns:1fr;gap:20px}
+	.post-grid{grid-template-columns:1fr 1fr}
+	.fb-steps{grid-template-columns:1fr 1fr}
+	.entry-content .wp-block-columns{display:grid}
+}
+@media(max-width:560px){
+	.fb-grid{grid-template-columns:1fr}
+	.fb-form{padding:20px;box-shadow:6px 6px 0 var(--mint)}
+	.post-grid{grid-template-columns:1fr}
+	.fb-newsletter-form{flex-direction:column}
+	.letter h2{font-size:30px}
+	.copyright{flex-direction:column}
+	.site-search{flex-direction:column}
+	.woocommerce ul.products li.product .woocommerce-loop-product__title{font-size:18px}
+}
+
+/* Theme/WooCommerce class collisions + roomy desktop nav */
+.nav a{white-space:nowrap}
+.nav ul{gap:20px}
+.woocommerce ul.products::before,.woocommerce ul.products::after{display:none!important}
+.woocommerce form.cart{background:none;padding:0;border-radius:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.woocommerce form.cart .quantity{margin:0!important}
+section.related.products,section.up-sells.products{display:block;margin-top:50px}
+section.related.products>h2,section.up-sells.products>h2{font:normal 34px/1 var(--serif);letter-spacing:-.03em;margin:0 0 20px}
+@media(max-width:1100px) and (min-width:801px){
+	.nav{display:none}.menu{display:block}
+	.mobile-nav.open{display:block;padding:0 26px 17px}
+	.mobile-nav ul{display:grid;gap:10px}
+}
+@media(max-width:500px){
+	.woo{padding-top:32px;padding-bottom:56px} /* style.css resets .wrap padding to 0 17px here */
+	.cat-count{top:auto;bottom:74px;left:20px}
+}

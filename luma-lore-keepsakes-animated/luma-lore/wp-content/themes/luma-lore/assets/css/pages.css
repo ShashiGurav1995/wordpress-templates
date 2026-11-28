@@ -1,0 +1,45 @@
+/* Luma & Lore — content pages, journal, search, 404 */
+.page-intro{margin-bottom:34px;max-width:760px}
+.page-intro__lede{font-size:18px;color:var(--quiet);margin-top:12px}
+.entry-content{max-width:760px}
+.entry-content>p,.entry-content>ul,.entry-content>ol{font-size:17px;line-height:1.65}
+.entry-content>h2{font-size:clamp(30px,3vw,40px);margin:38px 0 12px}
+.entry-content>h3{font:400 24px/1.1 var(--serif);letter-spacing:-.03em;margin:28px 0 10px}
+.entry-content>ul,.entry-content>ol{padding-left:22px}
+.entry-content>ul li,.entry-content>ol li{margin:6px 0}
+.entry-content a:not(.button){color:var(--plum);text-decoration:underline;text-underline-offset:3px}
+.entry-content>.llp-card,.entry-content>.reviews,.entry-content>.llp-review-summary{margin-top:28px}
+.woo-page .entry-content:has(.woocommerce){max-width:none}
+.post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.post-card{border:1px solid var(--line);display:flex;flex-direction:column}
+.post-card .journal-image{display:block;background:var(--lilac)}
+.post-card__placeholder{height:100%;display:grid;place-items:center}
+.post-card__placeholder .brand-mark{transform:scale(2) rotate(20deg)}
+.post-card__excerpt{font-size:14px;color:var(--quiet);margin:10px 0 0}
+.journal-copy h3 a:hover{color:var(--plum)}
+.nav-links{display:flex;gap:8px;margin-top:36px;flex-wrap:wrap}
+.nav-links .page-numbers{min-width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:99px;padding:0 12px;font-weight:800;font-size:13px}
+.nav-links .page-numbers.current,.nav-links a.page-numbers:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search-inline{margin-top:22px;max-width:520px}
+.search-inline form{display:flex;gap:8px}
+.search-inline input[type=search]{flex:1;min-width:0;border:1px solid var(--line);border-radius:99px;padding:13px 18px;font:inherit;background:#fff}
+.search-inline button,.search-inline input[type=submit]{border:0;border-radius:99px;padding:13px 20px;background:var(--ink);color:#fff;font:800 13px var(--sans);cursor:pointer}
+.search-inline label{flex:1;display:flex}
+.search-inline label .screen-reader-text+input{width:100%}
+.single-hero{background:var(--lilac);padding:70px 0 54px}
+.single-hero__inner{max-width:860px}
+.single-hero h1{font-size:clamp(44px,5.4vw,74px);margin:14px 0 18px}
+.single-hero__lede{font-size:19px;color:var(--quiet);max-width:640px}
+.single-photo{margin-top:-24px;max-width:1000px}
+.single-photo img{width:100%;max-height:540px;object-fit:cover;border-radius:var(--radius)}
+.single-content{padding:48px 0 20px;margin:0 auto}
+.single-footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:760px;padding:10px 0 70px;border-top:1px solid var(--line);margin-top:20px;padding-top:24px}
+.single-cta{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.not-found{padding:110px 0 120px;text-align:center}
+.not-found__inner{max-width:700px}
+.not-found h1{font-size:clamp(52px,7vw,92px);margin:14px 0 18px}
+.not-found p{margin:0 auto}
+.not-found .search-inline{margin:28px auto 0}
+.not-found .hero-actions{justify-content:center}
+@media(max-width:800px){.post-grid{grid-template-columns:1fr 1fr}.single-hero{padding:48px 0 40px}}
+@media(max-width:560px){.post-grid{grid-template-columns:1fr}}

@@ -1,0 +1,7 @@
+document.addEventListener('DOMContentLoaded',function(){
+/* Newsletter form has no backend: confirm locally instead of reloading the page. */
+document.querySelectorAll('.email-form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var i=f.querySelector('input[type=email]');if(!i||!i.checkValidity())return;var p=document.createElement('p');p.className='email-thanks';p.setAttribute('role','status');p.textContent='Thank you! We’ll be in touch with gift reminders and fresh keepsakes.';f.replaceWith(p);});});
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+var observer=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-revealed');var t=e.target;t.style.opacity='1';t.style.transform='none';observer.unobserve(t);/* drop inline styles afterwards so the CSS hover lifts work again */setTimeout(function(){t.style.removeProperty('opacity');t.style.removeProperty('transform');t.style.removeProperty('transition');},1000);}})},{threshold:.14});
+document.querySelectorAll('.section-head,.product-card,.review,.journal-card').forEach(function(el,i){var d=((i%4)*0.07).toFixed(2)+'s';el.style.opacity='0';el.style.transform='translateY(30px) rotate('+(i%2?1:-1)+'deg)';el.style.transition='opacity .7s ease '+d+',transform .7s cubic-bezier(.2,.8,.2,1) '+d;observer.observe(el);});
+});

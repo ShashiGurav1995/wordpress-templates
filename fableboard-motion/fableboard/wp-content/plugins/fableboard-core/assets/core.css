@@ -1,0 +1,68 @@
+/* Fableboard Core: forms, alerts, reviews, account tab. Uses the theme's tokens with fallbacks. */
+.fb-form{display:grid;gap:4px;max-width:760px}
+.fb-form p{margin:0 0 12px}
+.fb-form label{display:block;font-weight:bold;font-size:13px;margin-bottom:6px}
+.fb-form input:not([type=radio]):not([type=checkbox]),.fb-form select,.fb-form textarea{width:100%;padding:12px 13px;border:1px solid var(--ink,#18312d);background:#fff;color:var(--ink,#18312d);font:15px/1.3 var(--sans,Arial,sans-serif);border-radius:0}
+.fb-form textarea{resize:vertical}
+.fb-form input:focus,.fb-form select:focus,.fb-form textarea:focus,.fb-newsletter-form input:focus{outline:3px solid var(--sun,#f2c653);outline-offset:1px}
+.fb-form .button{justify-self:start;cursor:pointer;margin-top:4px}
+.fb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px}
+.fb-grid--2{grid-template-columns:repeat(2,1fr)}
+.fb-optional{font-weight:normal;color:#5d625e}
+.fb-hint{display:block;font-size:12px;color:#5d625e;margin-top:5px}
+.fb-hint--warn{color:#9c3b26;font-weight:bold}
+.fb-small{font-size:12px;color:#5d625e;margin-top:8px!important}
+.fb-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.fb-sessions{border:0;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fb-sessions legend{font-weight:bold;font-size:13px;margin-bottom:8px;padding:0}
+.fb-choice{position:relative;cursor:pointer;margin:0!important}
+.fb-choice input{position:absolute;opacity:0}
+.fb-choice span{display:block;height:100%;border:1px solid var(--ink,#18312d);background:#fff;padding:13px 14px;transition:background .2s,box-shadow .2s}
+.fb-choice b{display:block;font-size:15px}
+.fb-choice small{display:block;font-weight:normal;font-size:12px;color:#5d625e;margin-top:3px}
+.fb-choice input:checked+span{background:var(--mint,#c7ddc6);box-shadow:5px 5px 0 var(--ink,#18312d)}
+.fb-choice input:focus-visible+span{outline:3px solid var(--sun,#f2c653)}
+.fb-alert{padding:15px 18px;margin:0 0 22px;border-left:5px solid;font-size:14px}
+.fb-alert ul{margin:6px 0 0;padding-left:18px}
+.fb-alert--success{background:#e5f2e3;border-color:#2f7a45}
+.fb-alert--error{background:#fbe6df;border-color:#c0462c}
+
+/* Newsletter (footer) */
+.fb-newsletter-form{display:flex;max-width:360px;margin-top:10px}
+.fb-newsletter-form input{flex:1;min-width:0;padding:11px 12px;border:1px solid #fff;background:transparent;color:#fff;font:14px var(--sans,Arial,sans-serif);border-radius:0}
+.fb-newsletter-form input::placeholder{color:#c6cbc8}
+.fb-newsletter-form button{background:var(--sun,#f2c653);color:var(--ink,#18312d);border:1px solid var(--sun,#f2c653);padding:0 16px;font-weight:bold;cursor:pointer}
+.fb-newsletter-msg{font-size:13px;padding:8px 10px;margin:8px 0 0;max-width:360px!important}
+.fb-newsletter-msg--success{background:rgba(199,221,198,.18);color:#fff!important}
+.fb-newsletter-msg--error{background:rgba(227,111,86,.25);color:#fff!important}
+
+/* Reviews */
+.fb-stars{color:#d79b16;letter-spacing:2px;font-size:15px}
+.fb-stars-off{color:#d9d1c5}
+.fb-review-summary{display:flex;align-items:center;gap:12px;margin:0 0 26px;font-size:14px}
+.fb-review-summary b{font:48px/1 var(--serif,Georgia,serif)}
+.fb-reviews{columns:3 280px;column-gap:18px}
+.fb-review{break-inside:avoid;background:#fff;border:1px solid var(--line,#d9d1c5);padding:20px;margin:0 0 18px}
+.fb-review blockquote{margin:10px 0 14px;font:19px/1.3 var(--serif,Georgia,serif)}
+.fb-review blockquote p{margin:0}
+.fb-review footer{font-size:12px;color:#5d625e}
+.fb-review footer a{text-decoration:underline}
+.fb-verified{background:var(--mint,#c7ddc6);color:var(--ink,#18312d);padding:2px 6px;font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:.05em}
+
+/* Product facts */
+.fableboard-facts{margin:22px 0;border-top:1px solid var(--line,#d9d1c5);padding-top:16px}
+.fableboard-facts h2{font:22px var(--serif,Georgia,serif);margin:0 0 10px}
+.fableboard-facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fableboard-facts li{background:var(--paper,#f8f3e9);border:1px solid var(--line,#d9d1c5);padding:10px 12px}
+.fableboard-facts li span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#5d625e}
+.fableboard-facts li strong{font-size:15px}
+.fb-loop-meta{font-size:12px;color:#5d625e;margin:2px 0 6px!important}
+
+/* Account */
+.fb-status{display:inline-block;padding:3px 9px;font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:.05em;background:#ece7de}
+.fb-status--pending{background:#fbeab7}.fb-status--confirmed{background:#cfe6cd}.fb-status--cancelled{background:#f4d0c6}.fb-status--completed{background:#dcdcef}
+.fb-link-button{background:transparent!important;color:var(--ink,#18312d)!important;border:1px solid var(--ink,#18312d)!important;padding:7px 12px!important;cursor:pointer}
+.fb-empty{background:#fff;border:1px solid var(--line,#d9d1c5);padding:24px}
+
+@media (max-width:800px){.fb-grid{grid-template-columns:1fr 1fr}.fb-sessions{grid-template-columns:1fr}.fableboard-facts ul{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:500px){.fb-grid,.fb-grid--2{grid-template-columns:1fr}.fableboard-facts ul{grid-template-columns:1fr}}

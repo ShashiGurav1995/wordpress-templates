@@ -1,0 +1,98 @@
+/* Morrow Bath Core — forms, notices, account tables and product facts.
+   Uses the theme's custom properties (--ink, --paper, --lime, --peach, --moss, --line, --white). */
+
+.mb-form{display:grid;gap:18px;max-width:760px}
+.mb-form fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
+.mb-form legend{font:400 24px/1.1 var(--display,Georgia,serif);letter-spacing:-.03em;margin-bottom:12px;padding:0}
+.mb-form label{display:grid;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.mb-form input[type=text],.mb-form input[type=email],.mb-form input[type=tel],.mb-form input[type=number],.mb-form input[type=date],.mb-form select,.mb-form textarea{width:100%;border:1px solid var(--line,#d8ded4);background:var(--white,#fff);color:var(--ink,#18423c);padding:12px;font:15px/1.3 var(--sans,Arial,sans-serif);letter-spacing:0;text-transform:none;border-radius:0}
+.mb-form textarea{resize:vertical}
+.mb-form input:focus,.mb-form select:focus,.mb-form textarea:focus{outline:2px solid var(--peach,#ecae86);outline-offset:1px;border-color:var(--ink,#18423c)}
+.mb-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mb-hint{margin:0;font-size:12px;color:#4f665c}
+.mb-form .button{justify-self:start}
+.mb-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+
+.mb-sessions{grid-template-columns:repeat(3,1fr)}
+.mb-sessions legend{grid-column:1/-1}
+.mb-form label.mb-session{position:relative;display:block;cursor:pointer;text-transform:none;letter-spacing:0}
+.mb-session input{position:absolute;opacity:0;inset:0}
+.mb-session>span{display:grid;gap:4px;height:100%;padding:14px 16px;background:var(--white,#fff);border:1px solid var(--line,#d8ded4);transition:border-color .2s,background .2s,transform .2s}
+.mb-session b{font:400 20px/1.05 var(--display,Georgia,serif);letter-spacing:-.02em}
+.mb-session small{font-size:12px;font-weight:600;color:#4f665c}
+.mb-session:hover>span{transform:translateY(-2px)}
+.mb-session input:checked+span{border-color:var(--ink,#18423c);background:#f4f9e8;box-shadow:inset 0 0 0 1px var(--ink,#18423c)}
+.mb-session input:focus-visible+span{outline:2px solid var(--peach,#ecae86);outline-offset:2px}
+.mb-consult-form .mb-gift-field{opacity:.55;transition:opacity .2s}
+.mb-consult-form.is-gift .mb-gift-field{opacity:1}
+
+.mb-checks{display:flex!important;flex-wrap:wrap;gap:10px 20px}
+.mb-checks legend{width:100%;font-size:11px!important;font:700 11px/1.2 var(--sans,Arial,sans-serif)!important;letter-spacing:.06em!important;text-transform:uppercase;margin-bottom:6px!important}
+.mb-form .mb-checks label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none}
+.mb-checks input{width:18px;height:18px;accent-color:var(--ink,#18423c)}
+.mb-return-form.is-dropoff .mb-address-field{display:none}
+
+.mb-notice{max-width:760px;margin:0 0 22px;padding:16px 18px;border-left:4px solid var(--moss,#839c6f);background:var(--white,#fff);font-size:14px}
+.mb-notice-error{border-left-color:#c4553a;background:#fff4ef}
+.mb-notice b{font-family:ui-monospace,Consolas,monospace;letter-spacing:.04em}
+
+/* Newsletter band on the home page (theme styles .newsletter form). */
+.newsletter .mb-newsletter small{position:absolute;top:46px;left:0}
+.newsletter .mb-notice{margin:44px 0 0;background:rgba(255,255,255,.14);color:#fff;border-left-color:var(--lime,#d2e59e);font-size:13px}
+.newsletter .mb-notice-error{background:rgba(196,85,58,.25)}
+.newsletter-signup{display:grid;gap:22px;justify-items:start;width:min(100%,420px)}
+
+/* Refill-consultation page: the form lives inside .consult-form (lime panel). */
+.consult-form{align-items:flex-start!important}
+.consult-form>div{width:100%}
+.consult-form .mb-form{margin-top:24px;max-width:none}
+.consult-form .mb-notice{margin-top:20px}
+
+/* Content pages that hold forms. */
+.entry-content .mb-form{margin-top:28px}
+.mb-lede{font:400 clamp(22px,2.4vw,30px)/1.2 var(--display,Georgia,serif);letter-spacing:-.02em;max-width:760px}
+.mb-steps{list-style:none;counter-reset:mb;padding:0;margin:28px 0 36px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:980px}
+.mb-steps li{counter-increment:mb;background:var(--white,#fff);padding:22px;font-size:14px;color:#4f665c}
+.mb-steps li:before{content:"0" counter(mb);display:block;font:400 26px var(--display,Georgia,serif);color:var(--ink,#18423c)}
+.mb-steps b{display:block;color:var(--ink,#18423c);font-size:15px;margin:6px 0 4px}
+
+/* Product facts on the product page. */
+.mb-facts{margin:8px 0 22px;display:grid;gap:14px}
+.mb-facts dl{margin:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line,#d8ded4)}
+.mb-facts dl>div{padding:11px 0;border-bottom:1px solid var(--line,#d8ded4)}
+.mb-facts dt{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4f665c}
+.mb-facts dd{margin:3px 0 0;font-size:14px}
+.mb-refill-link{display:flex;gap:12px;align-items:center;padding:13px 15px;background:#eef4e3;border:1px solid #cfdcc0;font-size:13px;transition:background .2s}
+.mb-refill-link:hover{background:var(--lime,#d2e59e)}
+.mb-refill-link>span:first-child{font:400 26px/1 var(--display,Georgia,serif)}
+.mb-refill-link .amount{font-weight:700}
+.mb-promises{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:#4f665c}
+.mb-promises li:before{content:"✓ ";color:var(--moss,#839c6f);font-weight:700}
+.mb-promises a{text-decoration:underline;text-underline-offset:3px}
+
+/* Shop loop extras. */
+.woocommerce ul.products li.product{position:relative}
+.mb-loop-sub{display:block;padding:0 14px;margin-top:-4px;font-size:11px;color:#61766b}
+.mb-loop-badge{position:absolute;z-index:2;left:10px;top:10px;background:var(--ink,#18423c);color:#fff;font-size:9px;font-weight:800;letter-spacing:.07em;padding:6px 8px;text-transform:uppercase}
+
+/* Free-shipping progress (classic cart + checkout). */
+.mb-ship-bar{margin:0 0 22px;padding:14px 16px;background:var(--white,#fff);border:1px solid var(--line,#d8ded4)}
+.mb-ship-bar p{margin:0 0 9px;font-size:13px}
+.mb-ship-track{display:block;height:6px;background:#e7ece0;overflow:hidden}
+.mb-ship-track>span{display:block;height:100%;background:var(--moss,#839c6f);transition:width .4s}
+.mb-checkout-optin{margin:0 0 14px!important;font-size:13px}
+
+/* My account. */
+.mb-account-table small{color:#61766b}
+.mb-empty{padding:26px;background:var(--white,#fff)}
+.mb-empty p{margin:0 0 16px}
+.woocommerce .mb-button-quiet,.mb-button-quiet{background:transparent!important;color:var(--ink,#18423c)!important;padding:8px 12px!important}
+.mb-pill{display:inline-block;padding:4px 8px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#eef1ea;color:var(--ink,#18423c)}
+.mb-pill-confirmed,.mb-pill-credited,.mb-pill-completed{background:var(--lime,#d2e59e)}
+.mb-pill-pending,.mb-pill-requested,.mb-pill-label_sent,.mb-pill-received{background:#f8e3c9}
+.mb-pill-cancelled,.mb-pill-declined,.mb-pill-no_show{background:#f3d6cc}
+
+@media(max-width:780px){
+	.mb-row,.mb-sessions,.mb-steps{grid-template-columns:1fr}
+	.mb-facts dl{grid-template-columns:1fr}
+}

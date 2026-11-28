@@ -1,0 +1,164 @@
+.shop-layout {
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr);
+	gap: 36px;
+}
+
+.shop-results {
+	min-width: 0;
+}
+
+.shop-filters .widget {
+	margin: 0 0 24px;
+}
+
+.shop-filters .widget-title {
+	margin: 0 0 12px;
+	font: 400 22px/1.1 var(--display);
+}
+
+.shop-filters ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.shop-filters li {
+	margin: 8px 0;
+	font-size: 13px;
+}
+
+.review-heading {
+	margin: 10px 0 28px;
+	font: 400 clamp(36px, 4vw, 52px)/1 var(--display);
+	letter-spacing: -.05em;
+}
+
+.review-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.review-grid article {
+	padding: 24px;
+	background: var(--white);
+}
+
+.review-grid blockquote {
+	margin: 14px 0 22px;
+	font: 400 20px/1.3 var(--display);
+}
+
+.review-grid article p {
+	margin: 0;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.review-grid article p span {
+	display: block;
+	margin-top: 5px;
+	font-weight: 400;
+}
+
+.review-grid article p a {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.review-empty {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 20px 24px;
+	background: var(--white);
+}
+
+.review-empty p {
+	margin: 0;
+}
+
+.journal-grid article > a {
+	display: block;
+	height: 100%;
+}
+
+.journal-placeholder {
+	height: 230px;
+	background: linear-gradient(135deg, var(--sky), var(--lime));
+}
+
+.newsletter-links {
+	display: flex;
+	align-items: center;
+	gap: 22px;
+	flex-wrap: wrap;
+}
+
+.header-button:focus-visible,
+.button:focus-visible,
+.text-link:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+	outline: 2px solid var(--peach);
+	outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+	.shop-layout {
+		grid-template-columns: 190px minmax(0, 1fr);
+		gap: 24px;
+	}
+
+	.review-grid {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media (max-width: 580px) {
+	.header-actions .header-button:first-child {
+		display: grid;
+	}
+
+	.shop-layout {
+		display: block;
+	}
+
+	.shop-filters {
+		margin-bottom: 28px;
+		padding: 18px;
+		background: var(--white);
+	}
+
+	.review-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.review-empty {
+		display: block;
+	}
+
+	.review-empty .text-link {
+		margin-top: 14px;
+	}
+
+	.newsletter-links {
+		margin-top: 22px;
+	}
+
+	.journal-placeholder {
+		height: 190px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		scroll-behavior: auto !important;
+		transition-duration: .01ms !important;
+		animation-duration: .01ms !important;
+		animation-iteration-count: 1 !important;
+	}
+}

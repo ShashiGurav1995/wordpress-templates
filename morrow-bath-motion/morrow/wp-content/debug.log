@@ -1,0 +1,86 @@
+[26-Nov-2026 16:18:03 UTC] PHP Notice:  Function _load_textdomain_just_in_time was called <strong>incorrectly</strong>. Translation loading for the <code>woocommerce</code> domain was triggered too early. This is usually an indicator for some code in the plugin or theme running too early. Translations should be loaded at the <code>init</code> action or later. Please see <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Debugging in WordPress</a> for more information. (This message was added in version 6.7.0.) in C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\functions.php on line 6260
+[26-Nov-2026 16:18:03 UTC] PHP Notice:  Function _load_textdomain_just_in_time was called <strong>incorrectly</strong>. Translation loading for the <code>woocommerce</code> domain was triggered too early. This is usually an indicator for some code in the plugin or theme running too early. Translations should be loaded at the <code>init</code> action or later. Please see <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Debugging in WordPress</a> for more information. (This message was added in version 6.7.0.) in C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\functions.php on line 6260
+[26-Nov-2026 16:18:03 UTC] PHP Stack trace:
+[26-Nov-2026 16:18:03 UTC] PHP   1. {main}() C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-cron.php:0
+[26-Nov-2026 16:18:03 UTC] PHP Stack trace:
+[26-Nov-2026 16:18:03 UTC] PHP   2. require_once() C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-cron.php:46
+[26-Nov-2026 16:18:03 UTC] PHP   1. {main}() C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-cron.php:0
+[26-Nov-2026 16:18:03 UTC] PHP   3. require_once() C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-load.php:50
+[26-Nov-2026 16:18:03 UTC] PHP   2. require_once() C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-cron.php:46
+[26-Nov-2026 16:18:03 UTC] PHP   4. require_once() C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-config.php:33
+[26-Nov-2026 16:18:03 UTC] PHP   3. require_once() C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-load.php:50
+[26-Nov-2026 16:18:03 UTC] PHP   4. require_once() C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-config.php:33
+[26-Nov-2026 16:18:03 UTC] PHP   5. do_action($hook_name = 'plugins_loaded') C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-settings.php:630
+[26-Nov-2026 16:18:03 UTC] PHP   5. do_action($hook_name = 'plugins_loaded') C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-settings.php:630
+[26-Nov-2026 16:18:03 UTC] PHP   6. WP_Hook->do_action($args = [0 => '']) C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\plugin.php:523
+[26-Nov-2026 16:18:03 UTC] PHP   6. WP_Hook->do_action($args = [0 => '']) C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\plugin.php:523
+[26-Nov-2026 16:18:03 UTC] PHP   7. WP_Hook->apply_filters($value = '', $args = [0 => '']) C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\class-wp-hook.php:377
+[26-Nov-2026 16:18:03 UTC] PHP   7. WP_Hook->apply_filters($value = '', $args = [0 => '']) C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\class-wp-hook.php:377
+[26-Nov-2026 16:18:03 UTC] PHP   8. Automattic\Jetpack\Config->on_plugins_loaded('') C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\class-wp-hook.php:353
+[26-Nov-2026 16:18:03 UTC] PHP   8. Automattic\Jetpack\Config->on_plugins_loaded('') C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\class-wp-hook.php:353
+[26-Nov-2026 16:18:03 UTC] PHP   9. Automattic\Jetpack\Config->ensure_feature($feature = 'connection') C:\wamp64\www\sites\_shared\plugins\woocommerce\vendor\automattic\jetpack-config\src\class-config.php:107
+[26-Nov-2026 16:18:03 UTC] PHP   9. Automattic\Jetpack\Config->ensure_feature($feature = 'connection') C:\wamp64\www\sites\_shared\plugins\woocommerce\vendor\automattic\jetpack-config\src\class-config.php:107
+[26-Nov-2026 16:18:03 UTC] PHP  10. Automattic\Jetpack\Config->enable_connection() C:\wamp64\www\sites\_shared\plugins\woocommerce\vendor\automattic\jetpack-config\src\class-config.php:217
+[26-Nov-2026 16:18:03 UTC] PHP  10. Automattic\Jetpack\Config->enable_connection() C:\wamp64\www\sites\_shared\plugins\woocommerce\vendor\automattic\jetpack-config\src\class-config.php:217
+[26-Nov-2026 16:18:03 UTC] PHP  11. Automattic\Jetpack\Connection\Manager::configure() C:\wamp64\www\sites\_shared\plugins\woocommerce\vendor\automattic\jetpack-config\src\class-config.php:266
+[26-Nov-2026 16:18:03 UTC] PHP  11. Automattic\Jetpack\Connection\Manager::configure() C:\wamp64\www\sites\_shared\plugins\woocommerce\vendor\automattic\jetpack-config\src\class-config.php:266
+[26-Nov-2026 16:18:03 UTC] PHP  12. Automattic\Jetpack\Connection\Nonce_Handler->init_schedule() C:\wamp64\www\sites\_shared\plugins\woocommerce\vendor\automattic\jetpack-connection\src\class-manager.php:152
+[26-Nov-2026 16:18:03 UTC] PHP  12. Automattic\Jetpack\Connection\Nonce_Handler->init_schedule() C:\wamp64\www\sites\_shared\plugins\woocommerce\vendor\automattic\jetpack-connection\src\class-manager.php:152
+[26-Nov-2026 16:18:03 UTC] PHP  13. wp_schedule_event($timestamp = 1795709883, $recurrence = 'hourly', $hook = 'jetpack_clean_nonces', $args = *uninitialized*, $wp_error = *uninitialized*) C:\wamp64\www\sites\_shared\plugins\woocommerce\vendor\automattic\jetpack-connection\src\class-nonce-handler.php:61
+[26-Nov-2026 16:18:03 UTC] PHP  13. wp_schedule_event($timestamp = 1795709883, $recurrence = 'hourly', $hook = 'jetpack_clean_nonces', $args = *uninitialized*, $wp_error = *uninitialized*) C:\wamp64\www\sites\_shared\plugins\woocommerce\vendor\automattic\jetpack-connection\src\class-nonce-handler.php:61
+[26-Nov-2026 16:18:03 UTC] PHP  14. wp_get_schedules() C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\cron.php:265
+[26-Nov-2026 16:18:03 UTC] PHP  14. wp_get_schedules() C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\cron.php:265
+[26-Nov-2026 16:18:03 UTC] PHP  15. apply_filters($hook_name = 'cron_schedules', $value = []) C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\cron.php:1169
+[26-Nov-2026 16:18:03 UTC] PHP  15. apply_filters($hook_name = 'cron_schedules', $value = []) C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\cron.php:1169
+[26-Nov-2026 16:18:03 UTC] PHP  16. WP_Hook->apply_filters($value = [], $args = [0 => []]) C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\plugin.php:206
+[26-Nov-2026 16:18:03 UTC] PHP  16. WP_Hook->apply_filters($value = [], $args = [0 => []]) C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\plugin.php:206
+[26-Nov-2026 16:18:03 UTC] PHP  17. WC_Install::cron_schedules($schedules = []) C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\class-wp-hook.php:353
+[26-Nov-2026 16:18:03 UTC] PHP  17. WC_Install::cron_schedules($schedules = []) C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\class-wp-hook.php:353
+[26-Nov-2026 16:18:03 UTC] PHP  18. __($text = 'Monthly', $domain = 'woocommerce') C:\wamp64\www\sites\_shared\plugins\woocommerce\includes\class-wc-install.php:1127
+[26-Nov-2026 16:18:03 UTC] PHP  18. __($text = 'Monthly', $domain = 'woocommerce') C:\wamp64\www\sites\_shared\plugins\woocommerce\includes\class-wc-install.php:1127
+[26-Nov-2026 16:18:03 UTC] PHP  19. translate($text = 'Monthly', $domain = 'woocommerce') C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\l10n.php:307
+[26-Nov-2026 16:18:03 UTC] PHP  19. translate($text = 'Monthly', $domain = 'woocommerce') C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\l10n.php:307
+[26-Nov-2026 16:18:03 UTC] PHP  20. get_translations_for_domain($domain = 'woocommerce') C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\l10n.php:195
+[26-Nov-2026 16:18:03 UTC] PHP  20. get_translations_for_domain($domain = 'woocommerce') C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\l10n.php:195
+[26-Nov-2026 16:18:03 UTC] PHP  21. _load_textdomain_just_in_time($domain = 'woocommerce') C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\l10n.php:1483
+[26-Nov-2026 16:18:03 UTC] PHP  21. _load_textdomain_just_in_time($domain = 'woocommerce') C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\l10n.php:1483
+[26-Nov-2026 16:18:03 UTC] PHP  22. _doing_it_wrong($function_name = '_load_textdomain_just_in_time', $message = 'Translation loading for the <code>woocommerce</code> domain was triggered too early. This is usually an indicator for some code in the plugin or theme running too early. Translations should be loaded at the <code>init</code> action or later.', $version = '6.7.0') C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\l10n.php:1445
+[26-Nov-2026 16:18:03 UTC] PHP  22. _doing_it_wrong($function_name = '_load_textdomain_just_in_time', $message = 'Translation loading for the <code>woocommerce</code> domain was triggered too early. This is usually an indicator for some code in the plugin or theme running too early. Translations should be loaded at the <code>init</code> action or later.', $version = '6.7.0') C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\l10n.php:1445
+[26-Nov-2026 16:18:03 UTC] PHP  23. wp_trigger_error($function_name = '', $message = 'Function _load_textdomain_just_in_time was called <strong>incorrectly</strong>. Translation loading for the <code>woocommerce</code> domain was triggered too early. This is usually an indicator for some code in the plugin or theme running too early. Translations should be loaded at the <code>init</code> action or later. Please see <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Debugging in WordPress</a> for more information. (This message was added in version 6.7.0.'..., $error_level = *uninitialized*) C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\functions.php:6174
+[26-Nov-2026 16:18:03 UTC] PHP  23. wp_trigger_error($function_name = '', $message = 'Function _load_textdomain_just_in_time was called <strong>incorrectly</strong>. Translation loading for the <code>woocommerce</code> domain was triggered too early. This is usually an indicator for some code in the plugin or theme running too early. Translations should be loaded at the <code>init</code> action or later. Please see <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Debugging in WordPress</a> for more information. (This message was added in version 6.7.0.'..., $error_level = *uninitialized*) C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\functions.php:6174
+[26-Nov-2026 16:18:03 UTC] PHP  24. trigger_error($message = 'Function _load_textdomain_just_in_time was called <strong>incorrectly</strong>. Translation loading for the <code>woocommerce</code> domain was triggered too early. This is usually an indicator for some code in the plugin or theme running too early. Translations should be loaded at the <code>init</code> action or later. Please see <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Debugging in WordPress</a> for more information. (This message was added in version 6.7.0.'..., $error_level = 1024) C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\functions.php:6260
+[26-Nov-2026 16:18:03 UTC] PHP  24. trigger_error($message = 'Function _load_textdomain_just_in_time was called <strong>incorrectly</strong>. Translation loading for the <code>woocommerce</code> domain was triggered too early. This is usually an indicator for some code in the plugin or theme running too early. Translations should be loaded at the <code>init</code> action or later. Please see <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Debugging in WordPress</a> for more information. (This message was added in version 6.7.0.'..., $error_level = 1024) C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\functions.php:6260
+[26-Nov-2026 16:18:03 UTC] WordPress database error Table 'wp_morrow_bath_motion.wp_wc_webhooks' doesn't exist for query SELECT webhook_id
+				FROM wp_wc_webhooks
+				WHERE 1=1
+				AND `status` = 'active'
+				
+				
+				
+				
+				
+				
+				ORDER BY webhook_id DESC made by require_once('wp-load.php'), require_once('wp-config.php'), require_once('wp-settings.php'), do_action('init'), WP_Hook->do_action, WP_Hook->apply_filters, WooCommerce->init, WooCommerce->load_webhooks, wc_load_webhooks, WC_Data_Store->__call, WC_Webhook_Data_Store->get_webhooks_ids, WC_Webhook_Data_Store->search_webhooks
+[26-Nov-2026 16:18:03 UTC] WordPress database error Table 'wp_morrow_bath_motion.wp_wc_webhooks' doesn't exist for query SELECT webhook_id
+				FROM wp_wc_webhooks
+				WHERE 1=1
+				AND `status` = 'active'
+				
+				
+				
+				
+				
+				
+				ORDER BY webhook_id DESC made by require_once('wp-load.php'), require_once('wp-config.php'), require_once('wp-settings.php'), do_action('init'), WP_Hook->do_action, WP_Hook->apply_filters, WooCommerce->init, WooCommerce->load_webhooks, wc_load_webhooks, WC_Data_Store->__call, WC_Webhook_Data_Store->get_webhooks_ids, WC_Webhook_Data_Store->search_webhooks
+[26-Nov-2026 16:18:04 UTC] WordPress database error Table 'wp_morrow_bath_motion.wp_woocommerce_attribute_taxonomies' doesn't exist for query SELECT * FROM wp_woocommerce_attribute_taxonomies WHERE attribute_name != '' ORDER BY attribute_name ASC; made by require_once('wp-load.php'), require_once('wp-config.php'), require_once('wp-settings.php'), do_action('init'), WP_Hook->do_action, WP_Hook->apply_filters, WC_Post_Types::register_taxonomies, wc_get_attribute_taxonomies
+[26-Nov-2026 16:18:04 UTC] WordPress database error Table 'wp_morrow_bath_motion.wp_woocommerce_attribute_taxonomies' doesn't exist for query SELECT * FROM wp_woocommerce_attribute_taxonomies WHERE attribute_name != '' ORDER BY attribute_name ASC; made by require_once('wp-load.php'), require_once('wp-config.php'), require_once('wp-settings.php'), do_action('init'), WP_Hook->do_action, WP_Hook->apply_filters, WC_Post_Types::register_taxonomies, wc_get_attribute_taxonomies
+[26-Nov-2026 16:18:04 UTC] WordPress database error Duplicate entry 'wc_installing' for key 'wp_options.option_name' for query INSERT INTO wp_options (option_name, option_value, autoload) VALUES ('wc_installing', 1795709884, 'no') made by require_once('wp-load.php'), require_once('wp-config.php'), require_once('wp-settings.php'), do_action('init'), WP_Hook->do_action, WP_Hook->apply_filters, WC_Install::check_version, WC_Install::install, WC_Install::create_lock
+[26-Nov-2026 16:18:08 UTC] WordPress database error Duplicate entry 'wc_installing' for key 'wp_options.option_name' for query INSERT INTO wp_options (option_name, option_value, autoload) VALUES ('wc_installing', 1795709888, 'no') made by require_once('wp-load.php'), require_once('wp-config.php'), require_once('wp-settings.php'), do_action('init'), WP_Hook->do_action, WP_Hook->apply_filters, WC_Install::check_version, WC_Install::install, WC_Install::create_lock
+[26-Nov-2026 16:18:11 UTC] WordPress database error Duplicate entry 'wc_installing' for key 'wp_options.option_name' for query INSERT INTO wp_options (option_name, option_value, autoload) VALUES ('wc_installing', 1795709891, 'no') made by require('wp-load.php'), require_once('wp-config.php'), require_once('wp-settings.php'), do_action('init'), WP_Hook->do_action, WP_Hook->apply_filters, WC_Install::check_version, WC_Install::install, WC_Install::create_lock
+[26-Nov-2026 16:19:00 UTC] PHP Fatal error:  Uncaught Error: Call to undefined method WC_Product_Simple::add_to_cart_class() in C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-content\themes\morrow-bath\front-page.php:5
+Stack trace:
+#0 C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-includes\template-loader.php(132): include()
+#1 C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-blog-header.php(19): require_once('C:\\wamp64\\www\\s...')
+#2 C:\wamp64\www\sites\morrow-bath-motion\morrow\index.php(17): require('C:\\wamp64\\www\\s...')
+#3 {main}
+  thrown in C:\wamp64\www\sites\morrow-bath-motion\morrow\wp-content\themes\morrow-bath\front-page.php on line 5

@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.menu'),m=document.querySelector('.mobile-nav');if(b&&m)b.addEventListener('click',function(){m.classList.toggle('open');});});

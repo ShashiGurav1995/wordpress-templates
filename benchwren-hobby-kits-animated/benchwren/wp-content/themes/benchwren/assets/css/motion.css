@@ -1,0 +1,734 @@
+/*
+ * Benchwren Motion: workbench-themed animation layer.
+ *
+ * Every hidden starting state is scoped to html.bw-motion, which the boot script sets only
+ * when the visitor has not asked for reduced motion and has not paused animations. If
+ * motion.js does not start within 4.5s the class is removed and the static design shows.
+ */
+
+@property --bw-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* Overlays and helpers are invisible unless motion needs them. */
+.bw-intro-stage, .bw-flaps, .finder__tray, .bw-defs { display: none; }
+.bw-defs { position: absolute; }
+
+.motion-toggle {
+	display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .8rem;
+	border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; background: transparent;
+	color: inherit; font: 600 .82rem/1 var(--sans); cursor: pointer;
+}
+.motion-toggle:hover { border-color: var(--brass); color: var(--brass); }
+
+/* ==========================================================================
+   1. Unboxing intro (first visit per session)
+   ========================================================================== */
+html.bw-intro body { overflow: hidden; }
+html.bw-intro .bw-intro-stage {
+	display: grid; position: fixed; inset: 0; z-index: 9999;
+	place-content: center; justify-items: center; gap: 10px;
+	background:
+		repeating-linear-gradient(90deg, rgba(59, 42, 26, .05) 0 3px, transparent 3px 8px),
+		radial-gradient(circle at 50% 40%, #f4e9d6, #e6d3b3);
+	transform-origin: 50% 100%;
+}
+.bwi-logo { order: 1; width: 150px; height: 150px; overflow: visible; position: relative; z-index: 1; }
+.bwi-word { order: 2; }
+.bwi-box { order: 3; }
+.bwi-p { transform-box: fill-box; transform-origin: center; opacity: 0; }
+.bwi-word { margin: 0; font-family: var(--serif); font-size: clamp(1.6rem, 6vw, 2.6rem); letter-spacing: .14em; color: var(--ink); position: relative; z-index: 1; }
+.bwi-word span { display: inline-block; opacity: 0; }
+.bwi-box { position: relative; z-index: 2; width: 230px; height: 140px; margin-top: 12px; }
+.bwi-front {
+	position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
+	background: repeating-linear-gradient(90deg, rgba(59, 42, 26, .08) 0 2px, transparent 2px 7px), #c99a62;
+	border: 4px solid var(--ink); border-radius: 10px; box-shadow: 0 18px 30px -18px rgba(29, 42, 36, .6);
+}
+.bwi-label { font-family: var(--serif); font-size: 1.35rem; letter-spacing: .08em; color: var(--ink); }
+.bwi-sub { font-size: .7rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #6e3a1a; }
+.bwi-lid {
+	position: absolute; left: -10px; right: -10px; top: -30px; height: 38px; z-index: 3;
+	display: grid; place-content: center; background: #efe3cf; border: 4px solid var(--ink); border-radius: 9px;
+	font-size: .7rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-d);
+	transform-origin: 0% 100%;
+}
+.bwi-skip {
+	position: fixed; right: 18px; bottom: 18px; padding: .5rem 1rem; border: 1.5px solid var(--ink);
+	border-radius: 999px; background: rgba(255, 255, 255, .6); color: var(--ink); font: 700 .85rem var(--sans); cursor: pointer;
+}
+.bw-intro-stage.bwi-play .bwi-box { animation: bw-box-drop .6s cubic-bezier(.3, 1.4, .5, 1) both; }
+.bw-intro-stage.bwi-play .bwi-lid { animation: bw-lid-toss .8s .6s cubic-bezier(.5, -.2, .6, 1) both; }
+.bw-intro-stage.bwi-play .bwi-p { animation: bw-part-out .7s calc(1.05s + var(--i) * .09s) cubic-bezier(.3, 1.45, .5, 1) both; }
+.bw-intro-stage.bwi-play .bwi-word span { animation: bw-letter-stamp .38s calc(1.95s + var(--i) * .05s) cubic-bezier(.3, 1.6, .5, 1) both; }
+.bw-intro-stage.bwi-play { animation: bw-fold-down .65s 2.85s cubic-bezier(.6, 0, .4, 1) forwards; }
+.bw-intro-stage.bwi-now { animation: bw-fold-down .45s cubic-bezier(.6, 0, .4, 1) forwards !important; }
+
+@keyframes bw-box-drop {
+	0% { transform: translateY(-70vh) rotate(-6deg); }
+	70% { transform: translateY(0) scale(1.08, .88); }
+	85% { transform: translateY(-8px) scale(.97, 1.03); }
+	100% { transform: none; }
+}
+@keyframes bw-lid-toss {
+	0% { transform: none; }
+	35% { transform: translate(-6px, -34px) rotate(-24deg); }
+	100% { transform: translate(-46vw, 24vh) rotate(-160deg); opacity: 0; }
+}
+@keyframes bw-part-out {
+	0% { opacity: 0; transform: translate(var(--fx), var(--fy)) rotate(var(--fr)) scale(.5); }
+	25% { opacity: 1; }
+	100% { opacity: 1; transform: none; }
+}
+@keyframes bw-letter-stamp {
+	0% { opacity: 0; transform: scale(2.6) rotate(-12deg); }
+	100% { opacity: 1; transform: none; }
+}
+@keyframes bw-fold-down {
+	0% { transform: perspective(1400px) rotateX(0); }
+	100% { transform: perspective(1400px) rotateX(92deg); visibility: hidden; }
+}
+
+/* ==========================================================================
+   2. Cardboard-flap page transitions
+   ========================================================================== */
+html.bw-flaps-in .bw-flaps, html.bw-flaps-closing .bw-flaps { display: block; }
+.bw-flaps { position: fixed; inset: 0; z-index: 9998; pointer-events: none; perspective: 1600px; }
+html.bw-flaps-closing .bw-flaps { pointer-events: auto; }
+.bwf {
+	position: absolute; display: block;
+	background: repeating-linear-gradient(90deg, rgba(59, 42, 26, .07) 0 3px, transparent 3px 8px), #c99a62;
+	box-shadow: inset 0 0 0 3px rgba(29, 42, 36, .25);
+}
+.bwf--l { left: 0; top: 0; bottom: 0; width: 50.5%; transform-origin: 0 50%; }
+.bwf--r { right: 0; top: 0; bottom: 0; width: 50.5%; transform-origin: 100% 50%; }
+.bwf--t { left: 0; right: 0; top: 0; height: 50.5%; transform-origin: 50% 0; background-color: #d4a872; }
+.bwf--b { left: 0; right: 0; bottom: 0; height: 50.5%; transform-origin: 50% 100%; background-color: #d4a872; }
+.bwf-tape {
+	position: absolute; left: 0; right: 0; top: 50%; height: 70px; margin-top: -35px; display: block;
+	background: repeating-linear-gradient(100deg, rgba(255, 255, 255, .14) 0 14px, transparent 14px 40px), rgba(218, 196, 150, .96);
+	box-shadow: 0 2px 6px rgba(0, 0, 0, .15); transform-origin: 0 50%;
+}
+.bwf-tape b { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
+html.bw-flaps-closing .bwf--l { animation: bw-flap-in-y .32s cubic-bezier(.5, 0, .3, 1) both; --from: 100deg; }
+html.bw-flaps-closing .bwf--r { animation: bw-flap-in-y .32s cubic-bezier(.5, 0, .3, 1) both; --from: -100deg; }
+html.bw-flaps-closing .bwf--t { animation: bw-flap-in-x .3s .14s cubic-bezier(.5, 0, .3, 1) both; --from: -100deg; }
+html.bw-flaps-closing .bwf--b { animation: bw-flap-in-x .3s .14s cubic-bezier(.5, 0, .3, 1) both; --from: 100deg; }
+html.bw-flaps-closing .bwf-tape { animation: bw-tape-run .2s .4s ease-out both; }
+html.bw-flaps-in.bw-flaps-open .bwf-tape b { animation: bw-slit .22s ease-in both; }
+html.bw-flaps-in.bw-flaps-open .bwf-tape { animation: bw-fade-out .2s .22s both; }
+html.bw-flaps-in.bw-flaps-open .bwf--t { animation: bw-flap-out-x .4s .3s cubic-bezier(.6, 0, .4, 1) both; --to: -100deg; }
+html.bw-flaps-in.bw-flaps-open .bwf--b { animation: bw-flap-out-x .4s .3s cubic-bezier(.6, 0, .4, 1) both; --to: 100deg; }
+html.bw-flaps-in.bw-flaps-open .bwf--l { animation: bw-flap-out-y .42s .46s cubic-bezier(.6, 0, .4, 1) both; --to: 100deg; }
+html.bw-flaps-in.bw-flaps-open .bwf--r { animation: bw-flap-out-y .42s .46s cubic-bezier(.6, 0, .4, 1) both; --to: -100deg; }
+@keyframes bw-flap-in-y { from { transform: rotateY(var(--from)); } to { transform: none; } }
+@keyframes bw-flap-in-x { from { transform: rotateX(var(--from)); } to { transform: none; } }
+@keyframes bw-flap-out-y { from { transform: none; } to { transform: rotateY(var(--to)); visibility: hidden; } }
+@keyframes bw-flap-out-x { from { transform: none; } to { transform: rotateX(var(--to)); visibility: hidden; } }
+@keyframes bw-tape-run { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes bw-slit { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes bw-fade-out { to { opacity: 0; } }
+
+/* ==========================================================================
+   3. Hero: initial states (pre-JS) and choreography
+   ========================================================================== */
+.bw-motion .hero .eyebrow, .bw-motion .hero__title, .bw-motion .hero__text,
+.bw-motion .hero .button-row, .bw-motion .hero__trust, .bw-motion .hero__note { opacity: 0; }
+.bw-motion .hero.bw-go .eyebrow, .bw-motion .hero.bw-go .hero__title, .bw-motion .hero.bw-go .hero__text,
+.bw-motion .hero.bw-go .button-row, .bw-motion .hero.bw-go .hero__trust { opacity: 1; }
+.bw-motion .hero.bw-go .hero__note { animation: bw-eject .8s 1.7s cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes bw-eject {
+	0% { opacity: 0; transform: translate(40px, 70px) scale(.4) rotate(-14deg); }
+	60% { opacity: 1; transform: translate(-4px, -8px) scale(1.06) rotate(3deg); }
+	100% { opacity: 1; transform: none; }
+}
+
+/* Masking-tape peel over the hero paragraph */
+.bw-motion .hero__text { position: relative; }
+.bw-peel {
+	position: absolute; inset: -8px -14px; z-index: 2; pointer-events: none;
+	background: repeating-linear-gradient(95deg, rgba(255, 255, 255, .25) 0 10px, transparent 10px 26px), rgba(232, 214, 178, .97);
+	clip-path: polygon(0 4%, 2% 0, 4% 6%, 6% 0, 94% 0, 96% 7%, 98% 0, 100% 5%, 100% 95%, 98% 100%, 96% 93%, 94% 100%, 6% 100%, 4% 94%, 2% 100%, 0 96%);
+	transform-origin: 100% 0; box-shadow: 0 2px 4px rgba(0, 0, 0, .08);
+}
+.bw-peel.go { animation: bw-peel 1s cubic-bezier(.55, 0, .7, .2) forwards; }
+@keyframes bw-peel {
+	0% { transform: none; }
+	30% { transform: rotate(-4deg) translate(0, -8px) skewX(-6deg); filter: drop-shadow(0 10px 6px rgba(0, 0, 0, .18)); }
+	100% { transform: translate(55%, -160%) rotate(-28deg) skewX(-14deg); opacity: 0; }
+}
+
+/* Hero scene: lid opens, then the bench comes alive */
+.hero-art .ha-lid, .hero-art .ha-gear, .hero-art .ha-page, .hero-art .ha-wren-head, .hero-art .ha-wren-bird,
+.hero-art .ha-knife, .hero-art .ha-paint, .hero-art .ha-spark, .hero-art .ha-wren-tail { transform-box: fill-box; transform-origin: center; }
+.bw-motion .hero-art .ha-lid { transform: translate(55px, 195px) rotate(8deg) scale(1.2, 1.33); }
+.bw-motion .hero.bw-go .hero-art .ha-lid { animation: bw-lid-open 1.15s .2s cubic-bezier(.5, -.35, .3, 1.35) both; }
+@keyframes bw-lid-open {
+	0% { transform: translate(55px, 195px) rotate(8deg) scale(1.2, 1.33); }
+	30% { transform: translate(40px, 150px) rotate(14deg) scale(1.16, 1.28); }
+	100% { transform: none; }
+}
+.bw-motion .hero-art.bw-live .ha-gear--a { animation: bw-spin 9s linear infinite; }
+.bw-motion .hero-art.bw-live .ha-gear--b { animation: bw-spin 5.73s linear infinite reverse; }
+.bw-motion .hero-art.bw-live .ha-gear--c { animation: bw-spin 3.68s linear infinite; }
+.hero-art .ha-page { transform-origin: 0% 50%; }
+.bw-motion .hero-art.bw-live .ha-page { animation: bw-page-turn 6s 1s ease-in-out infinite; }
+.hero-art .ha-wren-head { transform-origin: 15% 85%; }
+.bw-motion .hero-art.bw-live .ha-wren-head { animation: bw-peck 5s ease-in-out infinite; }
+.hero-art .ha-wren-bird { transform-origin: 50% 100%; }
+.bw-motion .hero-art.bw-live .ha-wren-bird { animation: bw-hop 7s 2s ease-in-out infinite; }
+.bw-motion .hero-art.bw-live .ha-wren-tail { animation: bw-wag 7s 2.2s ease-in-out infinite; transform-origin: 90% 90%; }
+.bw-motion .hero-art.bw-live .ha-measure { animation: bw-measure 8s ease-in-out infinite; }
+.hero-art .ha-knife { transform-origin: 0% 100%; }
+.bw-motion .hero-art.bw-live .ha-knife { animation: bw-slice 3.4s ease-in-out infinite; }
+.hero-art .ha-paint { transform-origin: 50% 100%; }
+.bw-motion .hero-art.bw-live .ha-paint { animation: bw-jelly 3.2s ease-in-out infinite; }
+.bw-motion .hero-art.bw-live .ha-paint--2 { animation-delay: .4s; }
+.bw-motion .hero-art.bw-live .ha-paint--3 { animation-delay: .8s; }
+.bw-motion .hero-art.bw-live .ha-spark { animation: bw-twinkle 2.6s ease-in-out infinite; }
+.bw-motion .hero-art.bw-live .ha-pill { animation: bw-pill 4s ease-in-out infinite; }
+.bw-motion .hero-art.bw-live .ha-pill--2 { animation-delay: 1.2s; }
+
+/* Scroll-linked exploded view of the hero scene (--hx: 0 → 1 set by JS) */
+.bw-motion .hero-art .ha-lid { translate: calc(var(--hx, 0) * -70px) calc(var(--hx, 0) * -80px); rotate: calc(var(--hx, 0) * -10deg); }
+.bw-motion .hero-art .ha-book { translate: calc(var(--hx, 0) * 80px) calc(var(--hx, 0) * -70px); rotate: calc(var(--hx, 0) * 8deg); }
+.bw-motion .hero-art .ha-wren { translate: calc(var(--hx, 0) * 70px) calc(var(--hx, 0) * 40px); }
+.bw-motion .hero-art .ha-box { translate: 0 calc(var(--hx, 0) * 30px); }
+.bw-motion .hero-art .ha-ruler { translate: calc(var(--hx, 0) * -60px) calc(var(--hx, 0) * 50px); rotate: calc(var(--hx, 0) * -6deg); }
+.bw-motion .hero-art .ha-tags { translate: 0 calc(var(--hx, 0) * -26px); }
+.bw-motion .hero-art .ha-gear--a { translate: calc(var(--hx, 0) * -30px) calc(var(--hx, 0) * -40px); }
+.bw-motion .hero-art .ha-gear--b { translate: calc(var(--hx, 0) * 10px) calc(var(--hx, 0) * -60px); }
+.bw-motion .hero-art .ha-gear--c { translate: calc(var(--hx, 0) * 30px) calc(var(--hx, 0) * -30px); }
+.bw-motion .hero-art .ha-box, .bw-motion .hero-art .ha-book, .bw-motion .hero-art .ha-wren, .bw-motion .hero-art .ha-ruler, .bw-motion .hero-art .ha-tags { transform-box: fill-box; transform-origin: center; }
+
+@keyframes bw-spin { to { transform: rotate(360deg); } }
+@keyframes bw-page-turn {
+	0%, 30% { transform: none; }
+	42% { transform: scaleX(.08) skewY(-10deg); }
+	55%, 82% { transform: scaleX(-1); opacity: 1; }
+	88% { transform: scaleX(-1); opacity: 0; }
+	89% { transform: none; opacity: 0; }
+	100% { transform: none; opacity: 1; }
+}
+@keyframes bw-peck {
+	0%, 60%, 100% { transform: none; }
+	64% { transform: rotate(24deg); }
+	68% { transform: rotate(2deg); }
+	72% { transform: rotate(22deg); }
+	78% { transform: rotate(-8deg); }
+}
+@keyframes bw-hop {
+	0%, 80%, 100% { transform: none; }
+	84% { transform: scale(1.05, .9); }
+	89% { transform: translateY(-6px) scale(.95, 1.06); }
+	94% { transform: scale(1.06, .92); }
+}
+@keyframes bw-wag { 0%, 82%, 100% { transform: none; } 86% { transform: rotate(-14deg); } 90% { transform: rotate(8deg); } }
+@keyframes bw-measure { 0%, 10% { transform: none; } 55%, 65% { transform: translateX(286px); } 100% { transform: none; } }
+@keyframes bw-slice { 0%, 100% { transform: none; } 45% { transform: translate(-22px, 6px) rotate(-2deg); } 55% { transform: translate(-22px, 6px) rotate(-2deg); } }
+@keyframes bw-jelly { 0%, 70%, 100% { transform: none; } 76% { transform: scale(1.25, .78); } 84% { transform: scale(.88, 1.15); } 92% { transform: scale(1.06, .95); } }
+@keyframes bw-twinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.25) rotate(25deg); } }
+@keyframes bw-pill { 0%, 100% { transform: none; } 50% { transform: translateX(-10px); } }
+
+/* ==========================================================================
+   4. Sprue-snap headlines (letters hang from a model-kit runner, snap off, get painted)
+   ========================================================================== */
+.bw-sprue { position: relative; }
+.bw-sprue .sp-w { display: inline-block; position: relative; white-space: nowrap; }
+.bw-sprue .sp-w::before {
+	content: ""; position: absolute; left: -.06em; right: -.06em; top: -.2em; height: .065em;
+	background: #b9ad97; border-radius: 99px; transform-origin: 50% 50%;
+}
+.bw-sprue .sp-l { display: inline-block; position: relative; color: #b9ad97; transform: translateY(-.06em) rotate(var(--r, 0deg)); transition: color .5s; }
+.bw-sprue .sp-l::before {
+	content: ""; position: absolute; left: 50%; bottom: 100%; width: .05em; height: .16em; margin-left: -.025em;
+	background: #b9ad97; transform-origin: 50% 0; transition: transform .12s;
+}
+.bw-sprue .sp-l.is-snap { color: inherit; animation: bw-snap .6s cubic-bezier(.3, 1.7, .5, 1) both; }
+.bw-sprue .sp-l.is-snap::before { transform: scaleY(0); }
+.bw-sprue .sp-w.is-free::before { animation: bw-rail-fall .7s ease-in forwards; }
+.bw-sprue.is-done .sp-l { transform: none; }
+.bw-sprue.is-done .sp-l::before, .bw-sprue.is-done .sp-w::before { display: none; }
+@keyframes bw-snap {
+	0% { transform: translateY(-.06em) rotate(var(--r, 0deg)); }
+	30% { transform: translateY(.07em) rotate(calc(var(--r, 0deg) * -.6)) scale(1.05, .94); }
+	100% { transform: none; }
+}
+@keyframes bw-rail-fall { to { transform: translateY(.9em) rotate(5deg); opacity: 0; } }
+.bw-motion .shop-title, .bw-motion .page-header h1, .bw-motion .landing-hero h1, .bw-motion .product_title { opacity: 0; }
+.bw-motion .bw-sprue { opacity: 1; }
+
+/* ==========================================================================
+   5. Label-maker eyebrows
+   ========================================================================== */
+.bw-motion .eyebrow.bw-label {
+	display: inline-block; padding: .38em .75em .32em; border-radius: 3px; background: var(--ink); color: var(--paper);
+	letter-spacing: .16em; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .3), 0 2px 0 rgba(29, 42, 36, .12);
+	text-shadow: 0 1px 0 rgba(0, 0, 0, .5), 0 -1px 0 rgba(255, 255, 255, .12);
+}
+.bw-motion .eyebrow--light.bw-label, .bw-motion .mission .eyebrow.bw-label { background: var(--brass); color: var(--ink); text-shadow: 0 1px 0 rgba(255, 255, 255, .35); }
+.bw-motion .eyebrow.bw-label.bw-pre { clip-path: inset(0 100% 0 0); }
+.bw-motion .eyebrow.bw-label.bw-in { animation: bw-label-out var(--t, .8s) steps(var(--n, 12), end) both; }
+@keyframes bw-label-out { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ==========================================================================
+   6. Laser-cutter engraved headings
+   ========================================================================== */
+.bw-engrave { position: relative; }
+.bw-motion .bw-engrave.bw-pre { clip-path: inset(0 100% 0 0); }
+.bw-engrave.bw-scorch { color: #7a2a0e; text-shadow: 0 0 10px rgba(255, 110, 40, .85), 0 0 2px rgba(255, 200, 120, .9); }
+.bw-engrave { transition: color 1.6s ease, text-shadow 1.6s ease; }
+.mission .bw-engrave.bw-scorch { color: #ffd0a8; }
+.bw-laser {
+	position: absolute; top: -10px; bottom: -10px; width: 2px; margin-left: -1px; pointer-events: none; z-index: 2;
+	background: linear-gradient(transparent, #ff5a1f 20%, #ffd2b0 50%, #ff5a1f 80%, transparent);
+	box-shadow: 0 0 10px 2px rgba(255, 90, 31, .7);
+}
+.bw-laser::after {
+	content: ""; position: absolute; left: 50%; top: -8px; width: 16px; height: 8px; margin-left: -8px;
+	border-radius: 3px 3px 0 0; background: var(--ink);
+}
+.bw-spark {
+	position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #ffb070; pointer-events: none; z-index: 2;
+	box-shadow: 0 0 6px #ff7a30; animation: bw-spark .6s ease-out forwards;
+}
+@keyframes bw-spark { to { transform: translate(var(--sx), var(--sy)); opacity: 0; } }
+
+/* ==========================================================================
+   7. Generic reveal vocabulary (assigned by JS, cleaned up after it finishes)
+   ========================================================================== */
+.bw-motion .bw-pre[data-bw] { opacity: 0; }
+.bw-in[data-bw] { animation-duration: .8s; animation-fill-mode: both; animation-delay: var(--d, 0s); }
+.bw-in[data-bw="stand"] { animation-name: bw-stand; animation-timing-function: cubic-bezier(.2, .8, .3, 1); transform-origin: 50% 100%; }
+.bw-in[data-bw="drawer"] { animation-name: bw-drawer; animation-timing-function: cubic-bezier(.3, 1.3, .5, 1); }
+.bw-in[data-bw="receipt"] { animation-name: bw-receipt; animation-timing-function: steps(9, end); animation-duration: .9s; }
+.bw-in[data-bw="book"] { animation-name: bw-book; animation-timing-function: cubic-bezier(.3, 1.2, .5, 1); transform-origin: 0 50%; animation-duration: 1s; }
+.bw-in[data-bw="snap"] { animation-name: bw-snapfit; animation-timing-function: cubic-bezier(.3, 1.4, .5, 1); animation-duration: .65s; }
+.bw-in[data-bw="screw"] { animation-name: bw-screw-in; animation-timing-function: cubic-bezier(.3, 1.3, .5, 1); animation-duration: .7s; }
+.bw-in[data-bw="latch"] { animation-name: bw-latch; animation-timing-function: cubic-bezier(.3, 1.5, .5, 1); animation-duration: .6s; }
+.bw-in[data-bw="stamp"] { border-radius: 8px; animation-name: bw-stamp; animation-timing-function: cubic-bezier(.3, 1.4, .5, 1); animation-duration: .55s; }
+.bw-in[data-bw="ruled"] { animation-name: bw-ruled; animation-timing-function: ease-out; animation-duration: .5s; }
+
+@keyframes bw-stand {
+	0% { opacity: 0; transform: perspective(900px) rotateX(-84deg); }
+	55% { opacity: 1; transform: perspective(900px) rotateX(9deg); }
+	78% { transform: perspective(900px) rotateX(-3deg); }
+	100% { opacity: 1; transform: none; }
+}
+@keyframes bw-drawer {
+	0% { opacity: 0; transform: scale(.8) translateY(20px); filter: brightness(.5); box-shadow: inset 0 0 40px rgba(0, 0, 0, .6); }
+	60% { opacity: 1; transform: scale(1.04) translateY(-6px); filter: brightness(1.04); box-shadow: 0 30px 40px -24px rgba(29, 42, 36, .5); }
+	100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes bw-receipt {
+	0% { opacity: 1; clip-path: inset(0 0 100% 0); transform: translateY(-10px); }
+	100% { opacity: 1; clip-path: inset(-20px -20px -20px -20px); transform: none; }
+}
+@keyframes bw-book {
+	0% { opacity: 0; transform: perspective(1200px) rotateY(-100deg); box-shadow: inset 60px 0 50px -30px rgba(0, 0, 0, .4); }
+	60% { opacity: 1; transform: perspective(1200px) rotateY(8deg); }
+	100% { opacity: 1; transform: none; box-shadow: inset 0 0 0 0 rgba(0, 0, 0, 0); }
+}
+@keyframes bw-snapfit {
+	0% { opacity: 0; transform: translateX(-28px) skewX(-9deg); }
+	60% { opacity: 1; transform: translateX(5px) skewX(3deg); }
+	80% { transform: translateX(-2px); }
+	100% { opacity: 1; transform: none; }
+}
+@keyframes bw-screw-in {
+	0% { opacity: 0; transform: translateX(46px); }
+	70% { opacity: 1; transform: translateX(-4px); }
+	100% { opacity: 1; transform: none; }
+}
+@keyframes bw-latch {
+	0% { opacity: 0; transform: translateY(16px) scale(.9); }
+	70% { opacity: 1; transform: translateY(-3px) scale(1.02); }
+	100% { opacity: 1; transform: none; }
+}
+@keyframes bw-stamp {
+	0% { opacity: 0; transform: scale(2.6) rotate(-16deg); box-shadow: 0 0 0 0 rgba(224, 86, 43, .55); }
+	55% { opacity: 1; transform: scale(.88) rotate(-3deg); box-shadow: 0 0 0 0 rgba(224, 86, 43, .55); }
+	80% { transform: scale(1.06) rotate(1deg); }
+	100% { opacity: 1; transform: none; box-shadow: 0 0 0 16px rgba(224, 86, 43, 0); }
+}
+@keyframes bw-ruled { 0% { opacity: 0; transform: translateX(-10px); } 100% { opacity: 1; transform: none; } }
+
+/* Craft tile drawer labels slide down after the drawer opens */
+.bw-in[data-bw="drawer"] .craft-tile__body { animation: bw-label-drop .5s calc(var(--d, 0s) + .4s) cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes bw-label-drop { from { transform: translateY(140%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Receipt tear on review cards */
+.bw-motion .review-card { position: relative; }
+.bw-motion .review-card::after {
+	content: ""; position: absolute; left: 10px; right: 10px; bottom: -7px; height: 8px;
+	background: linear-gradient(-45deg, transparent 5px, var(--card) 0) 0 0 / 10px 8px repeat-x, linear-gradient(45deg, transparent 5px, var(--card) 0) 0 0 / 10px 8px repeat-x;
+	filter: drop-shadow(0 1px 0 var(--line));
+}
+
+/* Screw heads */
+.bw-motion .mission__list li, .bw-motion .promise-list li { position: relative; }
+.bw-motion .mission__list li { padding-left: 2.2rem; }
+.bw-screw {
+	position: absolute; left: 0; top: 1.25rem; width: 20px; height: 20px; border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, #f6e7b8, #c9a24a 55%, #8a6a1c);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+}
+.bw-screw::before { content: ""; position: absolute; left: 3px; right: 3px; top: 50%; height: 3px; margin-top: -1.5px; background: #5e4610; border-radius: 2px; }
+.bw-in .bw-screw, .bw-screw.go { animation: bw-screw-turn .9s calc(var(--d, 0s) + .15s) cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes bw-screw-turn {
+	0% { transform: rotate(-620deg) scale(1.25); }
+	85% { transform: rotate(-8deg) scale(1.12); }
+	100% { transform: none; }
+}
+.bw-motion .promise-list li .icon { transition: transform .4s; }
+.bw-in[data-bw="screw"] .icon { animation: bw-screw-turn .8s calc(var(--d, 0s) + .1s) both; }
+.bw-in[data-bw="latch"] .icon { animation: bw-latch-icon .5s calc(var(--d, 0s) + .25s) steps(3, end) both; }
+@keyframes bw-latch-icon { from { transform: rotate(-90deg); } to { transform: none; } }
+
+/* ==========================================================================
+   8. Blueprint-to-paint images
+   ========================================================================== */
+.bw-bp { position: relative; isolation: isolate; }
+.bw-motion .bw-bp:not(.bw-painted)::after {
+	content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
+	-webkit-backdrop-filter: grayscale(1) sepia(1) hue-rotate(172deg) saturate(3.4) brightness(.78) contrast(1.25);
+	backdrop-filter: grayscale(1) sepia(1) hue-rotate(172deg) saturate(3.4) brightness(.78) contrast(1.25);
+	background-image: linear-gradient(rgba(255, 255, 255, .22) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .22) 1px, transparent 1px);
+	background-size: 20px 20px;
+	-webkit-mask-image: linear-gradient(100deg, transparent 42%, #000 58%); mask-image: linear-gradient(100deg, transparent 42%, #000 58%);
+	-webkit-mask-size: 280% 100%; mask-size: 280% 100%;
+	-webkit-mask-position: 100% 0; mask-position: 100% 0;
+}
+.bw-motion .bw-bp.bw-paint::after { animation: bw-paint 1.4s var(--d, 0s) cubic-bezier(.6, .05, .3, 1) forwards; }
+.bw-motion .bw-bp.bw-paint:not(.craft-tile) { animation: bw-bloom 1.8s var(--d, 0s) ease-out both; }
+@keyframes bw-paint { to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@keyframes bw-bloom { 0%, 40% { filter: none; } 70% { filter: saturate(1.45) brightness(1.04); } 100% { filter: none; } }
+.bw-motion .kit-card__badges, .bw-motion .compare-toggle, .bw-motion .bw-dim, .bw-motion .bw-xlabel { z-index: 3; }
+.bw-motion .craft-tile__body { z-index: 3; }
+
+/* ==========================================================================
+   9. Exploded-view hover + dimension callouts
+   ========================================================================== */
+.bw-motion .kit-art__obj > * { transition: transform .6s cubic-bezier(.2, .9, .3, 1.25); transform-box: fill-box; transform-origin: center; }
+.bw-motion .is-exploded .kit-art__obj > [data-bwx] { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); }
+.bw-xlabel {
+	position: absolute; left: .7rem; bottom: .7rem; padding: .2rem .5rem; border-radius: 4px;
+	background: var(--ink); color: var(--paper); font: 700 .66rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+	letter-spacing: .08em; text-transform: uppercase; opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; pointer-events: none;
+}
+.is-exploded .bw-xlabel { opacity: 1; transform: none; }
+.bw-dim { position: absolute; pointer-events: none; opacity: 0; transition: opacity .2s; color: var(--ink); }
+.bw-dim i { position: absolute; background: currentColor; transition: transform .45s cubic-bezier(.3, 1.3, .5, 1); }
+.bw-dim b {
+	position: absolute; padding: .1rem .35rem; border-radius: 3px; background: var(--paper); border: 1px solid currentColor;
+	font: 700 .66rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; transition: transform .35s .15s cubic-bezier(.3, 1.6, .5, 1);
+}
+.bw-dim--w { left: 12%; right: 12%; top: 13%; height: 12px; }
+.bw-dim--w i { left: 0; right: 0; top: 50%; height: 1.5px; transform: scaleX(0); }
+.bw-dim--w::before, .bw-dim--w::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1.5px; background: currentColor; }
+.bw-dim--w::before { left: 0; } .bw-dim--w::after { right: 0; }
+.bw-dim--w b { left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0); }
+.bw-dim--h { right: 8%; top: 22%; bottom: 26%; width: 12px; }
+.bw-dim--h i { top: 0; bottom: 0; left: 50%; width: 1.5px; transform: scaleY(0); }
+.bw-dim--h::before, .bw-dim--h::after { content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; }
+.bw-dim--h::before { top: 0; } .bw-dim--h::after { bottom: 0; }
+.bw-dim--h b { left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-90deg) scale(0); }
+.is-exploded .bw-dim { opacity: 1; }
+.is-exploded .bw-dim--w i { transform: scaleX(1); }
+.is-exploded .bw-dim--h i { transform: scaleY(1); }
+.is-exploded .bw-dim--w b { transform: translate(-50%, -50%) scale(1); }
+.is-exploded .bw-dim--h b { transform: translate(-50%, -50%) rotate(-90deg) scale(1); }
+
+/* ==========================================================================
+   10. Stitched borders (a needle sews the outline)
+   ========================================================================== */
+.bw-stitched { position: relative; }
+.bw-stitch { position: absolute; inset: 7px; pointer-events: none; overflow: visible; z-index: 2; }
+.bw-stitch path { fill: none; }
+.bw-stitch .st-line { stroke: var(--bw-thread, var(--accent)); stroke-width: 2; stroke-dasharray: 7 6; stroke-linecap: round; opacity: .75; }
+.bw-stitch .st-mask { stroke: #fff; stroke-width: 8; }
+.plan-card--featured .bw-stitch, .mission .bw-stitch { --bw-thread: var(--brass); }
+.bw-needle {
+	position: absolute; left: 7px; top: 7px; width: 22px; height: 6px; z-index: 3; pointer-events: none;
+	offset-rotate: auto; offset-distance: 0%;
+	background: linear-gradient(90deg, #9aa3a0, #e9eeec 60%, #6f7a74); border-radius: 3px 50% 50% 3px;
+	clip-path: polygon(0 30%, 80% 0, 100% 50%, 80% 100%, 0 70%);
+}
+.bw-needle.go { animation: bw-needle var(--t, 1.6s) linear forwards; }
+@keyframes bw-needle { 0% { offset-distance: 0%; opacity: 1; } 95% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+
+/* ==========================================================================
+   11. Watercolour bloom backgrounds
+   ========================================================================== */
+.bw-wash { position: relative; isolation: isolate; }
+.bw-wash.bw-washing { overflow: clip; }
+.bw-wash.bw-washing::before {
+	content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--wash);
+	filter: url(#bw-watercolor); clip-path: circle(0% at var(--wx, 30%) var(--wy, 40%));
+	animation: bw-wash 1.8s cubic-bezier(.3, .1, .3, 1) forwards;
+}
+@keyframes bw-wash { to { clip-path: circle(150% at var(--wx, 30%) var(--wy, 40%)); } }
+
+/* ==========================================================================
+   12. Kit finder: parts tray that packs your answers
+   ========================================================================== */
+.bw-motion .finder__tray {
+	display: flex; gap: .6rem; position: relative; margin-top: 1.5rem; padding: 1rem .9rem .9rem;
+	border: 3px solid var(--ink); border-radius: 12px; background: #c99a62; max-width: 340px;
+	box-shadow: 0 16px 28px -20px rgba(29, 42, 36, .7); perspective: 600px;
+}
+.finder__slot {
+	position: relative; flex: 1; min-height: 64px; padding: .35rem; border-radius: 8px;
+	border: 2px dashed rgba(29, 42, 36, .45); background: rgba(239, 227, 207, .55);
+	display: grid; align-content: end; transition: background .3s, border-color .3s;
+}
+.finder__slot em { position: absolute; top: 5px; left: 5px; padding: 1px 5px; border-radius: 3px; background: var(--ink); color: var(--paper); font: 800 .6rem var(--sans); font-style: normal; }
+.finder__slot b { font-size: .72rem; line-height: 1.2; font-weight: 700; color: var(--ink); }
+.finder__slot.is-filled { background: #efe3cf; border-style: solid; border-color: var(--ink); animation: bw-slot-pop .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes bw-slot-pop { 0% { transform: scale(.86); } 100% { transform: none; } }
+.finder__lid {
+	position: absolute; left: -6px; right: -6px; top: -4px; height: calc(100% + 8px); border: 3px solid var(--ink); border-radius: 12px;
+	background: repeating-linear-gradient(90deg, rgba(59, 42, 26, .07) 0 2px, transparent 2px 7px), #e2c79c;
+	transform-origin: 50% 0; transform: rotateX(-100deg); opacity: 0; pointer-events: none; z-index: 2;
+	display: grid; place-content: center; font-family: var(--serif); letter-spacing: .1em;
+}
+.finder__tray.is-packed .finder__lid { animation: bw-lid-close .55s cubic-bezier(.4, 1.4, .5, 1) forwards; }
+@keyframes bw-lid-close { 0% { opacity: 1; transform: rotateX(-100deg); } 100% { opacity: 1; transform: none; } }
+.finder__packed { position: absolute; left: 0; right: 0; top: 100%; margin-top: .6rem; font-weight: 700; font-size: .9rem; color: var(--pine); opacity: 0; }
+.finder__tray.is-packed .finder__packed { opacity: 1; transition: opacity .3s .4s; }
+.bw-token {
+	position: fixed; z-index: 120; padding: .45rem .8rem; border-radius: 10px; background: var(--ink); color: #fff;
+	font: 700 .85rem var(--sans); pointer-events: none; white-space: nowrap; box-shadow: 0 10px 20px -10px rgba(0, 0, 0, .5);
+}
+
+/* ==========================================================================
+   13. How it works: scissors cut along the dotted line
+   ========================================================================== */
+.bw-motion .how-grid li { border-top: 2px dashed var(--line-2); }
+.bw-motion .how-grid li > .icon { opacity: 0; }
+.bw-motion .how-grid li.bw-cutting > .icon { opacity: 1; }
+.bw-cut { position: absolute; left: 0; top: -2px; height: 2px; width: 100%; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
+.bw-scissors { position: absolute; top: -14px; left: -6px; width: 28px; height: 28px; opacity: 0; color: var(--accent); }
+.bw-scissors .bl-a, .bw-scissors .bl-b { transform-box: view-box; transform-origin: 13px 14px; }
+.bw-cutting .bw-cut { animation: bw-cut 1s var(--d, 0s) linear forwards; }
+.bw-cutting .bw-scissors { animation: bw-scis-move 1s var(--d, 0s) linear forwards; }
+.bw-cutting .bw-scissors .bl-a { animation: bw-blade-a .2s var(--d, 0s) 5 alternate; }
+.bw-cutting .bw-scissors .bl-b { animation: bw-blade-b .2s var(--d, 0s) 5 alternate; }
+.bw-cutting .how-num { animation: bw-num .5s calc(var(--d, 0s) + .95s) both; }
+.bw-cutting > .icon { animation: bw-stamp .55s calc(var(--d, 0s) + .5s) both; }
+@keyframes bw-cut { to { transform: scaleX(1); } }
+@keyframes bw-scis-move { 0% { left: -6px; opacity: 1; } 92% { opacity: 1; } 100% { left: calc(100% - 22px); opacity: 0; } }
+@keyframes bw-blade-a { to { transform: rotate(-16deg); } }
+@keyframes bw-blade-b { to { transform: rotate(16deg); } }
+@keyframes bw-num { 0% { color: var(--ink-3); transform: none; } 50% { color: var(--accent); transform: scale(1.5); } 100% { color: var(--accent); transform: none; } }
+
+/* ==========================================================================
+   14. Mission band: clockwork driven by your scrolling
+   ========================================================================== */
+.bw-motion .mission { position: relative; overflow: hidden; }
+.bw-motion .mission > .container { position: relative; z-index: 1; }
+.bw-clock { position: absolute; right: -60px; bottom: -70px; width: 420px; height: 360px; opacity: .16; pointer-events: none; color: var(--brass); }
+.bw-clock path { fill: none; stroke: currentColor; stroke-width: 3; }
+.bw-clock circle { fill: none; stroke: currentColor; stroke-width: 3; }
+@media (max-width: 700px) { .bw-clock { width: 280px; height: 240px; right: -70px; bottom: -60px; } }
+
+/* ==========================================================================
+   15. Tape-measure footer
+   ========================================================================== */
+.bw-motion .site-footer { position: relative; }
+.bw-measure { position: absolute; left: 0; right: 0; top: -15px; height: 30px; pointer-events: none; z-index: 2; }
+.bw-measure__case {
+	position: absolute; left: 10px; top: -6px; width: 42px; height: 42px; border-radius: 12px; z-index: 2;
+	background: radial-gradient(circle at 50% 50%, #3b4a43 0 9px, transparent 10px), var(--accent);
+	border: 3px solid var(--ink); transform: translateX(-80px) rotate(-90deg);
+}
+.bw-measure__tape {
+	position: absolute; left: 40px; right: 0; top: 4px; height: 20px; background-color: var(--brass);
+	background-image: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 10px), repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 50px);
+	background-size: 100% 6px, 100% 11px; background-repeat: no-repeat; background-position: 0 0, 0 0;
+	border-top: 1px solid rgba(0, 0, 0, .3); border-bottom: 1px solid rgba(0, 0, 0, .3); clip-path: inset(0 100% 0 0); overflow: hidden;
+}
+.bw-measure__tape span { position: absolute; bottom: 1px; font: 800 .6rem/1 var(--sans); color: var(--ink); transform: translateX(3px); }
+.bw-measure__hook { position: absolute; right: 0; top: 0; width: 6px; height: 28px; background: #9aa3a0; border: 1px solid var(--ink); }
+.bw-measure.go .bw-measure__case { animation: bw-case-in .5s cubic-bezier(.3, 1.4, .5, 1) forwards; }
+.bw-measure.go .bw-measure__tape { animation: bw-tape-extend 1.6s .45s cubic-bezier(.25, .8, .3, 1) forwards; }
+@keyframes bw-case-in { to { transform: none; } }
+@keyframes bw-tape-extend {
+	0% { clip-path: inset(0 100% 0 0); }
+	75% { clip-path: inset(0 0 0 0); }
+	86% { clip-path: inset(0 3% 0 0); }
+	100% { clip-path: inset(0 0 0 0); }
+}
+
+/* ==========================================================================
+   16. Buttons: press-fit keycaps with a marching cut-line guide
+   ========================================================================== */
+.bw-motion .button:not(.button--ghost):not(.button--light), .bw-motion .woocommerce a.button, .bw-motion .woocommerce button.button { box-shadow: 0 4px 0 rgba(29, 42, 36, .3); }
+.bw-motion .button { position: relative; transition: transform .12s, box-shadow .12s, background .18s, color .18s, border-color .18s; }
+.bw-motion .button:hover { transform: translateY(-1px); }
+.bw-motion .button:active { transform: translateY(4px) !important; box-shadow: 0 0 0 rgba(29, 42, 36, .3) !important; }
+.bw-motion .button::before {
+	content: ""; position: absolute; inset: -6px; border-radius: inherit; padding: 2px; pointer-events: none;
+	background: repeating-conic-gradient(from var(--bw-a), var(--bw-ant, var(--ink)) 0 3deg, transparent 3deg 8deg);
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+	opacity: 0; transition: opacity .2s;
+}
+.bw-motion .button--accent, .bw-motion .single_add_to_cart_button, .bw-motion .checkout-button, .bw-motion #place_order { --bw-ant: var(--accent); }
+.bw-motion .mission .button, .bw-motion .site-footer .button { --bw-ant: var(--brass); }
+.bw-motion .button:hover::before, .bw-motion .button:focus-visible::before { opacity: 1; animation: bw-ants 7s linear infinite; }
+@keyframes bw-ants { to { --bw-a: 360deg; } }
+
+/* AJAX add-to-cart: the spinner becomes a winding spool */
+.bw-motion .add_to_cart_button.loading::after {
+	content: "" !important; font-family: inherit !important; position: static !important; display: inline-block; vertical-align: middle;
+	width: 14px; height: 14px; margin-left: .5em; border-radius: 2px; border-left: 3px solid currentColor; border-right: 3px solid currentColor;
+	background: repeating-linear-gradient(0deg, currentColor 0 2px, transparent 2px 4px); animation: bw-wind .5s linear infinite !important;
+}
+@keyframes bw-wind { to { background-position: 0 8px; } }
+
+/* Nav: running-stitch underline */
+.bw-motion .primary-nav a { position: relative; }
+.bw-motion .primary-nav a::after {
+	content: ""; position: absolute; left: .8rem; right: .8rem; bottom: .25rem; height: 2px;
+	background: repeating-linear-gradient(90deg, var(--accent) 0 5px, transparent 5px 9px);
+	clip-path: inset(0 100% 0 0); transition: clip-path .5s steps(9, end);
+}
+.bw-motion .primary-nav a:hover::after, .bw-motion .primary-nav .current-menu-item > a::after, .bw-motion .primary-nav .current_page_item > a::after { clip-path: inset(0 0 0 0); }
+
+/* Drawer & filter panel: links snip in */
+.bw-motion .drawer.is-open .drawer-nav li, .bw-motion .drawer.is-open .chip-row .chip { animation: bw-snip .45s calc(var(--i, 0) * 50ms + .15s) steps(6, end) both; }
+.bw-motion .shop-filters.is-open .filter-group { animation: bw-snip .45s calc(var(--i, 0) * 70ms + .1s) steps(6, end) both; }
+@keyframes bw-snip { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ==========================================================================
+   17. Logo wren: watches the pointer, blinks, hops when you change scroll direction
+   ========================================================================== */
+.brand-mark .bm-head, .brand-mark .bm-tail, .brand-mark .bm-bird, .brand-mark .bm-eye { transform-box: fill-box; }
+.bw-motion .brand-mark .bm-head { transform-origin: 10% 90%; transition: transform .3s cubic-bezier(.3, 1.5, .5, 1); }
+.bw-motion .brand-mark .bm-tail { transform-origin: 85% 90%; }
+.bw-motion .brand:hover .bm-tail { animation: bw-wag .6s 2; }
+.bw-motion .brand-mark .bm-eye { transform-origin: center; animation: bw-blink 5.5s infinite; }
+.bw-motion .brand-mark .bm-bird { transform-origin: 50% 100%; }
+.bw-motion .brand-mark.bw-hop .bm-bird { animation: bw-logo-hop .55s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes bw-blink { 0%, 95%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+
+/* Badge: the stitched ring spins like a thread spool while you hover the logo */
+.bw-motion .brand:hover .brand-badge::before { animation: bw-ring-spin 7s linear infinite; }
+@keyframes bw-ring-spin { to { transform: rotate(360deg); } }
+/* Wordmark: "wren" lifts a touch, like a bird settling */
+.bw-motion .brand-word__b { display: inline-block; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.bw-motion .brand:hover .brand-word__b { transform: translateY(-2px) rotate(-2deg); }
+
+/* Nav rail: items drop onto the bench one by one on load */
+.bw-motion .primary-nav .menu > li { animation: bw-nav-drop .55s cubic-bezier(.3, 1.5, .5, 1) both; }
+.bw-motion .primary-nav .menu > li:nth-child(2) { animation-delay: .05s; }
+.bw-motion .primary-nav .menu > li:nth-child(3) { animation-delay: .1s; }
+.bw-motion .primary-nav .menu > li:nth-child(4) { animation-delay: .15s; }
+.bw-motion .primary-nav .menu > li:nth-child(5) { animation-delay: .2s; }
+.bw-motion .primary-nav .menu > li:nth-child(6) { animation-delay: .25s; }
+.bw-motion .primary-nav .menu > li:nth-child(7) { animation-delay: .3s; }
+.bw-motion .primary-nav .menu > li:nth-child(8) { animation-delay: .35s; }
+@keyframes bw-nav-drop { from { opacity: 0; transform: translateY(-10px) rotate(-3deg); } to { opacity: 1; transform: none; } }
+.bw-motion .primary-nav a::after { bottom: 3px; }
+@keyframes bw-logo-hop { 0% { transform: scale(1.08, .88); } 45% { transform: translateY(-6px) scale(.94, 1.06); } 75% { transform: scale(1.04, .95); } 100% { transform: none; } }
+
+/* ==========================================================================
+   18. Tool cursors (mouse only)
+   ========================================================================== */
+@media (pointer: fine) {
+	.bw-motion .kit-card__img, .bw-motion .craft-tile, .bw-motion .compare-head__img {
+		cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 29l9-9' stroke='%23e0562b' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M11 21L26 4l2 2-15 17z' fill='%23e9eeec' stroke='%231d2a24' stroke-width='1.5'/%3E%3C/svg%3E") 3 29, pointer;
+	}
+	.bw-motion .hero-art {
+		cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M28 3L14 17' stroke='%23c99a62' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M14 17c-4 0-7 3-7 7 0 2-1 3-3 4 6 1 12-1 12-7z' fill='%23e0562b' stroke='%231d2a24' stroke-width='1.5'/%3E%3C/svg%3E") 4 28, auto;
+	}
+	.bw-motion .finder .option span {
+		cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 28L26 3M8 30L29 7' stroke='%231d2a24' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M26 3l3 4' stroke='%231d2a24' stroke-width='3'/%3E%3C/svg%3E") 4 28, pointer;
+	}
+}
+
+/* ==========================================================================
+   19. Commerce micro-motion
+   ========================================================================== */
+/* Compare tray and sticky bar drop in with a drawer clunk */
+.bw-motion .compare-tray:not([hidden]), .bw-motion .sticky-atc:not([hidden]) { animation: bw-clunk .6s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes bw-clunk { 0% { transform: translateY(100%); } 60% { transform: translateY(-6px); } 75% { transform: translateY(2px); } 100% { transform: none; } }
+
+/* Post-it notices */
+.bw-motion .woocommerce-message, .bw-motion .woocommerce-info:not(.cart-empty), .bw-motion .woocommerce-error, .bw-motion .bw-alert {
+	position: relative; animation: bw-slap .6s cubic-bezier(.3, 1.5, .5, 1) both; transform-origin: 20% 0;
+}
+.bw-motion .woocommerce-message::after, .bw-motion .woocommerce-info:not(.cart-empty)::after, .bw-motion .woocommerce-error::after, .bw-motion .bw-alert::after {
+	content: ""; position: absolute; right: 0; bottom: 0; width: 24px; height: 24px; border-bottom-right-radius: inherit;
+	background: linear-gradient(135deg, transparent 50%, rgba(29, 42, 36, .14) 50%, rgba(255, 255, 255, .7) 62%, rgba(29, 42, 36, .06));
+}
+@keyframes bw-slap { 0% { opacity: 0; transform: translateY(-30px) rotate(7deg) scale(1.15); } 60% { opacity: 1; transform: rotate(-1.5deg) scale(.98); } 100% { opacity: 1; transform: none; } }
+
+/* Free-shipping thread spool */
+.bw-motion .ship-bar__track { height: 14px; overflow: visible; position: relative; background: linear-gradient(90deg, var(--line-2) 50%, transparent 0) 0 50% / 9px 2px repeat-x; }
+.bw-motion .ship-bar__fill { position: relative; height: 4px; margin-top: 5px; background: repeating-linear-gradient(-60deg, var(--accent) 0 3px, var(--accent-d) 3px 6px); border-radius: 2px; }
+.bw-motion .ship-bar__fill::after {
+	content: ""; position: absolute; right: -9px; top: 50%; width: 18px; height: 20px; margin-top: -10px; border-radius: 3px;
+	background: repeating-linear-gradient(0deg, var(--accent) 0 2px, var(--accent-d) 2px 4px); border-left: 3px solid var(--brass); border-right: 3px solid var(--brass);
+}
+.bw-motion .ship-bar__fill.bw-winding::after { animation: bw-wind .25s linear infinite; }
+
+/* Washi-tape tab indicator */
+.bw-motion .woocommerce-tabs ul.tabs { position: relative; }
+.bw-motion .woocommerce-tabs ul.tabs li.active a { border-bottom-color: transparent !important; }
+.bw-tab-tape {
+	position: absolute; bottom: 2px; height: 10px; pointer-events: none; transform: rotate(-1.2deg);
+	background: repeating-linear-gradient(45deg, rgba(224, 86, 43, .8) 0 6px, rgba(224, 86, 43, .55) 6px 12px);
+	clip-path: polygon(0 0, 100% 0, 97% 50%, 100% 100%, 0 100%, 3% 50%);
+	transition: left .5s cubic-bezier(.4, 1.5, .5, 1), width .5s cubic-bezier(.4, 1.5, .5, 1);
+}
+
+/* Order tracking: postmark stamps */
+.bw-motion .bw-timeline li.bw-pm::before { animation: bw-postmark .5s var(--d, 0s) cubic-bezier(.3, 1.5, .5, 1) both; }
+.bw-motion .bw-timeline li.bw-pm::after { animation: bw-reveal-line .45s calc(var(--d, 0s) + .3s) ease-out both; }
+@keyframes bw-postmark { 0% { transform: scale(2.8) rotate(-28deg); opacity: 0; } 60% { transform: scale(.9) rotate(4deg); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes bw-reveal-line { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.bw-wavy { position: absolute; left: 30px; top: 0; width: 38px; height: 28px; color: var(--accent); opacity: 0; pointer-events: none; }
+.bw-pm .bw-wavy { animation: bw-wavy .4s calc(var(--d, 0s) + .35s) both; }
+@keyframes bw-wavy { from { opacity: 0; transform: translateX(-8px); } to { opacity: .45; transform: none; } }
+@media (min-width: 760px) { .bw-wavy { left: 24px; top: -6px; } }
+
+/* Split-flap counters */
+.bw-flap { display: inline-flex; gap: .06em; }
+.bw-flap__c {
+	position: relative; display: inline-block; min-width: .62em; padding: .04em .07em; text-align: center; border-radius: .12em;
+	background: var(--ink); color: var(--paper); line-height: 1.1;
+}
+.bw-flap__c::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, .55); }
+.bw-flap__c.is-space { background: transparent; min-width: .3em; }
+.bw-flap__c.is-space::after { display: none; }
+.bw-flap__c.flip { animation: bw-flip-char .09s ease-out; }
+@keyframes bw-flip-char { from { transform: rotateX(80deg); } to { transform: none; } }
+.mission .bw-flap__c { background: var(--brass); color: var(--ink); }
+
+/* Thread-to-cart */
+.bw-thread { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 130; pointer-events: none; overflow: visible; }
+.bw-thread path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; }
+.bw-thread .needle { fill: #cfd5d2; stroke: var(--ink); stroke-width: 1; }
+.bw-motion .icon-btn--cart.bw-sewn { animation: bw-sew .7s cubic-bezier(.3, 1.6, .5, 1); }
+.bw-motion .icon-btn--cart.bw-sewn::before {
+	content: ""; position: absolute; inset: 3px; border-radius: 50%; border: 2px dashed var(--accent); animation: bw-ring .9s ease-out forwards;
+}
+.bw-motion .bw-sewn .cart-count { animation: bw-stamp .5s .15s cubic-bezier(.3, 1.4, .5, 1) both; }
+@keyframes bw-sew { 0% { transform: scale(1); } 30% { transform: scale(1.25, .8); } 60% { transform: scale(.9, 1.12); } 100% { transform: none; } }
+@keyframes bw-ring { 0% { transform: rotate(0) scale(.6); opacity: 1; } 100% { transform: rotate(180deg) scale(1.5); opacity: 0; } }
+
+/* Merit-patch success badge */
+.bw-patch {
+	position: fixed; right: 18px; bottom: 84px; z-index: 125; display: grid; justify-items: center; gap: .3rem;
+	animation: bw-patch-in .7s cubic-bezier(.3, 1.6, .5, 1) both; cursor: pointer; border: 0; background: none; padding: 0;
+}
+.bw-patch svg { width: 110px; height: 110px; filter: drop-shadow(0 10px 14px rgba(29, 42, 36, .35)); }
+.bw-patch .pt-stitch { stroke-dasharray: 5 4; animation: bw-patch-sew 1.2s .4s linear both; }
+.bw-patch span { padding: .3rem .7rem; border-radius: 999px; background: var(--ink); color: var(--paper); font: 800 .78rem var(--sans); letter-spacing: .04em; }
+.bw-patch.out { animation: bw-patch-out .5s cubic-bezier(.6, 0, .6, 1) forwards; }
+@keyframes bw-patch-in { 0% { transform: scale(0) rotate(-50deg); } 100% { transform: none; } }
+@keyframes bw-patch-sew { from { stroke-dashoffset: 300; opacity: .2; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes bw-patch-out { to { transform: translateY(160%) rotate(25deg); opacity: 0; } }
+
+/* FAQ answers print out like a receipt */
+.bw-motion .faq details[open] p { animation: bw-receipt .6s steps(6, end) both; }

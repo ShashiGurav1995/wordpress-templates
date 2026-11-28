@@ -1,0 +1,20 @@
+.morrow-admin .morrow-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin:18px 0 28px}
+.morrow-admin .morrow-card{display:block;background:#fff;border:1px solid #dcdcde;border-left:4px solid #18423c;padding:16px 18px;text-decoration:none;color:#1d2327}
+.morrow-admin a.morrow-card:hover{border-color:#18423c}
+.morrow-admin .morrow-card b{display:block;font-size:30px;line-height:1.1;color:#18423c}
+.morrow-admin .morrow-card span{color:#50575e}
+.morrow-admin .morrow-search{float:right;margin:8px 0}
+.morrow-admin .morrow-table{clear:both;margin-top:8px}
+.morrow-admin .morrow-table td{vertical-align:top}
+.morrow-admin .morrow-note{max-width:320px;color:#50575e}
+.morrow-admin .morrow-message{margin-top:6px;max-width:560px;white-space:normal}
+.morrow-admin .morrow-unread td:first-child{box-shadow:inset 3px 0 0 #d63638}
+.morrow-row-form{display:grid;gap:6px;max-width:240px}
+.morrow-row-form textarea{width:100%;font-size:12px}
+.mb-pill{display:inline-block;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600;background:#f0f0f1}
+.mb-pill-confirmed,.mb-pill-credited,.mb-pill-completed,.mb-pill-gift{background:#d2e59e}
+.mb-pill-pending,.mb-pill-requested,.mb-pill-label_sent,.mb-pill-received{background:#f8e3c9}
+.mb-pill-cancelled,.mb-pill-declined,.mb-pill-no_show{background:#f3d6cc}
+.morrow-dash{margin:0}
+.morrow-dash li{margin:0 0 8px}
+.morrow-dash b{display:inline-block;min-width:28px;font-size:18px;color:#18423c}

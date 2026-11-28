@@ -1,0 +1,12 @@
+<!doctype html><html><body style="margin:0">
+<iframe id="f" src="./" style="width:1280px;height:800px;border:0"></iframe>
+<pre id="out">pending</pre>
+<script>
+var f=document.getElementById('f');
+f.onload=function(){var d=f.contentDocument,w=f.contentWindow;setTimeout(function(){
+ var c=d.querySelector('.lh-consult'); if(!c){document.getElementById('out').textContent='no consult';return;}
+ d.documentElement.style.scrollBehavior='auto';w.scrollTo({top:c.getBoundingClientRect().top+w.scrollY-150,behavior:'instant'});
+ setTimeout(function(){var r=c.getBoundingClientRect();
+  document.getElementById('out').textContent=JSON.stringify({html:d.documentElement.className,consult:c.className,top:Math.round(r.top),h:Math.round(r.height),cp:w.getComputedStyle(c).clipPath,unwrap:d.querySelectorAll('.lh-unwrap').length,sy:w.scrollY,unwrapIn:d.querySelectorAll('.lh-unwrap.is-in').length});
+ },4000);},2500);};
+</script></body></html>

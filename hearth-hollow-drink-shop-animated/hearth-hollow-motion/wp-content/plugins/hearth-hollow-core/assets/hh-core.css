@@ -1,0 +1,56 @@
+/* Hearth & Hollow Core – forms, account plans and cart extras. Uses the theme's tokens with fallbacks. */
+.hh-form [hidden]{display:none!important}
+.hh-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.hh-form{--hh-line:var(--line,#dfd5c5);--hh-paper:var(--paper,#fdfaf3);--hh-ink:var(--ink,#271a16);--hh-accent:var(--rust,#b85a37);margin:28px 0;max-width:760px}
+.hh-form fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}
+.hh-form legend{font:500 26px/1.1 var(--serif,Georgia,serif);letter-spacing:-.04em;margin-bottom:14px;display:flex;align-items:center;gap:10px;padding:0}
+.hh-step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--hh-ink);color:#fff;font:800 12px var(--sans,Arial,sans-serif);letter-spacing:0}
+.hh-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.hh-span-2{grid-column:1/-1}
+.hh-field{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.hh-field small{font-weight:500;text-transform:none;letter-spacing:0;color:var(--quiet,#786a61)}
+.hh-field input,.hh-field select,.hh-field textarea{font:400 16px/1.4 var(--sans,Arial,sans-serif);text-transform:none;letter-spacing:0;color:var(--hh-ink);background:var(--hh-paper);border:1px solid var(--hh-line);border-radius:2px;padding:12px 13px;min-height:46px;width:100%;transition:border-color .2s,box-shadow .2s}
+.hh-field input:focus,.hh-field select:focus,.hh-field textarea:focus{outline:0;border-color:var(--hh-accent);box-shadow:0 0 0 3px rgba(184,90,55,.16)}
+.hh-field [aria-invalid=true]{border-color:#b3261e}
+.hh-error{color:#b3261e;font-size:12px;font-weight:600;text-transform:none;letter-spacing:0}
+.hh-choice{display:flex;flex-wrap:wrap;gap:10px}
+.hh-choice legend{width:100%}
+.hh-pill{position:relative;cursor:pointer}
+.hh-pill input{position:absolute;opacity:0;inset:0}
+.hh-pill span{display:inline-block;padding:11px 18px;border:1px solid var(--hh-ink);border-radius:40px;font-size:13px;font-weight:800;transition:background .2s,color .2s}
+.hh-pill input:checked+span{background:var(--hh-ink);color:#fff}
+.hh-pill input:focus-visible+span{outline:2px solid var(--hh-accent);outline-offset:2px}
+.hh-product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.hh-product{position:relative;display:flex;gap:12px;align-items:center;padding:10px;background:var(--hh-paper);border:1px solid var(--hh-line);cursor:pointer;transition:border-color .2s,transform .2s}
+.hh-product[hidden]{display:none}
+.hh-product input{position:absolute;top:10px;right:10px;accent-color:var(--hh-accent);width:18px;height:18px}
+.hh-product:has(input:checked){border-color:var(--hh-accent);box-shadow:inset 0 0 0 1px var(--hh-accent)}
+.hh-product:has(input:disabled){opacity:.5;cursor:not-allowed}
+.hh-product__img img{width:64px;height:64px;object-fit:cover;background:#e9dfca}
+.hh-product__body{display:flex;flex-direction:column;gap:2px;padding-right:20px;font-size:14px}
+.hh-product__body small{color:var(--quiet,#786a61);font-size:12px}
+.hh-product__body em{font-style:normal;font-weight:800;font-size:13px}
+.hh-quote{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;background:var(--sage,#cbd7bd);padding:18px 20px;margin:0 0 20px}
+.hh-quote span{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.hh-quote strong{font:500 34px/1 var(--serif,Georgia,serif)}
+.hh-quote small{flex-basis:100%;font-size:13px}
+.hh-form-msg{margin:0 0 18px;font-size:15px}
+.hh-form-msg:empty{display:none}
+.hh-form-msg.is-ok{background:var(--sage,#cbd7bd);padding:14px 16px;border-left:4px solid #3c6e3c}
+.hh-form-msg.is-error{background:#f6dcd6;padding:14px 16px;border-left:4px solid #b3261e}
+.hh-form-msg--newsletter{margin:12px 0 0;font-size:14px}
+.hh-form-msg--newsletter.is-ok,.hh-form-msg--newsletter.is-error{background:rgba(255,255,255,.16);color:#fff;border-left-color:#fff}
+.hh-submit[disabled]{opacity:.6;cursor:progress}
+.hh-freeship{background:var(--paper,#fdfaf3);border:1px solid var(--line,#dfd5c5);padding:14px 16px;margin:0 0 22px}
+.hh-freeship p{margin:0 0 8px;font-weight:700}
+.hh-freeship__bar{display:block;height:6px;background:var(--line,#dfd5c5);border-radius:6px;overflow:hidden}
+.hh-freeship__bar i{display:block;height:100%;background:var(--rust,#b85a37);border-radius:6px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.hh-plan{border:1px solid var(--line,#dfd5c5);background:var(--paper,#fdfaf3);padding:18px 20px;margin:0 0 14px}
+.hh-plan__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.hh-plan mark{background:var(--sage,#cbd7bd);padding:3px 9px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.hh-plan--paused mark{background:#e9dfca}.hh-plan--cancelled mark{background:#f6dcd6}.hh-plan--pending mark{background:#f3e3b5}
+.hh-plan p{margin:0 0 6px}.hh-plan__meta{font-size:13px;color:var(--quiet,#786a61)}
+.hh-plan__actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hh-inline-form{display:inline;margin:0}
+.woocommerce .hh-button--quiet,.hh-button--quiet{background:transparent!important;color:var(--ink,#271a16)!important;border:1px solid var(--line,#dfd5c5)!important}
+@media(max-width:600px){.hh-grid{grid-template-columns:1fr}.hh-product-grid{grid-template-columns:1fr}.hh-form legend{font-size:22px}}

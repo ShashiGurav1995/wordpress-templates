@@ -1,0 +1,18 @@
+/*
+Theme Name:        Lullhaven Motion
+Theme URI:         https://example.com/lullhaven
+Author:            Lullhaven
+Description:       The animated edition of Lullhaven, a WooCommerce theme for a baby-safe home products store. Adds a lullaby motion system: logo-drawing intro, a crib-mobile hero headline with pendulum physics, a cursor-linked constellation sky, a morphing blob photo mask, blanket-unwrap product cards with stamped safety badges, odometer prices, fly-to-cart, a moon-phase scroll meter, iris page transitions, a sparkle cursor, magnetic buttons, a review deck that deals out and a night-sky footer. Motion level (Extreme / Gentle / Off) is set in the Customizer, and visitors' reduced-motion preference is always respected. Pair with the Lullhaven Core plugin and WooCommerce.
+Version:           1.0.0
+Requires at least: 6.3
+Tested up to:      6.9
+Requires PHP:      7.4
+License:           GNU General Public License v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       lullhaven-motion
+Tags:              e-commerce, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, block-styles, wide-blocks
+WC requires at least: 8.0
+WC tested up to:   10.3
+*/
+
+/* Styles live in assets/css/main.css and assets/css/motion.css. */

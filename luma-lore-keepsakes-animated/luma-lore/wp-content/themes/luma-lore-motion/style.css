@@ -1,0 +1,51 @@
+/*
+Theme Name: Luma & Lore Motion
+Template: luma-lore
+Description: Animated child theme for Luma & Lore.
+Version: 1.1.0
+Text Domain: luma-lore-motion
+*/
+@keyframes luma-unfold{from{opacity:0;transform:perspective(500px) rotateX(-25deg) translateY(28px)}to{opacity:1;transform:none}}@keyframes luma-twinkle{0%,100%{opacity:.25;transform:scale(.65) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(90deg)}}@keyframes luma-float{0%,100%{transform:translateY(0) rotate(9deg)}50%{transform:translateY(-11px) rotate(4deg)}}
+@media(prefers-reduced-motion:no-preference){.hero-copy>*{opacity:0;transform-origin:top;animation:luma-unfold .75s cubic-bezier(.2,.8,.2,1) forwards}.hero-copy .eyebrow{animation-delay:.04s}.hero-copy h1{animation-delay:.12s}.hero-copy p{animation-delay:.22s}.hero-actions{animation-delay:.32s}.hero-note{animation-delay:.42s}.hero-photo{animation:luma-unfold .9s .1s both}.hero-tag{animation:luma-float 3.4s ease-in-out infinite}.brand::before{content:'✦';position:absolute;left:21px;top:-9px;color:var(--gold);font:15px/1 Georgia;letter-spacing:0;pointer-events:none;animation:luma-twinkle 2.2s ease-in-out infinite}.category-card{transition:transform .4s cubic-bezier(.2,.8,.2,1)}.category-card:hover{transform:translateY(-9px) rotate(-1deg)}.category-card:nth-child(even):hover{transform:translateY(-9px) rotate(1deg)}.product-card{transition:transform .35s,filter .35s}.product-card:hover{transform:translateY(-8px);filter:drop-shadow(0 15px 14px rgba(85,58,89,.15))}.review{transition:transform .35s}.review:hover{transform:rotate(-1deg) translateY(-5px)}.review:nth-child(even):hover{transform:rotate(1deg) translateY(-5px)}}
+
+/* Site fixes: twinkle sits on the brand link so the parent's star-cross mark stays intact */
+.brand{position:relative}
+.luma-shop-search{margin:0 0 26px}.luma-shop-search form{display:flex;gap:8px;max-width:460px}.luma-shop-search input[type=search]{flex:1;border:1px solid var(--line);border-radius:999px;padding:11px 16px;font:inherit;background:#fff}.luma-shop-search button{border:0;border-radius:999px;padding:11px 20px;background:var(--ink);color:#fff;font:700 13px var(--sans);cursor:pointer}
+.email-thanks{font-weight:700;color:var(--plum);background:var(--lilac);padding:14px 18px;border-radius:12px}
+.journal-list{display:grid;gap:28px;max-width:760px}.journal-list article{border-bottom:1px solid var(--line);padding-bottom:24px}.journal-list h2{font:400 32px/1.1 var(--serif);letter-spacing:-.04em;margin:6px 0 10px}.journal-list h2 a:hover{color:var(--plum)}
+
+
+/* ---- 1.1.0: search panel, concierge, footer, reviews ---- */
+.search-toggle[aria-expanded=true]{color:var(--plum)}
+.search-panel{border-top:1px solid var(--line);background:var(--paper);padding:22px 0 24px;box-shadow:0 24px 40px -30px rgba(40,36,58,.35)}
+.search-panel[hidden]{display:none}
+.search-panel__inner{max-width:720px}
+.search-panel form{display:flex;gap:8px;margin-top:10px}
+.search-panel input[type=search]{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:14px 20px;font:inherit;font-size:16px;background:#fff}
+.search-panel input[type=search]:focus{outline:0;border-color:var(--plum);box-shadow:0 0 0 3px rgba(85,58,89,.15)}
+.search-panel button{border:0;border-radius:999px;padding:0 22px;background:var(--ink);color:#fff;font:800 13px var(--sans);cursor:pointer}
+.search-panel__hints{font-size:12px;color:var(--quiet);margin:12px 0 0}
+.search-panel__hints a{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 10px;margin:2px 2px 0 0;color:var(--ink);font-weight:700}
+.search-panel__hints a:hover{background:var(--lilac)}
+@media(prefers-reduced-motion:no-preference){.search-panel:not([hidden]){animation:luma-unfold .35s cubic-bezier(.2,.8,.2,1)}}
+
+.concierge-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.concierge-aside{position:sticky;top:28px}
+.concierge-steps{list-style:none;counter-reset:cs;margin:26px 0;padding:0}
+.concierge-steps li{counter-increment:cs;display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.concierge-steps li:before{content:'0' counter(cs);grid-row:span 2;font:400 24px var(--serif);color:var(--gold)}
+.concierge-steps strong{font-size:15px}
+.concierge-steps span{font-size:14px;color:var(--quiet)}
+.concierge-form .entry-content>p{font-size:17px;margin-bottom:18px}
+
+.newsletter .llp-newsletter{margin-top:6px}
+.newsletter-more{margin:16px 0 0;font-size:13px!important}
+.newsletter-more a{text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.review{display:flex;flex-direction:column}
+.review-product{margin-top:auto;padding-top:14px;font-size:12px;font-weight:800;color:var(--plum);text-decoration:underline;text-underline-offset:4px}
+.footer-studio{font-size:13px;color:#d7d3e4;margin:16px 0 0;line-height:1.6}
+.footer-studio a:hover{text-decoration:underline}
+.footer-pay{margin-left:10px;padding-left:10px;border-left:1px solid #5f5a70}
+.footer-grid{grid-template-columns:1.6fr repeat(3,1fr)}
+@media(max-width:900px){.concierge-grid{grid-template-columns:1fr;gap:30px}.concierge-aside{position:static}}
+@media(max-width:800px){.footer-pay{display:block;margin:6px 0 0;padding:0;border:0}.search-panel form{flex-wrap:wrap}.search-panel button{padding:12px 22px}}

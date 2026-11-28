@@ -1,0 +1,18 @@
+/* Lullhaven block editor styles — mirrors front-end typography. */
+body {
+	background: #fbf7f0;
+	color: #1d2f2e;
+	font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	font-size: 17px;
+	line-height: 1.6;
+}
+h1, h2, h3, h4, .editor-post-title__input {
+	font-family: "Fraunces", Georgia, "Times New Roman", serif;
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	line-height: 1.15;
+	color: #1d2f2e;
+}
+a { color: #24564f; }
+blockquote { border-left: 4px solid #f6c9a8; padding-left: 20px; font-family: "Fraunces", Georgia, serif; font-size: 22px; }
+.wp-block-button__link { border-radius: 999px; background: #24564f; font-weight: 800; }
