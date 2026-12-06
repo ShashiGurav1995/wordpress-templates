@@ -1,0 +1,32 @@
+/* Quillbyte Core: minimal styles so shortcodes work with any theme. The Quillbyte theme styles everything itself. */
+.qb-form__grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.qb-form .field,.qb-field{display:flex;flex-direction:column;gap:.35rem;margin:0 0 1rem}
+.qb-form .field--full,.qb-field--full{grid-column:1/-1}
+.qb-form input,.qb-form select,.qb-form textarea,.qb-personalise input,.qb-personalise select,.qb-personalise textarea{padding:.6rem .75rem;border:1px solid #c9c5dc;border-radius:8px;font:inherit}
+.qb-alert{padding:1rem 1.25rem;border-radius:10px;margin:0 0 1.25rem}
+.qb-alert--ok{background:#e3f3ec;color:#1d5c46}
+.qb-alert--error{background:#fbe7e6;color:#8a1f17}
+.qb-timeline{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1rem 0}
+.qb-timeline li{flex:1 1 8rem;padding:.75rem;border-top:4px solid #d9d6e8}
+.qb-timeline li.is-done{border-color:#2f8a6b}
+.qb-timeline li.is-current{border-color:#7c8bff}
+.qb-timeline small{display:block;opacity:.7}
+.qb-panel{padding:1rem 1.25rem;border:1px solid #d9d6e8;border-radius:12px;margin:1rem 0}
+.qb-track-items{list-style:none;padding:0}
+.qb-track-items li{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid #eee}
+.qb-track-items small{display:block;opacity:.7}
+.qb-step{border:1px solid #d9d6e8;border-radius:12px;padding:1rem;margin:0 0 1rem}
+.qb-choice,.qb-check{display:flex;gap:.6rem;align-items:flex-start;margin:.4rem 0}
+.qb-choice em{display:block;font-style:normal;opacity:.75}
+.compare-table{border-collapse:collapse;width:100%}
+.compare-table th,.compare-table td{border-bottom:1px solid #e5e2ef;padding:.75rem;text-align:left;vertical-align:top}
+.compare-table .is-best{background:#f3f4ff}
+.best-tag{display:block;font-size:.75rem;font-weight:700;color:#3b47c8}
+.table-scroll{overflow-x:auto}
+.qb-reviews-summary{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.qb-bars{list-style:none;padding:0}
+.qb-bars a{display:grid;grid-template-columns:3rem 1fr 3rem;gap:.5rem;align-items:center}
+.qb-bar{height:8px;background:#e5e2ef;border-radius:99px;overflow:hidden}
+.qb-bar span{display:block;height:100%;background:#f0b43c}
+.stars{--rating:0;display:inline-block;font-size:1rem;line-height:1;width:5em;height:1em;background:linear-gradient(90deg,#f0b43c calc(var(--rating)/5*100%),#d9d6e8 0);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cg%3E%3Cpath d='M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z'/%3E%3Cpath transform='translate(24)' d='M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z'/%3E%3Cpath transform='translate(48)' d='M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z'/%3E%3Cpath transform='translate(72)' d='M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z'/%3E%3Cpath transform='translate(96)' d='M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cg%3E%3Cpath d='M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z'/%3E%3Cpath transform='translate(24)' d='M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z'/%3E%3Cpath transform='translate(48)' d='M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z'/%3E%3Cpath transform='translate(72)' d='M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z'/%3E%3Cpath transform='translate(96)' d='M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat}
+.hp-field{position:absolute;left:-9999px}

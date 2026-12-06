@@ -1,0 +1,33 @@
+[06-Dec-2026 01:05:44 UTC] PHP Warning:  mysqli_real_connect(): (HY000/1045): Access denied for user 'shashi'@'localhost' (using password: YES) in C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-includes\class-wpdb.php on line 1990
+[06-Dec-2026 01:05:44 UTC] PHP Stack trace:
+[06-Dec-2026 01:05:44 UTC] PHP   1. {main}() C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\index.php:0
+[06-Dec-2026 01:05:44 UTC] PHP   2. require() C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\index.php:17
+[06-Dec-2026 01:05:44 UTC] PHP   3. require_once() C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-blog-header.php:13
+[06-Dec-2026 01:05:44 UTC] PHP   4. require_once() C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-load.php:50
+[06-Dec-2026 01:05:44 UTC] PHP   5. require_once() C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-config.php:45
+[06-Dec-2026 01:05:44 UTC] PHP   6. require_wp_db() C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-settings.php:136
+[06-Dec-2026 01:05:44 UTC] PHP   7. wpdb->__construct($dbuser = 'shashi', $dbpassword = '[Sensitive Parameter]', $dbname = 'wp_fettlebox_repair_parts', $dbhost = 'localhost') C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-includes\load.php:724
+[06-Dec-2026 01:05:44 UTC] PHP   8. wpdb->db_connect($allow_bail = *uninitialized*) C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-includes\class-wpdb.php:772
+[06-Dec-2026 01:05:44 UTC] PHP   9. mysqli_real_connect($mysql = class mysqli { public $client_info = 'mysqlnd 8.5.13'; public $client_version = 80513; public $connect_errno = 1045; public $connect_error = 'Access denied for user \'shashi\'@\'localhost\' (using password: YES)'; public $errno = 1045; public $error = 'Access denied for user \'shashi\'@\'localhost\' (using password: YES)' }, $hostname = 'localhost', $username = 'shashi', $password = '[Sensitive Parameter]', $database = NULL, $port = NULL, $socket = NULL, $flags = 0) C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-includes\class-wpdb.php:1990
+[06-Dec-2026 01:05:44 UTC] PHP Warning:  mysqli_real_connect(): (HY000/1045): Access denied for user 'shashi'@'localhost' (using password: YES) in C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-includes\class-wpdb.php on line 1990
+[06-Dec-2026 01:05:44 UTC] PHP Stack trace:
+[06-Dec-2026 01:05:44 UTC] PHP   1. {main}() C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\index.php:0
+[06-Dec-2026 01:05:44 UTC] PHP   2. require() C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\index.php:17
+[06-Dec-2026 01:05:44 UTC] PHP   3. require_once() C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-blog-header.php:13
+[06-Dec-2026 01:05:44 UTC] PHP   4. require_once() C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-load.php:50
+[06-Dec-2026 01:05:44 UTC] PHP   5. require_once() C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-config.php:45
+[06-Dec-2026 01:05:44 UTC] PHP   6. require_wp_db() C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-settings.php:136
+[06-Dec-2026 01:05:44 UTC] PHP   7. wpdb->__construct($dbuser = 'shashi', $dbpassword = '[Sensitive Parameter]', $dbname = 'wp_fettlebox_repair_parts', $dbhost = 'localhost') C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-includes\load.php:724
+[06-Dec-2026 01:05:44 UTC] PHP   8. wpdb->db_connect($allow_bail = *uninitialized*) C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-includes\class-wpdb.php:772
+[06-Dec-2026 01:05:44 UTC] PHP   9. mysqli_real_connect($mysql = class mysqli { public $client_info = 'mysqlnd 8.5.13'; public $client_version = 80513; public $connect_errno = 1045; public $connect_error = 'Access denied for user \'shashi\'@\'localhost\' (using password: YES)'; public $errno = 1045; public $error = 'Access denied for user \'shashi\'@\'localhost\' (using password: YES)' }, $hostname = 'localhost', $username = 'shashi', $password = '[Sensitive Parameter]', $database = NULL, $port = NULL, $socket = NULL, $flags = 0) C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-includes\class-wpdb.php:1990
+[06-Dec-2026 07:12:13 UTC] PHP Warning:  mysqli_real_connect(): (HY000/1045): Access denied for user 'shashi'@'localhost' (using password: YES) in C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-includes\class-wpdb.php on line 1990
+[06-Dec-2026 07:12:13 UTC] PHP Stack trace:
+[06-Dec-2026 07:12:13 UTC] PHP   1. {main}() C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\index.php:0
+[06-Dec-2026 07:12:13 UTC] PHP   2. require() C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\index.php:17
+[06-Dec-2026 07:12:13 UTC] PHP   3. require_once() C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-blog-header.php:13
+[06-Dec-2026 07:12:13 UTC] PHP   4. require_once() C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-load.php:50
+[06-Dec-2026 07:12:13 UTC] PHP   5. require_once() C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-config.php:45
+[06-Dec-2026 07:12:13 UTC] PHP   6. require_wp_db() C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-settings.php:136
+[06-Dec-2026 07:12:13 UTC] PHP   7. wpdb->__construct($dbuser = 'shashi', $dbpassword = '[Sensitive Parameter]', $dbname = 'wp_fettlebox_repair_parts', $dbhost = 'localhost') C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-includes\load.php:724
+[06-Dec-2026 07:12:13 UTC] PHP   8. wpdb->db_connect($allow_bail = *uninitialized*) C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-includes\class-wpdb.php:772
+[06-Dec-2026 07:12:13 UTC] PHP   9. mysqli_real_connect($mysql = class mysqli { public $client_info = 'mysqlnd 8.5.13'; public $client_version = 80513; public $connect_errno = 1045; public $connect_error = 'Access denied for user \'shashi\'@\'localhost\' (using password: YES)'; public $errno = 1045; public $error = 'Access denied for user \'shashi\'@\'localhost\' (using password: YES)' }, $hostname = 'localhost', $username = 'shashi', $password = '[Sensitive Parameter]', $database = NULL, $port = NULL, $socket = NULL, $flags = 0) C:\wamp64\www\wordpress-templates\fettlebox-repair-parts\fettlebox\wp-includes\class-wpdb.php:1990

@@ -1,0 +1,42 @@
+/* Fettlebox Core: minimal styles so the shortcodes work in any theme. The Fettlebox theme replaces these. */
+.fb-form fieldset { border: 1px solid #e3dfd6; border-radius: 10px; padding: 14px 16px; margin: 0 0 16px; }
+.fb-form legend { font-weight: 700; padding: 0 6px; }
+.fb-row { display: grid; gap: 12px; }
+@media (min-width: 640px) { .fb-row { grid-template-columns: 1fr 1fr; } }
+.fb-field label { display: block; font-weight: 600; margin-bottom: 4px; }
+.fb-field input, .fb-field select, .fb-field textarea { width: 100%; padding: 10px; border: 1px solid #c9c3b6; border-radius: 6px; font: inherit; }
+.fb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.fb-types { display: grid; gap: 10px; }
+.fb-type { display: flex; gap: 10px; border: 1px solid #e3dfd6; border-radius: 8px; padding: 12px; cursor: pointer; }
+.fb-type__body, .fb-type__head { display: flex; flex-direction: column; gap: 4px; }
+.fb-slots { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.fb-slot span { display: inline-block; padding: 8px 12px; border: 1px solid #c9c3b6; border-radius: 6px; }
+.fb-slot input { position: absolute; opacity: 0; }
+.fb-slot input:checked + span { background: #1b1f23; color: #fff; }
+.fb-slot input:disabled + span { opacity: .4; text-decoration: line-through; }
+.fb-notice { padding: 12px 14px; border-radius: 8px; margin: 0 0 16px; }
+.fb-notice--ok { background: #e6f3ea; }
+.fb-notice--error { background: #fbe9e7; }
+.fb-chip { display: inline-block; padding: 6px 12px; border: 1px solid #c9c3b6; border-radius: 99px; margin: 0 6px 6px 0; text-decoration: none; }
+.fb-chip.is-active { background: #1b1f23; color: #fff; }
+.fb-compare__scroll { overflow-x: auto; }
+.fb-compare__table { border-collapse: collapse; min-width: 640px; width: 100%; }
+.fb-compare__table th, .fb-compare__table td { border-bottom: 1px solid #e3dfd6; padding: 10px; text-align: left; vertical-align: top; }
+.fb-compare__table td.is-best { background: #fff4e5; }
+.fb-best { display: block; font-size: 12px; font-weight: 700; color: #c8461a; }
+.fb-yes { color: #2e7d4f; font-weight: 700; }
+.fb-no { color: #b3261e; font-weight: 700; }
+.fb-bar { display: inline-block; width: 140px; height: 8px; background: #eee; border-radius: 4px; overflow: hidden; vertical-align: middle; }
+.fb-bar span { display: block; height: 100%; background: #f5b400; }
+.fb-reviews__list { list-style: none; padding: 0; }
+.fb-review { border-bottom: 1px solid #e3dfd6; padding: 14px 0; }
+.fb-badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #eee; }
+.fb-badge--ok { background: #e6f3ea; color: #1f5e39; }
+.fb-badge--warn { background: #fff1d6; color: #7a4a00; }
+.fb-timeline { display: flex; gap: 8px; list-style: none; padding: 0; flex-wrap: wrap; }
+.fb-timeline li { flex: 1 1 120px; border-top: 4px solid #ddd; padding-top: 6px; }
+.fb-timeline li.is-done, .fb-timeline li.is-current { border-color: #c8461a; }
+.fb-timeline__date { display: block; font-size: 12px; color: #666; }
+.fbc-finder { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.fbc-finder label { width: 100%; font-weight: 700; }
+.fbc-finder input { flex: 1 1 200px; padding: 10px; font-family: monospace; text-transform: uppercase; }
