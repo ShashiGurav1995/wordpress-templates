@@ -1,0 +1,306 @@
+<?php
+/**
+ * Search and filters for the instrument and pro archives.
+ *
+ * Listing archive query args: s, family, brand, condition[], min, max, playtest, rental,
+ * offers, ship, pickup, verified, city, sort, sold.
+ * Pro archive query args: s, skill, remote, onsite, dropoff, max, sort.
+ *
+ * @package Resonest
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Read a filter value from the query string.
+ *
+ * @param string $key Key.
+ * @return mixed
+ */
+function resonest_filter( $key ) {
+	// phpcs:disable WordPress.Security.NonceVerification
+	if ( ! isset( $_GET[ $key ] ) ) {
+		return '';
+	}
+	if ( is_array( $_GET[ $key ] ) ) {
+		return array_map( 'sanitize_key', wp_unslash( $_GET[ $key ] ) );
+	}
+	return sanitize_text_field( wp_unslash( $_GET[ $key ] ) );
+	// phpcs:enable
+}
+
+/**
+ * Which filters are set (for chips, noindex and "clear").
+ *
+ * @return array key => label.
+ */
+function resonest_active_filters() {
+	if ( ! resonest_core_active() ) {
+		return array();
+	}
+	$on  = array();
+	$fam = resonest_filter( 'family' );
+	if ( $fam && ! is_tax( 'rn_family' ) ) {
+		$t = get_term_by( 'slug', $fam, 'rn_family' );
+		if ( $t ) {
+			$on['family'] = $t->name;
+		}
+	}
+	$brand = resonest_filter( 'brand' );
+	if ( $brand && ! is_tax( 'rn_brand' ) ) {
+		$t = get_term_by( 'slug', $brand, 'rn_brand' );
+		if ( $t ) {
+			$on['brand'] = $t->name;
+		}
+	}
+	$cond = (array) resonest_filter( 'condition' );
+	foreach ( array_filter( $cond ) as $c ) {
+		if ( resonest_condition_label( $c ) ) {
+			$on[ 'condition:' . $c ] = resonest_condition_label( $c );
+		}
+	}
+	$min = (int) resonest_filter( 'min' );
+	$max = (int) resonest_filter( 'max' );
+	if ( $min || $max ) {
+		if ( $min && $max ) {
+			$on['price'] = resonest_money( $min ) . '–' . resonest_money( $max );
+		} elseif ( $min ) {
+			/* translators: %s: price */
+			$on['price'] = sprintf( __( 'From %s', 'resonest' ), resonest_money( $min ) );
+		} else {
+			/* translators: %s: price */
+			$on['price'] = sprintf( __( 'Up to %s', 'resonest' ), resonest_money( $max ) );
+		}
+	}
+	$flags = array(
+		'playtest' => __( 'Play-test', 'resonest' ),
+		'rental'   => __( 'Rent-to-try', 'resonest' ),
+		'offers'   => __( 'Takes offers', 'resonest' ),
+		'ship'     => __( 'Ships', 'resonest' ),
+		'pickup'   => __( 'Local pickup', 'resonest' ),
+		'verified' => __( 'Verified sellers', 'resonest' ),
+		'sold'     => __( 'Including sold', 'resonest' ),
+		'remote'   => __( 'Remote', 'resonest' ),
+		'onsite'   => __( 'Comes to you', 'resonest' ),
+		'dropoff'  => __( 'Drop-off workshop', 'resonest' ),
+	);
+	foreach ( $flags as $k => $label ) {
+		if ( resonest_filter( $k ) ) {
+			$on[ $k ] = $label;
+		}
+	}
+	$city = resonest_filter( 'city' );
+	if ( $city ) {
+		$on['city'] = $city;
+	}
+	$skill = resonest_filter( 'skill' );
+	if ( $skill && ! is_tax( 'rn_skill' ) ) {
+		$t = get_term_by( 'slug', $skill, 'rn_skill' );
+		if ( $t ) {
+			$on['skill'] = $t->name;
+		}
+	}
+	return $on;
+}
+
+/**
+ * URL with one filter removed.
+ *
+ * @param string $key Filter key (condition:mint for one condition).
+ * @return string
+ */
+function resonest_remove_filter_url( $key ) {
+	if ( 0 === strpos( $key, 'condition:' ) ) {
+		$keep = array_values( array_diff( (array) resonest_filter( 'condition' ), array( substr( $key, 10 ) ) ) );
+		$url  = remove_query_arg( array( 'condition', 'paged' ) );
+		return $keep ? add_query_arg( 'condition', $keep, $url ) : $url;
+	}
+	if ( 'price' === $key ) {
+		return remove_query_arg( array( 'min', 'max', 'paged' ) );
+	}
+	return remove_query_arg( array( $key, 'paged' ) );
+}
+
+/**
+ * Is this a listing archive view (all, family or maker)?
+ *
+ * @param WP_Query $q Query.
+ * @return bool
+ */
+function resonest_is_listing_archive( $q ) {
+	return $q->is_post_type_archive( 'rn_listing' ) || $q->is_tax( 'rn_family' ) || $q->is_tax( 'rn_brand' );
+}
+
+/**
+ * Apply filters to the main archive queries.
+ */
+add_action(
+	'pre_get_posts',
+	function ( $q ) {
+		if ( is_admin() || ! $q->is_main_query() ) {
+			return;
+		}
+
+		// Site search goes to instruments unless asked otherwise.
+		if ( $q->is_search() && ! $q->get( 'post_type' ) && resonest_core_active() ) {
+			$q->set( 'post_type', array( 'rn_listing', 'rn_service', 'post' ) );
+		}
+
+		if ( resonest_is_listing_archive( $q ) ) {
+			$q->set( 'post_type', 'rn_listing' );
+			$q->set( 'posts_per_page', 12 );
+			$meta = array( 'relation' => 'AND' );
+			$tax  = array( 'relation' => 'AND' );
+
+			if ( ! resonest_filter( 'sold' ) ) {
+				$meta['unsold'] = array(
+					'relation' => 'OR',
+					array( 'key' => '_rn_sold', 'compare' => 'NOT EXISTS' ),
+					array( 'key' => '_rn_sold', 'value' => '1', 'compare' => '!=' ),
+				);
+			}
+			$fam = resonest_filter( 'family' );
+			if ( $fam ) {
+				$tax[] = array( 'taxonomy' => 'rn_family', 'field' => 'slug', 'terms' => $fam, 'include_children' => true );
+			}
+			$brand = resonest_filter( 'brand' );
+			if ( $brand ) {
+				$tax[] = array( 'taxonomy' => 'rn_brand', 'field' => 'slug', 'terms' => $brand );
+			}
+			$cond = array_filter( (array) resonest_filter( 'condition' ) );
+			if ( $cond ) {
+				$meta[] = array( 'key' => '_rn_condition', 'value' => $cond, 'compare' => 'IN' );
+			}
+			$min = (int) resonest_filter( 'min' );
+			$max = (int) resonest_filter( 'max' );
+			if ( $min ) {
+				$meta[] = array( 'key' => '_rn_price', 'value' => $min, 'compare' => '>=', 'type' => 'NUMERIC' );
+			}
+			if ( $max ) {
+				$meta[] = array( 'key' => '_rn_price', 'value' => $max, 'compare' => '<=', 'type' => 'NUMERIC' );
+			}
+			foreach ( array( 'playtest', 'rental', 'offers' ) as $flag ) {
+				if ( resonest_filter( $flag ) ) {
+					$meta[] = array( 'key' => '_rn_' . $flag, 'value' => '1' );
+				}
+			}
+			if ( resonest_filter( 'ship' ) ) {
+				$meta[] = array( 'key' => '_rn_fulfil', 'value' => array( 'both', 'ship' ), 'compare' => 'IN' );
+			}
+			if ( resonest_filter( 'pickup' ) ) {
+				$meta[] = array( 'key' => '_rn_fulfil', 'value' => array( 'both', 'pickup' ), 'compare' => 'IN' );
+			}
+			$city = resonest_filter( 'city' );
+			if ( $city ) {
+				$meta[] = array( 'key' => '_rn_city', 'value' => $city, 'compare' => 'LIKE' );
+			}
+			if ( resonest_filter( 'verified' ) ) {
+				$ids = get_users(
+					array(
+						'meta_key'   => '_rn_verified', // phpcs:ignore WordPress.DB.SlowDBQuery
+						'meta_value' => 'verified', // phpcs:ignore WordPress.DB.SlowDBQuery
+						'fields'     => 'ID',
+					)
+				);
+				$q->set( 'author__in', $ids ? array_map( 'intval', $ids ) : array( 0 ) );
+			}
+
+			switch ( resonest_filter( 'sort' ) ) {
+				case 'price-low':
+					$meta['price_sort'] = array( 'key' => '_rn_price', 'type' => 'NUMERIC' );
+					$q->set( 'orderby', array( 'price_sort' => 'ASC' ) );
+					break;
+				case 'price-high':
+					$meta['price_sort'] = array( 'key' => '_rn_price', 'type' => 'NUMERIC' );
+					$q->set( 'orderby', array( 'price_sort' => 'DESC' ) );
+					break;
+				case 'popular':
+					$meta['views_sort'] = array(
+						'relation' => 'OR',
+						array( 'key' => '_rn_views', 'compare' => 'NOT EXISTS' ),
+						array( 'key' => '_rn_views', 'type' => 'NUMERIC' ),
+					);
+					$q->set( 'meta_key', '_rn_views' ); // phpcs:ignore WordPress.DB.SlowDBQuery
+					$q->set( 'orderby', array( 'meta_value_num' => 'DESC', 'date' => 'DESC' ) );
+					unset( $meta['views_sort'] );
+					break;
+				default:
+					$q->set( 'orderby', 'date' );
+					$q->set( 'order', 'DESC' );
+			}
+			if ( count( $meta ) > 1 ) {
+				$q->set( 'meta_query', $meta );
+			}
+			if ( count( $tax ) > 1 ) {
+				$existing = (array) $q->get( 'tax_query' );
+				$q->set( 'tax_query', array_merge( $tax, array_filter( $existing ) ) );
+			}
+			return;
+		}
+
+		if ( $q->is_post_type_archive( 'rn_service' ) || $q->is_tax( 'rn_skill' ) ) {
+			$q->set( 'post_type', 'rn_service' );
+			$q->set( 'posts_per_page', 12 );
+			$meta  = array( 'relation' => 'AND' );
+			$skill = resonest_filter( 'skill' );
+			if ( $skill ) {
+				$q->set( 'tax_query', array( array( 'taxonomy' => 'rn_skill', 'field' => 'slug', 'terms' => $skill ) ) );
+			}
+			foreach ( array( 'remote', 'onsite', 'dropoff' ) as $flag ) {
+				if ( resonest_filter( $flag ) ) {
+					$meta[] = array( 'key' => '_rn_' . $flag, 'value' => '1' );
+				}
+			}
+			$max = (int) resonest_filter( 'max' );
+			if ( $max ) {
+				$meta[] = array( 'key' => '_rn_from', 'value' => $max, 'compare' => '<=', 'type' => 'NUMERIC' );
+			}
+			if ( 'price-low' === resonest_filter( 'sort' ) ) {
+				$meta['from_sort'] = array( 'key' => '_rn_from', 'type' => 'NUMERIC' );
+				$q->set( 'orderby', array( 'from_sort' => 'ASC' ) );
+			}
+			if ( count( $meta ) > 1 ) {
+				$q->set( 'meta_query', $meta );
+			}
+			return;
+		}
+
+		if ( $q->is_author() ) {
+			$q->set( 'posts_per_page', 12 );
+		}
+	}
+);
+
+/**
+ * Sort options for the listing archive.
+ *
+ * @return array
+ */
+function resonest_sort_options() {
+	return array(
+		''           => __( 'Newest first', 'resonest' ),
+		'price-low'  => __( 'Price, low to high', 'resonest' ),
+		'price-high' => __( 'Price, high to low', 'resonest' ),
+		'popular'    => __( 'Most viewed', 'resonest' ),
+	);
+}
+
+/**
+ * Hidden inputs that keep the current filters when another form is submitted.
+ *
+ * @param array $skip Keys to leave out.
+ */
+function resonest_keep_filters( $skip = array() ) {
+	// phpcs:ignore WordPress.Security.NonceVerification
+	foreach ( $_GET as $k => $v ) {
+		$k = sanitize_key( $k );
+		if ( in_array( $k, $skip, true ) || 'paged' === $k ) {
+			continue;
+		}
+		foreach ( (array) $v as $one ) {
+			printf( '<input type="hidden" name="%1$s" value="%2$s">', esc_attr( is_array( $v ) ? $k . '[]' : $k ), esc_attr( sanitize_text_field( wp_unslash( $one ) ) ) );
+		}
+	}
+}

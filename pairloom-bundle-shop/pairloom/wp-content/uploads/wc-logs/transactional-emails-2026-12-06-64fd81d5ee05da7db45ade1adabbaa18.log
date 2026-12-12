@@ -1,0 +1,11 @@
+2026-12-06T15:29:30+00:00 WARNING Email "admin_payment_gateway_enabled" failed to send: Could not instantiate mail function. CONTEXT: {"email_type":"admin_payment_gateway_enabled","status":"failed","recipient":"admin","WC_Gateway_BACS":null}
+2026-12-06T15:29:32+00:00 WARNING Email "admin_payment_gateway_enabled" failed to send: Could not instantiate mail function. CONTEXT: {"email_type":"admin_payment_gateway_enabled","status":"failed","recipient":"admin","WC_Gateway_COD":null}
+2026-12-06T15:34:57+00:00 WARNING Email "new_order" for order #105 failed to send: Could not instantiate mail function. CONTEXT: {"email_type":"new_order","status":"failed","recipient":"admin","order":105}
+2026-12-06T15:35:00+00:00 WARNING Email "customer_on_hold_order" for order #105 failed to send: Could not instantiate mail function. CONTEXT: {"email_type":"customer_on_hold_order","status":"failed","recipient":"guest","order":105}
+2026-12-06T15:35:35+00:00 WARNING Email "customer_processing_order" for order #105 failed to send: Could not instantiate mail function. CONTEXT: {"email_type":"customer_processing_order","status":"failed","recipient":"guest","order":105}
+2026-12-06T15:35:39+00:00 WARNING Email "pl_proof_ready" for order #105 failed to send: Could not instantiate mail function. CONTEXT: {"email_type":"pl_proof_ready","status":"failed","recipient":"guest","order":105}
+2026-12-06T15:35:46+00:00 WARNING Email "pl_crafting" for order #105 failed to send: Could not instantiate mail function. CONTEXT: {"email_type":"pl_crafting","status":"failed","recipient":"guest","order":105}
+2026-12-06T15:36:01+00:00 INFO Email "pl_shipped" for order #105 sent CONTEXT: {"email_type":"pl_shipped","status":"sent","recipient":"guest","order":105}
+2026-12-06T15:36:01+00:00 INFO Email "pl_digital_gift" for order #105 sent CONTEXT: {"email_type":"pl_digital_gift","status":"sent","recipient":"guest","order":105}
+2026-12-06T15:36:31+00:00 WARNING Email "" failed to send: Could not instantiate mail function. CONTEXT: {"email_type":"","status":"failed","recipient":"guest"}
+2026-12-06T15:36:35+00:00 WARNING Email "" failed to send: Could not instantiate mail function. CONTEXT: {"email_type":"","status":"failed","recipient":"guest"}

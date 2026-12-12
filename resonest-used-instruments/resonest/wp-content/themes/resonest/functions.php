@@ -1,0 +1,144 @@
+<?php
+/**
+ * Resonest theme setup.
+ *
+ * @package Resonest
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'RESONEST_VERSION', '1.0.0' );
+
+require_once get_template_directory() . '/inc/template-tags.php';
+require_once get_template_directory() . '/inc/search.php';
+require_once get_template_directory() . '/inc/seo.php';
+require_once get_template_directory() . '/inc/customizer.php';
+
+/**
+ * Theme supports, menus and image sizes.
+ */
+add_action(
+	'after_setup_theme',
+	function () {
+		load_theme_textdomain( 'resonest', get_template_directory() . '/languages' );
+		add_theme_support( 'title-tag' );
+		add_theme_support( 'post-thumbnails' );
+		add_theme_support( 'automatic-feed-links' );
+		add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ) );
+		add_theme_support( 'custom-logo', array( 'height' => 48, 'width' => 200, 'flex-width' => true, 'flex-height' => true ) );
+		add_theme_support( 'responsive-embeds' );
+		add_theme_support( 'align-wide' );
+		add_theme_support( 'editor-styles' );
+		register_nav_menus(
+			array(
+				'primary'     => __( 'Primary', 'resonest' ),
+				'footer_buy'  => __( 'Footer: buy', 'resonest' ),
+				'footer_sell' => __( 'Footer: sell', 'resonest' ),
+				'footer_help' => __( 'Footer: help', 'resonest' ),
+			)
+		);
+		add_image_size( 'rn-card', 600, 450, true );
+		add_image_size( 'rn-large', 1200, 900, true );
+		add_image_size( 'rn-wide', 1400, 860, true );
+	}
+);
+
+/**
+ * Styles and scripts.
+ */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		wp_enqueue_style( 'resonest-fonts', 'https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,100,400&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+		wp_enqueue_style( 'resonest', get_stylesheet_uri(), array(), RESONEST_VERSION );
+		wp_enqueue_script( 'resonest', get_template_directory_uri() . '/assets/js/theme.js', array(), RESONEST_VERSION, true );
+		wp_localize_script(
+			'resonest',
+			'ResonestTheme',
+			array(
+				'compareUrl' => function_exists( 'resonest_page_url' ) ? resonest_page_url( 'compare' ) : home_url( '/' ),
+				'i18n'       => array(
+					'compare'  => __( 'Compare', 'resonest' ),
+					'compareN' => __( 'Compare %d instruments', 'resonest' ),
+					'clear'    => __( 'Clear', 'resonest' ),
+					'max'      => __( 'You can compare up to 4 instruments.', 'resonest' ),
+				),
+			)
+		);
+		if ( is_singular( 'post' ) && comments_open() && get_option( 'thread_comments' ) ) {
+			wp_enqueue_script( 'comment-reply' );
+		}
+	}
+);
+
+/**
+ * Preconnect to Google Fonts.
+ */
+add_filter(
+	'wp_resource_hints',
+	function ( $urls, $type ) {
+		if ( 'preconnect' === $type ) {
+			$urls[] = array( 'href' => 'https://fonts.gstatic.com', 'crossorigin' );
+		}
+		return $urls;
+	},
+	10,
+	2
+);
+
+/**
+ * Favicon when no site icon is set.
+ */
+add_action(
+	'wp_head',
+	function () {
+		if ( ! has_site_icon() ) {
+			echo '<link rel="icon" href="' . esc_url( get_template_directory_uri() . '/assets/img/favicon.svg' ) . '" type="image/svg+xml">' . "\n";
+		}
+		echo '<meta name="theme-color" content="#0e3a33">' . "\n";
+	},
+	2
+);
+
+/**
+ * Body classes.
+ */
+add_filter(
+	'body_class',
+	function ( $classes ) {
+		if ( is_page_template( 'page-templates/template-app.php' ) ) {
+			$classes[] = 'is-app';
+		}
+		return $classes;
+	}
+);
+
+/**
+ * Excerpt length and more text.
+ */
+add_filter(
+	'excerpt_length',
+	function () {
+		return 26;
+	}
+);
+add_filter(
+	'excerpt_more',
+	function () {
+		return '…';
+	}
+);
+
+/**
+ * Show a notice in wp-admin when the companion plugin is missing.
+ */
+add_action(
+	'admin_notices',
+	function () {
+		if ( ! function_exists( 'resonest_listing' ) && current_user_can( 'activate_plugins' ) ) {
+			echo '<div class="notice notice-warning"><p>' . esc_html__( 'The Resonest theme needs the Resonest Core plugin for listings, accounts, deals and messages. Activate it in Plugins.', 'resonest' ) . '</p></div>';
+		}
+	}
+);
