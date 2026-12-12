@@ -43,9 +43,12 @@ $wynd_cols = array(
 	</div>
 	<div class="wrap site-foot__base">
 		<p>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>. <?php esc_html_e( 'Made by hand, sold close to home.', 'wyndwares' ); ?></p>
-		<?php if ( function_exists( 'the_privacy_policy_link' ) ) : ?>
-			<p><?php the_privacy_policy_link(); ?></p>
-		<?php endif; ?>
+		<div class="wy-motion-row">
+			<?php if ( function_exists( 'the_privacy_policy_link' ) ) : ?>
+				<p><?php the_privacy_policy_link(); ?></p>
+			<?php endif; ?>
+			<p><button class="motion-toggle" type="button" data-motion-toggle><span class="motion-toggle__icon" aria-hidden="true">❚❚</span> <span data-motion-label><?php esc_html_e( 'Pause animations', 'wyndwares' ); ?></span></button></p>
+		</div>
 	</div>
 </footer>
 

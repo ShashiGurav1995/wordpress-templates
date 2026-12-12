@@ -1,4 +1,6 @@
-# Wyndwares: a local handmade marketplace
+# Wyndwares (animated edition): a local handmade marketplace
+
+This is the animated edition of `wyndwares-local-makers`. The marketplace, plugin, pages and SEO are the same. The theme adds a motion layer themed on walking down a lane. See [Motion layer](#motion-layer) below.
 
 **Wyndwares** is an original WordPress theme with a companion plugin for a marketplace of handmade goods and craft workshops from makers in one town. A *wynd* is an old word for a narrow lane between houses. The site is for the things made along those lanes.
 
@@ -9,7 +11,7 @@ The logo is an enamel street plate with a winding lane drawn as a **W**, with a 
 | Folder | What it is |
 |---|---|
 | `wyndwares/` | A complete WordPress install. |
-| `wyndwares/wp-content/themes/wyndwares/` | The theme: design, templates, SEO meta and structured data, filter rail, compare tray and fee calculator. |
+| `wyndwares/wp-content/themes/wyndwares/` | The theme: design, templates, SEO meta and structured data, filter rail, compare tray and fee calculator. The motion layer is in `assets/css/motion.css` and `assets/js/motion.js`. |
 | `wyndwares/wp-content/plugins/wyndwares-core/` | The plugin: roles, listings, maker profiles, search filters, requests and bookings, messaging, reviews, saved items, moderation, emails, the dashboard and one-click demo setup. It works without WooCommerce. |
 
 ## How the reference sites shaped it
@@ -61,8 +63,8 @@ Filtered and sorted URLs, search results, compare results and the account pages 
 
 ## Install
 
-1. Create an empty MySQL database called **`wp_wyndwares_local_makers`**. `wp-config.php` already points at it, using the same database user as the other templates in this repo.
-2. Open `http://localhost/wordpress-templates/wyndwares-local-makers/wyndwares/` and complete the WordPress installer.
+1. Create an empty MySQL database called **`wp_wyndwares_local_makers_animated`**. `wp-config.php` already points at it, using the same database user as the other templates in this repo.
+2. Open `http://localhost/wordpress-templates/wyndwares-local-makers-animated/wyndwares/` and complete the WordPress installer.
 3. Go to **Appearance → Themes** and activate **Wyndwares**. Activate the theme *before* running setup so the menus are assigned to it.
 4. Go to **Plugins** and activate **Wyndwares Core**.
 5. Go to **Tools → Wyndwares setup** and click **Run setup**. It takes a minute while it imports the photos. Setup creates:
@@ -72,6 +74,35 @@ Filtered and sorted URLs, search results, compare results and the account pages 
    - sample data: a buyer account (**robin**) with orders in every state, a conversation, saved items, and 20 reviews tied to completed orders
 6. The setup screen shows the shared demo password. Sign in at **/sign-in/** as `robin` (buyer) or `fernhollow` (maker) to try each side. Sign in as an administrator to use the moderation queue. To see it fill up, join as a new maker from a private window: the new shop waits there for approval.
 7. Go to **Marketplace → Settings** to change the town name, the "within 15 miles" wording, the currency, the commission rates, the Studio plan, whether signups are open, auto-publishing for verified makers, whether every review is held, and the moderation email. Go to **Appearance → Customize → Wyndwares home page** to change the hero text and the footer note.
+
+## Motion layer
+
+Every effect is drawn from the brand: enamel street plates, the winding lane in the logo and its dashed marigold centre line.
+
+| Where | What moves |
+|---|---|
+| First visit to the home page | A short intro (about 2 seconds, once per browser session). The plate frame and the **W** lane draw themselves, the dashes start walking, the name rises letter by letter, then the plate splits open onto the page. Visitors can skip it by clicking, pressing any key or using **Skip intro**. |
+| Moving between pages | An enamel plate slides across while the next page loads, then slides away when it arrives. This applies to internal links and to form submissions. It skips new tabs, downloads, hash links, wp-admin and the login/logout pages. |
+| Header | Items drop in on load. The logo's lane draws itself, and its dashes walk when hovered. A dashed lane line under the header shows how far down the page you are. A pill glides between menu links. The unread-messages badge pings. |
+| Home hero | The headline rises word by word. The finder and the street plates follow, and the plates swing on their nails. The lane draws, then a marigold lantern walks along it as you scroll and lights each stop it passes. The stops drift with the pointer and the scroll. The search box types example searches while it is empty. Faint dashed lanes drift in the background, and a ticker of streets and crafts runs below the hero. |
+| Scrolling | Section headings wipe in over a dashed underline. Cards rise in 3D, and their photos "develop" from soft and faded to sharp. Review cards land like postcards. Workshop dates flip down like a desk calendar. Step numbers stamp in and their connecting lines draw. Trust icons and comparison ticks draw themselves. Stars fill, review bars grow, and averages, prices and dashboard figures count up. |
+| Hover and touch | Listing and craft photos tilt toward the pointer, with a glare. Plates wobble on a loose rivet and catch a shine. Buttons pull toward the pointer and leave an ink ripple when pressed. Maker and plan cards lift. |
+| Marketplace actions | Saving a listing makes the heart thump and burst into small hearts. Adding a listing to compare flies its photo into the tray, which springs up. Prices, totals and the fee calculator tick when they change, and the calculator's verdict flashes. The featured plan and the booking card get a marching dashed border. |
+| Pages | FAQs open and close smoothly. Listing galleries crossfade between photos, and hovering the main photo zooms in like a loupe. Maker shop covers move with scroll. A tab line follows the section you are reading. Messages pop into conversations. Notices slide in, and error notices shake. Requests awaiting a maker show a breathing dot. A back-to-top button fills a ring as you scroll. |
+
+**Accessibility and safety**
+
+- Visitors whose system asks for reduced motion get the static design. No intro, no wipe and nothing hidden.
+- **Pause animations** in the footer turns everything off immediately and remembers the choice. **Play animations** turns it back on.
+- Content starts hidden only while `html.wy-motion` is set. If `motion.js` hasn't started within 4 seconds, the page falls back to the static design. Each effect runs on its own, so one failure can't block the rest.
+- Tilt, magnetic buttons and the loupe run only with a mouse or trackpad. Scroll work shares one listener per frame, and the lantern loop stops when the hero is off screen.
+- The theme version is 1.1.0. The original `wyndwares-local-makers` theme is unchanged.
+
+This copy also fixes three layout bugs that are still in the original theme:
+
+- the header search icon overlapped the placeholder;
+- the hero search field had a stray border;
+- on phones the hero was wider than the screen.
 
 ## Shortcodes
 

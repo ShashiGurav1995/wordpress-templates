@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WYNDWARES_VERSION', '1.0.0' );
+define( 'WYNDWARES_VERSION', '1.1.0' );
 define( 'WYNDWARES_DIR', get_template_directory() );
 define( 'WYNDWARES_URI', get_template_directory_uri() );
 
@@ -120,11 +120,61 @@ function wyndwares_assets() {
 			),
 		)
 	);
+	// Motion layer (animated edition).
+	wp_enqueue_style( 'wyndwares-motion', WYNDWARES_URI . '/assets/css/motion.css', array( 'wyndwares' ), WYNDWARES_VERSION );
+	wp_enqueue_script( 'wyndwares-motion', WYNDWARES_URI . '/assets/js/motion.js', array( 'wyndwares' ), WYNDWARES_VERSION, true );
+	wp_localize_script(
+		'wyndwares-motion',
+		'WyndMotion',
+		array(
+			'name'    => get_bloginfo( 'name' ),
+			/* translators: %s: city */
+			'tagline' => function_exists( 'wynd_city' ) ? sprintf( __( 'Made by hand along the lanes of %s', 'wyndwares' ), wynd_city() ) : __( 'Made by hand, sold close to home', 'wyndwares' ),
+			'pause'   => __( 'Pause animations', 'wyndwares' ),
+			'play'    => __( 'Play animations', 'wyndwares' ),
+			'skip'    => __( 'Skip intro', 'wyndwares' ),
+			'top'     => __( 'Back to top', 'wyndwares' ),
+			'phrases' => array(
+				__( 'A mug for slow mornings…', 'wyndwares' ),
+				__( 'A wedding gift, made to order…', 'wyndwares' ),
+				__( 'A pottery class for two…', 'wyndwares' ),
+				__( 'Hand-knitted socks…', 'wyndwares' ),
+				__( 'A silver ring that fits…', 'wyndwares' ),
+			),
+		)
+	);
+
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'wyndwares_assets' );
+
+/**
+ * Motion boot script: runs before paint so starting states, the intro and the
+ * page wipe never flash. Motion is skipped for prefers-reduced-motion and when the
+ * visitor paused it. If motion.js has not started within 4s, the page falls back
+ * to the static design.
+ */
+function wyndwares_motion_boot() {
+	$intro = is_front_page() && ! is_customize_preview() && ! is_paged();
+	?>
+	<script>
+	(function (d, w) {
+		var h = d.documentElement, off = false, seen = false, wipe = false;
+		try { off = w.localStorage.getItem('wyMotion') === 'off'; } catch (e) {}
+		if (off || (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches)) { return; }
+		try { seen = w.sessionStorage.getItem('wyIntro') === '1'; wipe = w.sessionStorage.getItem('wyWipe') === '1'; w.sessionStorage.removeItem('wyWipe'); } catch (e) {}
+		h.classList.add('wy-motion');
+		if (wipe) { h.classList.add('wy-arrive'); } else if (<?php echo $intro ? 'true' : 'false'; ?> && !seen && w.self === w.top) { h.classList.add('wy-intro'); }
+		w.setTimeout(function () {
+			if (!h.classList.contains('wy-ready')) { h.classList.remove('wy-motion', 'wy-intro', 'wy-arrive'); }
+		}, 4000);
+	})(document, window);
+	</script>
+	<?php
+}
+add_action( 'wp_head', 'wyndwares_motion_boot', 1 );
 
 /**
  * Preconnect to Google Fonts.

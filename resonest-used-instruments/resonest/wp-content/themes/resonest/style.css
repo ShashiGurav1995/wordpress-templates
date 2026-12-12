@@ -115,7 +115,7 @@ table { border-collapse: collapse; width: 100%; }
 }
 
 .rn-wrap { width: min(100% - 2 * var(--rn-gap), var(--rn-wrap)); margin-inline: auto; }
-.rn-main { display: block; min-height: 60vh; }
+.rn-main { display: block; min-height: 60vh; overflow-x: clip; }
 .rn-muted { color: var(--rn-muted); }
 .rn-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rn-noscroll { overflow: hidden; }
@@ -444,6 +444,15 @@ fieldset.rn-field label { display: flex; gap: 8px; align-items: center; margin-b
 	.rn-primary.is-open .rn-primary__menu { flex-direction: column; padding: 8px 0 14px; }
 }
 @keyframes rn-drop { from { opacity: 0; transform: translateY(-8px); } }
+@media (max-width: 480px) {
+	.rn-logo { gap: 7px; }
+	.rn-logo .rn-mark { width: 32px; height: 32px; }
+	.rn-logo__word { font-size: 1.28rem; }
+	.rn-usernav { gap: 2px; }
+	.rn-usernav__text { padding: 8px 6px; font-size: .92rem; }
+	.rn-usernav__icon { padding: 6px; }
+	.rn-btn--sell { padding: 6px 14px; min-height: 36px; }
+}
 
 /* ---------------------------------------------------------------------
  * 7. Breadcrumbs, sections, grids
@@ -464,9 +473,10 @@ fieldset.rn-field label { display: flex; gap: 8px; align-items: center; margin-b
 .rn-grid { display: grid; gap: var(--rn-gap); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .rn-grid--three { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 @media (min-width: 1100px) {
-	.rn-grid--four { grid-template-columns: repeat(4, 1fr); }
-	.rn-grid--three { grid-template-columns: repeat(3, 1fr); }
+	.rn-grid--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	.rn-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+.rn-grid > * { min-width: 0; }
 
 /* ---------------------------------------------------------------------
  * 8. Hang tag, sticker, grades, condition tags
@@ -651,7 +661,7 @@ fieldset.rn-field label { display: flex; gap: 8px; align-items: center; margin-b
 .rn-hero__feature figcaption .rn-muted { font-size: .85rem; }
 @media (max-width: 600px) { .rn-hero__feature figcaption { left: 10px; } .rn-sticker--hero { right: 6px; } }
 
-.rn-families { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); list-style: none; padding: 0; margin: 0; }
+.rn-families { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); list-style: none; padding: 0; margin: 0; }
 .rn-family a {
 	position: relative; display: flex; flex-direction: column; overflow: hidden;
 	height: 100%; border-radius: var(--rn-r); background: var(--rn-card); border: 1px solid var(--rn-line);

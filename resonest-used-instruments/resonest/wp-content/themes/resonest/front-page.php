@@ -71,6 +71,23 @@ $theme    = get_template_directory_uri();
 	</div>
 </section>
 
+<?php
+$rn_ticker = array(
+	__( 'Play-test before you pay', 'resonest' ),
+	__( 'Rent-to-try for up to 14 days', 'resonest' ),
+	__( 'Payment held until it arrives as described', 'resonest' ),
+	__( 'Graded Mint to Project', 'resonest' ),
+	__( 'Pros check it for you', 'resonest' ),
+	__( 'Sold prices stay public', 'resonest' ),
+);
+?>
+<div class="rn-ticker" aria-label="<?php esc_attr_e( 'Why buy on Resonest', 'resonest' ); ?>">
+	<div class="rn-ticker__track">
+		<ul><?php foreach ( $rn_ticker as $rn_t ) : ?><li><?php echo esc_html( $rn_t ); ?></li><?php endforeach; ?></ul>
+		<ul aria-hidden="true"><?php foreach ( $rn_ticker as $rn_t ) : ?><li><?php echo esc_html( $rn_t ); ?></li><?php endforeach; ?></ul>
+	</div>
+</div>
+
 <?php if ( $families && ! is_wp_error( $families ) ) : ?>
 	<section class="rn-section rn-wrap" aria-labelledby="rn-fam-h">
 		<?php resonest_section_head( __( 'Shop by family', 'resonest' ), '', get_post_type_archive_link( 'rn_listing' ), __( 'All instruments', 'resonest' ), 'rn-fam-h' ); ?>

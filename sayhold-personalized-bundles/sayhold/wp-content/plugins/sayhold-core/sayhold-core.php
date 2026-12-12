@@ -58,15 +58,14 @@ add_action(
 );
 
 /**
- * Fallback styles and the shared front-end script. The Sayhold theme styles everything itself,
- * so the fallback CSS only loads under another theme.
+ * Component styles (personaliser, preview, Say pages, timeline, booking, compare, reviews) and the
+ * shared front-end script. The theme sets the tokens and layout; under another theme the components
+ * fall back to their built-in colours.
  */
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		if ( 'sayhold' !== get_template() ) {
-			wp_enqueue_style( 'sayhold-core', SAYHOLD_CORE_URL . 'assets/core.css', array(), SAYHOLD_CORE_VERSION );
-		}
+		wp_enqueue_style( 'sayhold-core', SAYHOLD_CORE_URL . 'assets/core.css', array(), SAYHOLD_CORE_VERSION );
 		wp_register_script( 'sayhold-core', SAYHOLD_CORE_URL . 'assets/core.js', array(), SAYHOLD_CORE_VERSION, true );
 		wp_localize_script(
 			'sayhold-core',
@@ -79,6 +78,10 @@ add_action(
 					'compare'     => __( 'Compare', 'sayhold-core' ),
 					'compareFull' => __( 'You can compare up to 3 pieces.', 'sayhold-core' ),
 					'noTimes'     => __( 'No times left on this day. Try another date.', 'sayhold-core' ),
+					'compareNow'  => __( 'Compare now', 'sayhold-core' ),
+					'clear'       => __( 'Clear', 'sayhold-core' ),
+					'remove'      => __( 'Remove', 'sayhold-core' ),
+					'tray'        => __( 'Pieces to compare', 'sayhold-core' ),
 				),
 			)
 		);

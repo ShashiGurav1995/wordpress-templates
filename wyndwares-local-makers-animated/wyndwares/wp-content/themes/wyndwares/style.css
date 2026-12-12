@@ -2,8 +2,8 @@
 Theme Name: Wyndwares
 Theme URI: https://example.com/wyndwares
 Author: Wyndwares
-Description: A local handmade marketplace theme. Neighbourhoods appear as enamel street plates; buyers browse by craft and street, request to buy, commission or book workshops, and message makers. Pairs with the Wyndwares Core plugin.
-Version: 1.0.0
+Description: The animated edition of Wyndwares. Adds a "walk the wynd" motion layer: a street-plate intro, a lantern that walks the hero lane as you scroll, swinging enamel plates, word-by-word headings, cards that tilt and develop like prints, heart bursts, compare items that fly to the tray, marching lane lines, smooth FAQs, a gallery loupe and plate-wipe page transitions. It has a pause toggle and full reduced-motion support. A local handmade marketplace theme. Neighbourhoods appear as enamel street plates; buyers browse by craft and street, request to buy, commission or book workshops, and message makers. Pairs with the Wyndwares Core plugin.
+Version: 1.1.0
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -193,7 +193,7 @@ a.plate:hover, .plate.is-current {
 
 .head-search { position: relative; flex: 1 1 280px; max-width: 360px; }
 .head-search .icon { position: absolute; left: .9rem; top: 50%; transform: translateY(-50%); color: var(--slate); pointer-events: none; }
-.head-search input {
+.head-search input[type="search"] { /* attribute selector so the generic input rule below does not override it */
 	width: 100%; height: 44px; padding: 0 1rem 0 2.6rem;
 	border: 1.5px solid var(--line); border-radius: var(--r-pill); background: var(--card);
 }
@@ -285,7 +285,7 @@ html:not(.js) .nav-toggle { display: none; }
 .finder__field { margin: 0; padding: .35rem .9rem; display: flex; flex-direction: column; }
 .finder__field + .finder__field { border-left: 1px solid var(--line); }
 .finder label { font-size: var(--t-xs); font-weight: 650; color: var(--ink); }
-.finder input, .finder select { border: 0; padding: .2rem 0; background: transparent; min-height: 34px; width: 100%; }
+.finder input[type="search"], .finder select { border: 0; padding: .2rem 0; background: transparent; min-height: 34px; width: 100%; }
 .finder input:focus, .finder select:focus { outline: none; }
 .finder__field:focus-within { background: var(--paper); border-radius: 12px; }
 .finder__go { min-height: 54px; border-radius: 14px; padding-inline: 1.3rem; }
@@ -321,7 +321,7 @@ html:not(.js) .nav-toggle { display: none; }
 .stop__text .stop__price { color: var(--ink); font-weight: 650; margin-top: .25rem; }
 
 @media (max-width: 960px) {
-	.hero__grid { grid-template-columns: 1fr; }
+	.hero__grid { grid-template-columns: minmax(0, 1fr); } /* minmax(0) stops the stop scroller widening the page */
 	.lane { height: auto; margin-inline: calc(var(--gutter) * -1); }
 	.lane__line { display: none; }
 	.lane__stops { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(270px, 78%); gap: 1rem; overflow-x: auto; padding: .9rem var(--gutter) 1rem; scroll-snap-type: x mandatory; }

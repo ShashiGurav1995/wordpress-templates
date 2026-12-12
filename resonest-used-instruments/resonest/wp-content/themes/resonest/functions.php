@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RESONEST_VERSION', '1.0.0' );
+define( 'RESONEST_VERSION', '1.1.0' );
 
 require_once get_template_directory() . '/inc/template-tags.php';
 require_once get_template_directory() . '/inc/search.php';
@@ -53,7 +53,9 @@ add_action(
 	function () {
 		wp_enqueue_style( 'resonest-fonts', 'https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,100,400&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 		wp_enqueue_style( 'resonest', get_stylesheet_uri(), array(), RESONEST_VERSION );
+		wp_enqueue_style( 'resonest-motion', get_template_directory_uri() . '/assets/css/motion.css', array( 'resonest' ), RESONEST_VERSION );
 		wp_enqueue_script( 'resonest', get_template_directory_uri() . '/assets/js/theme.js', array(), RESONEST_VERSION, true );
+		wp_enqueue_script( 'resonest-motion', get_template_directory_uri() . '/assets/js/motion.js', array( 'resonest' ), RESONEST_VERSION, true );
 		wp_localize_script(
 			'resonest',
 			'ResonestTheme',
@@ -100,6 +102,35 @@ add_action(
 		echo '<meta name="theme-color" content="#0e3a33">' . "\n";
 	},
 	2
+);
+
+/**
+ * Motion switch. Runs before first paint so animated elements never flash:
+ * adds rn-motion unless the visitor prefers reduced motion, and rn-intro-on
+ * on the first page of a visit so the tuning intro plays once.
+ */
+add_action(
+	'wp_head',
+	function () {
+		echo "<script>(function(d){try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){return;}d.classList.add('rn-motion');if(!sessionStorage.getItem('rnIntro')){d.classList.add('rn-intro-on');d.style.setProperty('--rn-start','1250ms');}}catch(e){}})(document.documentElement);</script>\n";
+		echo "<style>.rn-intro{display:none}.rn-intro-on .rn-intro{display:grid}</style>\n";
+	},
+	1
+);
+
+/**
+ * The tuning intro: the mark draws itself, then the curtain lifts.
+ */
+add_action(
+	'wp_body_open',
+	function () {
+		if ( is_admin() || is_customize_preview() ) {
+			return;
+		}
+		$word = strtolower( get_bloginfo( 'name' ) );
+		echo '<div class="rn-intro" aria-hidden="true"><div>' . resonest_mark( 110 ) . '<span class="rn-intro__word"><span>' . esc_html( $word ) . '</span></span></div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	},
+	1
 );
 
 /**

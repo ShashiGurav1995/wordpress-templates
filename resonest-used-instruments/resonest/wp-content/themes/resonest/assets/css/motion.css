@@ -24,7 +24,8 @@
 /* ---------------------------------------------------------------------
  * Intro: the strings are tuned once per visit
  * ------------------------------------------------------------------ */
-.rn-intro {
+.rn-intro { display: none; }
+.rn-motion.rn-intro-on .rn-intro {
 	position: fixed; inset: 0; z-index: 1000;
 	display: grid; place-items: center;
 	background: var(--rn-green); color: var(--rn-paper);
