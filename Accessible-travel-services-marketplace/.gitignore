@@ -1,0 +1,14 @@
+# Track marketplace sources and documentation only.
+/*
+!/.gitignore
+!/README.md
+!/desktop.png
+!/mobile.png
+!/wp-content/
+/wp-content/*
+!/wp-content/themes/
+!/wp-content/plugins/
+/wp-content/themes/*
+!/wp-content/themes/roambrio/
+/wp-content/plugins/*
+!/wp-content/plugins/roambrio-market/

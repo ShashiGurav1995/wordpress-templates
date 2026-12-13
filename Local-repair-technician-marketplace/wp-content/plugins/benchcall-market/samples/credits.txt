@@ -1,0 +1,32 @@
+Sample listing photos for the Benchcall demo content. All were found through Openverse and are used under the licence shown.
+Each was cropped and resized to 960 x 640 and converted to WebP. Photos with readable brand logos were left out, and a
+photographer's watermark was cropped from phone2.webp with the rest of the frame left as shot.
+The people shown are not the fictional technicians named on the demo site.
+
+phone1.webp      "iFixit staff member showing a young boy how to do a teardown of a smart phone" by Ivan Radic, CC BY 2.0
+                 https://www.flickr.com/photos/26344495@N05/48510357842
+phone2.webp      "Disaster! (249/365)" by andrewrennie, CC BY-SA 2.0 (cropped)
+                 https://www.flickr.com/photos/29712408@N02/5094350144
+laptop1.webp     "Laptop Repair Team at Catbytes October 2020" by RestartProject, CC BY 2.0
+                 https://www.flickr.com/photos/96189004@N04/51966367734
+laptop2.webp     "Doing some laptop repair" by colmmcsky, CC BY-SA 2.0
+                 https://www.flickr.com/photos/8166986@N04/7382375626
+washer.webp      "Washing Machine" by troykelly, CC BY 2.0
+                 https://www.flickr.com/photos/23059063@N00/4079925260
+fridge.webp      "Refrigerator repair" by dvs, CC BY 2.0
+                 https://www.flickr.com/photos/46207792@N00/26957507394
+amp.webp         "Marshall Super PA gut shot 3" by germanium, CC BY 2.0
+                 https://www.flickr.com/photos/97468729@N00/429549151
+tube.webp        "ORTF SAF P40 tube amplifiers made for ELIpSon and french Broadcast corporation" by nikleitz2009, CC BY 2.0
+                 https://www.flickr.com/photos/44435370@N05/14021632592
+controller.webp  "XBOX Game Controller Repair" by HackRVA, CC BY-SA 2.0 (cropped)
+                 https://www.flickr.com/photos/102948369@N03/28264632540
+bike.webp        "Bicycle repair" by nSeika, CC BY 2.0
+                 https://www.flickr.com/photos/33542052@N07/5293492860
+watch.webp       "Watch repair" by Robbie1, CC BY 2.0
+                 https://www.flickr.com/photos/85278812@N00/460829610
+espresso.webp    "Attempting repair of my espresso machine" by insidious_plots, CC BY 2.0 (cropped)
+                 https://www.flickr.com/photos/70928775@N00/4050883310
+
+Licences: CC BY 2.0 https://creativecommons.org/licenses/by/2.0/ · CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/
+The cropped and converted CC BY-SA files are shared under CC BY-SA 2.0.

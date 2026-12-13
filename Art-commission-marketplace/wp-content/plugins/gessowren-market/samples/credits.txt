@@ -1,0 +1,20 @@
+Gessowren sample images
+
+The artists and listings in the sample data are fictional. The example images are public-domain or CC0 artworks by historical artists, downloaded from Wikimedia Commons, resized and saved as WebP. Each sample listing shows its credit under the image. None of these works were made by the fictional artists they illustrate.
+
+charcoal-russell.webp: Portrait of Henry Sturgis Russell, John Singer Sargent, 1924, charcoal. Public domain. https://commons.wikimedia.org/wiki/File:Portrait_of_Henry_Sturgis_Russell_by_John_Singer_Sargent,_1924,_charcoal.jpg
+charcoal-horner.webp: Katharine Horner, John Singer Sargent, 1907. Public domain. https://commons.wikimedia.org/wiki/File:John_Singer_Sargent_--_Katharine_Horner.jpg
+two-friends.webp: Zwei Freunde (Two Friends), Henriëtte Ronner-Knip, before 1909. Public domain. https://commons.wikimedia.org/wiki/File:Henriette_Ronner_Knip_Zwei_Freunde.jpg
+globetrotters.webp: Globetrotters, Henriëtte Ronner-Knip, 1883. Public domain. https://commons.wikimedia.org/wiki/File:Henriette_ronner_knip_globetrotters.jpg
+hare.webp: Young Hare, Albrecht Dürer, 1502. Public domain. https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Hare,_1502_-_Google_Art_Project.jpg
+watching-dog.webp: Watching Dog, Briton Rivière, 1875. Public domain. https://commons.wikimedia.org/wiki/File:Briton_Riviere_(1840-1920)_-_Watching_Dog_-_WAG_292_-_Sudley_House.jpg
+veranda.webp: The Veranda, from A Home (26 watercolours), Carl Larsson. Public domain, Nationalmuseum Sweden. https://commons.wikimedia.org/wiki/File:The_Veranda._From_A_Home_(26_watercolours)_(Carl_Larsson)_-_Nationalmuseum_-_24203.tif
+birch-breakfast.webp: Breakfast under the Big Birch, Carl Larsson, 1896. Public domain. https://commons.wikimedia.org/wiki/File:Frukost_under_stora_bj%C3%B6rken_av_Carl_Larsson_1896.jpg
+gloucester.webp: Watching the Ships, Gloucester, Winslow Homer, 1875. Public domain. https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_Watching_the_Ships,_Gloucester.jpg
+on-the-sands.webp: On the Sands, Winslow Homer, 1881. Public domain. https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_On_the_Sands_(1881).jpg
+forest-troll.webp: A Forest Troll, John Bauer, 1909. Public domain, Nationalmuseum Sweden. Cropped to the painting, without its frame. https://commons.wikimedia.org/wiki/File:John_Bauer_-_A_Forest_Troll_-_NMB_342_-_Nationalmuseum.jpg
+tuvstarr.webp: Princess Tuvstarr gazing down into the dark waters of the forest tarn, John Bauer, 1913. Public domain. https://commons.wikimedia.org/wiki/File:John_Bauer_-_Princess_Tuvstarr_gazing_down_into_the_dark_waters_of_the_forest_tarn._-_Google_Art_Project.jpg
+dressing-table.webp: The Lady at the Dressing Table, Aubrey Beardsley, 1897. CC0, Yale Center for British Art. https://commons.wikimedia.org/wiki/File:Aubrey_Beardsley_-_The_Lady_at_the_Dressing_Table_-_B1998.20_-_Yale_Center_for_British_Art.jpg
+narcissus.webp: Narcissus, Forget-me-not and Butterfly, Maria Sibylla Merian, around 1657–1659. Public domain. https://commons.wikimedia.org/wiki/File:Maria_Sibylla_Merian_-_Narzissen,_Vergi%C3%9Fmeinnicht_und_Schmetterling_-_um_1657-1659.jpg
+cockatoo.webp: Plyctolophus galeritus, Greater Sulphur-crested Cockatoo, Edward Lear, 1832 (cropped). Public domain. https://commons.wikimedia.org/wiki/File:%22Plyctolophus_galeritus_Greater_Sulphur-crested_Cockatoo%22_by_Edward_Lear_(cropped).jpg
+mother-child.webp: Mother and Child (Woman with a Sunflower), Mary Cassatt, around 1905. CC0, National Gallery of Art. https://commons.wikimedia.org/wiki/File:Mary_Cassatt,_Mother_and_Child,_c._1905,_NGA_46573.jpg
