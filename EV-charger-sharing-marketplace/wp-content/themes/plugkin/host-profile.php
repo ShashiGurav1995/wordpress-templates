@@ -11,7 +11,7 @@ $reviews=array_merge(...array_map(fn($c)=>pkn_reviews($c->ID),$chargers));
         <?=pkt_avatar($u->ID,96)?>
         <div>
             <h1><?=esc_html($u->display_name)?></h1>
-            <p class="listing-meta"><?php pkt_stars($u->ID,true)?><span><?=pkt_icon('badge-check',16)?>Listings reviewed by Plugkin</span><span>Hosting since <?=esc_html($since)?></span></p>
+            <p class="listing-meta"><?php pkt_stars($u->ID,true)?><span><?=pkt_icon('badge-check',16)?>Listings reviewed by Wattperch</span><span>Hosting since <?=esc_html($since)?></span></p>
             <?php if($response):?><p class="muted">Usually replies <?=esc_html($response)?>.</p><?php endif?>
             <?php if($bio=get_user_meta($u->ID,'pkn_bio',true)):?><p class="prose"><?=esc_html($bio)?></p><?php endif?>
         </div>

@@ -11,7 +11,7 @@ function pkn_demo_hosts(){
         ['Owen B.','2021','within a few hours','North Portland lifer. The charger is on a post by the back fence, well lit, with room for a truck.'],
         ['Lucia R.','2023','within an hour','We share our curbside charger in the evenings after my own car is full. Ring the bell if the cable is stuck in the holster.'],
         ['Theo W.','2022','within a day','The lot is behind my bike shop. DC fast for a quick top-up while you grab a coffee two doors down.'],
-        ['Grace L.','2024','within a few hours','Our office installed solar carports in 2023. After hours and on weekends the bays are open to anyone on Plugkin.'],
+        ['Grace L.','2024','within a few hours','Our office installed solar carports in 2023. After hours and on weekends the bays are open to anyone on Wattperch.'],
         ['Sam O.','2023','within an hour','Driveway charger on a quiet street near the Mississippi shops. I work from home, so I’m usually around if you need anything.']
     ];
 }
@@ -48,7 +48,7 @@ function pkn_demo_chargers(){
 
 function pkn_demo_install(){
     if(pkn_posts('charger',['post_status'=>'any','numberposts'=>1]))pkn_error('Load the samples on a site with no chargers listed.');
-    if(get_template()!=='plugkin')pkn_error('Activate the Plugkin theme first.');
+    if(get_template()!=='plugkin')pkn_error('Activate the Wattperch theme first.');
     if(get_option('blog_public'))pkn_error('Turn on “Discourage search engines” under Settings → Reading before loading sample listings.');
     $hosts=[];
     foreach(pkn_demo_hosts() as $i=>[$name,$since,$response,$bio]){
@@ -109,7 +109,7 @@ add_action('admin_menu',function(){
         <p><a href="<?=esc_url(pkn_url('chargers'))?>">View the sample chargers</a>. Remove them before you open the site to real members.</p>
         <form method="post" action="<?=esc_url(admin_url('admin-post.php'))?>"><?php wp_nonce_field('pkn_demo')?><input type="hidden" name="action" value="pkn_demo"><input type="hidden" name="op" value="remove"><?php submit_button('Remove sample listings','delete')?></form>
         <?php else:?>
-        <p>Before you load them, activate the Plugkin theme and turn on “Discourage search engines” under Settings → Reading. The site must not have any chargers listed yet.</p>
+        <p>Before you load them, activate the Wattperch theme and turn on “Discourage search engines” under Settings → Reading. The site must not have any chargers listed yet.</p>
         <form method="post" action="<?=esc_url(admin_url('admin-post.php'))?>"><?php wp_nonce_field('pkn_demo')?><input type="hidden" name="action" value="pkn_demo"><input type="hidden" name="op" value="install"><?php submit_button('Load sample listings')?></form>
         <?php endif?>
         </div>
@@ -122,7 +122,7 @@ add_action('admin_post_pkn_demo',function(){
     try{
         if(($_POST['op']??'')==='remove')pkn_demo_remove();
         else pkn_demo_install();
-    }catch(RuntimeException $e){wp_die(esc_html($e->getMessage()),'Plugkin',['back_link'=>true]);}
+    }catch(RuntimeException $e){wp_die(esc_html($e->getMessage()),'Wattperch',['back_link'=>true]);}
     wp_safe_redirect(admin_url('admin.php?page=plugkin-samples'));
     exit;
 });

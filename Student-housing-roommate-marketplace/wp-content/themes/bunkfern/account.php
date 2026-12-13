@@ -8,7 +8,7 @@ if(!is_user_logged_in()):
     <div class="wrap auth-wrap">
     <div class="auth panel stack">
     <?=bk_logo(56)?>
-    <h1><?=$join?($host?'List your room on Bunkfern':'Create your free account'):'Welcome back'?></h1>
+    <h1><?=$join?($host?'List your room on Roomivy':'Create your free account'):'Welcome back'?></h1>
     <?php if($back && bf_verified($back)): ?><p class="muted">Continue to request <b><?=esc_html(get_the_title($back))?></b>.</p><?php endif; ?>
     <?php bk_form($join?'join':'login'); bk_hidden('back',$back);
     if($join): ?>
@@ -23,10 +23,10 @@ if(!is_user_logged_in()):
     <button class="btn wide"><?=$join?'Create account':'Log in'?> <?=bk_icon('arrow')?></button>
     </form>
     <?php if(!$join): ?><a class="under small" href="<?=esc_url(wp_lostpassword_url(bf_url('login')))?>">Forgot your password?</a><?php endif; ?>
-    <p class="small"><?=$join?'Already have an account?':'New to Bunkfern?'?> <a class="under" href="<?=esc_url($back?add_query_arg('back',$back,$other):$other)?>"><?=$join?'Log in':'Sign up free'?></a></p>
+    <p class="small"><?=$join?'Already have an account?':'New to Roomivy?'?> <a class="under" href="<?=esc_url($back?add_query_arg('back',$back,$other):$other)?>"><?=$join?'Log in':'Sign up free'?></a></p>
     </div>
     <aside class="auth-side stack">
-    <h2><?=$join&&$host?'Why host with Bunkfern':'Why students use Bunkfern'?></h2>
+    <h2><?=$join&&$host?'Why host with Roomivy':'Why students use Roomivy'?></h2>
     <?php foreach($join&&$host?[['verified','Earn a verified badge after a quick manual check'],['users','Choose roommates whose habits fit your home'],['calendar','Set your own viewing days and hours'],['wallet','Free to list. Rent is paid to you directly']]:[['shield','Every host is checked by a moderator'],['sparkle','Vibe match with your future housemates'],['pin','Exact address shared only after acceptance'],['wallet','No student fees, ever']] as [$i,$t]): ?>
     <p class="line"><span class="p-ico small"><?=bk_icon($i,20)?></span><?=esc_html($t)?></p>
     <?php endforeach; ?>
@@ -69,7 +69,7 @@ $count=fn($states,$kind='')=>count(array_filter($threads,fn($t)=>in_array($t->st
 <div class="workspace">
 <aside class="stack side">
 <details class="panel" <?=bf_umeta($uid,'tagline')?'':'open'?>>
-<summary><?=bk_icon('users',19)?>Public profile</summary>
+<summary><?=bk_icon('users',19)?><?=$is_host?'Public profile':'Account details'?></summary>
 <?php bk_form('profile');
 bk_input('fullname','Display name',$me->display_name,'text','required maxlength="60"');
 bk_input('tagline',$is_host?'Tagline (e.g. “PhD student at BU”)':'School and program',bf_umeta($uid,'tagline'),'text','maxlength="80"'); ?>
@@ -93,12 +93,35 @@ if($is_host) bk_select('reply','Typical reply time',bk_options(['within an hour'
     <details><summary class="under small">Edit listing</summary><?php bk_room_form($room); ?></details>
 <?php endforeach; ?>
 <?php if(count($own)<5): ?>
-<details class="add-room" <?=$own?'':'open'?>><summary class="btn ghost"><?=bk_icon('home',18)?>Add a room</summary><?php bk_room_form(); ?></details>
+<details id="list-room" class="add-room" <?=$own?'':'open'?>><summary class="btn ghost"><?=bk_icon('home',18)?>Add a room</summary><?php bk_room_form(); ?></details>
 <?php endif; ?>
 </div>
-<?php else: ?>
+<?php else:
+$intro=bf_intro($uid);
+$iid=$intro->ID??0;
+?>
+<details class="panel" id="introduce" <?=bk_arg('notice')==='intro'||bk_arg('notice')==='withdrawn'?'open':''?>>
+<summary><?=bk_icon('users',20)?>Roommate introduction <?=bk_icon('down',18)?></summary>
+<?php if($intro): ?>
+<p class="notice soft"><?=match($intro->post_status){'publish'=>'Public in Find roommates','pending'=>'Awaiting review',default=>'Hidden from search'}?></p>
+<?php endif; ?>
+<?php bk_form('intro'); ?>
+<p class="muted small">These details will be public after review. Leave out contact details and your address. Only signed-in students can message you.</p>
+<?php
+bk_input('nickname','Public name',$intro->post_title??'','text','required maxlength="40"');
+bk_select('campus','Campus',bk_options(BF_CAMPUSES),bf_meta($iid,'campus'));
+bk_input('budget','Monthly budget ($)',bf_meta($iid,'rent'),'number','required min="200" max="6000"');
+bk_checks('habits','Living habits',BF_HABITS,(array)bf_meta($iid,'habits')); ?>
+<label class="field">Introduction<textarea name="intro" rows="4" maxlength="500" required><?=esc_textarea($intro->post_content??'')?></textarea></label>
+<button class="btn">Submit for review</button>
+</form>
+<?php if($intro && $intro->post_status!=='draft'): bk_form('withdraw'); ?>
+<button class="under">Withdraw introduction</button></form>
+<?php endif; ?>
+</details>
 <div class="panel stack">
 <h2>Find your room</h2>
+<a class="line" href="<?=bk_link('roommates')?>"><?=bk_icon('users',19)?>Find roommates</a>
 <a class="line" href="<?=bk_link('saved')?>"><?=bk_icon('heart',19)?>Saved rooms</a>
 <a class="line" href="<?=bk_link('compare')?>"><?=bk_icon('filters',19)?>Compare saved rooms</a>
 <a class="line" href="<?=bk_link('room-prices')?>"><?=bk_icon('wallet',19)?>Boston room prices</a>
@@ -116,7 +139,7 @@ if($is_host) bk_select('reply','Typical reply time',bk_options(['within an hour'
 $open=absint(bk_arg('thread'));
 foreach($threads as $i=>$t):
     $tid=(int)$t->id;
-    $other=get_userdata($is_host?(int)$t->student:(int)$t->host);
+    $other=get_userdata((int)$t->host===$uid?(int)$t->student:(int)$t->host);
     $oname=$other->display_name??'Former member';
     $slot=$t->slot?new DateTimeImmutable($t->slot,wp_timezone()):null;
     $kind=['viewing'=>'Viewing','reserve'=>'Reservation','enquiry'=>'Message'][$t->kind]??'';
@@ -124,8 +147,8 @@ foreach($threads as $i=>$t):
     ?>
     <details class="thread panel" id="thread-<?=$tid?>" data-kind="<?=esc_attr($t->kind)?>" <?=($open?$open===$tid:!$i)?'open':''?>>
     <summary>
-    <?=bk_avatar($is_host?(int)$t->student:(int)$t->host,40)?>
-    <span class="t-main"><b><?=esc_html($oname)?></b><small class="muted"><?=esc_html(get_the_title($t->room))?></small></span>
+    <?=bk_avatar((int)$t->host===$uid?(int)$t->student:(int)$t->host,40)?>
+    <span class="t-main"><b><?=esc_html($oname)?></b><small class="muted"><?=get_post_type($t->room)==='bf_intro'?'Roommate introduction':esc_html(get_the_title($t->room))?></small></span>
     <span class="t-side"><span class="kind k-<?=esc_attr($t->kind)?>"><?=esc_html($kind)?></span><span class="state s-<?=esc_attr($t->state)?>"><?=esc_html($label)?></span></span>
     </summary>
     <div class="stack t-body">

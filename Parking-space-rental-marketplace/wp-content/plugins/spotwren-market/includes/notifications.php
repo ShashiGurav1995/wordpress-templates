@@ -41,7 +41,7 @@ add_action(
 			/* translators: 1: sender, 2: space title */
 			$intro = sprintf( __( '%1$s wrote about "%2$s":', 'spotwren' ), $from ? $from->display_name : __( 'A member', 'spotwren' ), $space ) . "\n\n" . wp_trim_words( $body, 60, '…' );
 		}
-		$text = $intro . "\n\n" . __( 'Reply or manage the booking here:', 'spotwren' ) . "\n" . $link . "\n\n" . __( 'Keep messages and payment arrangements on Spotwren. Never send card details by message.', 'spotwren' );
+		$text = $intro . "\n\n" . __( 'Reply or manage the booking here:', 'spotwren' ) . "\n" . $link . "\n\n" . __( 'Keep messages and payment arrangements on Parkluma. Never send card details by message.', 'spotwren' );
 		wp_mail( $to->user_email, $subject, $text );
 	},
 	10,

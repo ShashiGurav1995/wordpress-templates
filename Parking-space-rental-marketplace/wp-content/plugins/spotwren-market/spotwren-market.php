@@ -1,12 +1,11 @@
 <?php
 /**
- * Plugin Name:       Spotwren Market
- * Plugin URI:        https://example.com/spotwren
- * Description:       Parking space rental marketplace engine for the Spotwren theme: driver and host roles, front-end signup and account dashboard, space listings with hourly, daily and monthly rates, availability by bay count, instant book and request-to-book, enquiries and private messaging, moderated reviews, listing reports, host verification, an admin moderation queue and a demo catalog.
- * Version:           1.0.0
+ * Plugin Name:       Parkluma Market
+ * Description:       Parking space rental marketplace engine for the Parkluma theme: driver and host roles, front-end signup and account dashboard, space listings with hourly, daily and monthly rates, availability by bay count, instant book and request-to-book, enquiries and private messaging, moderated reviews, listing reports, host verification, an admin moderation queue and a demo catalog.
+ * Version:           2.0.0
  * Requires at least: 6.4
  * Requires PHP:      8.0
- * Author:            Spotwren
+ * Author:            Parkluma
  * License:           GPL-2.0-or-later
  * Text Domain:       spotwren
  *
@@ -17,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SPW_VERSION', '1.0.0' );
+define( 'SPW_VERSION', '2.0.0' );
 define( 'SPW_DB', 1 );
 define( 'SPW_FILE', __FILE__ );
 define( 'SPW_DIR', plugin_dir_path( __FILE__ ) );
@@ -45,6 +44,9 @@ register_deactivation_hook( __FILE__, 'spw_deactivate' );
  * Activation: tables, roles, content types, pages and rewrite rules.
  */
 function spw_activate() {
+	// Activation can run after init, before the host profile base has been set.
+	global $wp_rewrite;
+	$wp_rewrite->author_base = 'host';
 	spw_install_tables();
 	spw_add_roles();
 	spw_register_content_types();

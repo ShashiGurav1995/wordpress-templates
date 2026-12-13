@@ -35,15 +35,30 @@
 		var next = $('[data-next]', form);
 		var timer = null;
 		var last = null;
+		var request = 0;
+		var selection = new URLSearchParams(window.location.search);
+		if (selection.get('time')) {
+			var time = $('[name="time"]', form);
+			if (Array.from(time.options).some(o => o.value === selection.get('time'))) {
+				time.value = selection.get('time');
+			}
+		}
 
 		function mode() { var m = $('[name="mode"]:checked', form); return m ? m.value : ''; }
 		function unitWord(m, n) {
 			var w = { hourly: [T.hour, T.hours], daily: [T.day, T.days], monthly: [T.month, T.months] }[m] || ['', ''];
 			return n === 1 ? w[0] : w[1];
 		}
-		function buildUnits() {
+		function buildUnits(initial) {
 			var m = mode();
-			var keep = +unitsSel.value || (m === 'hourly' ? 3 : 1);
+			var keep = initial ? Math.max(1, parseInt(selection.get('units'), 10) || (m === 'hourly' ? 3 : 1)) : 1;
+			var active = $('[name="mode"]:checked', form);
+			if (active) {
+				$$('.spw-book__price .price, [data-book-bar] .price').forEach(function (el) {
+					el.textContent = active.dataset.price;
+					el.nextElementSibling.textContent = '/ ' + active.dataset.unit;
+				});
+			}
 			unitsSel.innerHTML = '';
 			for (var i = 1; i <= maxes[m]; i++) {
 				var o = document.createElement('option');
@@ -57,12 +72,17 @@
 		function setPending(on) { form.classList.toggle('is-loading', on); }
 		function quote() {
 			clearTimeout(timer);
+			var current = ++request;
+			last = null;
+			next.disabled = true;
+			setPending(true);
 			timer = setTimeout(function () {
 				var data = { space_id: form.dataset.space, mode: mode(), date: dateIn.value, time: ($('[name="time"]', form) || {}).value || '', units: unitsSel.value };
 				out('avail').textContent = T.checking || '';
 				out('avail').className = 'spw-avail';
 				setPending(true);
 				post('spw_quote', data).then(function (r) {
+					if (current !== request) { return; }
 					setPending(false);
 					if (!r.success) {
 						last = null;
@@ -81,7 +101,11 @@
 					out('avail').textContent = r.data.free ? (r.data.left > 1 ? form.dataset.leftMany.replace('%d', r.data.left) : form.dataset.leftOne) : form.dataset.full;
 					out('avail').className = 'spw-avail ' + (r.data.free ? 'is-good' : 'is-bad');
 					form.dispatchEvent(new CustomEvent('spw:quote', { bubbles: true, detail: r.data }));
-				}).catch(function () { setPending(false); out('avail').textContent = T.error; });
+				}).catch(function () {
+					if (current !== request) { return; }
+					setPending(false);
+					out('avail').textContent = T.error;
+				});
 			}, 220);
 		}
 		function tween(el, to) {
@@ -105,7 +129,14 @@
 		next.addEventListener('click', function () {
 			if (!last || !last.free) { return; }
 			if (!C.loggedIn) {
-				window.location.href = C.loginUrl + (C.loginUrl.indexOf('?') > -1 ? '&' : '?') + 'redirect_to=' + encodeURIComponent(window.location.href.split('#')[0] + '#book');
+				var back = new URL(window.location.href);
+				var login = new URL(C.loginUrl);
+				['mode', 'date', 'time', 'units'].forEach(function (key) {
+					back.searchParams.set(key, form.elements[key].value);
+				});
+				back.hash = 'book';
+				login.searchParams.set('redirect_to', back.href);
+				window.location.href = login.href;
 				return;
 			}
 			out('summary').textContent = last.label;
@@ -114,7 +145,7 @@
 		});
 		$$('[data-back]', form).forEach(function (b) { b.addEventListener('click', function () { go(1); }); });
 		form.addEventListener('submit', function () { var b = $('[type="submit"]', form); if (b) { b.disabled = true; b.textContent = T.sending; } });
-		buildUnits();
+		buildUnits(true);
 		quote();
 	}
 	$$('form.spw-book').forEach(initBooking);
@@ -136,7 +167,7 @@
 					status.appendChild(a);
 					f.classList.add('is-sent');
 				} else { status.textContent = (r.data && r.data.message) || T.error; }
-			});
+			}).catch(function () { btn.disabled = false; status.textContent = T.error; });
 		});
 	});
 

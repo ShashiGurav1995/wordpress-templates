@@ -13,7 +13,7 @@ $reviews=bf_reviews(0,$uid);
 <section class="host-hero panel">
 <?=bk_avatar($uid,112)?>
 <div class="stack tight">
-<p class="eyebrow">Bunkfern host</p>
+<p class="eyebrow">Roomivy host</p>
 <h1><?=esc_html($user->display_name)?></h1>
 <p class="lede"><?=esc_html(bf_umeta($uid,'tagline'))?></p>
 <div class="line wrap-line"><?php bk_badge('Verified host'); bk_stars($score); ?><span class="line muted"><?=bk_icon('chat',17)?>Replies <?=esc_html(bf_umeta($uid,'reply')?:'within a day')?></span><span class="line muted"><?=bk_icon('calendar',17)?>Hosting since <?=esc_html(wp_date('M Y',strtotime($user->user_registered)))?></span></div>

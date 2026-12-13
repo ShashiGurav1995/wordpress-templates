@@ -17,7 +17,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function spotwren_icon( $name ) {
 	$p = array(
-		'heart'   => '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+		'heart'   => '<path d="M12 21 3.7 12.8C-1 7.8 5.8.1 11 5.1l1 1 1-1c5.2-5 12 2.7 7.3 7.7Z"/>',
+		'plus'    => '<path d="M12 5v14M5 12h14"/>',
+		'down'    => '<path d="m6 9 6 6 6-6"/>',
+		'next'    => '<path d="m9 6 6 6-6 6"/>',
 		'user'    => '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
 		'menu'    => '<path d="M4 7h16M4 12h16M4 17h16"/>',
 		'check'   => '<path d="M5 12.5 10 17l9-10"/>',
@@ -78,14 +81,14 @@ function spotwren_space_card( $id, $mode = '' ) {
 			}
 			?>
 			<div class="card__badges">
-				<?php if ( $d['instant'] ) : ?><span class="badge badge--instant"><?php echo spotwren_icon( 'bolt' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Instant', 'spotwren' ); ?></span><?php endif; ?>
-				<?php if ( spw_is_top_host( $host ) ) : ?><span class="badge badge--top"><?php esc_html_e( 'Top host', 'spotwren' ); ?></span><?php endif; ?>
+				<?php if ( $d['instant'] ) : ?><span class="badge badge--instant"><?php echo spotwren_icon( 'bolt' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Instant book', 'spotwren' ); ?></span><?php endif; ?>
+				<?php if ( ! $d['instant'] && spw_is_top_host( $host ) ) : ?><span class="badge badge--top"><?php esc_html_e( 'Top host', 'spotwren' ); ?></span><?php endif; ?>
 			</div>
 			<button type="button" class="save" data-save="<?php echo (int) $id; ?>" aria-pressed="false" aria-label="<?php /* translators: %s: title */ echo esc_attr( sprintf( __( 'Save %s', 'spotwren' ), $d['title'] ) ); ?>"><?php echo spotwren_icon( 'heart' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 		</div>
 		<div class="card__body">
 			<div class="card__meta"><span><?php echo esc_html( $d['type'] ); ?></span><span><?php echo esc_html( $d['area'] ); ?></span></div>
-			<h3 class="card__title"><a href="<?php echo esc_url( $d['url'] ); ?>"><?php echo esc_html( $d['title'] ); ?></a></h3>
+			<h3 class="card__title"><a href="<?php echo esc_url( spotwren_booking_link( $d['url'] ) ); ?>"><?php echo esc_html( $d['title'] ); ?></a></h3>
 			<p class="muted" style="margin:0;font-size:.9rem"><?php echo esc_html( $d['cross'] ); ?></p>
 			<?php if ( $d['features'] ) : ?>
 				<div class="feats"><?php foreach ( array_slice( $d['features'], 0, 3 ) as $f ) : ?><span class="feat"><?php echo esc_html( $f ); ?></span><?php endforeach; ?></div>
@@ -186,11 +189,11 @@ function spotwren_map( $ids, $args = array() ) {
 			foreach ( $ids as $i => $id ) :
 				$d             = spw_space_data( $id );
 				list( $x, $y ) = spotwren_project( $d['lat'], $d['lng'] );
-				$price         = spw_headline_price( $id );
+				$price         = spw_headline_price( $id, spotwren_filters()['mode'] );
 				$label         = $price ? spw_money( $price['amount'] ) : '';
 				$w             = max( 22, 6 + strlen( $label ) * 4.4 );
 				?>
-				<a class="pin <?php echo (int) $args['here'] === (int) $id ? 'pin--here is-hot' : ''; ?>" href="<?php echo esc_url( $d['url'] ); ?>" data-pin="<?php echo (int) $id; ?>" style="--i:<?php echo (int) $i; ?>" aria-label="<?php echo esc_attr( $d['title'] . ', ' . $label ); ?>">
+				<a class="pin <?php echo (int) $args['here'] === (int) $id ? 'pin--here is-hot' : ''; ?>" href="<?php echo esc_url( spotwren_booking_link( $d['url'] ) ); ?>" data-pin="<?php echo (int) $id; ?>" style="--i:<?php echo (int) $i; ?>" aria-label="<?php echo esc_attr( $d['title'] . ', ' . $label ); ?>">
 					<g transform="translate(<?php echo esc_attr( $x ); ?> <?php echo esc_attr( $y ); ?>)">
 						<circle class="halo" r="5"/>
 						<rect x="<?php echo esc_attr( -$w / 2 ); ?>" y="-17" width="<?php echo esc_attr( $w ); ?>" height="12" rx="6"/>

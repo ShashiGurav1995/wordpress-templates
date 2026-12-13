@@ -377,7 +377,7 @@ function spw_tab_messages( $uid ) {
 	ob_start();
 	?>
 	<h2><?php esc_html_e( 'Messages', 'spotwren' ); ?></h2>
-	<p class="spw-muted"><?php esc_html_e( 'Keep conversations and payments on Spotwren. Never share card details in messages.', 'spotwren' ); ?></p>
+	<p class="spw-muted"><?php esc_html_e( 'Keep conversations and payments on Parkluma. Never share card details in messages.', 'spotwren' ); ?></p>
 	<div class="spw-inbox">
 		<ul class="spw-threads">
 			<?php if ( ! $threads ) : ?>

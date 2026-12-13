@@ -42,7 +42,7 @@ function spw_pages() {
 	return array(
 		'home'    => array( 'title' => __( 'Home', 'spotwren' ), 'slug' => 'home' ),
 		'journal' => array( 'title' => __( 'Journal', 'spotwren' ), 'slug' => 'journal' ),
-		'join'    => array( 'title' => __( 'Join Spotwren', 'spotwren' ), 'slug' => 'join', 'template' => 'page-templates/template-app.php', 'content' => '[spotwren_join]' ),
+		'join'    => array( 'title' => __( 'Join Parkluma', 'spotwren' ), 'slug' => 'join', 'template' => 'page-templates/template-app.php', 'content' => '[spotwren_join]' ),
 		'account' => array( 'title' => __( 'My account', 'spotwren' ), 'slug' => 'account', 'template' => 'page-templates/template-app.php', 'content' => '[spotwren_account]' ),
 		'host'    => array( 'title' => __( 'Rent out your parking space', 'spotwren' ), 'slug' => 'list-your-space', 'template' => 'page-templates/template-host.php' ),
 		'how'     => array( 'title' => __( 'How parking space booking works', 'spotwren' ), 'slug' => 'how-it-works', 'template' => 'page-templates/template-how.php' ),
@@ -278,14 +278,14 @@ function spw_quote( $space_id, $mode, $date, $time, $units ) {
 	} else {
 		$start = date_create_immutable( $date . ' 00:00', $tz );
 	}
-	if ( ! $start ) {
+	if ( ! $start || $date !== $start->format( 'Y-m-d' ) || ( 'hourly' === $mode && $time !== $start->format( 'H:i' ) ) ) {
 		return new WP_Error( 'date', __( 'Choose a valid date.', 'spotwren' ) );
 	}
 	$now = new DateTimeImmutable( 'now', $tz );
 	if ( ( 'hourly' === $mode && $start < $now ) || ( 'hourly' !== $mode && $start->format( 'Y-m-d' ) < $now->format( 'Y-m-d' ) ) ) {
 		return new WP_Error( 'past', __( 'That start time has already passed.', 'spotwren' ) );
 	}
-	if ( $start > $now->modify( '+' . (int) spw_setting( 'book_ahead' ) . ' days' ) ) {
+	if ( $date > $now->modify( '+' . (int) spw_setting( 'book_ahead' ) . ' days' )->format( 'Y-m-d' ) ) {
 		/* translators: %d: days */
 		return new WP_Error( 'ahead', sprintf( __( 'Bookings open %d days ahead.', 'spotwren' ), (int) spw_setting( 'book_ahead' ) ) );
 	}
@@ -434,7 +434,8 @@ function spw_redirect( $url, $code, $type = 'ok' ) {
  */
 function spw_notice_texts() {
 	return array(
-		'welcome'     => __( 'Welcome to Spotwren. Your account is ready.', 'spotwren' ),
+		'busy'        => __( 'Could not reserve that space. Please try again.', 'spotwren' ),
+		'welcome'     => __( 'Welcome to Parkluma. Your account is ready.', 'spotwren' ),
 		'space_saved' => __( 'Thanks. Your space is in review and goes live once a moderator approves it.', 'spotwren' ),
 		'space_pause' => __( 'Your space is paused and hidden from search.', 'spotwren' ),
 		'space_live'  => __( 'Your space was sent back to review to go live again.', 'spotwren' ),

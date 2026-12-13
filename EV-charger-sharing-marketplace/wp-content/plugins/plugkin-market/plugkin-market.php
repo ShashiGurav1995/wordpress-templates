@@ -1,8 +1,8 @@
 <?php
 /*
-Plugin Name: Plugkin Market
+Plugin Name: Wattperch Market
 Description: Neighbor-to-neighbor EV charger sharing: host listings, hourly bookings, private messages, moderated reviews and reports.
-Version: 1.0.0
+Version: 2.0.0
 Requires PHP: 8.1
 Text Domain: plugkin
 */
@@ -122,7 +122,12 @@ function pkn_sample($post){ return (bool)pkn_meta($post,'sample'); }
 function pkn_media($post){
     $file=pkn_meta($post,'photo');
     if(!$file)return '';
-    if(pkn_sample($post))return plugins_url('samples/'.basename($file),__FILE__);
+    if(pkn_sample($post)){
+        $name=basename($file);
+        $illustrations=['charger0.webp'=>'portland-0.webp','charger2.webp'=>'portland-2.webp',
+            'charger7.webp'=>'portland-7.webp','charger9.webp'=>'portland-9.webp'];
+        return plugins_url('samples/'.($illustrations[$name]??$name),__FILE__);
+    }
     return $file;
 }
 function pkn_host_photo($uid){
@@ -204,13 +209,32 @@ function pkn_available($p,$date,$start,$hours){
     return true;
 }
 // Free start hours for one date, used by the listing calendar.
-function pkn_open_hours($p,$date){
+function pkn_open_hours($p,$date,$duration=1){
     $free=[];
     for($h=(int)pkn_meta($p,'open');$h<(int)pkn_meta($p,'close');$h++){
-        if(pkn_available($p,$date,$h,1))$free[]=$h;
+        if(pkn_available($p,$date,$h,$duration))$free[]=$h;
     }
     return $free;
 }
+// Only publish free start hours. Booking still rechecks and reserves each hour on submission.
+add_action('rest_api_init',function(){
+    register_rest_route('wattperch/v1','/chargers/(?P<id>[0-9]+)/starts',[
+        'methods'=>WP_REST_Server::READABLE,
+        'permission_callback'=>'__return_true',
+        'args'=>[
+            'date'=>['required'=>true,'type'=>'string','validate_callback'=>fn($value)=>(bool)pkn_date($value)],
+            'hours'=>['required'=>true,'type'=>'integer','minimum'=>1,'maximum'=>PKN_MAX_HOURS]
+        ],
+        'callback'=>function($request){
+            $charger=get_post((int)$request['id']);
+            if(!$charger || $charger->post_type!=='pkn_charger' || $charger->post_status!=='publish'){
+                return new WP_Error('unavailable','Charger unavailable.',['status'=>404]);
+            }
+            $starts=pkn_open_hours($charger,$request['date'],(int)$request['hours']);
+            return new WP_REST_Response($starts,200,['Cache-Control'=>'no-store']);
+        }
+    ]);
+});
 function pkn_release($thread){
     if(!$thread || $thread->post_type!=='pkn_thread')return;
     $date=pkn_meta($thread,'date');
@@ -269,7 +293,7 @@ function pkn_unread_total($uid){
 function pkn_notify($uid,$subject,$text,$url){
     $user=get_userdata($uid);
     if(!$user || str_ends_with($user->user_email,'.invalid'))return;
-    wp_mail($user->user_email,'[Plugkin] '.$subject,$text."\n\n".$url);
+    wp_mail($user->user_email,'[Wattperch] '.$subject,$text."\n\n".$url);
 }
 function pkn_moderation_counts(){
     $count=fn($type)=>count(pkn_posts($type,['post_status'=>'pending','fields'=>'ids']));
@@ -290,7 +314,7 @@ add_filter('wp_sitemaps_post_types',function($types){
 
 add_action('add_meta_boxes',function(){
     foreach(['charger','review','thread','report'] as $type){
-        add_meta_box('pkn_details','Plugkin details',function($post){
+        add_meta_box('pkn_details','Wattperch details',function($post){
             $keys=match($post->post_type){
                 'pkn_charger'=>['area','access','level','kw','connectors','rate','open','close','days','amenities','instant','policy','address','arrival','photo','reject_reason'],
                 'pkn_review'=>['stars','booking'],
@@ -312,7 +336,7 @@ add_action('add_meta_boxes',function(){
                 echo '</p>';
             }
             if(pkn_sample($post))echo '<p>Fictional sample content.</p>';
-            if(in_array($post->post_type,['pkn_charger','pkn_review'],true))echo '<p>Use <a href="'.esc_url(admin_url('admin.php?page=plugkin')).'">Plugkin → Moderation</a> to approve or reject with a reason.</p>';
+            if(in_array($post->post_type,['pkn_charger','pkn_review'],true))echo '<p>Use <a href="'.esc_url(admin_url('admin.php?page=plugkin')).'">Wattperch → Moderation</a> to approve or reject with a reason.</p>';
             foreach(get_post_meta($post->ID,'_pkn_message') as $m)echo '<p>'.esc_html($m['name'].', '.$m['date'].': '.$m['text']).'</p>';
         },'pkn_'.$type,'normal','high');
     }

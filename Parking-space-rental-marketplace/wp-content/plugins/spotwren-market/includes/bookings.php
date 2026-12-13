@@ -205,7 +205,9 @@ add_action(
 		$s       = $q['start']->format( 'Y-m-d H:i:s' );
 		$e       = $q['end']->format( 'Y-m-d H:i:s' );
 
-		spw_lock( $space_id );
+		if ( ! spw_lock( $space_id ) ) {
+			spw_redirect( $back, 'busy', 'error' );
+		}
 		if ( ! spw_is_free( $space_id, $s, $e ) ) {
 			spw_lock( $space_id, true );
 			spw_redirect( $back, 'full', 'error' );
@@ -238,6 +240,9 @@ add_action(
 		$booking_id = (int) $wpdb->insert_id;
 		spw_lock( $space_id, true );
 
+		if ( ! $booking_id ) {
+			spw_redirect( $back, 'busy', 'error' );
+		}
 		$label = spw_interval_label( $s, $e, $q['mode'] );
 		/* translators: 1: interval, 2: total */
 		$sys = $instant ? sprintf( __( 'Instant booking confirmed for %1$s. Total %2$s.', 'spotwren' ), $label, spw_money( $q['total'] ) ) : sprintf( __( 'Booking requested for %1$s. Total %2$s.', 'spotwren' ), $label, spw_money( $q['total'] ) );
@@ -296,7 +301,9 @@ add_action(
 			spw_add_message( (int) $b->space_id, (int) $b->driver_id, $other, $uid, $text, 'system', (int) $b->id );
 		};
 		if ( 'accept' === $do && $is_host && 'requested' === $status ) {
-			spw_lock( (int) $b->space_id );
+			if ( ! spw_lock( (int) $b->space_id ) ) {
+				spw_redirect( $back, 'busy', 'error' );
+			}
 			$free = spw_is_free( (int) $b->space_id, $b->start_at, $b->end_at, $id );
 			if ( $free ) {
 				$set( 'confirmed' );
@@ -343,16 +350,24 @@ function spw_is_late_cancel( $b ) {
  * @param string $date Y-m-d.
  * @return int[]
  */
-function spw_full_spaces_on( $date ) {
+function spw_full_spaces_on( $date, $mode = '' ) {
 	global $wpdb;
 	if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ) {
 		return array();
 	}
+	// Daily and monthly searches must have a full first unit available.
+	$period = in_array( $mode, array( 'daily', 'monthly' ), true );
+	$start  = date_create_immutable( $date, wp_timezone() );
+	if ( ! $start || $date !== $start->format( 'Y-m-d' ) ) {
+		return array();
+	}
+	$end = $start->modify( 'monthly' === $mode ? '+1 month' : '+1 day' );
+	$where = $period ? 'b.start_at < %s AND b.end_at > %s' : 'b.start_at <= %s AND b.end_at >= %s';
 	$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$wpdb->prepare(
-			'SELECT b.space_id, COUNT(*) AS n, MAX(CAST(m.meta_value AS UNSIGNED)) AS cap FROM ' . spw_table( 'bookings' ) . " b LEFT JOIN {$wpdb->postmeta} m ON m.post_id = b.space_id AND m.meta_key = '_spw_capacity' WHERE b.status = 'confirmed' AND b.start_at <= %s AND b.end_at >= %s GROUP BY b.space_id", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			$date . ' 08:00:00',
-			$date . ' 20:00:00'
+			'SELECT b.space_id, COUNT(*) AS n, MAX(CAST(m.meta_value AS UNSIGNED)) AS cap FROM ' . spw_table( 'bookings' ) . " b LEFT JOIN {$wpdb->postmeta} m ON m.post_id = b.space_id AND m.meta_key = '_spw_capacity' WHERE b.status = 'confirmed' AND {$where} GROUP BY b.space_id", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$period ? $end->format( 'Y-m-d H:i:s' ) : $start->format( 'Y-m-d H:i:s' ),
+			$period ? $start->format( 'Y-m-d H:i:s' ) : $end->format( 'Y-m-d H:i:s' )
 		)
 	);
 	$out = array();

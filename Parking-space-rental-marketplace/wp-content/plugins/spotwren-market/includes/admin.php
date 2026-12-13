@@ -39,10 +39,10 @@ add_action(
 		$c     = spw_queue_counts();
 		$total = array_sum( $c );
 		$badge = $total ? ' <span class="awaiting-mod">' . (int) $total . '</span>' : '';
-		add_menu_page( __( 'Spotwren moderation', 'spotwren' ), __( 'Moderation', 'spotwren' ) . $badge, 'edit_others_posts', 'spw-moderation', 'spw_render_moderation', 'dashicons-shield', 24 );
+		add_menu_page( __( 'Parkluma moderation', 'spotwren' ), __( 'Moderation', 'spotwren' ) . $badge, 'edit_others_posts', 'spw-moderation', 'spw_render_moderation', 'dashicons-shield', 24 );
 		add_submenu_page( 'spw-moderation', __( 'Moderation queue', 'spotwren' ), __( 'Queue', 'spotwren' ), 'edit_others_posts', 'spw-moderation', 'spw_render_moderation' );
 		add_submenu_page( 'spw-moderation', __( 'Bookings', 'spotwren' ), __( 'Bookings', 'spotwren' ), 'edit_others_posts', 'spw-bookings', 'spw_render_bookings' );
-		add_submenu_page( 'spw-moderation', __( 'Spotwren settings', 'spotwren' ), __( 'Settings & demo', 'spotwren' ), 'manage_options', 'spw-settings', 'spw_render_settings' );
+		add_submenu_page( 'spw-moderation', __( 'Parkluma settings', 'spotwren' ), __( 'Settings & demo', 'spotwren' ), 'manage_options', 'spw-settings', 'spw_render_settings' );
 	}
 );
 
@@ -288,7 +288,7 @@ function spw_render_settings() {
 	$demo   = count( get_posts( array( 'post_type' => 'spw_space', 'post_status' => 'any', 'meta_key' => '_spw_demo', 'fields' => 'ids', 'numberposts' => -1 ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'Spotwren settings', 'spotwren' ); ?></h1>
+		<h1><?php esc_html_e( 'Parkluma settings', 'spotwren' ); ?></h1>
 		<?php if ( isset( $_GET['done'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
 			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Saved.', 'spotwren' ); ?></p></div>
 		<?php endif; ?>

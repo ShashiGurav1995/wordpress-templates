@@ -1,15 +1,11 @@
-/* Spotwren motion: scroll reveals, counters, rotating word, marquees, parallax. */
+/* Parkluma motion: scroll reveals, counters and review highlights. */
 ( function () {
 	'use strict';
 	var root = document.documentElement;
 	var $$ = function ( s, c ) { return Array.prototype.slice.call( ( c || document ).querySelectorAll( s ) ); };
 	var motion = root.classList.contains( 'motion' );
 
-	// With reduced motion, freeze the SMIL city and stop here: content is already visible.
-	if ( ! motion ) {
-		$$( 'svg.city' ).forEach( function ( svg ) { if ( svg.pauseAnimations ) { svg.pauseAnimations(); } } );
-		return;
-	}
+	if ( ! motion ) { return; }
 
 	// Stagger children of [data-stagger] groups.
 	$$( '[data-stagger]' ).forEach( function ( group ) {
@@ -61,37 +57,6 @@
 		targets.forEach( function ( el ) { el.classList.add( 'is-in' ); } );
 	}
 
-	// Rotating hero word.
-	$$( '[data-rotate]' ).forEach( function ( el ) {
-		var words;
-		try { words = JSON.parse( el.getAttribute( 'data-rotate' ) ); } catch ( err ) { return; }
-		if ( ! words || words.length < 2 ) { return; }
-		var i = 0;
-		el.setAttribute( 'aria-live', 'off' );
-		setInterval( function () {
-			if ( document.hidden ) { return; }
-			el.classList.add( 'is-out' );
-			setTimeout( function () {
-				i = ( i + 1 ) % words.length;
-				el.textContent = words[ i ];
-				el.classList.remove( 'is-out' );
-				el.classList.add( 'is-pre' );
-				void el.offsetWidth; // Restart the transition from below.
-				el.classList.remove( 'is-pre' );
-			}, 450 );
-		}, 3200 );
-	} );
-
-	// Marquee: duplicate the strip once so the loop is seamless, speed by length.
-	$$( '[data-marquee]' ).forEach( function ( track ) {
-		$$( ':scope > *', track ).forEach( function ( n ) {
-			var c = n.cloneNode( true );
-			c.setAttribute( 'aria-hidden', 'true' );
-			c.setAttribute( 'tabindex', '-1' );
-			track.appendChild( c );
-		} );
-		track.style.setProperty( '--dur', Math.max( 25, track.children.length * 2.2 ) + 's' );
-	} );
 	$$( '[data-quotes] .quotes__track' ).forEach( function ( track ) {
 		var half = track.children.length / 2;
 		$$( ':scope > *', track ).forEach( function ( n, i ) {
@@ -99,25 +64,6 @@
 		} );
 		track.style.setProperty( '--dur', Math.max( 35, half * 9 ) + 's' );
 	} );
-
-	// Parallax and the scroll line, both on one rAF-throttled listener.
-	var para = $$( '[data-parallax]' );
-	var line = document.createElement( 'div' );
-	line.className = 'scroll-line';
-	line.setAttribute( 'aria-hidden', 'true' );
-	document.body.appendChild( line );
-	var ticking = false;
-	var frame = function () {
-		ticking = false;
-		var y = window.scrollY;
-		var max = document.documentElement.scrollHeight - window.innerHeight;
-		line.style.transform = 'scaleX(' + ( max > 0 ? Math.min( 1, y / max ) : 0 ) + ')';
-		if ( window.innerWidth > 860 ) {
-			para.forEach( function ( el ) { el.style.transform = 'translate3d(0,' + ( y * 0.12 ).toFixed( 1 ) + 'px,0)'; } );
-		}
-	};
-	window.addEventListener( 'scroll', function () { if ( ! ticking ) { ticking = true; requestAnimationFrame( frame ); } }, { passive: true } );
-	frame();
 
 	// Heart pop on save buttons (the save state itself lives in the plugin script).
 	document.addEventListener( 'click', function ( e ) {
@@ -128,19 +74,4 @@
 		b.classList.add( 'is-pop' );
 	} );
 
-	// Keep the CSS ticket in step with the SMIL car: restart both when the tab returns.
-	var city = document.querySelector( 'svg.city' );
-	var ticket = document.querySelector( '.hero .ticket' );
-	var resync = function () {
-		if ( ! city || ! city.setCurrentTime ) { return; }
-		city.setCurrentTime( 0 );
-		[ ticket, document.querySelector( '.hero .bay' ), document.querySelector( '.hero .pmark' ) ].forEach( function ( el ) {
-			if ( ! el ) { return; }
-			el.style.animation = 'none';
-			void el.getBoundingClientRect();
-			el.style.animation = '';
-		} );
-	};
-	document.addEventListener( 'visibilitychange', function () { if ( ! document.hidden ) { resync(); } } );
-	window.addEventListener( 'load', resync );
 } )();

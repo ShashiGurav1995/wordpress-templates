@@ -45,7 +45,8 @@ function bk_info(){
         $desc=wp_trim_words((string)bf_umeta($user->ID??0,'about'),24);
     }elseif(is_page()){
         [$title,$desc]=match(get_post_field('post_name',get_queried_object_id())){
-            'how-it-works'=>['How booking a student room works','Book a viewing, reserve a room and pay your host safely. Learn how Bunkfern verifies hosts, protects your address and moderates reviews.'],
+            'roommates'=>['Find student roommates in Boston','Find roommates by campus, budget and household habits. Message other students or meet hosts with open rooms near Boston colleges.'],
+            'how-it-works'=>['How booking a student room works','Book a viewing, reserve a room and pay your host safely. Learn how Roomivy verifies hosts, protects your address and moderates reviews.'],
             'room-prices'=>['Student room prices in Boston by neighborhood','Compare average monthly rent, deposits and cheapest student rooms in Allston, Fenway, Somerville, Cambridgeport and more.'],
             'room-reviews'=>['Student room & host reviews in Boston','Read moderated reviews from students after verified viewings and stays. Compare accuracy and host communication scores.'],
             'compare'=>['Compare Boston student neighborhoods & rooms','Compare rent, commute to campus and household vibe across Boston neighborhoods, and line up your saved rooms side by side.'],
@@ -54,26 +55,26 @@ function bk_info(){
     }elseif(!is_front_page()) return [];
     return [$title,$desc];
 }
-add_filter('pre_get_document_title',function($v){ $i=bk_info(); return $i ? $i[0].' | Bunkfern' : $v; });
+add_filter('pre_get_document_title',function($v){ $i=bk_info(); return $i ? $i[0].' | Roomivy' : $v; });
 add_filter('wp_robots',function($rules){
     if(!bk_market()) return $rules;
     $sample=(is_singular('bf_room') && bf_meta(get_queried_object_id(),'sample')) || (is_author() && bf_umeta(get_queried_object_id(),'sample'));
     $filtered=false;
-    foreach(['q','area','campus','budget','type','movein','notice','thread','back'] as $k) if(isset($_GET[$k])) $filtered=true;
-    if(is_page(['account','join','login','saved']) || $filtered || $sample || (is_author() && !bk_host_public(get_queried_object_id()))) $rules['noindex']=true;
+    foreach(['q','area','campus','budget','type','movein','notice','thread','back','term','sort','housemates','open','perk'] as $k) if(isset($_GET[$k])) $filtered=true;
+    if(is_page(['account','join','login','saved','roommates']) || $filtered || $sample || (is_author() && !bk_host_public(get_queried_object_id()))) $rules['noindex']=true;
     return $rules;
 });
 add_action('wp_head',function(){
     echo '<link rel="icon" href="'.bk_asset('mark.svg').'" type="image/svg+xml">'."\n";
-    echo '<meta name="theme-color" content="#FAF7EF">'."\n";
+    echo '<meta name="theme-color" content="#e4f3ff">'."\n";
     $i=bk_info();
     if(!$i) return;
-    $image=is_singular('bf_room') ? bk_img(get_queried_object_id()) : bk_asset('common-2.webp');
+    $image=is_singular('bf_room') ? bk_img(get_queried_object_id()) : bk_asset('boston.webp');
     printf('<meta name="description" content="%s">'."\n",esc_attr($i[1]));
     printf('<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">'."\n",esc_attr($i[0]),esc_attr($i[1]),esc_attr($image));
     $schema=[];
     if(is_front_page()){
-        $schema[]=['@context'=>'https://schema.org','@type'=>'WebSite','name'=>'Bunkfern','url'=>home_url('/'),'description'=>$i[1]];
+        $schema[]=['@context'=>'https://schema.org','@type'=>'WebSite','name'=>'Roomivy','url'=>home_url('/'),'description'=>$i[1]];
     }
     if(is_singular('bf_room') && !bf_meta(get_queried_object_id(),'sample')){
         $id=get_queried_object_id();
@@ -99,16 +100,17 @@ add_action('template_redirect',function(){
     if(!bk_market()) return;
     if(is_page('account') && !is_user_logged_in()) bf_go(bf_url('login'));
     if(is_page(['join','login']) && is_user_logged_in()) bf_go(bf_url('account'));
-    if(is_page(['join','login','account']) || is_singular('bf_room')) nocache_headers();
+    if(is_page(['join','login','account','roommates']) || is_singular('bf_room')) nocache_headers();
 });
 function bk_faq(){
     return [
-        ['Does Bunkfern charge students a fee?','No. Searching, booking viewings, messaging and reserving are free for students. You pay rent and any deposit directly to your host under your lease or sublet agreement.'],
-        ['How are hosts and rooms verified?','A Bunkfern moderator confirms each host’s identity, their right to rent or sublet the room, and that the photos and rent match the real listing before it goes live. Any edit sends the listing back for review.'],
-        ['When do I get the exact address?','Listings only show the neighborhood. Your host shares the exact address in your private Bunkfern inbox once they accept your viewing or reservation.'],
+        ['Does Roomivy charge students a fee?','No. Searching, booking viewings, messaging and reserving are free for students. You pay rent and any deposit directly to your host under your lease or sublet agreement.'],
+        ['How are hosts and rooms verified?','A Roomivy moderator confirms each host’s identity, their right to rent or sublet the room, and that the photos and rent match the real listing before it goes live. Any edit sends the listing back for review.'],
+        ['When do I get the exact address?','Listings only show the neighborhood. Your host shares the exact address in your private Roomivy inbox once they accept your viewing or reservation.'],
+        ['How can I meet other students?','Open Find roommates to browse shared homes and approved student introductions. From your student account you can submit a public introduction, edit or withdraw it, and exchange private messages.'],
         ['What is a vibe match?','Pick the household habits that matter to you, like quiet study or pet friendly. Each room shows how many of your habits the household shares, so you can find compatible roommates faster.'],
         ['Can I pay a deposit before viewing?','Never send money before you have viewed a room in person or by live video and signed an agreement. Report any host who asks for payment first.'],
-        ['Who can leave a review?','Only students with a completed viewing or stay booked through Bunkfern can leave a review. A moderator checks every review before it is published.'],
+        ['Who can leave a review?','Only students with a completed viewing or stay booked through Roomivy can leave a review. A moderator checks every review before it is published.'],
     ];
 }
 require __DIR__.'/icons.php';

@@ -86,6 +86,13 @@ add_action(
 				$meta[] = array( 'key' => $key, 'value' => $f['max'], 'compare' => '<=', 'type' => 'DECIMAL(10,2)' );
 			}
 		}
+		if ( ! $key && $f['max'] ) {
+			$rates = array( 'relation' => 'OR' );
+			foreach ( spw_modes() as $rate ) {
+				$rates[] = array( 'key' => $rate['meta'], 'value' => array( 0.01, $f['max'] ), 'compare' => 'BETWEEN', 'type' => 'DECIMAL(10,2)' );
+			}
+			$meta[] = $rates;
+		}
 		if ( $f['instant'] ) {
 			$meta[] = array( 'key' => '_spw_instant', 'value' => '1' );
 		}
@@ -100,7 +107,7 @@ add_action(
 			}
 		}
 		if ( $f['date'] ) {
-			$full = spw_full_spaces_on( $f['date'] );
+			$full = spw_full_spaces_on( $f['date'], $f['mode'] );
 			if ( $full ) {
 				$q->set( 'post__not_in', $full );
 			}
@@ -147,3 +154,12 @@ add_filter(
 		return $q;
 	}
 );
+
+/** Preserve the visitor's search when opening a result from a card or map. */
+function spotwren_booking_link( $url ) {
+	if ( ! is_post_type_archive( 'spw_space' ) && ! is_tax( array( 'spw_area', 'spw_type' ) ) ) {
+		return $url;
+	}
+	$filters = spotwren_filters();
+	return add_query_arg( array_filter( array( 'mode' => $filters['mode'], 'date' => $filters['date'] ) ), $url );
+}

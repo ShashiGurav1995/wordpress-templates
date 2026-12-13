@@ -23,7 +23,7 @@ $more   = $f['feat'] || $f['instant'] || $f['rating'] || $f['vehicle'] || $f['ma
 				<?php foreach ( spw_types() as $slug => $l ) : ?><option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $f['type'], $slug ); ?>><?php echo esc_html( $l ); ?></option><?php endforeach; ?>
 			</select></div>
 	<?php endif; ?>
-	<div class="f"><label for="f-date"><?php esc_html_e( 'Free on', 'spotwren' ); ?></label><input id="f-date" type="date" name="date" min="<?php echo esc_attr( wp_date( 'Y-m-d' ) ); ?>" value="<?php echo esc_attr( $f['date'] ); ?>"></div>
+	<div class="f"><label for="f-date"><?php esc_html_e( 'Free on', 'spotwren' ); ?></label><input id="f-date" type="date" name="date" max="<?php echo esc_attr( current_datetime()->modify( '+' . (int) spw_setting( 'book_ahead' ) . ' days' )->format( 'Y-m-d' ) ); ?>" min="<?php echo esc_attr( wp_date( 'Y-m-d' ) ); ?>" value="<?php echo esc_attr( $f['date'] ); ?>"></div>
 	<div class="f f--seg"><span><?php esc_html_e( 'Book by', 'spotwren' ); ?></span>
 		<div class="seg">
 			<label><input type="radio" name="mode" value="" <?php checked( '', $f['mode'] ); ?>><span><?php esc_html_e( 'Any', 'spotwren' ); ?></span></label>

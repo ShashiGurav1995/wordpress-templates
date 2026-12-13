@@ -12,7 +12,7 @@ the_post();
 	<div class="wrap">
 		<?php spotwren_breadcrumbs(); ?>
 		<h1 data-reveal><?php esc_html_e( 'How booking a parking space works', 'spotwren' ); ?></h1>
-		<p class="lede" data-reveal><?php esc_html_e( 'Spotwren connects drivers with people who have a driveway, garage or bay to spare. Here is what happens from search to parked.', 'spotwren' ); ?></p>
+		<p class="lede" data-reveal><?php esc_html_e( 'Parkluma connects drivers with people who have a driveway, garage or bay to spare. Here is what happens from search to parked.', 'spotwren' ); ?></p>
 	</div>
 </header>
 <section class="section">
