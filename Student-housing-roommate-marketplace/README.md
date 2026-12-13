@@ -1,0 +1,38 @@
+# Bunkfern
+
+Bunkfern is a WordPress marketplace where students find rooms and roommates near Boston campuses. Hosts are students subletting a room or households with a spare one. The MVP uses USD, eight neighborhoods, eight campuses, up to five listings per host and four room types: private, ensuite, shared and studio sublet. The site runs on a custom theme and a companion plugin.
+
+## Local demo
+
+Open [Bunkfern](http://localhost/wordpress-templates/Student-housing-roommate-marketplace/) or [WordPress administration](http://localhost/wordpress-templates/Student-housing-roommate-marketplace/wp-admin/). WampServer needs Apache and MySQL running. The database is `wp_bunkfern`. The generated local administrator sign-in is in `bunkfern-local-admin.txt` in the Windows user profile, outside the website. Local WordPress configuration, uploads and rewrite settings are excluded from Git.
+
+See the [desktop preview](preview-desktop.png) and [mobile preview](preview-mobile.png). The local catalogue has six fictional hosts, nine rooms and illustrative reviews. No one monitors the sample hosts' inboxes. For a two-sided test, sign up as a host and as a student in different browsers, then approve the new room in WordPress.
+
+## Install on a fresh site
+
+1. Use a single-site WordPress installation with PHP 8.1 or later, a MySQL-compatible database, image processing and JavaScript enabled in the browser. Set **Settings → General → Timezone** to New York, **Reading** to your latest posts and **Permalinks** to Post name.
+2. Under **Plugins → Add Plugin → Upload Plugin**, upload and activate [bunkfern-market.zip](bunkfern-market.zip). This creates the Student and Host roles, the message tables, the room, review and report post types, and the pages `how-it-works`, `room-prices`, `room-reviews`, `compare`, `saved`, `join`, `login` and `account`. Host profiles live under `/host/`. Reserve those paths and `room` for this site.
+3. Under **Appearance → Themes → Add Theme → Upload Theme**, upload and activate [bunkfern.zip](bunkfern.zip). The theme supplies the layouts and navigation. Keep the plugin active. If a new room or host page returns a 404, save Permalinks again.
+4. A fresh install starts empty. For a disposable demo with search indexing discouraged and no existing rooms, run `wp bunkfern sample` once from the WordPress root. Keep the fictional data off a live marketplace.
+
+## Run the marketplace
+
+- **Students** search by campus, move-in date and budget. Filters cover room type, neighborhood, lease term, rent, perks and household habits. Results update in place, and the URL keeps the filters for sharing. Picking up to eight habits gives every room a vibe match score. Saved rooms and the compare table stay in the browser. On a room page a student can book a viewing, ask to reserve or send a question. A request started before sign-in is restored after login for up to 15 minutes.
+- **Hosts** sign up through List your room. Under My account they set a public profile and reply time, then submit rooms with one to four photos, rent, deposit, availability, lease term, walk time to campus, household habits, perks and viewing days and hours. New and edited rooms wait for approval and stay out of search until then.
+- **Administrators** open Rooms in WordPress. Before a room can be published, all three checks in the verification panel must be ticked: host identity confirmed, right to rent or sublet confirmed, and photos, rent and area matching the real room. The checks are done outside the site, for example by video call and lease review. The dashboard widget lists rooms, reviews and reports waiting for action. The plugin provides no background screening or document storage. Never collect identity documents through room photos.
+- **Viewings and reservations** appear in the inbox under My account. Viewings are booked on the hour, on the host's viewing days within the next 21 days, in person or by video. Hosts accept or decline. Once accepted, a slot is taken and the room page disables it. A reservation covers a move-in date and one to twelve months. Accepting one marks the room Reserved and blocks other reservations until the host relists it. Either side can cancel. After the viewing time or move-in date the host can mark it complete. Rent and deposit are paid directly to the host. There is no online payment, refund handling or email delivery of messages.
+- **Reviews and reports**: a student can leave one review per completed viewing or stay, scoring overall, accuracy and communication. Administrators publish reviews under Room reviews, and only published reviews count toward ratings. Any signed-in user can report a room once. Reports wait under Reports with the reason and details.
+
+## Search and design
+
+The [how it works](http://localhost/wordpress-templates/Student-housing-roommate-marketplace/how-it-works/), [prices](http://localhost/wordpress-templates/Student-housing-roommate-marketplace/room-prices/), [reviews](http://localhost/wordpress-templates/Student-housing-roommate-marketplace/room-reviews/) and [compare](http://localhost/wordpress-templates/Student-housing-roommate-marketplace/compare/) pages have their own titles and descriptions and target searches such as "student rooms near Boston University", "Allston room prices" and "Fenway vs Mission Hill". Rooms carry Offer structured data with a monthly price, plus breadcrumbs. The FAQ uses FAQPage data. The local demo discourages indexing. Account, saved, filtered and sample pages ask not to be indexed.
+
+The bunk-house logo with a fern frond and the room-type icons are original SVGs. Bricolage Grotesque is bundled as a variable WebFont with its OFL license. Animations include a rotating campus word in the hero, a drawn underline, a runner moving along a commute route, floating status cards, counting stats, a campus marquee, card reveals with reorder animation when filters change, photo crossfades, a sliding tab indicator and a live vibe-match ring. All motion stops when the visitor prefers reduced motion.
+
+Room photos are from [Unsplash](https://unsplash.com/) under the Unsplash License and are bundled as WebP. Design references include [Upwork](https://www.upwork.com/) for the two-sided sign-up and provider profiles, [Fiverr](https://www.fiverr.com/) for category chips and listing cards, [Turo](https://turo.com/) for date-based search and the booking panel with a cost breakdown, and [Taskrabbit](https://www.taskrabbit.com/) for trust messaging and step-by-step how it works.
+
+## Before going public
+
+Use a fresh installation with HTTPS, working password recovery email, abuse protection and a named administrator. Set your verification, privacy, safety, retention, cancellation and dispute procedures before accepting real requests. Check fair housing rules where you operate. The vibe match uses lifestyle habits only, such as quiet hours, tidiness and pets. Do not add filters for protected characteristics. Keep private pages out of shared caches. Enable search visibility when ready. The plugin has its own registration, independent of the standard WordPress membership setting. Room photos are public uploads. Account deletion and retention of messages and reports need an operator-managed process. The catalogue loads all rooms for browser filtering and suits a small launch.
+
+Source folders are [the theme](wp-content/themes/bunkfern/) and [the marketplace plugin](wp-content/plugins/bunkfern-market/). For another city, change the area, campus, type and term constants in the plugin, along with the timezone, currency, structured data and copy in the theme.
