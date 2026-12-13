@@ -57,7 +57,7 @@ function lwk_authenticate($mode){
     if($mode==='join'){
         // A filled honeypot or a form sent within two seconds of loading is treated as automated.
         if(lwk_field('website')!=='' || time()-(int)lwk_field('loaded')<2)lwk_error('Your account wasn’t created. Reload the page and try again.');
-        $name=lwk_text('name');
+        $name=lwk_text('your_name');
         if(!$name || strlen($pass)<10)lwk_error('Enter your name and a password of at least 10 characters.');
         if(is_multisite())lwk_error('Sign-up is closed on this site.');
         $as=lwk_field('role');
@@ -90,9 +90,9 @@ function lwk_submit_item($uid){
     if($id && (!$p || $p->post_type!=='lwk_item' || (int)$p->post_author!==$uid))lwk_error('That listing isn’t yours to edit.');
     if(!$p && count(lwk_maker_items($uid))>=LWK_MAX_LISTINGS)lwk_error('Makers can have up to '.LWK_MAX_LISTINGS.' listings.');
     $kind=lwk_field('kind')==='tasting'?'tasting':'product';
-    $title=lwk_text('title');
+    $title=lwk_text('item_title');
     $about=sanitize_textarea_field(lwk_field('about'));
-    $cat=lwk_text('cat');
+    $cat=lwk_text('category');
     $price=round((float)lwk_text('price'),2);
     $dietary=lwk_multiselect('dietary',LWK_DIETARY);
     $allergens=mb_substr(lwk_text('allergens'),0,160);
@@ -135,10 +135,12 @@ function lwk_submit_item($uid){
     }
     $photo=lwk_image('photo',$p?lwk_meta($p,'photo'):'');
     if(!$photo)lwk_error('Add a photo of the food.');
+    $old_batch=$p?lwk_meta($p,'batch'):null;
     $id=lwk_save(['ID'=>$p->ID??0,'post_author'=>$uid,'post_type'=>'lwk_item','post_title'=>$title,'post_content'=>$about,'post_status'=>'pending']);
+    if($p && lwk_meta($p,'photo')!==$photo)lwk_delete_upload(lwk_meta($p,'photo'));
     foreach($fields+['photo'=>$photo,'town'=>lwk_umeta($uid,'town')] as $k=>$v)lwk_set($id,$k,$v);
     // A new batch number resets the jars left. Editing the same batch keeps what has already sold.
-    if($kind==='product' && (!$p || lwk_meta($p,'batch')!==$fields['batch'] || get_post_meta($id,'_lwk_left',true)===''))update_post_meta($id,'_lwk_left',$fields['batch_size']);
+    if($kind==='product' && ($old_batch!==$fields['batch'] || get_post_meta($id,'_lwk_left',true)===''))update_post_meta($id,'_lwk_left',$fields['batch_size']);
     delete_post_meta($id,'_lwk_reject_reason');
     delete_post_meta($id,'_lwk_paused');
     lwk_go(lwk_url('account',['tab'=>'listings','saved'=>1]));
@@ -164,7 +166,7 @@ function lwk_item_state($uid){
 function lwk_submit_profile($uid){
     if(!lwk_is_maker())lwk_error('Only maker accounts have a maker profile.');
     $kitchen=mb_substr(lwk_text('kitchen'),0,60);
-    $name=mb_substr(lwk_text('name'),0,45);
+    $name=mb_substr(lwk_text('your_name'),0,45);
     $town=lwk_text('town');
     $licence=lwk_text('licence');
     $licence_no=mb_substr(lwk_text('licence_no'),0,40);
@@ -180,6 +182,7 @@ function lwk_submit_profile($uid){
     if($licence!==lwk_umeta($uid,'licence') || $licence_no!==lwk_umeta($uid,'licence_no'))delete_user_meta($uid,'lwk_verified');
     $photo=lwk_image('photo',lwk_umeta($uid,'photo'));
     wp_update_user(['ID'=>$uid,'display_name'=>$name,'nickname'=>$name]);
+    if(lwk_umeta($uid,'photo')!==$photo)lwk_delete_upload(lwk_umeta($uid,'photo'));
     foreach(compact('kitchen','town','licence','licence_no','story','days','photo') as $k=>$v)update_user_meta($uid,'lwk_'.$k,$v);
     if(in_array($reply,LWK_REPLY,true))update_user_meta($uid,'lwk_reply',$reply);
     if(!lwk_umeta($uid,'since'))update_user_meta($uid,'lwk_since',wp_date('Y'));

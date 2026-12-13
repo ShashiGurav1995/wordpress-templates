@@ -73,6 +73,7 @@ $base=$tasting?'tastings':'shop';
     <?php endif?>
 </div>
 
+<?php if(!$mine):?><a class="order-jump" href="#order" data-jump><span><b><?=esc_html(lwk_money($price))?></b> <?=$tasting?'a seat':esc_html(lwk_meta($p,'unit'))?></span><span class="btn beet"><?=$tasting?'Book a seat':'Order'?></span></a><?php endif?>
 <aside class="order" id="order" aria-label="<?=$tasting?'Book':'Order'?>">
 <div class="order-card">
     <p class="order-price"><b><?=esc_html(lwk_money($price))?></b> <?=$tasting?'a seat':esc_html(lwk_meta($p,'unit'))?></p>

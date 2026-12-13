@@ -59,7 +59,7 @@ function lwk_register(){
     foreach($types as $type=>[$label,$icon]){
         $public=$type==='item';
         register_post_type('lwk_'.$type,[
-            'label'=>$label,'public'=>$public,'show_ui'=>true,'show_in_rest'=>false,'show_in_menu'=>'larderwick',
+            'label'=>$label,'public'=>$public,'show_ui'=>true,'show_in_rest'=>false,'show_in_menu'=>'larderwick','delete_with_user'=>true,
             'rewrite'=>$public?['slug'=>'food','with_front'=>false]:false,'has_archive'=>false,
             'supports'=>in_array($type,['thread','report'],true)?['title']:['title','editor'],
             'capabilities'=>$caps,'map_meta_cap'=>false,'menu_icon'=>$icon
@@ -246,7 +246,10 @@ function lwk_hold($thread){
     $ok=lwk_meta($thread,'kind')==='booking'
         ? lwk_take_seats($p,lwk_meta($thread,'date'),(int)lwk_meta($thread,'qty'))
         : lwk_take_stock($p->ID,lwk_units($thread));
-    if($ok)lwk_set($thread,'held',1);
+    if($ok){
+        lwk_set($thread,'held',1);
+        if(lwk_meta($thread,'kind')!=='booking')lwk_set($thread,'batch',lwk_meta($p,'batch'));
+    }
     return $ok;
 }
 function lwk_release($thread){
@@ -254,11 +257,26 @@ function lwk_release($thread){
     // Deleting the held flag first means a double submit can't return stock twice.
     if(!delete_post_meta($thread->ID,'_lwk_held'))return;
     if(lwk_meta($thread,'kind')==='booking')lwk_give_seats($thread->post_parent,lwk_meta($thread,'date'),(int)lwk_meta($thread,'qty'));
-    else lwk_give_stock($thread->post_parent,lwk_units($thread));
+    // Jars held from an earlier batch don't go back into a new one.
+    elseif(lwk_meta($thread,'batch')===lwk_meta($thread->post_parent,'batch'))lwk_give_stock($thread->post_parent,lwk_units($thread));
 }
+// Removes a photo a member uploaded. Sample photos live in the plugin and are never touched.
+function lwk_delete_upload($url){
+    $dir=wp_get_upload_dir();
+    if(!$url || !str_starts_with($url,$dir['baseurl'].'/'))return;
+    $path=realpath($dir['basedir'].substr($url,strlen($dir['baseurl'])));
+    if($path && str_starts_with($path,realpath($dir['basedir'])) && is_file($path))wp_delete_file($path);
+}
+add_action('delete_user',fn($uid)=>lwk_delete_upload(lwk_umeta($uid,'photo')));
 add_action('before_delete_post',function($id){
     $p=get_post($id);
-    if($p && $p->post_type==='lwk_thread' && in_array(lwk_meta($p,'state'),['Requested','Confirmed'],true))lwk_release($p);
+    if(!$p)return;
+    if($p->post_type==='lwk_thread' && in_array(lwk_meta($p,'state'),['Requested','Confirmed'],true))lwk_release($p);
+    // A deleted listing takes its conversations, reviews, reports and uploaded photo with it.
+    if($p->post_type==='lwk_item'){
+        foreach(get_posts(['post_parent'=>$p->ID,'post_type'=>['lwk_thread','lwk_review','lwk_report'],'post_status'=>'any','numberposts'=>-1,'fields'=>'ids']) as $child)wp_delete_post($child,true);
+        if(!lwk_sample($p))lwk_delete_upload(lwk_meta($p,'photo'));
+    }
 });
 add_action('wp_trash_post',function($id){
     $p=get_post($id);

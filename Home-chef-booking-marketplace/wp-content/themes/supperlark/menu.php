@@ -59,11 +59,11 @@ $dishes=array_filter(array_map('trim',explode("\n",(string)slk_meta($p,'dishes')
     <p><?=esc_html(implode(', ',(array)slk_meta($p,'days')))?>, <?=esc_html(strtolower(implode(' and ',$services)))?>. Book <?=(int)slk_meta($p,'lead')?> to <?=SLK_HORIZON?> days ahead.</p>
     <div class="week" aria-label="Open meals over the next two weeks">
     <?php for($d=1;$d<=14;$d++):
-        $day=wp_date('Y-m-d',strtotime("+$d days"));
+        $day=slk_today()->modify("+$d days")->format('Y-m-d');
         $free=$open[$day]??[];?>
         <a class="day <?=$free?'':'closed'?>" style="--d:<?=$d?>" href="<?=esc_url(add_query_arg(urlencode_deep(['date'=>$day,'service'=>$free[0]??'','guests'=>$guests]),get_permalink($p)).'#book')?>" <?=$free?'':'aria-disabled="true" tabindex="-1"'?>>
-            <b><?=esc_html(wp_date('D',strtotime($day)))?></b><small><?=esc_html(wp_date('M j',strtotime($day)))?></small>
-            <span class="meals" aria-hidden="true"><?php foreach(array_keys(SLK_SERVICES) as $s):?><i class="<?=in_array($s,$services,true)?(in_array($s,$free,true)?'free':'taken'):'none'?>" title="<?=esc_attr($s)?>"><?=esc_html($s[0])?></i><?php endforeach?></span>
+            <b><?=esc_html(slt_day($day,'D'))?></b><small><?=esc_html(slt_day($day,'M j'))?></small>
+            <span class="meals" aria-hidden="true"><?php foreach(array_keys(SLK_SERVICES) as $s):?><i class="<?=!slk_bookable($p,$day,$s)?'none':(in_array($s,$free,true)?'free':'taken')?>" title="<?=esc_attr($s)?>"><?=esc_html($s[0])?></i><?php endforeach?></span>
             <span class="sr"><?=$free?'Open for '.esc_html(strtolower(implode(' and ',$free))):'Not available'?></span>
         </a>
     <?php endfor?>

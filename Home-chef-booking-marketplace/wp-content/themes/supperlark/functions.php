@@ -48,6 +48,11 @@ function slt_stars($id,$chef=false){
 function slt_save_button($p){ ?>
 <button type="button" class="save" data-save="<?=(int)$p->ID?>" aria-pressed="false" aria-label="Save <?=esc_attr($p->post_title)?>"><?=slt_icon('heart',20)?></button>
 <?php }
+// Formats a stored Y-m-d date in the site timezone. strtotime() would read it as UTC midnight, the evening before in Chicago.
+function slt_day($ymd,$format){
+    $d=slk_date($ymd);
+    return $d?$d->format($format):'';
+}
 function slt_verified($uid){
     return (bool)get_user_meta($uid,'slk_verified',true);
 }

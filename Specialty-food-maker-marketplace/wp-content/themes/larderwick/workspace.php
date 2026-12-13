@@ -19,7 +19,7 @@ if(!is_page('account')):
             <label><input type="radio" name="role" value="shop" <?php checked($as,'shop')?>><span><?=lwt_icon('store',17)?>Buy for a business</span></label>
             <label><input type="radio" name="role" value="maker" <?php checked($as,'maker')?>><span><?=lwt_icon('chef-hat',17)?>Sell what I make</span></label>
         </div></fieldset>
-        <label>Your name<input name="name" autocomplete="name" required maxlength="45" placeholder="First name and last initial"></label>
+        <label>Your name<input name="your_name" autocomplete="name" required maxlength="45" placeholder="First name and last initial"></label>
         <label data-role-only="shop" <?=$as==='shop'?'':'hidden'?>>Business name<input name="shop" maxlength="80" autocomplete="organization" placeholder="Shop, café or restaurant"></label>
         <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <input type="hidden" name="loaded" value="<?=time()?>">
@@ -70,10 +70,11 @@ $saved=isset($_GET['saved']);
             <label><input type="radio" name="kind" value="product" <?php checked($kind,'product')?> <?=$p?'disabled':''?>><span><?=lwt_icon('package',17)?>Food</span></label>
             <label><input type="radio" name="kind" value="tasting" <?php checked($kind,'tasting')?> <?=$p?'disabled':''?>><span><?=lwt_icon('users',17)?>Tasting or class</span></label>
         </div><?php if($p):?><input type="hidden" name="kind" value="<?=esc_attr($kind)?>"><?php endif?></fieldset>
-        <label>Title<input name="title" required maxlength="70" value="<?=esc_attr($p->post_title??'')?>" placeholder="For example, Low-sugar raspberry jam"></label>
+        <label>Title<input name="item_title" required maxlength="70" value="<?=esc_attr($p->post_title??'')?>" placeholder="For example, Low-sugar raspberry jam"></label>
         <label>Description<textarea name="about" rows="4" required maxlength="1500" placeholder="How it’s made, what it tastes like, how to use it"><?=esc_textarea($p->post_content??'')?></textarea></label>
         <div class="pair">
-            <label>Category<select name="cat"><?php foreach(LWK_CATEGORIES as $k=>[$label,$icon,$need]):?><option value="<?=esc_attr($k)?>" <?php selected($k,$v('cat'))?>><?=esc_html($label.($need?' (needs '.$need.')':''))?></option><?php endforeach?></select></label>
+            <label>Category<select name="category"><?php $mine_licence=lwk_umeta($uid,'licence'); $first=$v('cat',array_key_first(array_filter(LWK_CATEGORIES,fn($c)=>!$c[2]||$c[2]===$mine_licence)));
+                foreach(LWK_CATEGORIES as $k=>[$label,$icon,$need]): $closed=$need && $need!==$mine_licence;?><option value="<?=esc_attr($k)?>" <?php selected($k,$first)?> <?=$closed?'disabled':''?>><?=esc_html($label.($closed?' (needs '.$need.')':''))?></option><?php endforeach?></select></label>
             <label><span data-kind-label="product">Price per unit (USD)</span><span data-kind-label="tasting">Price per seat (USD)</span><input type="number" name="price" min="1" max="500" step="0.25" required value="<?=esc_attr($v('price'))?>"></label>
         </div>
         <div class="stack" data-kind="product">
@@ -150,7 +151,7 @@ elseif($tab==='profile'):
         <?php lwt_nonce('profile')?>
         <div class="pair">
             <label>Kitchen or business name<input name="kitchen" required maxlength="60" value="<?=esc_attr(lwk_umeta($uid,'kitchen'))?>" placeholder="Kettlewren Preserves"></label>
-            <label>Your name<input name="name" required maxlength="45" value="<?=esc_attr($me->display_name)?>"></label>
+            <label>Your name<input name="your_name" required maxlength="45" value="<?=esc_attr($me->display_name)?>"></label>
             <label>Town<select name="town"><?php foreach(LWK_TOWNS as $t):?><option <?php selected($t,lwk_umeta($uid,'town'))?>><?=esc_html($t)?></option><?php endforeach?></select></label>
             <label>Usual reply time<select name="reply"><?php foreach(LWK_REPLY as $r):?><option <?php selected($r,lwk_umeta($uid,'reply'))?>><?=esc_html(ucfirst($r))?></option><?php endforeach?></select></label>
             <label>Licence<select name="licence"><?php foreach(LWK_LICENCES as $l=>$d):?><option <?php selected($l,lwk_umeta($uid,'licence'))?>><?=esc_html($l)?></option><?php endforeach?></select></label>

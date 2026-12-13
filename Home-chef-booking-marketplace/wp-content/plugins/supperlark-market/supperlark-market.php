@@ -19,7 +19,7 @@ const SLK_INCLUDES=[
     'Wine pairing available'=>'wine','Recipe cards to keep'=>'list','Brings own cookware'=>'cooking-pot'
 ];
 // Each chef cooks at most one lunch and one dinner a day.
-const SLK_SERVICES=['Lunch'=>'Lunch, from 11 am','Dinner'=>'Dinner, from 6 pm'];
+const SLK_SERVICES=['Lunch'=>'Lunch, 11 am','Dinner'=>'Dinner, 6 pm'];
 const SLK_POLICIES=[
     'Flexible'=>'Free to cancel up to 48 hours before the meal.',
     'Moderate'=>'Free to cancel up to 5 days before the meal.',

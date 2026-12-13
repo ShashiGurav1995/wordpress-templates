@@ -136,7 +136,7 @@ if($chips):?>
 <?php endif?>
 <?php elseif(!$saved):?>
 <section class="lookup"><div class="wrap">
-    <h1><?=esc_html(($cuisine?$cuisine.' ':'').($format?strtolower($format).'s':'home chefs').($area?' cooking in '.$area:' in Chicago'))?></h1>
+    <h1><?=esc_html(ucfirst(($cuisine?$cuisine.' ':'').($format?strtolower($format).'s':'home chefs').($area?' in '.$area:' in Chicago')))?></h1>
     <?php slt_finder([$area,$date,$service,$guests],false)?>
 </div></section>
 <?php endif?>
@@ -146,7 +146,7 @@ if($chips):?>
     <<?=$saved?'h1':'h2'?> class="results-title"><?php
         if($saved)echo 'Saved menus';
         elseif($home)echo 'Most-booked menus this month';
-        else echo count($list).' menu'.(count($list)===1?'':'s').($valid_date?' open '.esc_html(wp_date('D, M j',strtotime($date))).($service?' for '.esc_html(strtolower($service)):''):'').($guests?', '.$guests.' guest'.($guests>1?'s':''):'');
+        else echo count($list).' menu'.(count($list)===1?'':'s').($valid_date?' open '.esc_html(slt_day($date,'D, M j')).($service?' for '.esc_html(strtolower($service)):''):'').($guests?', '.$guests.' guest'.($guests>1?'s':''):'');
     ?></<?=$saved?'h1':'h2'?>>
     <?php if($saved):?><small class="muted">Saved on this device</small>
     <?php elseif(!$home):?>

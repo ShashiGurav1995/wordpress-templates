@@ -136,7 +136,7 @@ elseif($tab==='calendar'):
     <?php if(!$rows):?><p class="muted">No booked or blocked meals yet.</p><?php else:?>
     <ul class="cal-list">
     <?php foreach($rows as [$d,$s,$val]):$t=$val==='blocked'?null:get_post((int)$val);?>
-        <li class="<?=$t?'booked':'blocked'?>"><b><?=esc_html(wp_date('D, M j',strtotime($d)))?></b><span><?=esc_html($s)?></span>
+        <li class="<?=$t?'booked':'blocked'?>"><b><?=esc_html(slt_day($d,'D, M j'))?></b><span><?=esc_html($s)?></span>
         <?php if($t):?><a class="text-link" href="<?=esc_url(slk_url('account',['thread'=>$t->ID]))?>">Booked: <?=esc_html(get_the_title($t->post_parent))?>, <?=(int)slk_meta($t,'guests')?> guests</a><?php else:?><span class="muted">Blocked</span><?php endif?></li>
     <?php endforeach?>
     </ul>

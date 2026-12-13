@@ -127,6 +127,15 @@
   paintSaved()
   paintCompare()
 
+  // On phones a bar at the bottom jumps to the order card, and steps aside once the card or the compare tray is on screen.
+  const jump = $('[data-jump]'), card = $('#order')
+  if (jump && card && 'IntersectionObserver' in window) {
+    let cardSeen = false
+    const sync = () => jump.classList.toggle('is-hidden', cardSeen || (tray && !tray.hidden))
+    new IntersectionObserver(([en]) => { cardSeen = en.isIntersecting; sync() }).observe(card)
+    if (tray) new MutationObserver(sync).observe(tray, { attributes: true, attributeFilter: ['hidden'] })
+  }
+
   // Batch gauges, price ranges and rating bars fill once, when they scroll into view.
   const io = 'IntersectionObserver' in window && new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return

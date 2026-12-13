@@ -114,14 +114,14 @@
     en.target.classList.add('is-in')
     counters(en.target)
     io.unobserve(en.target)
-  }), { threshold: .2, rootMargin: '0px 0px -40px 0px' })
+  }), { threshold: 0, rootMargin: '0px 0px -40px 0px' })
   $$('[data-reveal]').forEach(el => {
     ;[...el.children].forEach((c, n) => c.style.setProperty('--n', n))
     io ? io.observe(el) : el.classList.add('is-in')
   })
   const cardIo = 'IntersectionObserver' in window && new IntersectionObserver(entries => entries.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('is-in'); cardIo.unobserve(en.target) }
-  }), { threshold: .1 })
+  }), { threshold: 0 })
   $$('.card').forEach(c => cardIo ? cardIo.observe(c) : c.classList.add('is-in'))
 
   // Booking card: open dates, the table setting and the running total
