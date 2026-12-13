@@ -24,7 +24,14 @@ $mine    = is_user_logged_in() && get_current_user_id() === $d['host'];
 $tz      = wp_timezone();
 $now     = new DateTimeImmutable( 'now', $tz );
 $slot    = $now->setTime( (int) $now->format( 'H' ), (int) $now->format( 'i' ) >= 30 ? 60 : 30 );
-$first   = array_key_first( $rates );
+$search  = spotwren_filters();
+$first   = isset( $rates[ $search['mode'] ] ) ? $search['mode'] : array_key_first( $rates );
+if ( $search['date'] >= $now->format( 'Y-m-d' ) && $search['date'] <= $now->modify( '+' . (int) spw_setting( 'book_ahead' ) . ' days' )->format( 'Y-m-d' ) ) {
+	$candidate = DateTimeImmutable::createFromFormat( '!Y-m-d', $search['date'], $tz );
+	if ( $candidate && $candidate->format( 'Y-m-d' ) === $search['date'] && $candidate > $now ) {
+		$slot = $candidate->setTime( 9, 0 );
+	}
+}
 $resp    = array( 'hour' => __( 'Usually replies within an hour', 'spotwren' ), 'few' => __( 'Usually replies within a few hours', 'spotwren' ), 'day' => __( 'Usually replies within a day', 'spotwren' ) );
 $area    = spw_space_area( $id );
 ?>
@@ -161,7 +168,7 @@ $area    = spw_space_area( $id );
 						<div class="modes" role="radiogroup" aria-label="<?php esc_attr_e( 'Booking type', 'spotwren' ); ?>">
 							<?php foreach ( spw_modes() as $k => $m ) : ?>
 								<?php if ( isset( $rates[ $k ] ) ) : ?>
-									<label><input type="radio" name="mode" value="<?php echo esc_attr( $k ); ?>" <?php checked( $k, $first ); ?>><span><?php echo esc_html( $m['label'] ); ?><small><?php echo esc_html( spw_money( $rates[ $k ] ) ); ?></small></span></label>
+									<label><input type="radio" name="mode" data-price="<?php echo esc_attr( spw_money( $rates[ $k ] ) ); ?>" data-unit="<?php echo esc_attr( $m['unit'] ); ?>" value="<?php echo esc_attr( $k ); ?>" <?php checked( $k, $first ); ?>><span><?php echo esc_html( $m['label'] ); ?><small><?php echo esc_html( spw_money( $rates[ $k ] ) ); ?></small></span></label>
 								<?php endif; ?>
 							<?php endforeach; ?>
 						</div>
@@ -184,7 +191,7 @@ $area    = spw_space_area( $id );
 							<div><span><?php esc_html_e( 'Service fee', 'spotwren' ); ?></span><span data-q="fee">—</span></div>
 							<div class="total"><span><?php esc_html_e( 'Total', 'spotwren' ); ?></span><span data-q="total">—</span></div>
 						</div>
-						<p class="spw-avail" data-q="avail"></p>
+						<p class="spw-avail" role="status" data-q="avail"></p>
 						<span data-q="label" hidden></span>
 						<button type="button" class="btn btn--primary btn--block" data-next disabled><?php echo $d['instant'] ? esc_html__( 'Reserve', 'spotwren' ) : esc_html__( 'Request to book', 'spotwren' ); ?></button>
 						<p class="spw-book__fine"><?php echo $d['instant'] ? esc_html__( 'Confirmed instantly. You will not be charged yet.', 'spotwren' ) : esc_html__( 'The host has until your start time to accept.', 'spotwren' ); ?> <?php echo esc_html( $policy['text'] ); ?></p>

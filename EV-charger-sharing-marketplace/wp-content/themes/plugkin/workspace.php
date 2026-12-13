@@ -8,7 +8,7 @@ if(!is_page('account')):
 ?>
 <section class="section wrap auth-wrap"><div class="auth">
     <?php pkt_brand('brand big')?>
-    <h1><?=$join?'Create your Plugkin account':'Log in to Plugkin'?></h1>
+    <h1><?=$join?'Create your Wattperch account':'Log in to Wattperch'?></h1>
     <?php if($listing):?><p class="muted">Then you’ll go straight back to <b><?=esc_html($listing->post_title)?></b> to finish your booking.</p><?php endif?>
     <form method="post" class="stack">
         <?php pkt_nonce($join?'join':'login')?>
@@ -27,7 +27,7 @@ if(!is_page('account')):
         <button class="btn charge wide"><?=$join?'Create account':'Log in'?></button>
     </form>
     <?php if(!$join):?><a class="text-link" href="<?=esc_url(wp_lostpassword_url())?>">Forgot your password?</a><?php endif?>
-    <p><?=$join?'Already have an account?':'New to Plugkin?'?> <a class="text-link" href="<?=esc_url(pkn_url($join?'login':'join',['return_id'=>$return?:'']+pkn_context()))?>"><?=$join?'Log in':'Create an account'?></a></p>
+    <p><?=$join?'Already have an account?':'New to Wattperch?'?> <a class="text-link" href="<?=esc_url(pkn_url($join?'login':'join',['return_id'=>$return?:'']+pkn_context()))?>"><?=$join?'Log in':'Create an account'?></a></p>
     <?php if($join):?><p class="fine">Hosts can list up to 5 chargers. Every listing is reviewed before it appears.</p><?php endif?>
 </div></section>
 <?php return;endif;

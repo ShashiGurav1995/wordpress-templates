@@ -7,8 +7,9 @@ $connector=in_array($context['connector']??'',$connectors,true)?$context['connec
 $date=pkn_date($context['date']??'')?$context['date']:'';
 $open=(int)pkn_meta($p,'open');
 $close=(int)pkn_meta($p,'close');
-$start=isset($context['start']) && ctype_digit((string)$context['start'])?(int)$context['start']:max($open,min(18,$close-1));
+$start=isset($context['start']) && ctype_digit((string)$context['start'])?(int)$context['start']:$open;
 $hours=max(1,min(PKN_MAX_HOURS,(int)($context['hours']??2)));
+if($date && !isset($context['start']))$start=pkn_open_hours($p,$date,$hours)[0]??$open;
 $owner=(int)$p->post_author===get_current_user_id();
 $member=is_user_logged_in();
 $host=(int)$p->post_author;
@@ -51,11 +52,13 @@ $response=get_user_meta($host,'pkn_response',true);
     <p><?=esc_html(implode(', ',(array)pkn_meta($p,'days')))?>, <?=esc_html(pkn_hour_label($open))?> to <?=esc_html(pkn_hour_label($close))?>. Book up to <?=PKN_MAX_HOURS?> hours per session, up to <?=PKN_HORIZON?> days ahead.</p>
     <div class="week" aria-label="Free hours over the next 7 days">
     <?php for($d=0;$d<7;$d++):
-        $day=wp_date('Y-m-d',strtotime("+$d days"));
+        $local_day=pkn_now()->modify("+$d days");
+        $day=$local_day->format('Y-m-d');
         $free=pkn_open_hours($p,$day);
-        $openday=in_array(wp_date('D',strtotime($day)),(array)pkn_meta($p,'days'),true);?>
-        <a class="day <?=$free?'':'closed'?>" href="<?=esc_url(add_query_arg(urlencode_deep(['date'=>$day,'start'=>$free[0]??'','hours'=>$hours,'connector'=>$connector]),get_permalink($p)).'#book')?>" <?=$free?'':'aria-disabled="true" tabindex="-1"'?>>
-            <b><?=esc_html($d===0?'Today':wp_date('D',strtotime($day)))?></b><small><?=esc_html(wp_date('M j',strtotime($day)))?></small>
+        $slots=pkn_open_hours($p,$day,$hours);
+        $openday=in_array($local_day->format('D'),(array)pkn_meta($p,'days'),true);?>
+        <a class="day <?=$free?'':'closed'?>" href="<?=esc_url(add_query_arg(urlencode_deep(['date'=>$day,'start'=>$slots[0]??$free[0]??'','hours'=>$slots?$hours:1,'connector'=>$connector]),get_permalink($p)).'#book')?>" <?=$free?'':'aria-disabled="true" tabindex="-1"'?>>
+            <b><?=esc_html($d===0?'Today':$local_day->format('D'))?></b><small><?=esc_html($local_day->format('M j'))?></small>
             <span class="hours-bar" aria-hidden="true"><?php for($h=$open;$h<$close;$h++):?><i class="<?=in_array($h,$free,true)?'free':''?>"></i><?php endfor?></span>
             <small><?=$free?count($free).' free hour'.(count($free)>1?'s':''):($openday?'Fully booked':'Closed')?></small>
         </a>
@@ -95,7 +98,7 @@ $response=get_user_meta($host,'pkn_response',true);
     <?php if($owner):?>
     <p>This is your listing.</p><a class="btn" href="<?=esc_url(pkn_url('account',['tab'=>'chargers','edit'=>$p->ID]))?>">Edit listing</a>
     <?php else:?>
-    <form id="booking" method="<?=$member?'post':'get'?>" action="<?=esc_url($member?get_permalink($p):pkn_url('join'))?>" data-rate="<?=esc_attr($rate)?>" data-kw="<?=esc_attr($kw)?>" data-open="<?=$open?>" data-close="<?=$close?>">
+    <form id="booking" method="<?=$member?'post':'get'?>" action="<?=esc_url($member?get_permalink($p):pkn_url('join'))?>" data-availability="<?=esc_url(rest_url('wattperch/v1/chargers/'.$p->ID.'/starts'))?>" data-rate="<?=esc_attr($rate)?>" data-kw="<?=esc_attr($kw)?>" data-open="<?=$open?>" data-close="<?=$close?>">
         <?php if($member):pkt_nonce();?><input type="hidden" name="charger" value="<?=(int)$p->ID?>"><?php else:?><input type="hidden" name="return_id" value="<?=(int)$p->ID?>"><?php endif?>
         <div class="segmented intent" role="radiogroup" aria-label="Booking or question">
             <label><input type="radio" name="intent" value="book" <?=($context['intent']??'')!=='enquire'?'checked':''?>><span><?=pkn_meta($p,'instant')?'Book now':'Request booking'?></span></label>
@@ -103,15 +106,16 @@ $response=get_user_meta($host,'pkn_response',true);
         </div>
         <label>Connector<select name="connector"><?php foreach($connectors as $c):?><option value="<?=esc_attr($c)?>" <?php selected($c,$connector)?>><?=esc_html(PKN_CONNECTORS[$c])?></option><?php endforeach?></select></label>
         <div id="when">
-            <label>Date<input type="date" name="date" min="<?=esc_attr(wp_date('Y-m-d'))?>" max="<?=esc_attr(wp_date('Y-m-d',strtotime('+'.PKN_HORIZON.' days')))?>" value="<?=esc_attr($date)?>" <?=$member?'required':''?>></label>
+            <label>Date (Portland time)<input type="date" name="date" min="<?=esc_attr(wp_date('Y-m-d'))?>" max="<?=esc_attr(pkn_now()->modify('+'.PKN_HORIZON.' days')->format('Y-m-d'))?>" value="<?=esc_attr($date)?>" required></label>
             <div class="pair tight">
                 <label>Start<select name="start"><?php for($h=$open;$h<$close;$h++):?><option value="<?=$h?>" <?php selected($h,$start)?>><?=esc_html(pkn_hour_label($h))?></option><?php endfor?></select></label>
                 <label>Hours<select name="hours"><?php for($h=1;$h<=PKN_MAX_HOURS;$h++):?><option value="<?=$h?>" <?php selected($h,$hours)?>><?=$h?></option><?php endfor?></select></label>
             </div>
+            <small id="slot-note" role="status" hidden></small>
             <div class="quote" aria-live="polite">
                 <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
-                <div class="quote-row"><span>Up to <b id="q-kwh">0</b> kWh, about <b id="q-miles">0</b> miles</span></div>
-                <div class="quote-row total"><span id="q-line"><?=esc_html(pkn_money($rate))?> × 2 hours</span><b id="q-total">$0</b></div>
+                <div class="quote-row"><span>Up to <b id="q-kwh"><?=esc_html(round($kw*$hours,1))?></b> kWh, about <b id="q-miles"><?=pkt_miles($kw,$hours)?></b> miles</span></div>
+                <div class="quote-row total"><span id="q-line"><?=esc_html(pkn_money($rate))?> × <?=$hours?> hour<?=$hours===1?'':'s'?></span><b id="q-total"><?=esc_html(pkn_money($rate*$hours))?></b></div>
                 <small id="q-warn" class="warn" hidden>That session runs past closing time. Pick an earlier start or fewer hours.</small>
             </div>
         </div>

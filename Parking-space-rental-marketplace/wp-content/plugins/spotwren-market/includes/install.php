@@ -191,7 +191,7 @@ function spw_create_pages() {
  * @return string
  */
 function spw_default_rules() {
-	return '<!-- wp:paragraph --><p>' . esc_html__( 'These starter rules describe how Spotwren works. Replace them with terms reviewed for your city before taking real bookings.', 'spotwren' ) . '</p><!-- /wp:paragraph -->'
+	return '<!-- wp:paragraph --><p>' . esc_html__( 'These starter rules describe how Parkluma works. Replace them with terms reviewed for your city before taking real bookings.', 'spotwren' ) . '</p><!-- /wp:paragraph -->'
 		. '<!-- wp:heading --><h2>' . esc_html__( 'Hosts', 'spotwren' ) . '</h2><!-- /wp:heading -->'
 		. '<!-- wp:list --><ul><li>' . esc_html__( 'List only spaces you own or have written permission to rent out, and follow your building, HOA and city rules.', 'spotwren' ) . '</li><li>' . esc_html__( 'Describe the space accurately, including height limits, access hours and the largest vehicle it fits.', 'spotwren' ) . '</li><li>' . esc_html__( 'Keep the bay clear for confirmed bookings. Repeated no-shows lead to removal.', 'spotwren' ) . '</li></ul><!-- /wp:list -->'
 		. '<!-- wp:heading --><h2>' . esc_html__( 'Drivers', 'spotwren' ) . '</h2><!-- /wp:heading -->'

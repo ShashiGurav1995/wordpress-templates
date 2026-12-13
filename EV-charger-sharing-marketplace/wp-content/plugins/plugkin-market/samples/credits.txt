@@ -1,3 +1,5 @@
+The four sample illustrations portland-0.webp, portland-2.webp, portland-7.webp and portland-9.webp were generated for Wattperch using OpenAI image generation. They depict fictional charging locations in Sellwood, Laurelhurst, Division and Hollywood. They replace the matching numbered Flickr photos in the demo.
+
 Sample charger photos from Flickr, found through Openverse (https://openverse.org).
 Each is used under the license shown. They illustrate fictional listings and are unrelated to the people or places pictured.
 Photos were cropped to 3:2 and converted to WebP.

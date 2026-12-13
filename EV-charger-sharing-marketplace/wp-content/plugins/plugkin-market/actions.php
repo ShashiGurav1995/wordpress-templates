@@ -27,7 +27,7 @@ function pkn_throttle($bucket,$limit,$seconds){
 }
 function pkn_message($id,$text,$system=false){
     $user=wp_get_current_user();
-    $message=['name'=>$system?'Plugkin':$user->display_name,'uid'=>$system?0:$user->ID,'date'=>wp_date('M j, g:i a'),'text'=>$text];
+    $message=['name'=>$system?'Wattperch':$user->display_name,'uid'=>$system?0:$user->ID,'date'=>wp_date('M j, g:i a'),'text'=>$text];
     add_post_meta($id,'_pkn_message',wp_slash($message));
     if(!$system)update_post_meta($id,'_pkn_seen_'.$user->ID,count(get_post_meta($id,'_pkn_message')));
 }
@@ -45,8 +45,8 @@ function pkn_image($field,$current){
 }
 function pkn_context(){
     $values=[];
-    foreach(['connector','date','start','hours','intent'] as $key)$values[$key]=pkn_text($key)?:pkn_query($key);
-    return array_filter($values);
+    foreach(['connector','date','start','hours','intent'] as $key)$values[$key]=isset($_POST[$key])?pkn_text($key):pkn_query($key);
+    return array_filter($values,fn($value)=>$value!=='');
 }
 function pkn_multiselect($key,$allowed){
     $input=$_POST[$key]??[];

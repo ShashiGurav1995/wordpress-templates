@@ -1,0 +1,16 @@
+Sample menu photos found through Openverse (https://openverse.org).
+Each is used under the license shown. They illustrate fictional menus and fictional chefs, and are unrelated to the people, restaurants or places pictured.
+Photos were cropped to 3:2, resized and converted to WebP.
+
+dish0.webp — "Food Plate" by Eaters Collective — https://stocksnap.io/photo/food-plate-LF3YEO5Q13 — CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+dish1.webp — "Free taco image" (rawpixel) — https://www.rawpixel.com/image/5925753/free-taco-image-public-domain-food-cc0-photo — CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+dish2.webp — "Dumplings. Original public domain image" (rawpixel) — https://www.rawpixel.com/image/3303453/free-photo-image-bread-cc0-cracker — CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+dish3.webp — "Free seafood paella" (rawpixel) — https://www.rawpixel.com/image/5903494/photo-image-public-domain-green-fruit — CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+dish4.webp — "Dinner at Sula" by Ruth and Dave — https://www.flickr.com/photos/95142644@N00/52538930395 — CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+dish5.webp — "Bibimbap" by chooyutshing — https://www.flickr.com/photos/25802865@N08/52618549590 — CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+dish6.webp — "Thursday night takeout: Veggie platter of the gods" by veritatem — https://www.flickr.com/photos/66722164@N00/51735642382 — CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+dish7.webp — "Brisket Burnt Ends" by Wesley Fryer — https://www.flickr.com/photos/31442459@N00/52598588521 — CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+dish8.webp — "Tiramisu" by sarahstierch — https://www.flickr.com/photos/7633518@N08/52137045340 — CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+dish9.webp — mezze platter photo by veritatem — https://www.flickr.com/photos/66722164@N00/53177943972 — CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+dish10.webp — "白丸" (ramen) by rhosoi — https://www.flickr.com/photos/94637630@N00/295303195 — CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+dish11.webp — "overhead shot Asian dish white" (rawpixel) — https://www.rawpixel.com/image/3304179/free-photo-image-sushi-accessory-animal — CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/

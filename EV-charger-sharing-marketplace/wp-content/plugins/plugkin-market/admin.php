@@ -4,8 +4,8 @@ defined('ABSPATH') || exit;
 add_action('admin_menu',function(){
     $pending=array_sum(pkn_moderation_counts());
     $badge=$pending?' <span class="awaiting-mod">'.(int)$pending.'</span>':'';
-    add_menu_page('Plugkin moderation','Plugkin'.$badge,'pkn_moderate','plugkin','pkn_moderation_page','dashicons-car',26);
-    add_submenu_page('plugkin','Plugkin moderation','Moderation'.$badge,'pkn_moderate','plugkin','pkn_moderation_page');
+    add_menu_page('Wattperch moderation','Wattperch'.$badge,'pkn_moderate','plugkin','pkn_moderation_page','dashicons-car',26);
+    add_submenu_page('plugkin','Wattperch moderation','Moderation'.$badge,'pkn_moderate','plugkin','pkn_moderation_page');
 });
 
 function pkn_admin_button($op,$id,$label,$primary=false,$reason=false){
@@ -26,7 +26,7 @@ function pkn_moderation_page(){
     $reports=pkn_posts('report',['post_status'=>'pending']);
     ?>
     <div class="wrap">
-    <h1>Plugkin moderation</h1>
+    <h1>Wattperch moderation</h1>
     <?php if(isset($_GET['done'])):?><div class="notice notice-success"><p>Saved.</p></div><?php endif?>
     <p>New and edited listings stay hidden until they’re approved here. Reviews from completed sessions and reports from members also wait in this queue. Approval is an editorial check of the listing. It isn’t an electrical inspection.</p>
 
@@ -87,10 +87,10 @@ add_action('admin_post_pkn_moderate',function(){
             wp_update_post(['ID'=>$id,'post_status'=>'publish']);
             pkn_set($id,'approved',1);
             delete_post_meta($id,'_pkn_reject_reason');
-            $notify($post,'Your charger is live',$post->post_title.' is now listed on Plugkin.');
+            $notify($post,'Your charger is live',$post->post_title.' is now listed on Wattperch.');
             break;
         case 'pkn_charger:reject':
-            if(!$reason)wp_die('Add a reason for the host.','Plugkin',['back_link'=>true]);
+            if(!$reason)wp_die('Add a reason for the host.','Wattperch',['back_link'=>true]);
             wp_update_post(['ID'=>$id,'post_status'=>'draft']);
             pkn_set($id,'reject_reason',$reason);
             pkn_set($id,'approved',0);
@@ -104,7 +104,7 @@ add_action('admin_post_pkn_moderate',function(){
             break;
         case 'pkn_report:hide':
             $charger=get_post($post->post_parent);
-            if(!$reason)wp_die('Add a reason for the host.','Plugkin',['back_link'=>true]);
+            if(!$reason)wp_die('Add a reason for the host.','Wattperch',['back_link'=>true]);
             if($charger){
                 wp_update_post(['ID'=>$charger->ID,'post_status'=>'draft']);
                 pkn_set($charger,'reject_reason',$reason);

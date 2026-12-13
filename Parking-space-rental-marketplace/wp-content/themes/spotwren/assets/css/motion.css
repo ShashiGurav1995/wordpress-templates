@@ -1,11 +1,8 @@
 /*
- * Spotwren motion layer.
+ * Parkluma motion layer.
  * Everything here is gated on html.motion, which is only set when the
  * visitor has not asked for reduced motion. Without it the page is static.
  */
-
-/* Scroll progress, drawn like a painted parking line */
-.scroll-line { position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 200; transform-origin: left; transform: scaleX(0); background: repeating-linear-gradient(90deg, var(--yellow) 0 22px, var(--rust) 22px 34px); pointer-events: none; }
 
 /* Reveal on scroll */
 .motion [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0s); }
@@ -13,48 +10,6 @@
 .motion .card[data-reveal].is-in { transition: opacity .8s var(--ease) var(--d, 0s), transform .35s var(--ease), box-shadow .35s var(--ease); }
 .motion .card[data-reveal].is-in:hover { transform: translateY(-4px); }
 
-/* Rotating hero word */
-.rot { display: inline-block; color: var(--rust); position: relative; }
-.motion .rot { transition: transform .45s var(--ease), opacity .45s var(--ease), filter .45s; }
-.motion .rot.is-out { transform: translateY(-.45em) rotateX(55deg); opacity: 0; filter: blur(3px); }
-.motion .rot.is-pre { transition: none; transform: translateY(.45em) rotateX(-55deg); opacity: 0; }
-.rot::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.08em; height: .09em; background: var(--yellow); border-radius: 3px; transform-origin: left; }
-.motion .rot::after { animation: underline 3.2s var(--ease) infinite; }
-@keyframes underline { 0% { transform: scaleX(0); } 18%, 82% { transform: scaleX(1); } 100% { transform: scaleX(0); transform-origin: right; } }
-
-/* Hero city */
-.motion .road-dash { animation: dash 1.6s linear infinite; }
-.motion .road-dash--v { animation-duration: 2.1s; }
-@keyframes dash { to { stroke-dashoffset: -26; } }
-.motion .bay { animation: bay 9s linear infinite; }
-@keyframes bay { 0%, 46% { stroke-dashoffset: 0; stroke: #f5c243; } 48% { stroke-dashoffset: -24; } 50%, 96% { stroke: #3fb38f; stroke-dashoffset: -24; } 100% { stroke: #f5c243; } }
-.motion .pmark { transform-box: fill-box; transform-origin: 50% 100%; animation: pmark 9s var(--ease) infinite; }
-@keyframes pmark { 0%, 44% { transform: none; } 48% { transform: translateY(-8px) scale(1.12); } 52%, 100% { transform: none; } }
-.motion .win { animation: win 5s steps(1) infinite; }
-.motion .win:nth-child(3n) { animation-delay: -2s; }
-.motion .win:nth-child(4n) { animation-delay: -3.4s; animation-duration: 7s; }
-@keyframes win { 0%, 60% { opacity: 1; } 61%, 80% { opacity: .15; } 81% { opacity: 1; } }
-.motion .hero__chip { animation: float 5s ease-in-out infinite; }
-@keyframes float { 50% { transform: translateY(-9px) rotate(-2deg); } }
-.motion .ticket { animation: ticket 9s var(--ease) infinite; }
-@keyframes ticket {
-	0%, 49% { opacity: 0; transform: translateY(18px) scale(.96); }
-	54%, 93% { opacity: 1; transform: none; }
-	100% { opacity: 0; transform: translateY(-10px) scale(.98); }
-}
-.motion .ticket__icon svg path { stroke-dasharray: 30; animation: tick 9s var(--ease) infinite; }
-@keyframes tick { 0%, 53% { stroke-dashoffset: 30; } 60%, 100% { stroke-dashoffset: 0; } }
-.motion .hero__art { transition: transform .1s linear; will-change: transform; }
-
-/* Hero entrance */
-.motion .hero h1[data-reveal] { transition-duration: 1s; }
-.motion .city { animation: cityIn 1.3s var(--ease) both .15s; }
-@keyframes cityIn { from { opacity: 0; transform: translateY(30px) scale(.97); } }
-
-/* Marquee and review strip */
-.motion .marquee__track { animation: slide var(--dur, 40s) linear infinite; }
-.motion .marquee:hover .marquee__track, .motion .marquee:focus-within .marquee__track { animation-play-state: paused; }
-@keyframes slide { to { transform: translateX(calc(-50% - 6px)); } }
 .motion .quotes__track { animation: slideQ var(--dur, 60s) linear infinite; }
 .motion .quotes:hover .quotes__track, .motion .quotes:focus-within .quotes__track { animation-play-state: paused; }
 @keyframes slideQ { to { transform: translateX(calc(-50% - 10px)); } }
@@ -97,7 +52,7 @@
 
 /* Quote totals tween highlight */
 .motion .is-tick { animation: tickNum .5s var(--ease); }
-@keyframes tickNum { 30% { color: var(--rust); } }
+@keyframes tickNum { 30% { color: var(--blue); } }
 
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
@@ -105,4 +60,17 @@
 }
 
 /* Card linked to the pin under the pointer */
-.space-card.is-hot { box-shadow: 0 0 0 2px var(--rust), var(--shadow-l); }
+.space-card.is-hot { box-shadow: 0 0 0 2px var(--blue), var(--shadow-l); }
+
+.motion .parked { animation: arrive 1.3s cubic-bezier(.15,.74,.23,1) both; }
+.motion .tire { animation: roll 1.3s cubic-bezier(.15,.74,.23,1) both; }
+.motion .birds { animation: glide 7s ease-in-out infinite alternate; }
+.motion .clouds { animation: drift 23s ease-in-out infinite alternate; }
+.motion .intro h1 svg { animation: sweep .7s var(--ease) .24s both; }
+.motion .intro { animation: entrance .65s var(--ease) both; }
+@keyframes arrive { from { transform: translateX(170px); } }
+@keyframes roll { from { transform: rotate(290deg); } }
+@keyframes glide { to { transform: translate(29px,-11px); } }
+@keyframes drift { to { transform: translateX(-52px); } }
+@keyframes sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes entrance { from { transform: translateY(12px); opacity: .35; } }

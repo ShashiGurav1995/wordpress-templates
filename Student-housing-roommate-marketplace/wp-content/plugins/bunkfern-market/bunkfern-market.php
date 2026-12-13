@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Bunkfern Market
+ * Plugin Name: Roomivy Market
  * Description: Student room and roommate listings, host verification, viewing and reservation requests, private inbox, reports and moderated reviews.
- * Version: 1.0.0
+ * Version: 2.0.0
  * Requires PHP: 8.1
  * License: GPL-2.0-or-later
  * Text Domain: bunkfern
@@ -17,12 +17,12 @@ const BF_HABITS = ['quiet'=>'Quiet study','early'=>'Early riser','night'=>'Night
 const BF_PERKS = ['furnished'=>'Furnished','bills'=>'Utilities included','wifi'=>'Fast Wi-Fi','laundry'=>'In-unit laundry','desk'=>'Desk & chair','ac'=>'Air conditioning','bike'=>'Bike storage','transit'=>'Near a T stop'];
 const BF_DAYS = [1=>'Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const BF_REASONS = ['inaccurate'=>'Photos or details look inaccurate','scam'=>'Asked to pay outside a viewing or before seeing the room','unsafe'=>'Unsafe or discriminatory behaviour','unavailable'=>'Room is no longer available','other'=>'Something else'];
-const BF_PAGES = ['how-it-works'=>'How booking works','room-prices'=>'Student room prices in Boston','room-reviews'=>'Room and host reviews','compare'=>'Compare rooms and neighborhoods','saved'=>'Saved rooms','join'=>'Sign up','login'=>'Log in','account'=>'My account'];
+const BF_PAGES = ['roommates'=>'Find roommates','how-it-works'=>'How booking works','room-prices'=>'Student room prices in Boston','room-reviews'=>'Room and host reviews','compare'=>'Compare rooms and neighborhoods','saved'=>'Saved rooms','join'=>'Sign up','login'=>'Log in','account'=>'My account'];
 
 function bf_types(){
     $admin=array_fill_keys(['create_posts','edit_posts','edit_others_posts','publish_posts','read_private_posts','edit_published_posts','delete_posts','delete_others_posts','delete_published_posts','edit_private_posts','delete_private_posts'],'manage_options');
     register_post_type('bf_room',[
-        'labels'=>['name'=>'Rooms','singular_name'=>'Room','menu_name'=>'Bunkfern rooms','all_items'=>'All rooms','edit_item'=>'Review room'],
+        'labels'=>['name'=>'Rooms','singular_name'=>'Room','menu_name'=>'Roomivy rooms','all_items'=>'All rooms','edit_item'=>'Review room'],
         'public'=>true,'show_ui'=>true,'show_in_rest'=>false,'menu_icon'=>'dashicons-admin-home','menu_position'=>25,
         'supports'=>['title','editor','thumbnail'],'rewrite'=>['slug'=>'room','with_front'=>false],
         'has_archive'=>false,'capabilities'=>$admin,'map_meta_cap'=>true,
@@ -32,6 +32,11 @@ function bf_types(){
         'public'=>false,'show_ui'=>true,'show_in_menu'=>'edit.php?post_type=bf_room',
         'supports'=>['title','editor'],'capabilities'=>$admin,'map_meta_cap'=>true,
     ]);
+    register_post_type('bf_intro',[
+        'labels'=>['name'=>'Roommate introductions','singular_name'=>'Roommate introduction','edit_item'=>'Review roommate introduction'],
+        'public'=>false,'show_ui'=>true,'show_in_menu'=>'edit.php?post_type=bf_room',
+        'supports'=>['title','editor'],'capabilities'=>array_merge($admin,['create_posts'=>'do_not_allow']),'map_meta_cap'=>true,
+    ]);
     register_post_type('bf_report',[
         'labels'=>['name'=>'Listing reports','singular_name'=>'Listing report'],
         'public'=>false,'show_ui'=>true,'show_in_menu'=>'edit.php?post_type=bf_room',
@@ -39,6 +44,22 @@ function bf_types(){
     ]);
 }
 add_action('init','bf_types');
+
+// Add the directory to existing installations without modifying other pages.
+add_action('init',function(){
+    if(get_option('bf_directory_installed')) return;
+    if(get_page_by_path('roommates') || wp_insert_post([
+        'post_type'=>'page','post_status'=>'publish','post_name'=>'roommates','post_title'=>BF_PAGES['roommates'],
+    ])) update_option('bf_directory_installed',1);
+},15);
+
+function bf_intro($uid){
+    return get_posts(['post_type'=>'bf_intro','author'=>(int)$uid,'post_status'=>['publish','pending','draft'],'numberposts'=>1])[0]??null;
+}
+function bf_intro_live($id){
+    return $id && get_post_type($id)==='bf_intro' && get_post_status($id)==='publish'
+        && bf_is('student',(int)get_post_field('post_author',$id));
+}
 add_action('init',function(){ $GLOBALS['wp_rewrite']->author_base='host'; });
 
 register_activation_hook(__FILE__,function(){

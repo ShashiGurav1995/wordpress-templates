@@ -25,7 +25,7 @@ function pkt_icon($name,$size=20){
     return '<svg aria-hidden="true" class="icon" width="'.(int)$size.'" height="'.(int)$size.'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'.($icons[$name]??'').'</svg>';
 }
 function pkt_brand($class='brand'){ ?>
-<a class="<?=esc_attr($class)?>" href="<?=esc_url(home_url('/'))?>" aria-label="Plugkin home"><img width="40" height="40" src="<?=esc_url(pkt_asset('mark.svg'))?>" alt=""><span>plugkin</span></a>
+<a class="<?=esc_attr($class)?>" href="<?=esc_url(home_url('/'))?>" aria-label="Wattperch home"><img width="40" height="40" src="<?=esc_url(pkt_asset('mark.svg'))?>" alt=""><span>Wattperch</span></a>
 <?php }
 function pkt_nonce($mode=''){
     wp_nonce_field('pkn_market','pkn_nonce',false);
@@ -70,18 +70,26 @@ function pkt_card($p,$i=0,$context=[]){
     <a class="card-link" href="<?=esc_url($url)?>">
         <div class="cover">
             <img src="<?=esc_url(pkn_media($p))?>" width="480" height="320" alt="<?=esc_attr(pkn_meta($p,'access').' EV charger in '.pkn_meta($p,'area'))?>" <?=$i>3?'loading="lazy"':''?>>
-            <?php if(pkn_meta($p,'instant')):?><span class="tag"><?=pkt_icon('zap',14)?>Instant booking</span><?php endif?>
+            <?php if(pkn_meta($p,'instant')):?><span class="tag"><?=pkt_icon('zap',14)?>Instant book</span><?php endif?>
         </div>
-        <div class="card-top"><h3><?=esc_html(pkn_meta($p,'area'))?> <?=esc_html(strtolower(pkn_meta($p,'access')))?></h3><?php pkt_stars($p->ID)?></div>
-        <p class="card-spec"><?=esc_html(pkt_spec($p))?>, <?=esc_html(pkt_connectors($p))?></p>
-        <p class="card-price"><b><?=esc_html(pkn_money(pkn_meta($p,'rate')))?></b> per hour <span>about <?=pkt_miles(pkn_meta($p,'kw'))?> miles an hour</span></p>
+        <div class="card-top"><h3><?=esc_html(pkn_meta($p,'area'))?> <?=esc_html(pkn_meta($p,'access'))?></h3><?php pkt_stars($p->ID)?></div>
+        <p class="card-spec"><?=esc_html(pkn_meta($p,'level'))?> · <?=esc_html(pkn_meta($p,'kw'))?> kW · <?=esc_html(implode(' / ',(array)pkn_meta($p,'connectors')))?></p>
+        <p class="card-price"><b><?=esc_html(pkn_money(pkn_meta($p,'rate')))?></b> / hour</p>
     </a>
     <?php pkt_save_button($p)?>
 </article>
 <?php }
 function pkt_reviews_list($id=0,$limit=0){
     $rows=pkn_reviews($id);
-    if($limit)$rows=array_slice($rows,0,$limit);
+    if($limit){
+        // Show a mix of locations on the homepage.
+        $locations=[];
+        foreach($rows as $review){
+            $locations[$review->post_parent]??=$review;
+            if(count($locations)===$limit)break;
+        }
+        $rows=array_values($locations);
+    }
     if(!$rows){echo '<p class="muted">No published reviews yet.</p>';return;}
     echo '<div class="reviews">';
     foreach($rows as $r){ ?>
@@ -98,31 +106,31 @@ function pkt_reviews_list($id=0,$limit=0){
 function pkt_seo(){
     if(!defined('PKN_PAGES'))return ['',''];
     $city='Portland';
-    if(is_front_page())return ['EV Charger Sharing in Portland, OR: Book a Neighbor’s Charger by the Hour | Plugkin',
+    if(is_front_page())return ['EV Charger Sharing Marketplace | Book in Portland, OR | Wattperch',
         'Book home and small-business EV chargers in Portland by the hour. Compare prices, connectors and reviews, then request a session or book instantly.'];
     if(is_singular('pkn_charger')){
         $p=get_queried_object();
-        return [get_the_title().': '.pkt_spec($p).' EV charger in '.pkn_meta($p,'area').', '.$city.' | Plugkin',
+        return [get_the_title().': '.pkt_spec($p).' EV charger in '.pkn_meta($p,'area').', '.$city.' | Wattperch',
             'Book this '.pkt_spec($p).' charger ('.pkt_connectors($p).') in '.pkn_meta($p,'area').' for '.pkn_money(pkn_meta($p,'rate')).' an hour. Check open hours and read driver reviews.'];
     }
     if(is_author()){
         $u=get_queried_object();
-        return [$u->display_name.', EV charger host in '.$city.' | Plugkin','See chargers shared by '.$u->display_name.' on Plugkin, with prices, hours and driver reviews.'];
+        return [$u->display_name.', EV charger host in '.$city.' | Wattperch','See chargers shared by '.$u->display_name.' on Wattperch, with prices, hours and driver reviews.'];
     }
     $slug=is_page()?get_post_field('post_name',get_queried_object_id()):'';
     $pages=[
-        'chargers'=>['Find an EV Charger to Book in Portland | Plugkin','Search shared Level 2 and DC fast chargers in Portland by neighborhood, date, connector and price. Instant booking available on many listings.'],
-        'pricing'=>['EV Charging Prices in Portland: Compare Shared Chargers | Plugkin','Compare hourly prices, cost per kWh and cost per 100 miles for shared EV chargers across Portland neighborhoods.'],
-        'compare'=>['Level 2 vs DC Fast and EV Connector Types Compared | Plugkin','Compare Level 2 and DC fast charging, plus J1772, NACS, CCS1 and CHAdeMO connectors, with the shared chargers available for each.'],
-        'reviews'=>['EV Charger Reviews from Portland Drivers | Plugkin','Read reviews from drivers who booked shared EV chargers in Portland through Plugkin.'],
-        'how-it-works'=>['How EV Charger Sharing Works: Booking, Payment and Safety | Plugkin','Learn how to find, request and book a shared EV charger in Portland, what happens after the host confirms, and how reviews work.'],
-        'host'=>['Share Your EV Charger and Earn | Plugkin','List your home or business EV charger on Plugkin. Set your price and hours, approve drivers, and estimate your earnings.'],
+        'chargers'=>['Find an EV Charger to Book in Portland | Wattperch','Search shared Level 2 and DC fast chargers in Portland by neighborhood, date, connector and price. Instant booking available on many listings.'],
+        'pricing'=>['EV Charging Prices in Portland: Compare Shared Chargers | Wattperch','Compare hourly prices, cost per kWh and cost per 100 miles for shared EV chargers across Portland neighborhoods.'],
+        'compare'=>['Level 2 vs DC Fast and EV Connector Types Compared | Wattperch','Compare Level 2 and DC fast charging, plus J1772, NACS, CCS1 and CHAdeMO connectors, with the shared chargers available for each.'],
+        'reviews'=>['EV Charger Reviews from Portland Drivers | Wattperch','Read reviews from drivers who booked shared EV chargers in Portland through Wattperch.'],
+        'how-it-works'=>['How EV Charger Sharing Works: Booking, Payment and Safety | Wattperch','Learn how to find, request and book a shared EV charger in Portland, what happens after the host confirms, and how reviews work.'],
+        'host'=>['Share Your EV Charger and Earn | Wattperch','List your home or business EV charger on Wattperch. Set your price and hours, approve drivers, and estimate your earnings.'],
     ];
-    return $pages[$slug]??[get_the_title().' | Plugkin',''];
+    return $pages[$slug]??[get_the_title().' | Wattperch',''];
 }
 add_filter('pre_get_document_title',function($title){
     [$t]=pkt_seo();
-    return is_404()?'Page not found | Plugkin':($t?:$title);
+    return is_404()?'Page not found | Wattperch':($t?:$title);
 });
 add_filter('wp_robots',function($robots){
     if(!defined('PKN_PAGES'))return $robots;
@@ -139,23 +147,24 @@ add_action('wp_head',function(){
     if(!defined('PKN_PAGES'))return;
     [$title,$description]=pkt_seo();
     echo '<link rel="icon" href="'.esc_url(pkt_asset('mark.svg')).'" type="image/svg+xml">';
-    echo '<meta name="theme-color" content="#24513F">';
+    echo '<meta name="theme-color" content="#102b3e">';
     if($description)echo '<meta name="description" content="'.esc_attr($description).'">';
-    $image=is_singular('pkn_charger')?pkn_media(get_queried_object()):pkt_asset('plug.webp');
+    $image=is_singular('pkn_charger')?pkn_media(get_queried_object()):pkt_asset('portland.webp');
     $url=is_singular()?get_permalink():(is_author()?get_author_posts_url(get_queried_object_id()):home_url('/'));
-    foreach(['og:type'=>'website','og:site_name'=>'Plugkin','og:title'=>$title,'og:description'=>$description,'og:image'=>$image,'og:url'=>$url,'twitter:card'=>'summary_large_image'] as $k=>$v){
+    foreach(['og:type'=>'website','og:site_name'=>'Wattperch','og:title'=>$title,'og:description'=>$description,'og:image'=>$image,'og:url'=>$url,'twitter:card'=>'summary_large_image'] as $k=>$v){
         if($v)echo '<meta '.(str_starts_with($k,'og:')?'property':'name').'="'.esc_attr($k).'" content="'.esc_attr($v).'">';
     }
     $graph=[];
+    if(is_front_page() || is_author())echo '<link rel="canonical" href="'.esc_url($url).'">';
     if(is_front_page()){
-        $graph[]=['@type'=>'Organization','@id'=>home_url('/#org'),'name'=>'Plugkin','url'=>home_url('/'),'logo'=>pkt_asset('mark.svg'),'areaServed'=>PKN_CITY];
-        $graph[]=['@type'=>'WebSite','name'=>'Plugkin','url'=>home_url('/'),'publisher'=>['@id'=>home_url('/#org')],
+        $graph[]=['@type'=>'Organization','@id'=>home_url('/#org'),'name'=>'Wattperch','url'=>home_url('/'),'logo'=>pkt_asset('mark.svg'),'areaServed'=>PKN_CITY];
+        $graph[]=['@type'=>'WebSite','name'=>'Wattperch','url'=>home_url('/'),'publisher'=>['@id'=>home_url('/#org')],
             'potentialAction'=>['@type'=>'SearchAction','target'=>pkn_url('chargers').'?q={search_term_string}','query-input'=>'required name=search_term_string']];
     }
     if(is_singular('pkn_charger')){
         $p=get_queried_object();
         $graph[]=['@type'=>'BreadcrumbList','itemListElement'=>[
-            ['@type'=>'ListItem','position'=>1,'name'=>'Plugkin','item'=>home_url('/')],
+            ['@type'=>'ListItem','position'=>1,'name'=>'Wattperch','item'=>home_url('/')],
             ['@type'=>'ListItem','position'=>2,'name'=>'Find a charger','item'=>pkn_url('chargers')],
             ['@type'=>'ListItem','position'=>3,'name'=>pkn_meta($p,'area'),'item'=>pkn_url('chargers',['area'=>pkn_meta($p,'area')])],
             ['@type'=>'ListItem','position'=>4,'name'=>$p->post_title]
@@ -182,11 +191,11 @@ add_action('wp_head',function(){
 });
 function pkt_faq(){
     return [
-        ['How do I pay the host?','Plugkin shows the total before you send a request. In this first version you pay the host directly, using the method you agree in messages. Plugkin doesn’t take card payments yet.'],
+        ['How do I pay the host?','Wattperch shows the total before you send a request. In this first version you pay the host directly, using the method you agree in messages. Wattperch doesn’t take card payments yet.'],
         ['When do I see the exact address?','Listings show an approximate area. The street address and arrival notes appear in your conversation once the host confirms, or straight away for instant booking.'],
         ['What if my car uses a different connector?','Filter by connector before you book. Many NACS cars can use J1772 chargers with the adapter that came with the car. Bring your own adapter. Hosts don’t supply them unless the listing says so.'],
         ['Can I cancel?','Yes. Cancel from My account at any time before the session. Each listing shows its cancellation window, and cancelling frees the hours for other drivers.'],
-        ['Who checks the chargers?','A Plugkin moderator reviews every new or edited listing before it appears, and acts on reports from drivers. Moderation isn’t an electrical inspection, so hosts remain responsible for safe, permitted installations.'],
+        ['Who checks the chargers?','A Wattperch moderator reviews every new or edited listing before it appears, and acts on reports from drivers. Moderation isn’t an electrical inspection, so hosts remain responsible for safe, permitted installations.'],
         ['How are reviews collected?','Only drivers with a completed session can leave a review, and a moderator approves each one before it’s published.']
     ];
 }

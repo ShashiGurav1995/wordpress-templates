@@ -21,7 +21,7 @@
 
 // ** Database settings - You can get this info from your web host ** //
 /** The name of the database for WordPress */
-define( 'DB_NAME', 'tavolune_local' );
+define( 'DB_NAME', 'wp_supperlark' );
 
 /** Database username */
 define( 'DB_USER', 'root' );
@@ -78,7 +78,7 @@ $table_prefix = 'wp_';
  * @link https://wordpress.org/support/article/debugging-in-wordpress/
  */
 if ( ! defined( 'WP_DEBUG' ) ) {
-	define( 'WP_DEBUG', false );
+	define( 'WP_DEBUG', true ); define( 'WP_DEBUG_LOG', 'C:/Users/shash/AppData/Local/Temp/claude/s/424422679983/scratchpad/debug.log' ); define( 'WP_DEBUG_DISPLAY', false );
 }
 
 define( 'AUTH_KEY', '2E@&4|1b08RtYwNo,bjgaBm7$6Z7,.m@f{6>>`/I0~$Ika7h#@IvKzN*oRoI5K:w' );

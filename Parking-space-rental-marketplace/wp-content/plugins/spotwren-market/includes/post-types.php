@@ -74,7 +74,7 @@ function spw_register_content_types() {
 				'all_items'          => __( 'All spaces', 'spotwren' ),
 				'search_items'       => __( 'Search spaces', 'spotwren' ),
 				'not_found'          => __( 'No spaces found.', 'spotwren' ),
-				'menu_name'          => __( 'Spotwren spaces', 'spotwren' ),
+				'menu_name'          => __( 'Parkluma spaces', 'spotwren' ),
 			),
 			'public'          => true,
 			'show_in_rest'    => true,

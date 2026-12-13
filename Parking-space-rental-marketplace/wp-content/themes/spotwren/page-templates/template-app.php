@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: Spotwren app (account, join)
+ * Template Name: Parkluma app (account, join)
  *
  * @package Spotwren
  */
@@ -13,7 +13,7 @@ $narrow = function_exists( 'spw_is_page' ) && ( spw_is_page( 'join' ) || ! is_us
 	<div class="<?php echo $narrow ? 'app-shell__in' : 'wrap'; ?>">
 		<?php if ( $narrow ) : ?>
 			<div class="spw-center" style="margin-bottom:26px" data-reveal>
-				<h1 style="font-size:clamp(2rem,4vw,2.8rem)"><?php echo spw_is_page( 'join' ) ? esc_html__( 'Join Spotwren', 'spotwren' ) : esc_html__( 'Welcome back', 'spotwren' ); ?></h1>
+				<h1 style="font-size:clamp(2rem,4vw,2.8rem)"><?php echo spw_is_page( 'join' ) ? esc_html__( 'Join Parkluma', 'spotwren' ) : esc_html__( 'Welcome back', 'spotwren' ); ?></h1>
 				<p class="muted"><?php echo spw_is_page( 'join' ) ? esc_html__( 'One account to book parking and, when you are ready, to host your own space.', 'spotwren' ) : esc_html__( 'Sign in to see your bookings, messages and spaces.', 'spotwren' ); ?></p>
 			</div>
 		<?php endif; ?>

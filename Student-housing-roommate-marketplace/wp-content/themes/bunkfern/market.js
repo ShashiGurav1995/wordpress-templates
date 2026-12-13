@@ -66,23 +66,6 @@
     all('.host-stats [data-count]').forEach(el => io.observe(el));
   } else all(revealSel).forEach(el => el.classList.add('in'));
 
-  /* Hero: pointer parallax and scroll depth */
-  const hero = one('.hero'), art = one('.art');
-  if (!motion.matches) one('svg.route')?.pauseAnimations?.();
-  if (hero && art && motion.matches) {
-    hero.addEventListener('pointermove', e => {
-      const b = hero.getBoundingClientRect();
-      art.style.setProperty('--mx', ((e.clientX - b.left) / b.width - .5).toFixed(3));
-      art.style.setProperty('--my', ((e.clientY - b.top) / b.height - .5).toFixed(3));
-    });
-    hero.addEventListener('pointerleave', () => { art.style.setProperty('--mx', 0); art.style.setProperty('--my', 0); });
-    let raf = 0;
-    addEventListener('scroll', () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => { art.style.setProperty('--sy', Math.min(1, scrollY / 600).toFixed(3)); raf = 0; });
-    }, {passive: true});
-  }
-
   /* Saved rooms */
   const savedKey = 'bunkfern:saved:' + base;
   let saved = store.get(savedKey, []).map(String);
@@ -113,7 +96,8 @@
   /* Vibe match */
   const vibeKey = 'bunkfern:vibe:' + base;
   let vibe = store.get(vibeKey, null);
-  if (!Array.isArray(vibe)) vibe = (document.body.dataset.habits || '').split(',').filter(Boolean);
+  if (!Array.isArray(vibe) || new URLSearchParams(location.search).get('notice') === 'profile') vibe = (document.body.dataset.habits || '').split(',').filter(Boolean);
+  if (new URLSearchParams(location.search).get('notice') === 'profile') store.set(vibeKey, vibe);
   const matchOf = habits => {
     if (!vibe.length) return null;
     const h = (habits || '').split(',');
@@ -143,7 +127,7 @@
     vibe = vibe.includes(k) ? vibe.filter(x => x !== k) : [...vibe, k];
     store.set(vibeKey, vibe);
     paintVibe();
-    refresh();
+    if (!btn.closest('dialog')) refresh();
   }));
   paintVibe();
 
@@ -154,7 +138,7 @@
     let i = 0, timer;
     const show = n => { i = n % imgs.length; imgs.forEach((im, k) => im.classList.toggle('on', k === i)); dots.forEach((d, k) => d.classList.toggle('on', k === i)); };
     show(0);
-    card.addEventListener('pointerenter', () => { if (motion.matches) timer = setInterval(() => show(i + 1), 1300); show(1); });
+    card.addEventListener('pointerenter', () => { if (motion.matches) timer = setInterval(() => show(i + 1), 1900); });
     card.addEventListener('pointerleave', () => { clearInterval(timer); show(0); });
   });
 
@@ -218,6 +202,36 @@
     all('[data-estimate]').forEach(r => r.addEventListener('input', calc));
   }
 
+  const lightbox = one('.lightbox');
+  if (lightbox) {
+    const photos = all('.gallery img');
+    const full = one('img', lightbox);
+    let current = 0;
+    const display = index => {
+      current = (index + photos.length) % photos.length;
+      full.src = photos[current].src;
+      full.alt = photos[current].alt;
+      one('.photo-count', lightbox).textContent = (current + 1) + ' of ' + photos.length;
+      animate(full, [{opacity: .5}, {opacity: 1}], 260);
+    };
+    const show = index => { display(index); lightbox.showModal(); };
+    photos.forEach((photo,i) => photo.closest('button').addEventListener('click', () => show(i)));
+    one('.expand-photos').addEventListener('click', () => show(0));
+    one('.close', lightbox).addEventListener('click', () => lightbox.close());
+    one('.next', lightbox)?.addEventListener('click', () => display(current + 1));
+    one('.prev', lightbox)?.addEventListener('click', () => display(current - 1));
+    lightbox.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') display(current + 1);
+      if (e.key === 'ArrowLeft') display(current - 1);
+    });
+    let startX;
+    full.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive:true});
+    full.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) display(current + (dx > 0 ? -1 : 1));
+    });
+  }
+
   /* Share */
   one('.share')?.addEventListener('click', async e => {
     const url = e.currentTarget.dataset.url;
@@ -228,7 +242,15 @@
   });
 
   /* Booking panel */
+  const openEditor = () => {
+    if (!['#introduce', '#list-room'].includes(location.hash)) return;
+    const editor = document.getElementById(location.hash.slice(1));
+    if (editor) { editor.open = true; editor.scrollIntoView(); }
+  };
+  addEventListener('hashchange', openEditor);
+  openEditor();
   const booking = one('.booking');
+  if (new URLSearchParams(location.search).has('ask')) one('#t-ask')?.click();
   if (booking) {
     const forms = all('.request-form', booking);
     const draftKey = 'bunkfern:draft:' + location.pathname;
@@ -279,12 +301,13 @@
         one('[data-months]', res).textContent = m;
         const total = one('[data-total]', res);
         total.textContent = money(rent * m);
-        animate(total, [{transform: 'scale(1.14)', color: '#1F6B4C'}, {transform: 'none'}], 380);
+        animate(total, [{transform: 'scale(1.14)', color: '#245BFA'}, {transform: 'none'}], 380);
       };
       res.elements.months.addEventListener('change', update);
+      update();
     }
   }
-  one('.mobile-book a')?.addEventListener('click', e => { e.preventDefault(); one('#book').scrollIntoView({behavior: motion.matches ? 'smooth' : 'auto', block: 'start'}); });
+  one('.mobile-book a')?.addEventListener('click', e => { e.preventDefault(); one('#t-view')?.click(); one('#book').scrollIntoView({behavior: motion.matches ? 'smooth' : 'auto', block: 'start'}); });
 
   /* Inbox filter and reply box */
   const inbox = all('.inbox-filter button');
@@ -311,6 +334,41 @@
   }
   compareRows();
 
+  const people = one('.people');
+  if (people) {
+    const grid = one('.people-grid', people);
+    const cards = all('.person', people);
+    const fields = all('select', people);
+    refresh = () => {
+      const visible = cards.filter(c => {
+        const d = c.dataset;
+        const score = matchOf(d.habits);
+        d.match = score ?? 0;
+        one('.percent', c).textContent = score === null ? '' : score + '% match';
+        all('[data-habit]', c).forEach(h => h.classList.toggle('hit', vibe.includes(h.dataset.habit)));
+        c.hidden = fields.some(f => f.value && (f.name === 'budget'
+          ? Number(d.budget) > Number(f.value) : d[f.name] !== f.value));
+        return !c.hidden;
+      });
+      visible.sort((a,b) => b.dataset.match - a.dataset.match);
+      visible.forEach((c,i) => {
+        grid.append(c);
+        animate(c, [{opacity:.5, transform:'translateY(8px)'}, {opacity:1, transform:'none'}], 340, Math.min(i,5)*40);
+      });
+      one('.person-count', people).textContent = visible.length + (visible.length === 1 ? ' result' : ' results');
+      one('.people-empty').hidden = !!visible.length;
+    };
+    fields.forEach(f => f.addEventListener('change', refresh));
+    one('[data-reset-people]').addEventListener('click', () => {
+      fields.forEach(f => f.value = '');
+      vibe = [];
+      store.set(vibeKey, vibe);
+      paintVibe();
+      refresh();
+    });
+    refresh();
+  }
+
   /* Directory filtering */
   const directory = one('.directory');
   if (!directory) return;
@@ -319,6 +377,23 @@
   const cards = all('.card', grid), types = all('[data-type]', directory), more = one('.more', directory);
   const search = one('.search');
   const url = new URL(location.href);
+  const displayDate = () => {
+    const date = search.elements.movein.valueAsDate;
+    one('.move-value', search).textContent = date
+      ? date.toLocaleDateString('en-US', {month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
+      : 'Any date';
+  };
+  search?.elements.movein.addEventListener('change', displayDate);
+  const syncSearch = s => {
+    if (!search) return;
+    for (const field of ['campus', 'movein', 'budget']) {
+      const input = search.elements[field];
+      if (field === 'budget' && s.budget && !Array.from(input.options).some(o => o.value === s.budget))
+        input.add(new Option('Up to ' + money(s.budget), s.budget));
+      input.value = s[field] || '';
+    }
+    displayDate();
+  };
   const per = 8;
   let type = url.searchParams.get('type') || '', limit = shortlist ? Infinity : per;
   const setField = (name, value) => {
@@ -361,6 +436,7 @@
   };
   refresh = (push = false, animateIn = true) => {
     const s = state();
+    syncSearch(s);
     types.forEach(b => b.setAttribute('aria-pressed', b.dataset.type === type));
     const active = Object.keys(s).filter(k => k !== 'sort').length;
     const badge = one('.filter-open .badge-count');
@@ -383,6 +459,8 @@
     if (sorters[s.sort]) matched.sort(sorters[s.sort]);
     else matched.sort((a, b) => a.dataset.taken - b.dataset.taken);
     const n = matched.length, filtered = active || type;
+    one('.heading', directory).classList.toggle('sr', !filtered);
+    one('.clear-search', directory).hidden = !filtered;
     one('.heading h2', directory).textContent = filtered ? n + ' ' + (type ? type.toLowerCase() : 'room') + (n === 1 ? '' : 's') + ' found' : shortlist ? 'Your saved rooms' : 'Rooms near campus';
     one('.result-note', directory).textContent = vibe.length ? 'Vibe match shown on each room' : '';
     if (push) {
@@ -397,21 +475,33 @@
   types.forEach(b => b.addEventListener('click', () => { type = b.dataset.type; limit = shortlist ? Infinity : per; refresh(true); }));
   one('[name=sort][form=filter-form]').addEventListener('change', () => refresh(true));
   more.addEventListener('click', () => { limit += per; refresh(false); });
-  let snapshot;
-  one('.filter-open').addEventListener('click', () => { snapshot = new FormData(form); dialog.showModal(); });
+  let snapshot, previousVibe;
+  one('.filter-open').addEventListener('click', () => { snapshot = new FormData(form); previousVibe = [...vibe]; dialog.returnValue = 'cancel'; dialog.showModal(); });
   one('.close', dialog).addEventListener('click', () => dialog.close('cancel'));
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close('cancel'); });
   dialog.addEventListener('close', () => {
     if (dialog.returnValue === 'apply') { limit = shortlist ? Infinity : per; refresh(true); return; }
     if (!snapshot) return;
+    vibe = previousVibe;
+    store.set(vibeKey, vibe);
+    paintVibe();
     const keep = {};
     for (const [k, v] of snapshot) keep[k] = keep[k] ? keep[k] + ',' + v : v;
     for (const k of ['area', 'campus', 'term', 'housemates', 'budget', 'movein', 'open', 'perk']) setField(k, keep[k] ?? '');
   });
-  form.addEventListener('reset', () => setTimeout(() => all('input[type=range]', form).forEach(r => { r.value = r.max; paintRange(r); })));
+  form.addEventListener('reset', () => {
+    vibe = [];
+    store.set(vibeKey, vibe);
+    paintVibe();
+    setTimeout(() => all('input[type=range]', form).forEach(paintRange));
+  });
+  one('.clear-search', directory).addEventListener('click', () => resetFilters());
+  const resetFilters = () => {
+    form.reset(); type = ''; setField('sort', ''); refresh(true);
+  };
   one('.reset-all', directory).addEventListener('click', () => {
-    if (shortlist) { location.href = base + '#results'; return; }
-    form.reset(); type = ''; setField('sort', ''); setTimeout(() => { all('input[type=range]', form).forEach(r => { r.value = r.max; paintRange(r); }); refresh(true); });
+    if (shortlist && !saved.length) { location.href = base + '#results'; return; }
+    resetFilters();
   });
   search?.addEventListener('submit', e => {
     e.preventDefault();
@@ -422,12 +512,5 @@
     refresh(true);
     directory.scrollIntoView({behavior: motion.matches ? 'smooth' : 'auto'});
   });
-  all('[data-quick]').forEach(b => b.addEventListener('click', () => {
-    const [k, v] = b.dataset.quick.split('=');
-    if (k === 'type') type = v; else setField(k, v);
-    limit = per;
-    refresh(true);
-    directory.scrollIntoView({behavior: motion.matches ? 'smooth' : 'auto'});
-  }));
   refresh(false, false);
 })();

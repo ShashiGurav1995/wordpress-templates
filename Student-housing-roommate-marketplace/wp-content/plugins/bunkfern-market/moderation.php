@@ -26,6 +26,11 @@ add_action('add_meta_boxes',function(){
             echo '<p><label><input type="checkbox" name="bf_check_'.$i.'" value="1" '.checked(bf_meta($id,'checked'),1,false).'> '.esc_html($label).'</label></p>';
         }
     },'bf_room','normal','high');
+    add_meta_box('bf_intro_box','Public roommate information',function($post){
+        $habits=array_intersect_key(BF_HABITS,array_flip((array)bf_meta($post->ID,'habits')));
+        echo '<p>'.esc_html(bf_meta($post->ID,'campus').' · $'.bf_meta($post->ID,'rent').'/month · '.implode(', ',$habits)).'</p>';
+        echo '<p>Check for contact details, exact addresses, inappropriate language and discriminatory preferences before publishing. Leave withdrawn introductions in Draft.</p>';
+    },'bf_intro','normal','high');
     add_meta_box('bf_review_box','Review details',function($post){
         $id=$post->ID;
         $room=(int)bf_meta($id,'room');
@@ -89,16 +94,16 @@ add_action('manage_bf_report_posts_custom_column',function($col,$id){
 
 add_action('wp_dashboard_setup',function(){
     if(!current_user_can('manage_options')) return;
-    wp_add_dashboard_widget('bf_queue','Bunkfern moderation queue',function(){
+    wp_add_dashboard_widget('bf_queue','Roomivy moderation queue',function(){
         $count=fn($type)=>(int)(wp_count_posts($type)->pending??0);
-        $rows=[['bf_room','Rooms awaiting verification'],['bf_review','Reviews awaiting moderation'],['bf_report','Open listing reports']];
+        $rows=[['bf_intro','Roommate introductions'],['bf_room','Rooms awaiting verification'],['bf_review','Reviews awaiting moderation'],['bf_report','Open listing reports']];
         echo '<ul>';
         foreach($rows as [$type,$label]) echo '<li><a href="'.esc_url(admin_url('edit.php?post_status=pending&post_type='.$type)).'"><strong>'.$count($type).'</strong> '.esc_html($label).'</a></li>';
         echo '</ul>';
     });
 });
 add_filter('add_menu_classes',function($menu){
-    $n=(int)(wp_count_posts('bf_room')->pending??0)+(int)(wp_count_posts('bf_report')->pending??0)+(int)(wp_count_posts('bf_review')->pending??0);
+    $n=(int)(wp_count_posts('bf_intro')->pending??0)+(int)(wp_count_posts('bf_room')->pending??0)+(int)(wp_count_posts('bf_report')->pending??0)+(int)(wp_count_posts('bf_review')->pending??0);
     foreach($menu as &$item){
         if(($item[2]??'')==='edit.php?post_type=bf_room' && $n) $item[0].=' <span class="awaiting-mod"><span class="pending-count">'.$n.'</span></span>';
     }

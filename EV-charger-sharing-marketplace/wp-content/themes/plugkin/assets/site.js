@@ -32,11 +32,44 @@
     if (msg && !confirm(msg)) e.preventDefault()
   })
 
-  // Hero: the battery fills while the energy counter ticks up
-  const kwh = $('#kwh')
-  if (kwh) {
-    if (still) kwh.textContent = '7.2'
-    else setTimeout(() => tween(kwh, 7.2, v => v.toFixed(1), 1800), 1700)
+  // Keep the native date picker and show a readable local date at rest.
+  const finder = $('.finder')
+  if (finder) {
+    const {date} = finder.elements
+    if (date.showPicker) {
+      const display = document.createElement('div')
+      display.className = 'date-value'
+      display.setAttribute('aria-hidden','true')
+      date.after(display)
+      date.classList.add('enhanced')
+      const formatDate = () => {
+        display.textContent = date.value ? new Date(date.value+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : 'Select date'
+      }
+      date.addEventListener('click', () => { try { date.showPicker() } catch {} })
+      date.addEventListener('input',formatDate)
+      window.addEventListener('pageshow',formatDate)
+      formatDate()
+    }
+  }
+
+  const rail = $('#popular')
+  if (rail && rail.childElementCount) {
+    const [previous, next] = $$('[data-move]')
+    const updateArrows = () => {
+      const edge = rail.scrollWidth - rail.clientWidth
+      previous.hidden = next.hidden = edge < 2
+      previous.disabled = rail.scrollLeft < 2
+      next.disabled = rail.scrollLeft >= edge - 2
+    }
+    for (const button of [previous, next]) {
+      button.onclick = () => rail.scrollBy({
+        left: +button.dataset.move * (rail.firstElementChild.offsetWidth + parseFloat(getComputedStyle(rail).columnGap)),
+        behavior: still ? 'instant' : 'smooth'
+      })
+    }
+    rail.addEventListener('scroll', updateArrows, {passive:true})
+    window.addEventListener('resize', updateArrows)
+    updateArrows()
   }
 
   // Filters dialog and mobile map
@@ -95,16 +128,55 @@
   // Booking quote: the meter fills to the share of a typical 75 kWh pack
   const form = $('#booking')
   if (form) {
-    const { connector, date, start, hours, intent } = form.elements
+    const mobileBar = $('.mobile-book')
+    if (mobileBar && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => mobileBar.classList.toggle('in-view', entry.isIntersecting))
+        .observe($('#book'))
+    }
+    const { date, start, hours, intent } = form.elements
     const rate = parseFloat(form.dataset.rate), kw = parseFloat(form.dataset.kw), close = parseInt(form.dataset.close)
     const send = $('#submit-booking')
     const label = send.textContent
+    const note = $('#slot-note')
+    let lookup
+    async function checkStarts() {
+      lookup?.abort()
+      note.hidden = true
+      start.setCustomValidity('')
+      for (const option of start.options) option.disabled = false
+      if (!date.value || !date.validity.valid || date.disabled) return
+      const endpoint = new URL(form.dataset.availability)
+      endpoint.searchParams.set('date',date.value)
+      endpoint.searchParams.set('hours',hours.value)
+      lookup = new AbortController()
+      const {signal} = lookup
+      note.hidden = false
+      note.textContent = 'Checking available times…'
+      try {
+        const response = await fetch(endpoint,{signal,cache:'no-store'})
+        if (!response.ok) throw Error()
+        const starts = await response.json()
+        if (signal.aborted || !Array.isArray(starts)) return
+        for (const option of start.options) option.disabled = !starts.includes(+option.value)
+        if (starts.length) {
+          if (!starts.includes(+start.value)) start.value = String(starts[0])
+          note.textContent = starts.length + (starts.length === 1 ? ' start time available' : ' start times available')
+        } else {
+          note.textContent = 'No slots fit this session. Try another day or fewer hours.'
+          start.setCustomValidity(note.textContent)
+        }
+        $('#q-warn').hidden = true
+        hours.setCustomValidity('')
+      } catch {
+        if (!signal.aborted) note.textContent = 'Availability will be checked when you book.'
+      }
+    }
     const update = () => {
       const ask = intent && intent.value === 'enquire'
       $('#when').hidden = ask
       if (date) date.disabled = start.disabled = hours.disabled = ask
       const h = parseInt(hours.value), s = parseInt(start.value)
-      const over = s + h > close
+      const over = s + h > close && !start.validationMessage
       $('#q-warn').hidden = !over
       hours.setCustomValidity(over && !ask ? 'This session runs past closing time.' : '')
       const energy = Math.round(kw * h * 10) / 10
@@ -114,10 +186,14 @@
       $('#q-line').textContent = money(rate) + ' × ' + h + ' hour' + (h > 1 ? 's' : '')
       tween($('#q-total'), rate * h, v => money(Math.round(v * 100) / 100))
       if (send.name) send.value = ask ? 'enquire' : 'book'
-      send.textContent = ask ? 'Send question' : label
+      send.textContent = ask && send.name ? 'Send question' : label
     }
-    form.addEventListener('change', update)
+    form.addEventListener('change', e => {
+      update()
+      if (['date','hours','intent'].includes(e.target.name)) checkStarts()
+    })
     update()
+    checkStarts()
   }
 
   // Host earnings estimate

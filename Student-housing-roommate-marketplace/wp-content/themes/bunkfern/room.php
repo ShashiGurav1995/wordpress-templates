@@ -24,9 +24,23 @@ $sample=$m('sample');
 <nav class="crumbs" aria-label="Breadcrumb"><a href="<?=bk_link()?>#results">Rooms</a><?=bk_icon('next',14)?><a href="<?=esc_url(add_query_arg('area',$m('area'),bf_url()))?>#results"><?=esc_html($m('area'))?></a><?=bk_icon('next',14)?><span aria-current="page"><?=esc_html(get_the_title($id))?></span></nav>
 
 <div class="gallery g<?=min(count($gallery),4)?>">
-<?php foreach(array_slice($gallery,0,4) as $g=>$src): ?><figure><img src="<?=$src?>" alt="<?=esc_attr(get_the_title($id).' photo '.($g+1))?>" <?=$g?'loading="lazy"':'fetchpriority="high"'?>></figure><?php endforeach; ?>
+<?php foreach(array_slice($gallery,0,4) as $g=>$src): ?><figure><button type="button" aria-haspopup="dialog"><img src="<?=$src?>" alt="<?=esc_attr(get_the_title($id).' photo '.($g+1))?>" <?=$g?'loading="lazy"':'fetchpriority="high"'?>></button></figure><?php endforeach; ?>
 <?php if($taken): ?><span class="tag dark big">Reserved</span><?php endif; ?>
+<button class="pill expand-photos" type="button" aria-haspopup="dialog"><?=bk_icon('grid',16)?><?=count($gallery)?> photo<?=count($gallery)>1?'s':''?></button>
 </div>
+<dialog class="lightbox" aria-label="Room photos">
+<div class="between">
+<span class="photo-count" aria-live="polite"></span>
+<button class="icon-btn close" aria-label="Close photos"><?=bk_icon('close')?></button>
+</div>
+<img alt="">
+<?php if(count($gallery)>1): ?>
+<div class="center">
+<button class="icon-btn prev" aria-label="Previous photo"><?=bk_icon('prev')?></button>
+<button class="icon-btn next" aria-label="Next photo"><?=bk_icon('next')?></button>
+</div>
+<?php endif; ?>
+</dialog>
 
 <div class="room-head">
 <div class="stack tight">
@@ -58,7 +72,7 @@ $sample=$m('sample');
 <section class="stack household" data-habits="<?=esc_attr(implode(',',(array)$m('habits')))?>">
 <div class="between"><h2>Household vibe</h2><span class="match-meter" hidden><span class="ring"><b></b></span><small>your match</small></span></div>
 <?php bk_habits($m('habits'),'chips vibe-list'); ?>
-<p class="muted small vibe-hint">Pick your habits on the <a class="under" href="<?=bk_link()?>#results">search page</a> to see your match.</p>
+<p class="muted small vibe-hint">Pick your habits on the <a class="under" href="<?=bk_link('roommates')?>">roommate page</a> to see your match.</p>
 </section>
 
 <section class="host-card panel">
@@ -123,7 +137,7 @@ bk_select('months','Stay length',array_combine(range(1,12),array_map(fn($n)=>$n.
 <dl class="breakdown">
 <div><dt><?=bk_money($rent)?> × <span data-months><?=$months?></span> months</dt><dd data-total><?=bk_money($rent*$months)?></dd></div>
 <div><dt>Security deposit <small>(refundable)</small></dt><dd><?=bk_money($deposit)?></dd></div>
-<div><dt>Bunkfern student fee</dt><dd class="free">$0</dd></div>
+<div><dt>Roomivy student fee</dt><dd class="free">$0</dd></div>
 <div class="due"><dt>Due at move-in</dt><dd><?=bk_money($rent+$deposit)?></dd></div>
 </dl>
 <?php bk_message('Message to your host (optional)',false); ?>
@@ -136,7 +150,7 @@ bk_select('months','Stay length',array_combine(range(1,12),array_map(fn($n)=>$n.
 <button class="btn wide"><?=is_user_logged_in()?'Send message':'Log in to message'?> <?=bk_icon('chat')?></button>
 </form>
 </div>
-<?php if(!is_user_logged_in()): ?><p class="small muted center-text">New to Bunkfern? <a class="under" href="<?=esc_url(add_query_arg('back',$id,bf_url('join')))?>">Create a free student account</a></p><?php endif; ?>
+<?php if(!is_user_logged_in()): ?><p class="small muted center-text">New to Roomivy? <a class="under" href="<?=esc_url(add_query_arg('back',$id,bf_url('join')))?>">Create a free student account</a></p><?php endif; ?>
 <?php else: ?><p class="notice soft">Log in with a student account to book viewings or reserve rooms.</p><?php endif; ?>
 </aside>
 </div>
@@ -150,4 +164,4 @@ if(count($similar)<3) $similar=array_merge($similar,array_values(array_filter(bf
 <div class="cards three"><?php foreach(array_slice($similar,0,3) as $i=>$r) bk_card($r,$i+4); ?></div>
 </section>
 </div>
-<div class="mobile-book"><p class="price"><strong><?=bk_money($rent)?></strong> / month</p><a class="btn" href="#book">Book a viewing</a></div>
+<?php if($student): ?><div class="mobile-book"><p class="price"><strong><?=bk_money($rent)?></strong> / month</p><a class="btn" href="#book">Book a viewing</a></div><?php endif; ?>

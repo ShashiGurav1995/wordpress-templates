@@ -1,9 +1,11 @@
 <?php
 get_header();
 if(!bk_market()){
-    echo '<div class="wrap"><p class="notice">Activate the Bunkfern Market plugin to enable the marketplace.</p></div>';
+    echo '<div class="wrap"><p class="notice">Activate the Roomivy Market plugin to enable the marketplace.</p></div>';
 }elseif(is_front_page() || is_page('saved')){
     get_template_part('catalogue');
+}elseif(is_page('roommates')){
+    get_template_part('roommates');
 }elseif(is_singular('bf_room')){
     get_template_part('room');
 }elseif(is_author()){

@@ -6,6 +6,7 @@ $area=pkn_query('area');
 if(!isset(PKN_AREAS[$area]))$area='';
 $date=pkn_query('date');
 $start=pkn_query('start');
+if(!ctype_digit($start) || (int)$start>23)$start='';
 $hours=max(1,min(PKN_MAX_HOURS,absint(pkn_query('hours','2'))));
 $connector=pkn_query('connector');
 if(!isset(PKN_CONNECTORS[$connector]))$connector='';
@@ -34,7 +35,12 @@ foreach(pkn_posts('charger') as $p){
     if($budget && (float)pkn_meta($p,'rate')>$budget)continue;
     if($min_kw && (float)pkn_meta($p,'kw')<$min_kw)continue;
     if($has_time && !pkn_available($p,$date,(int)$start,$hours))continue;
-    if($valid_date && !$has_time && !pkn_open_hours($p,$date))continue;
+    if($valid_date && !$has_time && !pkn_open_hours($p,$date,$hours))continue;
+    if(!$valid_date && ($start!=='' || pkn_query('hours')!=='')){
+        $open=(int)pkn_meta($p,'open');
+        $begin=$start!=='' && ctype_digit($start)?(int)$start:$open;
+        if($begin<$open || $begin+$hours>(int)pkn_meta($p,'close'))continue;
+    }
     [$score,$count]=pkn_rating($p->ID);
     if($rating && (float)$score<$rating)continue;
     $list[]=['p'=>$p,'score'=>(float)$score,'count'=>$count];
@@ -46,84 +52,56 @@ usort($list,fn($a,$b)=>match($sort){
     'new'=>$b['p']->ID<=>$a['p']->ID,
     default=>($b['score']*log(2+$b['count']))<=>($a['score']*log(2+$a['count']))
 });
-if($home)$list=array_slice($list,0,8);
-$context=array_filter(['connector'=>$connector,'date'=>$valid_date?$date:'','start'=>$has_time?$start:'','hours'=>$has_time?$hours:'']);
-$params=compact('area','date','start','connector','level','access','q','sort')+['hours'=>$hours===2?'':$hours,'amenity'=>$amenities,'instant'=>$instant?'1':'',
+if($home)$list=array_slice($list,0,12);
+$context=array_filter(['connector'=>$connector,'date'=>$valid_date?$date:'','start'=>$start,'hours'=>$hours],fn($v)=>$v!=='');
+$params=compact('area','date','start','connector','level','access','q','sort')+['hours'=>pkn_query('hours')!==''?$hours:'','amenity'=>$amenities,'instant'=>$instant?'1':'',
     'budget'=>$budget?:'','min_kw'=>$min_kw?:'','rating'=>$rating?:''];
 if($params['sort']==='recommended')$params['sort']='';
 $filter_count=count(array_filter([$level,$access,$amenities,$instant,$q,$budget,$min_kw,$rating,$params['sort']]));
-$today=wp_date('Y-m-d');
 $points=array_map(fn($e)=>['id'=>$e['p']->ID,'lat'=>(float)pkn_meta($e['p'],'lat'),'lng'=>(float)pkn_meta($e['p'],'lng'),
     'price'=>pkn_money(pkn_meta($e['p'],'rate')),'title'=>$e['p']->post_title,'url'=>add_query_arg(urlencode_deep($context),get_permalink($e['p']))],$list);
 
-function pkt_finder($vals,$home){
+function pkt_finder($vals,$home,$filters=[]){
     [$area,$date,$start,$hours,$connector]=$vals;
     ?>
 <form class="finder <?=$home?'':'compact'?>" action="<?=esc_url(pkn_url('chargers'))?>" role="search" aria-label="Find a charger">
-    <label class="f-area"><span><?=pkt_icon('map-pin',16)?>Neighborhood</span>
-        <select name="area"><option value="">All of Portland</option><?php foreach(array_keys(PKN_AREAS) as $a):?><option <?php selected($a,$area)?>><?=esc_html($a)?></option><?php endforeach?></select></label>
-    <label class="f-date"><span><?=pkt_icon('calendar-days',16)?>Date</span><input type="date" name="date" min="<?=esc_attr(wp_date('Y-m-d'))?>" max="<?=esc_attr(wp_date('Y-m-d',strtotime('+'.PKN_HORIZON.' days')))?>" value="<?=esc_attr($date)?>"></label>
-    <label class="f-start"><span><?=pkt_icon('clock',16)?>From</span>
-        <select name="start"><option value="">Any time</option><?php for($h=6;$h<24;$h++):?><option value="<?=$h?>" <?php selected((string)$h,$start)?>><?=esc_html(pkn_hour_label($h))?></option><?php endfor?></select></label>
-    <label class="f-hours"><span><?=pkt_icon('timer',16)?>For</span>
+    <?php foreach($filters as $key=>$value):
+        if(in_array($key,['area','date','start','hours','connector'],true) || !$value)continue;
+        foreach((array)$value as $item):?>
+        <input type="hidden" name="<?=esc_attr($key.(is_array($value)?'[]':''))?>" value="<?=esc_attr($item)?>">
+    <?php endforeach;endforeach?>
+    <label class="f-area"><span><?=pkt_icon('map-pin',16)?>Location</span>
+        <select name="area"><option value="">Portland, OR</option><?php foreach(array_keys(PKN_AREAS) as $a):?><option <?php selected($a,$area)?>><?=esc_html($a)?></option><?php endforeach?></select></label>
+    <label class="f-date"><span><?=pkt_icon('calendar-days',16)?>Date</span><input type="date" name="date" min="<?=esc_attr(wp_date('Y-m-d'))?>" max="<?=esc_attr(pkn_now()->modify('+'.PKN_HORIZON.' days')->format('Y-m-d'))?>" value="<?=esc_attr($date)?>"></label>
+    <label class="f-start"><span><?=pkt_icon('clock',16)?>Start time</span>
+        <select name="start"><option value="">Any time</option><?php for($h=0;$h<24;$h++):?><option value="<?=$h?>" <?php selected((string)$h,$start)?>><?=esc_html(pkn_hour_label($h))?></option><?php endfor?></select></label>
+    <label class="f-hours"><span><?=pkt_icon('timer',16)?>Duration</span>
         <select name="hours"><?php for($h=1;$h<=PKN_MAX_HOURS;$h++):?><option value="<?=$h?>" <?php selected($h,$hours)?>><?=$h?> hour<?=$h>1?'s':''?></option><?php endfor?></select></label>
     <label class="f-plug"><span><?=pkt_icon('plug-zap',16)?>Connector</span>
-        <select name="connector"><option value="">Any connector</option><?php foreach(PKN_CONNECTORS as $k=>$label):?><option value="<?=esc_attr($k)?>" <?php selected($k,$connector)?>><?=esc_html($label)?></option><?php endforeach?></select></label>
+        <select name="connector"><option value="">All types</option><?php foreach(PKN_CONNECTORS as $k=>$label):?><option value="<?=esc_attr($k)?>" <?php selected($k,$connector)?>><?=esc_html($label)?></option><?php endforeach?></select></label>
     <button class="btn charge"><?=pkt_icon('search',19)?>Search</button>
 </form>
 <?php }
 
 if($home):?>
 <section class="hero">
-<div class="wrap hero-grid">
-    <div class="hero-copy">
-        <h1>Plug in at a neighbor’s.</h1>
-        <p class="lede">Book driveway, garage and small-business EV chargers across Portland by the hour. Hosts set the price. You see the total before you ask.</p>
+    <div class="landscape" aria-hidden="true">
+        <img src="<?=esc_url(pkt_asset('portland.webp'))?>" width="2172" height="724" alt="" fetchpriority="high">
+        <svg viewBox="0 0 2172 724" fill="none" preserveAspectRatio="none">
+            <path class="current" pathLength="100" stroke-linecap="round" d="M1974 421C1975 522 1991 610 1881 613S1740 600 1679 452"/>
+            <circle cx="1974" cy="393" r="6" class="status-light"/>
+        </svg>
     </div>
-    <div class="scene" aria-hidden="true">
-    <svg viewBox="0 0 560 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <g class="rain" stroke="#8FA8B2" stroke-width="2">
-            <?php foreach([[40,10],[120,40],[260,0],[330,30],[420,10],[500,45],[200,60],[460,90],[80,100]] as $n=>[$x,$y]):?><path style="--d:<?=$n*0.37?>s" d="M<?=$x?> <?=$y?>l-8 22"/><?php endforeach?>
-        </g>
-        <path d="M20 352h520" stroke="#15232B" stroke-width="3"/>
-        <rect x="24" y="70" width="200" height="282" fill="#24513F"/>
-        <path d="M24 70l100-48 100 48" fill="#1A3D30"/>
-        <g stroke="#2F6650" stroke-width="2"><?php for($y=96;$y<350;$y+=24):?><path d="M24 <?=$y?>h200"/><?php endfor?></g>
-        <rect x="46" y="112" width="58" height="74" rx="4" fill="#F4C042" opacity=".9"/><path d="M75 112v74M46 149h58" stroke="#24513F" stroke-width="4"/>
-        <rect class="box" x="140" y="168" width="58" height="88" rx="12" fill="#F2F5F1" stroke="#15232B" stroke-width="3"/>
-        <rect x="153" y="184" width="32" height="16" rx="4" fill="#15232B"/>
-        <circle class="led" cx="169" cy="222" r="7"/>
-        <path class="cable" pathLength="1" d="M169 256c0 60 14 92 70 92 68 0 76-36 92-82" stroke="#15232B" stroke-width="7"/>
-        <path class="flow" pathLength="1" d="M169 256c0 60 14 92 70 92 68 0 76-36 92-82" stroke="#F4C042" stroke-width="3"/>
-        <g class="plug"><rect x="318" y="240" width="22" height="30" rx="7" fill="#15232B" transform="rotate(20 329 255)"/></g>
-        <circle class="spark" cx="334" cy="256" r="16" stroke="#F4C042" stroke-width="3"/>
-        <path class="car" d="M300 314v-38c0-12 6-22 18-26l40-12 30-34c8-8 18-12 30-12h62c14 0 26 8 32 20l18 40c8 4 12 12 12 22v40c0 8-6 12-12 12H312c-8 0-12-4-12-12Z" fill="#DDE7E1" stroke="#15232B" stroke-width="3.5"/>
-        <path d="M398 238l24-28c4-4 8-6 14-6h26v34Zm76 0v-34h18c8 0 14 4 18 12l10 22Z" fill="#15232B" opacity=".85"/>
-        <circle cx="352" cy="330" r="28" fill="#15232B"/><circle cx="352" cy="330" r="11" fill="#DDE7E1"/>
-        <circle cx="494" cy="330" r="28" fill="#15232B"/><circle cx="494" cy="330" r="11" fill="#DDE7E1"/>
-        <g class="battery">
-            <rect x="380" y="34" width="136" height="54" rx="10" fill="#F2F5F1" stroke="#15232B" stroke-width="3.5"/>
-            <rect x="516" y="50" width="9" height="22" rx="3" fill="#15232B"/>
-            <?php for($c=0;$c<5;$c++):?><rect class="cell" style="--c:<?=$c?>" x="<?=390+$c*25?>" y="44" width="19" height="34" rx="4"/><?php endfor?>
-        </g>
-        <text class="kwh" x="448" y="122" text-anchor="middle">+<tspan id="kwh">0.0</tspan> kWh</text>
-        <text class="kwh-note" x="448" y="144" text-anchor="middle">one hour at 7.2 kW</text>
-    </svg>
+    <div class="wrap hero-copy">
+        <h1>EV charging,<br>right next door<span>.</span></h1>
+        <p>Find and book EV chargers shared by local<br class="desktop-break"> hosts in Portland, Oregon.</p>
     </div>
-    <?php pkt_finder([$area,$date,$start,$hours,$connector],true)?>
-</div>
 </section>
-<nav class="wrap quick" aria-label="Popular searches">
-    <?php foreach(PKN_CONNECTORS as $k=>$label):?><a class="chip" href="<?=esc_url(pkn_url('chargers',['connector'=>$k]))?>"><?=pkt_icon('plug-zap',16)?><?=esc_html($label)?></a><?php endforeach?>
-    <a class="chip" href="<?=esc_url(pkn_url('chargers',['level'=>'DC fast']))?>"><?=pkt_icon('gauge',16)?>DC fast</a>
-    <a class="chip" href="<?=esc_url(pkn_url('chargers',['instant'=>'1']))?>"><?=pkt_icon('zap',16)?>Instant booking</a>
-    <a class="chip" href="<?=esc_url(pkn_url('chargers',['amenity'=>['Covered']]))?>"><?=pkt_icon('umbrella',16)?>Covered</a>
-    <a class="chip" href="<?=esc_url(pkn_url('chargers',['amenity'=>['Solar powered']]))?>"><?=pkt_icon('sun',16)?>Solar powered</a>
-</nav>
+<div class="wrap search-dock"><?php pkt_finder([$area,$date,$start,$hours,$connector],true)?></div>
 <?php elseif(!$saved):?>
 <section class="lookup"><div class="wrap">
     <h1><?=esc_html(($level?:'EV').' chargers '.($area?'in '.$area:'in Portland'))?></h1>
-    <?php pkt_finder([$area,$date,$start,$hours,$connector],false)?>
+    <?php pkt_finder([$area,$date,$start,$hours,$connector],false,$params)?>
 </div></section>
 <?php endif?>
 
@@ -132,8 +110,8 @@ if($home):?>
 <div class="toolbar">
     <<?=$saved?'h1':'h2'?> class="results-title"><?php
         if($saved)echo 'Saved chargers';
-        elseif($home)echo 'Top-rated chargers to book';
-        else echo count($list).' charger'.(count($list)===1?'':'s').($has_time?' free '.esc_html(wp_date('M j',strtotime($date))).', '.esc_html(pkn_hour_label((int)$start)).' to '.esc_html(pkn_hour_label((int)$start+$hours)):($valid_date?' with free hours on '.esc_html(wp_date('M j',strtotime($date))):''));
+        elseif($home)echo 'Popular chargers in Portland';
+        else echo count($list).' charger'.(count($list)===1?'':'s').($has_time?' free '.esc_html(wp_date('M j',pkn_date($date)->getTimestamp())).', '.esc_html(pkn_hour_label((int)$start)).' to '.esc_html(pkn_hour_label((int)$start+$hours)):($valid_date?' with free hours on '.esc_html(wp_date('M j',pkn_date($date)->getTimestamp())):''));
     ?></<?=$saved?'h1':'h2'?>>
     <?php if($saved):?><small>Saved on this device</small>
     <?php elseif(!$home):?>
@@ -141,7 +119,13 @@ if($home):?>
         <button class="pill" id="open-filters" type="button" aria-haspopup="dialog"><?=pkt_icon('sliders-horizontal',17)?>Filters<?php if($filter_count):?><span class="count"><?=$filter_count?></span><?php endif?></button>
         <button class="pill only-mobile" id="toggle-map" type="button" aria-pressed="false"><?=pkt_icon('map',17)?>Map</button>
     </div>
-    <?php else:?><a class="text-link" href="<?=esc_url(pkn_url('chargers'))?>">See all chargers</a><?php endif?>
+    <?php else:?>
+    <div class="rail-actions">
+        <a href="<?=esc_url(pkn_url('chargers'))?>">View all <?=pkt_icon('arrow-right',17)?></a>
+        <button type="button" data-move="-1" aria-label="Previous chargers" aria-controls="popular" hidden><?=pkt_icon('chevron-right',19)?></button>
+        <button type="button" data-move="1" aria-label="Next chargers" aria-controls="popular" hidden><?=pkt_icon('chevron-right',19)?></button>
+    </div>
+    <?php endif?>
 </div>
 <?php if(!$home && !$saved && $filter_count):?>
 <div class="active-filters">
@@ -166,7 +150,7 @@ if($home):?>
     <a class="text-link" href="<?=esc_url(pkn_url('chargers',['area'=>$area,'date'=>$date,'start'=>$start,'hours'=>$params['hours'],'connector'=>$connector]))?>">Clear filters</a>
 </div>
 <?php endif?>
-<div class="cards <?=$home?'rail':''?>" data-stagger>
+<div <?=$home?'id="popular"':''?> class="cards <?=$home?'rail':''?>" data-stagger>
 <?php foreach($list as $i=>$e)pkt_card($e['p'],$i,$context); ?>
 </div>
 <?php if(!$list || $saved):?>
@@ -197,7 +181,7 @@ if($home):?>
         <?php foreach(PKN_ACCESS as $a):?><label><input type="radio" name="access" value="<?=esc_attr($a)?>" <?php checked($access,$a)?>><span><?=esc_html($a)?></span></label><?php endforeach?>
     </div></fieldset>
     <div class="pair">
-        <label>Highest price per hour<input type="number" name="budget" min="1" step="0.5" placeholder="Any price" value="<?=$budget?esc_attr($budget):''?>"></label>
+        <label>Highest price per hour<input type="number" name="budget" min="0.5" step="0.25" placeholder="Any price" value="<?=$budget?esc_attr($budget):''?>"></label>
         <label>Minimum power (kW)<input type="number" name="min_kw" min="1" step="0.1" placeholder="Any power" value="<?=$min_kw?esc_attr($min_kw):''?>"></label>
         <label>Minimum rating<select name="rating"><option value="">Any rating</option><?php foreach([4.5,4.8,4.9] as $n):?><option value="<?=$n?>" <?php selected($rating,$n)?>><?=$n?> stars or more</option><?php endforeach?></select></label>
         <label>Sort by<select name="sort"><?php foreach(['recommended'=>'Recommended','price'=>'Lowest price','power'=>'Most powerful','rating'=>'Highest rated','new'=>'Newest'] as $v=>$t):?><option value="<?=$v?>" <?php selected($sort,$v)?>><?=$t?></option><?php endforeach?></select></label>
@@ -218,10 +202,16 @@ if($home):?>
 $all=pkn_posts('charger');
 $rates=array_map(fn($p)=>(float)pkn_meta($p,'rate'),array_filter($all,fn($p)=>pkn_meta($p,'level')==='Level 2'));
 sort($rates);
-$median=$rates?$rates[intdiv(count($rates),2)]:0;
+$median=$rates?($rates[intdiv(count($rates)-1,2)]+$rates[intdiv(count($rates),2)])/2:0;
 ?>
+<nav class="wrap quick" aria-label="Find chargers by feature">
+    <?php foreach(['instant'=>['zap','Instant book',['instant'=>1]],'fast'=>['gauge','DC fast',['level'=>'DC fast']],'covered'=>['umbrella','Covered',['amenity'=>['Covered']]],'solar'=>['sun','Solar powered',['amenity'=>['Solar powered']]],'low'=>['calculator','Up to $4/hr',['budget'=>4]]] as [$icon,$label,$filters]):?>
+    <a class="chip" href="<?=esc_url(pkn_url('chargers',$filters))?>"><?=pkt_icon($icon,17)?><?=esc_html($label)?></a>
+    <?php endforeach?>
+    <a class="chip" href="<?=esc_url(pkn_url('compare'))?>"><?=pkt_icon('cable',17)?>Compare connectors</a>
+</nav>
 <section class="wrap steps-band" aria-labelledby="steps-title">
-    <h2 id="steps-title">From search to charging in three steps</h2>
+    <h2 id="steps-title">How it works</h2>
     <ol class="steps" data-reveal>
         <li><?=pkt_icon('search',26)?><h3>Find a free slot</h3><p>Filter by neighborhood, connector and the hours you need. Every result is free for the whole session.</p></li>
         <li><?=pkt_icon('message-circle',26)?><h3>Request or book instantly</h3><p>Send a request with your car and arrival time. Chargers marked Instant booking confirm straight away.</p></li>
@@ -231,8 +221,8 @@ $median=$rates?$rates[intdiv(count($rates),2)]:0;
 </section>
 <section class="host-band" aria-labelledby="host-title"><div class="wrap host-grid">
     <div>
-        <h2 id="host-title">Your charger sits idle most of the day. Share it.</h2>
-        <p>List a home or business charger, choose your hours and price, and approve every driver. The median Level 2 price on Plugkin is <?=esc_html(pkn_money($median))?> an hour.</p>
+        <h2 id="host-title">Earn from your home charger</h2>
+        <p>Set your own hours and price. Accept requests or let drivers book instantly.<?php if($median):?> The median Level 2 rate is <?=esc_html(pkn_money($median))?> an hour.<?php endif?></p>
         <a class="btn amber" href="<?=esc_url(pkn_url('host'))?>">Estimate your earnings</a>
     </div>
     <img src="<?=esc_url(pkt_asset('plug.webp'))?>" width="960" height="640" alt="A J1772 charging plug connected to a car" loading="lazy">

@@ -40,13 +40,13 @@ $median=function($values){
     $count=fn($k,$v)=>count(array_filter($all,fn($p)=>is_array(pkn_meta($p,$k))?in_array($v,pkn_meta($p,$k),true):pkn_meta($p,$k)===$v));
 ?>
 <h1>Level 2 vs DC fast, and which connector you need</h1>
-<p class="lede">Most Plugkin chargers are Level 2 units at homes and businesses. A few small DC fast chargers handle quick top-ups. Here’s how they compare, and how to check that a charger fits your car.</p>
+<p class="lede">Most Wattperch chargers are Level 2 units at homes and businesses. A few small DC fast chargers handle quick top-ups. Here’s how they compare, and how to check that a charger fits your car.</p>
 <div class="versus" data-reveal>
     <article><h2><?=pkt_icon('house',24)?>Level 2</h2>
-        <dl><div><dt>Typical power</dt><dd>6–19 kW (most homes have 7.2–11.5 kW)</dd></div><div><dt>Range per hour</dt><dd>About 25–40 miles</dd></div><div><dt>Good for</dt><dd>Charging while you work, eat, shop or sleep</dd></div><div><dt>Connectors</dt><dd>J1772 or NACS</dd></div><div><dt>On Plugkin</dt><dd><?=$count('level','Level 2')?> chargers</dd></div></dl>
+        <dl><div><dt>Typical power</dt><dd>6–19 kW (most homes have 7.2–11.5 kW)</dd></div><div><dt>Range per hour</dt><dd>About 25–40 miles</dd></div><div><dt>Good for</dt><dd>Charging while you work, eat, shop or sleep</dd></div><div><dt>Connectors</dt><dd>J1772 or NACS</dd></div><div><dt>On Wattperch</dt><dd><?=$count('level','Level 2')?> chargers</dd></div></dl>
         <a class="text-link" href="<?=esc_url(pkn_url('chargers',['level'=>'Level 2']))?>">Find Level 2 chargers</a></article>
     <article><h2><?=pkt_icon('gauge',24)?>DC fast</h2>
-        <dl><div><dt>Typical power</dt><dd>24–50 kW for small units, up to 350 kW on highways</dd></div><div><dt>Range per hour</dt><dd>About 80–175 miles from a 24–50 kW unit</dd></div><div><dt>Good for</dt><dd>A quick top-up when time is short</dd></div><div><dt>Connectors</dt><dd>CCS1, CHAdeMO or NACS</dd></div><div><dt>On Plugkin</dt><dd><?=$count('level','DC fast')?> chargers</dd></div></dl>
+        <dl><div><dt>Typical power</dt><dd>24–50 kW for small units, up to 350 kW on highways</dd></div><div><dt>Range per hour</dt><dd>About 80–175 miles from a 24–50 kW unit</dd></div><div><dt>Good for</dt><dd>A quick top-up when time is short</dd></div><div><dt>Connectors</dt><dd>CCS1, CHAdeMO or NACS</dd></div><div><dt>On Wattperch</dt><dd><?=$count('level','DC fast')?> chargers</dd></div></dl>
         <a class="text-link" href="<?=esc_url(pkn_url('chargers',['level'=>'DC fast']))?>">Find DC fast chargers</a></article>
 </div>
 <h2 id="connectors" class="spaced">Connector guide</h2>
@@ -69,7 +69,7 @@ $median=function($values){
 
 <?php elseif(is_page('how-it-works')):?>
 <h1>How EV charger sharing works</h1>
-<p class="lede">Plugkin connects drivers with neighbors and small businesses that have a charger to spare. Here’s what happens, from search to review.</p>
+<p class="lede">Wattperch connects drivers with neighbors and small businesses that have a charger to spare. Here’s what happens, from search to review.</p>
 <ol class="timeline" data-reveal>
     <li><h2>Search by when and what you need</h2><p>Choose a neighborhood, a date, a start time and how many hours you need. Filter by connector, speed, price, rating and amenities. Results only include chargers that are free for your whole session.</p></li>
     <li><h2>Request, or book instantly</h2><p>Send the host your car and arrival time. Chargers marked Instant booking confirm the hours straight away. For the others, the host confirms or declines the request.</p></li>
@@ -107,7 +107,7 @@ $median=function($values){
     <li><?=pkt_icon('camera',22)?>A clear photo of the charger and the parking spot</li>
     <li><?=pkt_icon('message-circle',22)?>Time to answer requests, usually within a few hours</li>
 </ul>
-<p class="prose">Plugkin’s moderators check each listing’s description and photos. That isn’t an electrical inspection. Hosts remain responsible for safe, permitted equipment, for their insurance and for any rules from their landlord or HOA.</p>
+<p class="prose">Wattperch’s moderators check each listing’s description and photos. That isn’t an electrical inspection. Hosts remain responsible for safe, permitted equipment, for their insurance and for any rules from their landlord or HOA.</p>
 
 <?php elseif(is_404()):?>
 <h1>That page isn’t here</h1><p>The listing may have been paused or removed.</p><a class="btn" href="<?=esc_url(pkn_url('chargers'))?>">Find a charger</a>

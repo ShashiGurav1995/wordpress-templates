@@ -41,6 +41,7 @@ function bf_fail($code='invalid'){
 }
 function bf_return(){
     $id=absint(bf_post('back'));
+    if(bf_intro_live($id)) return bf_url('roommates').'#intro-'.$id;
     return $id && bf_verified($id) ? get_permalink($id) : bf_url('account');
 }
 function bf_thread_url($id,$notice){
@@ -57,7 +58,7 @@ function bf_auth($mode){
         if(!$name || strlen($pass)<10 || strlen($pass)>256 || is_multisite()) bf_fail();
         if(email_exists($email)) bf_fail('exists');
         $role=bf_post('role')==='host' ? 'bf_host' : 'bf_student';
-        $id=wp_insert_user(['user_login'=>'fern_'.strtolower(wp_generate_password(12,false)),'display_name'=>$name,'first_name'=>$name,'user_email'=>$email,'user_pass'=>$pass,'role'=>$role]);
+        $id=wp_insert_user(['user_login'=>'ivy_'.strtolower(wp_generate_password(12,false)),'display_name'=>$name,'first_name'=>$name,'user_email'=>$email,'user_pass'=>$pass,'role'=>$role]);
         if(is_wp_error($id)) bf_fail('exists');
         wp_set_auth_cookie($id,true,is_ssl());
         if($role==='bf_host') bf_go(bf_url('account'),'welcome-host');
@@ -79,6 +80,32 @@ function bf_profile(){
     update_user_meta($uid,'bf_habits',bf_many('habits',array_keys(BF_HABITS)));
     if(bf_is('host')) update_user_meta($uid,'bf_reply',bf_pick('reply',['within an hour','within a few hours','within a day']));
     bf_go(bf_url('account'),'profile');
+}
+
+/** A separately moderated introduction never publishes private account fields. */
+function bf_save_intro($mode){
+    if(!bf_is('student')) bf_fail();
+    $uid=get_current_user_id();
+    $intro=bf_intro($uid);
+    if($mode==='withdraw'){
+        if(!$intro || !wp_update_post(['ID'=>$intro->ID,'post_status'=>'draft'])) bf_fail();
+        bf_go(bf_url('account'),'withdrawn');
+    }
+    $name=mb_substr(bf_post('nickname'),0,40);
+    $body=bf_text('intro',500);
+    if(!$name || !$body) bf_fail();
+    $meta=[
+        'campus'=>bf_pick('campus',BF_CAMPUSES),
+        'rent'=>bf_int('budget',200,6000),
+        'habits'=>bf_many('habits',array_keys(BF_HABITS)),
+    ];
+    $id=wp_insert_post(wp_slash([
+        'ID'=>$intro->ID??0,'post_type'=>'bf_intro','post_status'=>'pending',
+        'post_author'=>$uid,'post_title'=>$name,'post_content'=>$body,
+    ]),true);
+    if(is_wp_error($id)) bf_fail();
+    bf_set($id,$meta);
+    bf_go(bf_url('account'),'intro');
 }
 
 function bf_photos(){
@@ -155,12 +182,20 @@ function bf_request($kind){
     global $wpdb;
     $id=absint(bf_post('room'));
     $message=bf_text('message',1500);
-    if(!bf_is('student') || !bf_verified($id) || ($kind==='enquiry' && !$message)) bf_fail();
+    $peer=$kind==='enquiry' && bf_intro_live($id);
+    if(!bf_is('student') || (!$peer && !bf_verified($id)) || ($kind==='enquiry' && !$message)) bf_fail();
     $host=(int)get_post_field('post_author',$id);
     $uid=get_current_user_id();
+    if(!$host || $host===$uid) bf_fail();
     $table=$wpdb->prefix.'bf_threads';
     $open=$wpdb->get_var($wpdb->prepare("SELECT id FROM $table WHERE student=%d AND room=%d AND kind=%s AND state IN ('open','requested','accepted')",$uid,$id,$kind));
-    if($open) bf_go(bf_thread_url($open,'duplicate'));
+    if($open){
+        if($kind==='enquiry'){
+            if(!bf_send($open,$message)) bf_fail();
+            bf_go(bf_thread_url($open,'replied'));
+        }
+        bf_go(bf_thread_url($open,'duplicate'));
+    }
     $row=['student'=>$uid,'host'=>$host,'room'=>$id,'kind'=>$kind,'rent'=>(int)bf_meta($id,'rent'),'deposit'=>(int)bf_meta($id,'deposit'),'state'=>$kind==='enquiry'?'open':'requested','created'=>current_time('mysql')];
     if($kind==='viewing'){
         $date=bf_post('date');
@@ -185,7 +220,7 @@ function bf_request($kind){
         $wpdb->delete($table,['id'=>$thread]);
         bf_fail();
     }
-    bf_go(bf_thread_url($thread,'sent'));
+    bf_go(bf_thread_url($thread,$kind==='enquiry'?'replied':'sent'));
 }
 
 function bf_manage($mode){
@@ -274,6 +309,7 @@ function bf_handle(){
     if(!is_user_logged_in()) bf_go(add_query_arg('back',absint(bf_post('room')),bf_url('login')),'signin');
     match($mode){
         'profile'=>bf_profile(),
+        'intro','withdraw'=>bf_save_intro($mode),
         'room'=>bf_room_save(),
         'viewing','reserve','enquiry'=>bf_request($mode),
         'reply','review','change','relist'=>bf_manage($mode),

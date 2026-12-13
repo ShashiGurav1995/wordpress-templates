@@ -5,8 +5,8 @@ foreach($rooms as $r) $by[bf_meta($r->ID,'area')][]=$r;
 $avg=fn($list,$k)=>$list?round(array_sum(array_map(fn($r)=>(int)bf_meta($r->ID,$k),$list))/count($list)):0;
 $slug=get_post_field('post_name',get_queried_object_id());
 $head=match($slug){
-    'how-it-works'=>['Booking guide','How booking a student room works','From your first search to move-in day. Here’s how viewings, reservations, payments and reviews work on Bunkfern.'],
-    'room-prices'=>['Price guide','Student room prices in Boston','Compare monthly rent and deposits by neighborhood. Figures come from verified Bunkfern listings and update automatically.'],
+    'how-it-works'=>['Booking guide','How booking a student room works','From your first search to move-in day. Here’s how viewings, reservations, payments and reviews work on Roomivy.'],
+    'room-prices'=>['Price guide','Student room prices in Boston','Compare monthly rent and deposits by neighborhood. Figures come from verified Roomivy listings and update automatically.'],
     'room-reviews'=>['Reviews','Student room & host reviews','Every review comes from a student with a completed viewing or stay, and a moderator checks each one before it is published.'],
     default=>['Compare','Compare neighborhoods & rooms','See rent, commute times and household vibe across Boston neighborhoods, then line up your saved rooms side by side.'],
 };
@@ -27,10 +27,10 @@ $head=match($slug){
 <section class="stack timeline" id="students"><h2><?=bk_icon('cap',24)?> For students</h2>
 <?php foreach([
 ['Search with filters that matter','Filter by campus, move-in date, budget, lease term and perks like utilities included or in-unit laundry.'],
-['Check the vibe','Choose your habits, such as quiet study, early riser or pet friendly. Every room shows how well the household matches.'],
+['Find compatible roommates','Choose your habits in Find roommates to rank shared homes and student introductions. Send a private message or post an introduction for review from your account.'],
 ['Book a viewing','Pick a time from the host’s calendar, in person or by video call. Times that are already booked are hidden.'],
 ['Request to reserve','Choose a move-in date and stay length. You’ll see the full rent, deposit and amount due at move-in before you send.'],
-['Sign and pay your host','Agree the lease or sublet terms in writing, then pay rent directly to your host. Bunkfern never takes money from students.'],
+['Sign and pay your host','Agree the lease or sublet terms in writing, then pay rent directly to your host. Roomivy never takes money from students.'],
 ] as $n=>[$t,$p]): ?><article><span class="num"><?=$n+1?></span><div><h3><?=esc_html($t)?></h3><p class="muted"><?=esc_html($p)?></p></div></article><?php endforeach; ?>
 </section>
 <section class="stack timeline" id="hosts"><h2><?=bk_icon('home',24)?> For hosts</h2>
@@ -45,7 +45,7 @@ $head=match($slug){
 </div>
 <section class="safety panel">
 <h2><?=bk_icon('shield',24)?> Stay safe</h2>
-<ul class="check-list"><?php foreach(['Never pay a deposit or rent before you have viewed the room, either in person or by live video.','Keep conversations in your Bunkfern inbox until you have signed an agreement.','Ask for a written lease or sublet agreement, and check that subletting is allowed.','Report listings that ask for payment up front, look inaccurate or discriminate.'] as $t): ?><li><?=bk_icon('check',18)?><?=esc_html($t)?></li><?php endforeach; ?></ul>
+<ul class="check-list"><?php foreach(['Never pay a deposit or rent before you have viewed the room, either in person or by live video.','Keep conversations in your Roomivy inbox until you have signed an agreement.','Ask for a written lease or sublet agreement, and check that subletting is allowed.','Report listings that ask for payment up front, look inaccurate or discriminate.'] as $t): ?><li><?=bk_icon('check',18)?><?=esc_html($t)?></li><?php endforeach; ?></ul>
 </section>
 <section class="faq stack"><h2>Frequently asked questions</h2><div class="faq-list"><?php foreach(bk_faq() as [$q,$a]): ?><details><summary><?=esc_html($q)?><?=bk_icon('down',18)?></summary><p><?=esc_html($a)?></p></details><?php endforeach; ?></div></section>
 <div class="center"><a class="btn" href="<?=bk_link()?>#results">Find a room <?=bk_icon('arrow')?></a></div>
@@ -81,7 +81,7 @@ foreach($list as $r): $id=$r->ID; ?>
 <tr><td><a class="line" href="<?=esc_url(get_permalink($id))?>"><img src="<?=bk_img($id)?>" width="64" height="48" alt="" loading="lazy"><?=esc_html($r->post_title)?></a></td><td><?=esc_html(bf_meta($id,'type'))?></td><td><?=esc_html(bf_meta($id,'area'))?></td><td><?=esc_html(bf_meta($id,'term'))?></td><td><?php bk_stars(bf_score($id),true); ?></td><td><b><?=bk_money(bf_meta($id,'rent'))?></b></td></tr>
 <?php endforeach; ?>
 </tbody></table></div></section>
-<p class="muted small">Rents are what hosts list on Bunkfern. Confirm the final rent, utilities and deposit in your written agreement.</p>
+<p class="muted small">Rents are what hosts list on Roomivy. Confirm the final rent, utilities and deposit in your written agreement.</p>
 
 <?php elseif($slug==='room-reviews'):
 $reviews=bf_reviews();

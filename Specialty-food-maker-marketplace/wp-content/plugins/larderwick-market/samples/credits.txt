@@ -1,0 +1,22 @@
+Sample listing photos, found through Openverse (https://openverse.org) on Flickr and Wikimedia Commons.
+Each is used under the license shown. They illustrate fictional makers and listings and are unrelated to the people, places or businesses pictured.
+Photos were center-cropped to 4:3 and converted to WebP.
+
+honey.webp: "Small Honey Jar with Honeycomb" by Alabama Extension, https://www.flickr.com/photos/184594136@N08/51330849013, CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+maple.webp: "US Grades of Maple Syrup" by LadyDragonflyCC - >;<, https://www.flickr.com/photos/19646481@N06/6963630107, CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+cheddar.webp: "20130919-RD-RBN-4306" by USDAgov, https://www.flickr.com/photos/41284017@N08/13062786834, CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+chevre.webp: "cheese stored in ash" by Charkrem, https://www.flickr.com/photos/10069023@N00/5665191328, CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+jam-sampler.webp: "Jams" by mlcastle, https://www.flickr.com/photos/66458073@N00/7947398608, CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/
+raspberry-jam.webp: "Raspberry Jam" by treehouse1977, https://www.flickr.com/photos/13071852@N00/4833470571, CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/
+mango-habanero.webp: "Homemade Hot Sauce" by hellopeppergeek, https://www.flickr.com/photos/184052495@N08/48658841028, CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/
+hot-trio.webp: "Homemade hot sauces at Tacos G" by kurmanstaff, https://www.flickr.com/photos/62558987@N07/51143720990, CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+kimchi.webp: "Kimchi jars" by Nutrition, Food Safety & Health, https://www.flickr.com/photos/93936679@N05/48407483096, CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+sauerkraut.webp: "Sauerkraut Six Weeks Ferment" by ccbarr, https://www.flickr.com/photos/30458688@N00/16704191286, CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/
+half-sours.webp: "Dill pickles - Filled jars" by grongar, https://www.flickr.com/photos/70757891@N00/6019667931, CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+chocolate.webp: "Dark chocolate bar" by Simon A. Eugster, https://commons.wikimedia.org/w/index.php?curid=44091839, CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+sourdough.webp: "Another wonderful sourdough loaf by Drew" by Haydn Blackey, https://www.flickr.com/photos/54549113@N00/50153832372, CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/
+salami.webp: "Salami, Chorizo, Saucisson Sec - The Delicious Daily 11.04.2009" by TheDeliciousLife, https://www.flickr.com/photos/33715728@N05/4076705766, CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+cave-tasting.webp: "Cheese board at Cafe Fish, Edinburgh" by www.theedinburghblog.co.uk, https://www.flickr.com/photos/15441925@N00/5563953216, CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+starter-class.webp: "#8 Kneaded dough" by treehouse1977, https://www.flickr.com/photos/13071852@N00/4714680035, CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/
+ferment-class.webp: "batch of sauerkraut" by JoePhoto, https://www.flickr.com/photos/18474854@N00/3114969148, CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+pairing.webp: "Meat and Cheese Board" by jchapiewsky, https://www.flickr.com/photos/24311566@N07/8173573335, CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/

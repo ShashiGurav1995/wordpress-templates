@@ -34,7 +34,7 @@ function spotwren_faqs( $set ) {
 			array( __( 'How does booking a parking space work?', 'spotwren' ), __( 'Search by neighborhood and date, choose hourly, daily or monthly, and check out with your vehicle and plate. Instant-book spaces confirm straight away. For other spaces, the host accepts or declines before your start time. The exact address and access instructions appear in your bookings once confirmed.', 'spotwren' ) ),
 			array( __( 'What does it cost?', 'spotwren' ), sprintf( /* translators: %s: percent */ __( 'You pay the host’s rate plus a %s%% service fee, shown before you book. There are no hidden extras.', 'spotwren' ), number_format_i18n( $fee ) ) ),
 			array( __( 'Can I cancel?', 'spotwren' ), __( 'Each space shows its policy: Flexible (free until 1 hour before), Moderate (24 hours) or Strict (3 days, 7 for monthly). You can cancel from My bookings at any time before the start.', 'spotwren' ) ),
-			array( __( 'Can I message the host before booking?', 'spotwren' ), __( 'Yes. Use “Ask the host” on any space page to check clearance, access or event-day timing. Keep conversations on Spotwren so moderators can help if something goes wrong.', 'spotwren' ) ),
+			array( __( 'Can I message the host before booking?', 'spotwren' ), __( 'Yes. Use “Ask the host” on any space page to check clearance, access or event-day timing. Keep conversations on Parkluma so moderators can help if something goes wrong.', 'spotwren' ) ),
 			array( __( 'How are reviews checked?', 'spotwren' ), __( 'Only drivers with a completed booking can review, once per booking. Every review is moderated before it appears and counts toward ratings.', 'spotwren' ) ),
 		),
 		'host'    => array(
@@ -44,7 +44,7 @@ function spotwren_faqs( $set ) {
 			array( __( 'How does approval work?', 'spotwren' ), __( 'A moderator reviews every new listing and every edit before it appears in search. Hosts can also request a manual identity check for the verified badge.', 'spotwren' ) ),
 		),
 		'pricing' => array(
-			array( __( 'How much does parking cost in Chicago?', 'spotwren' ), __( 'On Spotwren, hourly bays usually cost $5–$14, daily bookings $18–$45 and monthly spaces $130–$360, depending on the neighborhood, cover and access. The table above is updated from live listings.', 'spotwren' ) ),
+			array( __( 'How much does parking cost in Chicago?', 'spotwren' ), __( 'On Parkluma, hourly bays usually cost $5–$14, daily bookings $18–$45 and monthly spaces $130–$360, depending on the neighborhood, cover and access. The table above is updated from live listings.', 'spotwren' ) ),
 			array( __( 'Is monthly parking cheaper than daily?', 'spotwren' ), __( 'If you park more than seven or eight days a month, a monthly bay is usually cheaper than paying daily. Downtown, the gap is larger.', 'spotwren' ) ),
 			array( __( 'Why are event days more expensive nearby?', 'spotwren' ), __( 'Demand near Wrigley Field, Soldier Field and Rate Field spikes on game and concert days. Book early, or choose a space a few blocks further out for a lower rate and a quicker exit.', 'spotwren' ) ),
 		),
@@ -95,10 +95,12 @@ function spotwren_meta_description() {
 	if ( is_author() ) {
 		$u = get_queried_object();
 		/* translators: 1: host, 2: city */
-		return sprintf( __( '%1$s rents parking spaces in %2$s on Spotwren. See their spaces, ratings and reviews.', 'spotwren' ), $u->display_name, $city );
+		return sprintf( __( '%1$s rents parking spaces in %2$s on Parkluma. See their spaces, ratings and reviews.', 'spotwren' ), $u->display_name, $city );
 	}
 	if ( is_page() ) {
 		$map = array(
+			'join' => __( 'Create an account to book parking or list your own space for rent.', 'spotwren' ),
+			'account' => __( 'Sign in to manage parking reservations, host listings, and messages.', 'spotwren' ),
 			'pricing' => sprintf( /* translators: %s: city */ __( 'What parking costs in %s by neighborhood: typical hourly, daily and monthly rates from live listings, plus tips for event days and commuting.', 'spotwren' ), $city ),
 			'reviews' => __( 'Read verified reviews of private parking spaces and hosts. Every review comes from a completed booking and is moderated.', 'spotwren' ),
 			'how'     => __( 'How to book a private parking space: search, compare, reserve and park. Learn about fees, cancellation, messaging and protected bookings.', 'spotwren' ),
@@ -130,8 +132,13 @@ add_filter(
 		$year = wp_date( 'Y' );
 		if ( is_front_page() ) {
 			/* translators: %s: city */
-			$parts['title'] = sprintf( __( 'Rent a parking space in %s by the hour, day or month', 'spotwren' ), $city );
+			$parts['title'] = sprintf( __( '%s parking space rentals | Book hourly, daily or monthly', 'spotwren' ), $city );
+			$parts['site'] = get_bloginfo( 'name' );
 			unset( $parts['tagline'] );
+		} elseif ( spw_is_page( 'compare' ) ) {
+			$parts['title'] = sprintf( __( 'Compare %s parking spaces, rates and reviews', 'spotwren' ), $city );
+		} elseif ( spw_is_page( 'join' ) ) {
+			$parts['title'] = __( 'Create a driver or host account', 'spotwren' );
 		} elseif ( is_singular( 'spw_space' ) ) {
 			$id    = get_queried_object_id();
 			$d     = spw_space_data( $id );
@@ -171,13 +178,15 @@ add_filter(
 		if ( ! function_exists( 'spw_is_page' ) ) {
 			return $robots;
 		}
-		$private = spw_is_page( 'account' ) || spw_is_page( 'join' ) || spw_is_page( 'saved' ) || spw_is_page( 'compare' );
+		$private = spw_is_page( 'account' ) || spw_is_page( 'join' ) || spw_is_page( 'saved' ) || ( spw_is_page( 'compare' ) && isset( $_GET['ids'] ) );
 		$filter  = ( is_post_type_archive( 'spw_space' ) || is_tax( array( 'spw_area', 'spw_type' ) ) ) && spotwren_is_filtered();
 		$demo    = is_singular( 'spw_space' ) && spw_is_demo( get_queried_object_id() );
 		$dhost   = is_author() && get_user_meta( get_queried_object_id(), 'spw_demo', true );
 		if ( $private || $filter || $demo || $dhost ) {
 			$robots['noindex'] = true;
-			$robots['follow']  = true;
+			if ( empty( $robots['nofollow'] ) ) {
+				$robots['follow'] = true;
+			}
 			unset( $robots['max-image-preview'] );
 		}
 		return $robots;

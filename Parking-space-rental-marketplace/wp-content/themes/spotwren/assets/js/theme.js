@@ -6,6 +6,56 @@
 	var $$ = function ( s, c ) { return Array.prototype.slice.call( ( c || document ).querySelectorAll( s ) ); };
 	var money = function ( n ) { return cfg.currency + Math.round( n ).toLocaleString( 'en-US' ); };
 
+	// Tapping a label or its icon should also open the neighborhood or duration menu.
+	$$( '.finder select' ).forEach( select => {
+		select.closest( 'label' ).addEventListener( 'click', event => {
+			if ( event.target === select || ! select.showPicker ) { return; }
+			select.focus();
+			try { select.showPicker(); event.preventDefault(); } catch { /* Native label behavior remains available. */ }
+		} );
+	} );
+
+	// Keep the native date picker and give the selected day a readable label.
+	const date = $( '.finder-date input' );
+	if ( date && date.showPicker && date.valueAsDate ) {
+		const label = document.createElement( 'strong' );
+		label.setAttribute( 'aria-hidden', 'true' );
+		date.after( label );
+		const formatDay = () => {
+			label.textContent = date.valueAsDate ? date.valueAsDate.toLocaleDateString( 'en-US', {
+				month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+			} ) : 'Choose date';
+		};
+		formatDay();
+		date.addEventListener( 'input', formatDay );
+		window.addEventListener( 'pageshow', formatDay );
+		date.addEventListener( 'click', () => {
+			try { date.showPicker(); } catch { label.remove(); }
+		} );
+	}
+
+	// The same rail supports touch, keyboard focus and the two arrow controls.
+	const rail = $( '.rail' );
+	if ( rail ) {
+		const controls = $$( '[data-slide]' );
+		const update = () => {
+			const max = rail.scrollWidth - rail.clientWidth;
+			controls.forEach( button => {
+				button.hidden = max <= 1;
+				button.disabled = button.dataset.slide === '-1' ? rail.scrollLeft <= 1 : rail.scrollLeft >= max - 1;
+			} );
+		};
+		controls.forEach( button => button.addEventListener( 'click', () => {
+			if ( rail.children.length < 2 ) { return; }
+			const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+			rail.scrollBy( { left: step * Number( button.dataset.slide ), behavior: matchMedia( '(prefers-reduced-motion: reduce)' ).matches ? 'instant' : 'smooth' } );
+		} ) );
+		rail.addEventListener( 'scroll', update, { passive: true } );
+		window.addEventListener( 'resize', update );
+		window.addEventListener( 'pageshow', update );
+		update();
+	}
+
 	// Header shadow on scroll.
 	var header = $( '[data-header]' );
 	if ( header ) {

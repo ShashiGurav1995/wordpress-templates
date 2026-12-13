@@ -13,7 +13,7 @@ $spw_ready = function_exists( 'spw_page_url' );
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/mark.svg' ); ?>" alt="" width="40" height="40"><span><?php echo esc_html( strtolower( get_bloginfo( 'name' ) ) ); ?></span></a>
+				<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/mark.svg' ); ?>" alt="" width="40" height="40"><span><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span></a>
 				<p style="margin-top:14px;max-width:34ch"><?php esc_html_e( 'Neighborhood parking, shared. Book a driveway, garage or bay from a local host, or earn from yours.', 'spotwren' ); ?></p>
 			</div>
 			<?php if ( $spw_ready ) : ?>

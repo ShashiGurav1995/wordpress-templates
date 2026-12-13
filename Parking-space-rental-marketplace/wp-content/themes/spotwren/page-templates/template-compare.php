@@ -18,15 +18,54 @@ $rows  = array_map( 'spw_space_data', $ids );
 	<div class="wrap" data-ids-page="<?php echo $saved ? 'saved' : 'compare'; ?>">
 		<?php spotwren_breadcrumbs(); ?>
 		<h1 data-reveal><?php echo $saved ? esc_html__( 'Saved spaces', 'spotwren' ) : esc_html__( 'Compare parking spaces', 'spotwren' ); ?></h1>
-		<p class="lede"><?php echo $saved ? esc_html__( 'Spaces you have hearted on this device.', 'spotwren' ) : esc_html__( 'Up to three spaces side by side. Add spaces with the Compare button on any card.', 'spotwren' ); ?></p>
+		<p class="lede"><?php echo $saved ? esc_html__( 'Spaces you have hearted on this device.', 'spotwren' ) : esc_html__( 'Select Compare in the search results to see up to three spaces side by side.', 'spotwren' ); ?></p>
 	</div>
 </header>
 <section class="section--tight">
 	<div class="wrap">
-		<?php if ( ! $ids ) : ?>
+		<?php if ( ! $saved && ! $ids ) : ?>
+			<h2><?php echo esc_html( sprintf( __( 'Compare parking types in %s', 'spotwren' ), spw_setting( 'city' ) ) ); ?></h2>
+			<p><?php esc_html_e( 'These are the lowest listed rates for each type of space, before service fees. Check the vehicle size and access hours before booking.', 'spotwren' ); ?></p>
+			<div class="table-wrap">
+				<table class="table">
+					<thead><tr><th scope="col">Parking type</th>
+						<?php foreach ( spw_modes() as $mode ) : ?>
+							<th scope="col"><?php echo esc_html( $mode['label'] ); ?></th>
+						<?php endforeach; ?>
+					</tr></thead>
+					<tbody>
+						<?php foreach ( spw_types() as $slug => $label ) :
+							$link = add_query_arg( 'type', $slug, get_post_type_archive_link( 'spw_space' ) );
+							$listings = get_posts( array(
+								'post_type' => 'spw_space',
+								'numberposts' => -1,
+								'fields' => 'ids',
+								'tax_query' => array( array( 'taxonomy' => 'spw_type', 'field' => 'slug', 'terms' => $slug ) ),
+							) );
+							if ( ! $listings ) {
+								continue;
+							}
+							$rates = array_map( 'spw_rates', $listings );
+							?>
+							<tr>
+								<th scope="row"><a href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( $label ); ?></a></th>
+								<?php foreach ( array_keys( spw_modes() ) as $mode ) :
+									$amounts = array_column( $rates, $mode );
+									?>
+									<td><?php if ( $amounts ) : ?>
+										<a href="<?php echo esc_url( add_query_arg( array( 'mode' => $mode, 'sort' => 'price' ), $link ) ); ?>"><?php echo esc_html( spw_money( min( $amounts ) ) ); ?></a>
+									<?php else : ?>—<?php endif; ?></td>
+								<?php endforeach; ?>
+							</tr>
+						<?php endforeach; ?>
+					</tbody>
+				</table>
+			</div>
+			<p style="margin-top:24px"><a class="btn btn--primary" href="<?php echo esc_url( get_post_type_archive_link( 'spw_space' ) ); ?>">Find parking</a></p>
+		<?php elseif ( ! $ids ) : ?>
 			<div class="empty">
-				<h2><?php echo $saved ? esc_html__( 'Nothing saved yet', 'spotwren' ) : esc_html__( 'Nothing to compare yet', 'spotwren' ); ?></h2>
-				<p class="muted"><?php echo $saved ? esc_html__( 'Tap the heart on any space to keep it here.', 'spotwren' ) : esc_html__( 'Tap Compare on two or three spaces, then come back.', 'spotwren' ); ?></p>
+				<h2><?php esc_html_e( 'Nothing saved yet', 'spotwren' ); ?></h2>
+				<p class="muted"><?php esc_html_e( 'Tap the heart on any space to keep it here.', 'spotwren' ); ?></p>
 				<a class="btn btn--primary" href="<?php echo esc_url( get_post_type_archive_link( 'spw_space' ) ); ?>"><?php esc_html_e( 'Find parking', 'spotwren' ); ?></a>
 			</div>
 		<?php elseif ( $saved ) : ?>

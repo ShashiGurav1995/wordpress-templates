@@ -1,6 +1,6 @@
 <?php
 /**
- * Spotwren theme setup.
+ * Parkluma theme setup.
  *
  * @package Spotwren
  */
@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SPOTWREN_VERSION', '1.0.0' );
+define( 'SPOTWREN_VERSION', '2.0.0' );
 
 require_once get_template_directory() . '/inc/template-tags.php';
 require_once get_template_directory() . '/inc/search.php';
@@ -43,7 +43,7 @@ add_action(
 	'admin_notices',
 	function () {
 		if ( ! function_exists( 'spw_setting' ) && current_user_can( 'activate_plugins' ) ) {
-			echo '<div class="notice notice-warning"><p>' . esc_html__( 'Spotwren needs the Spotwren Market plugin. Install and activate it to enable listings, booking and accounts.', 'spotwren' ) . '</p></div>';
+			echo '<div class="notice notice-warning"><p>' . esc_html__( 'Parkluma needs the Parkluma Market plugin. Install and activate it to enable listings, booking and accounts.', 'spotwren' ) . '</p></div>';
 		}
 	}
 );
@@ -51,7 +51,6 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		wp_enqueue_style( 'spotwren-fonts', 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700;800&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 		wp_enqueue_style( 'spotwren', get_stylesheet_uri(), array(), SPOTWREN_VERSION );
 		wp_enqueue_style( 'spotwren-motion', get_template_directory_uri() . '/assets/css/motion.css', array( 'spotwren' ), SPOTWREN_VERSION );
 		wp_enqueue_script( 'spotwren', get_template_directory_uri() . '/assets/js/theme.js', array(), SPOTWREN_VERSION, true );
@@ -67,23 +66,22 @@ add_action(
 	}
 );
 
-add_filter(
-	'wp_resource_hints',
-	function ( $urls, $type ) {
-		if ( 'preconnect' === $type ) {
-			$urls[] = array( 'href' => 'https://fonts.gstatic.com', 'crossorigin' );
-		}
-		return $urls;
-	},
-	10,
-	2
-);
+// Keep existing installations and their saved page IDs compatible with the new brand.
+add_filter( 'option_blogname', static fn( $name ) => 'Spotwren' === $name ? 'Parkluma' : $name );
+add_filter( 'the_title', static fn( $title ) => 'Join Spotwren' === $title ? 'Join Parkluma' : $title );
+add_filter( 'the_content', static function ( $content ) {
+	if ( is_singular( array( 'post', 'page' ) ) && in_the_loop() ) {
+		$content = str_replace( 'Spotwren', 'Parkluma', $content );
+		$content = str_replace( 'href="/parking-prices/"', 'href="' . esc_url( home_url( '/parking-prices/' ) ) . '"', $content );
+	}
+	return $content;
+}, 8 );
 
 add_action(
 	'wp_head',
 	function () {
 		echo '<link rel="icon" type="image/svg+xml" href="' . esc_url( get_template_directory_uri() . '/assets/img/favicon.svg' ) . '">' . "\n";
-		echo '<meta name="theme-color" content="#15171c">' . "\n";
+		echo '<meta name="theme-color" content="#1956ed">' . "\n";
 		// Marks the page as script-enabled before paint, so reveal states never hide content without JS.
 		echo "<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion')}</script>\n";
 	},
@@ -115,15 +113,14 @@ function spotwren_fallback_menu() {
 	}
 	$items = array(
 		get_post_type_archive_link( 'spw_space' ) => __( 'Find parking', 'spotwren' ),
-		spw_page_url( 'pricing' )                  => __( 'Prices', 'spotwren' ),
 		spw_page_url( 'how' )                      => __( 'How it works', 'spotwren' ),
+		spw_page_url( 'pricing' )                  => __( 'Pricing', 'spotwren' ),
 		spw_page_url( 'reviews' )                  => __( 'Reviews', 'spotwren' ),
-		spw_page_url( 'journal' )                  => __( 'Guides', 'spotwren' ),
 	);
 	echo '<ul>';
 	foreach ( $items as $url => $label ) {
 		$here    = strtok( spotwren_current_url(), '?' );
-		$current = untrailingslashit( $url ) === untrailingslashit( $here ) || ( is_post_type_archive( 'spw_space' ) && get_post_type_archive_link( 'spw_space' ) === $url );
+		$current = ( is_front_page() && get_post_type_archive_link( 'spw_space' ) === $url ) || untrailingslashit( $url ) === untrailingslashit( $here ) || ( is_post_type_archive( 'spw_space' ) && get_post_type_archive_link( 'spw_space' ) === $url );
 		echo '<li><a href="' . esc_url( $url ) . '"' . ( $current ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a></li>';
 	}
 	echo '</ul>';

@@ -18,6 +18,7 @@ add_shortcode(
 		if ( is_user_logged_in() ) {
 			return '<div class="spw-card spw-center"><p>' . esc_html__( 'You are already signed in.', 'spotwren' ) . '</p><a class="btn btn--primary" href="' . esc_url( spw_page_url( 'account' ) ) . '">' . esc_html__( 'Go to my account', 'spotwren' ) . '</a></div>';
 		}
+		$return_url = spw_account_return( $_GET );
 		$role  = isset( $_GET['as'] ) && 'host' === $_GET['as'] ? 'host' : 'driver'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$error = isset( $_GET['spw_err'] ) ? sanitize_key( wp_unslash( $_GET['spw_err'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$errs  = array(
@@ -33,11 +34,12 @@ add_shortcode(
 		<form class="spw-join" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-reveal>
 			<input type="hidden" name="action" value="spw_register">
 			<?php wp_nonce_field( 'spw_register' ); ?>
+			<input type="hidden" name="redirect_to" value="<?php echo esc_attr( $return_url ); ?>">
 			<?php if ( isset( $errs[ $error ] ) ) : ?>
 				<div class="spw-notice spw-notice--error" role="alert"><?php echo esc_html( $errs[ $error ] ); ?></div>
 			<?php endif; ?>
 			<fieldset class="spw-role-pick">
-				<legend><?php esc_html_e( 'How will you use Spotwren?', 'spotwren' ); ?></legend>
+				<legend><?php esc_html_e( 'How will you use Parkluma?', 'spotwren' ); ?></legend>
 				<label class="spw-role">
 					<input type="radio" name="role" value="driver" <?php checked( 'driver', $role ); ?>>
 					<span class="spw-role__body">
@@ -76,7 +78,8 @@ add_shortcode(
  */
 function spw_handle_register() {
 	check_admin_referer( 'spw_register' );
-	$back = spw_page_url( 'join' );
+	$return_url = spw_account_return( $_POST );
+	$back = spw_page_url( 'join', $return_url ? array( 'redirect_to' => rawurlencode( $return_url ) ) : array() );
 	if ( ! empty( $_POST['website'] ) ) {
 		wp_safe_redirect( $back );
 		exit;
@@ -129,10 +132,20 @@ function spw_handle_register() {
 	wp_set_current_user( $user_id );
 	wp_set_auth_cookie( $user_id, true );
 	$to = 'spw_host' === $role ? spw_page_url( 'account', array( 'tab' => 'space' ) ) : spw_page_url( 'account' );
+	if ( $return_url && 'spw_driver' === $role ) {
+		wp_safe_redirect( $return_url );
+		exit;
+	}
 	spw_redirect( $to, 'welcome' );
 }
 add_action( 'admin_post_nopriv_spw_register', 'spw_handle_register' );
 add_action( 'admin_post_spw_register', 'spw_handle_register' );
+
+/** Accept only local return links, for example a pending booking. */
+function spw_account_return( $source ) {
+	$url = $source['redirect_to'] ?? '';
+	return is_string( $url ) ? wp_validate_redirect( wp_unslash( $url ), '' ) : '';
+}
 
 /**
  * Sign-in form for the account page.
@@ -140,6 +153,8 @@ add_action( 'admin_post_spw_register', 'spw_handle_register' );
  * @return string
  */
 function spw_login_form() {
+	$return_url = spw_account_return( $_GET );
+	$join = spw_page_url( 'join', $return_url ? array( 'redirect_to' => rawurlencode( $return_url ) ) : array() );
 	$failed = isset( $_GET['login'] ) && 'failed' === $_GET['login']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	ob_start();
 	?>
@@ -151,14 +166,14 @@ function spw_login_form() {
 		<?php
 		wp_login_form(
 			array(
-				'redirect'       => isset( $_GET['redirect_to'] ) ? esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ) : spw_page_url( 'account' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				'redirect'       => $return_url ?: spw_page_url( 'account' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 				'label_username' => __( 'Email or username', 'spotwren' ),
 				'remember'       => true,
 			)
 		);
 		?>
 		<p class="spw-muted"><a href="<?php echo esc_url( wp_lostpassword_url( spw_page_url( 'account' ) ) ); ?>"><?php esc_html_e( 'Forgot your password?', 'spotwren' ); ?></a></p>
-		<p class="spw-muted"><?php esc_html_e( 'New here?', 'spotwren' ); ?> <a href="<?php echo esc_url( spw_page_url( 'join' ) ); ?>"><?php esc_html_e( 'Create a driver account', 'spotwren' ); ?></a> · <a href="<?php echo esc_url( spw_page_url( 'join', array( 'as' => 'host' ) ) ); ?>"><?php esc_html_e( 'List a space', 'spotwren' ); ?></a></p>
+		<p class="spw-muted"><?php esc_html_e( 'New here?', 'spotwren' ); ?> <a href="<?php echo esc_url( $join ); ?>"><?php esc_html_e( 'Create a driver account', 'spotwren' ); ?></a> · <a href="<?php echo esc_url( spw_page_url( 'join', array( 'as' => 'host' ) ) ); ?>"><?php esc_html_e( 'List a space', 'spotwren' ); ?></a></p>
 	</div>
 	<?php
 	return ob_get_clean();

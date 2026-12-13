@@ -13,6 +13,8 @@ function bk_notices(){
         'duplicate'=>'You already have an open request for this room. Continue the conversation here.',
         'submitted'=>'Listing sent for verification. A moderator will check it before it goes live.',
         'profile'=>'Profile saved.',
+        'intro'=>'Introduction submitted. A moderator will review it before it appears in Find roommates.',
+        'withdrawn'=>'Your introduction is hidden. Your conversations are still in your inbox.',
         'welcome-host'=>'Welcome! Complete your host profile, then add your first room.',
         'review'=>'Thanks! Your review is waiting for moderation.',
         'reported'=>'Thanks for flagging this. A moderator will review the listing.',
@@ -58,7 +60,7 @@ function bk_save($id){
 }
 function bk_badge($label='Verified'){ echo '<span class="badge">'.bk_icon('verified',15).esc_html($label).'</span>'; }
 function bk_avatar($uid,$size=48){
-    $name=get_the_author_meta('display_name',$uid) ?: 'Bunkfern member';
+    $name=get_the_author_meta('display_name',$uid) ?: 'Roomivy member';
     $parts=preg_split('/\s+/',trim($name));
     $initials=mb_strtoupper(mb_substr($parts[0],0,1).(count($parts)>1?mb_substr(end($parts),0,1):''));
     $hue=['#FFD86B','#D7EFE0','#FFC9B8','#CFE0FF','#EBD9FF'][$uid%5];
@@ -101,7 +103,7 @@ function bk_card($room,$i=0){
     <div class="photo">
     <?php foreach($gallery as $g=>$src): ?><img src="<?=$src?>" alt="<?=$g?'':esc_attr($room->post_title)?>" width="450" height="338" <?=$i>3||$g?'loading="lazy"':''?> class="<?=$g?'':'on'?>"><?php endforeach; ?>
     <?php if(count($gallery)>1): ?><span class="dots" aria-hidden="true"><?=str_repeat('<i></i>',count($gallery))?></span><?php endif; ?>
-    <span class="tags"><?php if($taken): ?><span class="tag dark">Reserved</span><?php else: ?><span class="tag"><?=bk_icon('verified',14)?>Verified host</span><?php endif; ?></span>
+    <span class="tags"><?php if($taken): ?><span class="tag dark">Reserved</span><?php else: ?><span class="tag"><?=bk_icon('verified',14)?>Verified</span><?php endif; ?></span>
     <span class="match" hidden><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"/><circle class="arc" cx="18" cy="18" r="15.5" pathLength="100"/></svg><b></b></span>
     </div>
     <div class="card-body">

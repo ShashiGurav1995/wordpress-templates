@@ -2,6 +2,12 @@
 defined('ABSPATH') || exit;
 function bk_icon($name,$size=20){
     $path=match($name){
+        'grid'=>'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+        'bed'=>'<path d="M3 17v3m18-3v3M2 17h20v-4q0-2-2-2H4q-2 0-2 2ZM4 11V6q0-2 2-2h12q2 0 2 2v5M7 11V8h4v3m2 0V8h4v3"/>',
+        'building'=>'<path d="M5 21V3h11v18M2 21h20m-6-12h4v12M8.5 7h.1M12 7h.1m-3.6 4h.1m3.4 0h.1M9 21v-5h3v5"/>',
+        'bath'=>'<path d="M2 12h20m-19 0 1 4q1 3 4 3h8q3 0 4-3l1-4M5 12V5q2-5 6 0M7 19l-1 2m11-2 1 2"/>',
+        'plus'=>'<path d="M5 12h14M12 5v14"/>',
+        'sort'=>'<path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4m-4 4V4"/>',
         'heart'=>'<path d="M12 20.5 4.2 13C-.6 8.2 5.6 1.4 12 7.4c6.4-6 12.6.8 7.8 5.6Z"/>',
         'pin'=>'<circle cx="12" cy="10" r="2.8"/><path d="M19.5 10c0 5.2-7.5 11.5-7.5 11.5S4.5 15.2 4.5 10a7.5 7.5 0 0 1 15 0Z"/>',
         'cap'=>'<path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c3 2.6 9 2.6 12 0v-5M22 9v6"/>',
@@ -11,7 +17,7 @@ function bk_icon($name,$size=20){
         'filters'=>'<path d="M3 7h6m5 0h7M3 17h10m5 0h3"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
         'star'=>'<path fill="currentColor" stroke-width="1" d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9Z"/>',
         'shield'=>'<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
-        'verified'=>'<path fill="#FFD86B" stroke-width="1.5" d="M9 3q3-4 6 0 5-1 5 4 5 2 2 6 2 5-3 6-1 5-6 3-4 3-7-1-5 0-4-5-4-4 0-7-1-5 4-5Z"/><path d="m7.5 12 3 3 6-6"/>',
+        'verified'=>'<path fill="#245BFA" stroke="none" d="M9 3q3-4 6 0 5-1 5 4 5 2 2 6 2 5-3 6-1 5-6 3-4 3-7-1-5 0-4-5-4-4 0-7-1-5 4-5Z"/><path stroke="#fff" d="m7.5 12 3 3 6-6"/>',
         'down'=>'<path d="m6 9 6 6 6-6"/>',
         'next'=>'<path d="m9 6 6 6-6 6"/>',
         'prev'=>'<path d="m15 6-6 6 6 6"/>',
@@ -41,16 +47,10 @@ function bk_icon($name,$size=20){
     };
     return '<svg class="ico" aria-hidden="true" width="'.$size.'" height="'.$size.'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'.$path.'</svg>';
 }
-/** Two-tone illustrated icons for room-type chips. */
 function bk_type_icon($type){
-    $path=match($type){
-        'Private room'=>'<path d="M4 15h28v12H4Z" fill="#FFD86B"/><path d="M4 27v3m28-3v3M4 15V8a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v7"/><rect x="8" y="9.5" width="8" height="5.5" rx="2.5" fill="#fff"/><rect x="20" y="9.5" width="8" height="5.5" rx="2.5" fill="#fff"/>',
-        'Ensuite room'=>'<path d="M3 21h16v7H3Z" fill="#FFD86B"/><path d="M3 28v3m16-3v3M3 21v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6"/><path d="M24 31V9a4 4 0 0 1 8 0v1" /><path d="M29 13.5h6" /><path d="M31 17v1.5m-3 1v1.5m6-1.5v1.5" stroke="#1F6B4C"/>',
-        'Shared room'=>'<path d="M5 4v28M31 4v28" /><path d="M5 12h26M5 25h26" /><path d="M5 9h26v3H5ZM5 22h26v3H5Z" fill="#FFD86B"/><rect x="8" y="6" width="7" height="3" rx="1.5" fill="#fff"/><rect x="8" y="19" width="7" height="3" rx="1.5" fill="#fff"/><path d="M26 12v10" />',
-        'Studio sublet'=>'<path d="M3 15 18 4l15 11v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" fill="#fff"/><path d="M8 32V20h8v12" fill="#FFD86B"/><rect x="21" y="19" width="7" height="6" rx="1.5" fill="#D7EFE0"/><circle cx="14" cy="26.5" r=".6" fill="currentColor"/>',
-        default=>'<rect x="3" y="3" width="13" height="13" rx="4" fill="#FFD86B"/><rect x="20" y="3" width="13" height="13" rx="4"/><rect x="3" y="20" width="13" height="13" rx="4"/><rect x="20" y="20" width="13" height="13" rx="4" fill="#D7EFE0"/>',
-    };
-    return '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'.$path.'</svg>';
+    return bk_icon(match($type){
+        'Private room'=>'bed','Shared room'=>'users','Studio sublet'=>'building','Ensuite room'=>'bath',default=>'grid',
+    },19);
 }
 function bk_logo($size=40){
     $svg=file_get_contents(get_theme_file_path('assets/mark.svg'));
