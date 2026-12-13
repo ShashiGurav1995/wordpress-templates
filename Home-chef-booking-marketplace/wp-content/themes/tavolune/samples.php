@@ -1,0 +1,16 @@
+<?php
+defined('ABSPATH') || exit;
+$rows=[
+    ['Luca Moretti','Italian','New York, NY',85,12,4.98,124,'I grew up rolling pasta at my grandmother’s kitchen table in Bologna. I bring that same ritual to your home, making fresh pasta by hand while your guests settle in.','Heirloom tomato bruschetta | Fresh basil tagliatelle | Lemon panna cotta','We watched Luca roll out the pasta while we caught up over drinks. The lemon panna cotta was the highlight.'],
+    ['Yuki Tanaka','Japanese','Los Angeles, CA',110,8,4.94,86,'My omakase dinners follow the seasons. I work in small courses, finishing each piece of nigiri in front of your guests.','Chilled cucumber salad | Seasonal nigiri selection | Matcha custard','Yuki explained each course and tailored the nigiri to our tastes.'],
+    ['Mateo Cruz','Mexican','Austin, TX',75,16,4.97,103,'I build my menus around fresh masa, fire-roasted vegetables and slow-cooked sauces from Oaxaca. Expect plenty of dishes to pass around the table.','Citrus ceviche | Chicken mole with handmade tortillas | Cinnamon flan','The tortillas were still warm when we sat down. Everyone asked for seconds.'],
+    ['Priya Mehta','Indian','New York, NY',90,14,4.92,78,'I cook the food I grew up eating in Mumbai, with bright chutneys and freshly ground spices. I love building a generous vegetarian feast.','Crisp papdi chaat | Smoked paneer and saffron pulao | Cardamom kulfi','Priya planned an entirely vegetarian birthday menu. We loved the chaat.'],
+    ['Camille Laurent','French','Chicago, IL',120,10,4.96,65,'I pair the techniques of a Lyon bistro with produce from local growers. My favorite evenings end with a warm tart served straight from the oven.','Leek vinaigrette | Roast chicken with tarragon | Apple tarte Tatin','Camille’s apple tart made our anniversary feel special.'],
+    ['Andre Brooks','American','Los Angeles, CA',95,12,4.91,57,'My cooking takes its cues from coastal California. I pair market vegetables with local seafood and cook most of the meal on the grill.','Little gem salad | Grilled sea bass and sweet corn | Peach cobbler','Andre put together a relaxed dinner on our patio. The sea bass was perfect.'],
+    ['Elena Vidal','Mediterranean','Miami, FL',80,18,4.99,112,'I bring the long Sunday lunches of my childhood in Valencia to your table. My menus center on olive oil, fresh herbs and sharing plates.','Whipped feta and flatbread | Saffron seafood rice | Orange olive oil cake','We passed plates all evening and finished with a lovely citrus cake.'],
+    ['Daniel Park','Korean','San Francisco, CA',100,10,4.93,49,'I make my own ferments and marinades for a Korean barbecue experience with a rotating selection of seasonal banchan.','Scallion pancakes | Pear-marinated beef and banchan | Black sesame ice cream','Daniel brought a whole spread of homemade pickles to go with the barbecue.']
+];
+foreach($rows as $i=>[$name,$cuisine,$city,$price,$max,$rating,$count,$bio,$menu,$quote]) {
+    $id=wp_insert_post(['post_type'=>'tv_chef','post_title'=>$name,'post_content'=>$bio,'post_status'=>'publish','post_author'=>get_users(['role'=>'administrator','fields'=>'ID','number'=>1])[0]??1]);
+    update_post_meta($id,'_tv_info',compact('cuisine','city','price','max','rating','count','menu','quote')+['photo'=>'chef'.$i,'demo'=>true]);
+}

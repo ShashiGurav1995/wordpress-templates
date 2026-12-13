@@ -1,0 +1,6 @@
+outlark/wp-config.php
+outlark/.htaccess
+outlark/wp-content/uploads/
+outlark/wp-content/cache/
+outlark/wp-content/upgrade/
+outlark/wp-content/debug.log

@@ -1,0 +1,9 @@
+/cutrove/*
+!/cutrove/wp-content/
+/cutrove/wp-content/*
+!/cutrove/wp-content/themes/
+!/cutrove/wp-content/plugins/
+/cutrove/wp-content/themes/*
+!/cutrove/wp-content/themes/cutrove/
+/cutrove/wp-content/plugins/*
+!/cutrove/wp-content/plugins/cutrove-market/

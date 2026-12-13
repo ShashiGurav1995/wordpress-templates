@@ -1,0 +1,16 @@
+Sample charger photos from Flickr, found through Openverse (https://openverse.org).
+Each is used under the license shown. They illustrate fictional listings and are unrelated to the people or places pictured.
+Photos were cropped to 3:2 and converted to WebP.
+
+charger0.webp — "Audi Plugin Home" by noyafields — https://www.flickr.com/photos/156463974@N04/48877568192 — CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/
+charger1.webp — "ChargePoint Home Charger Installed" by ken fields — https://www.flickr.com/photos/51925339@N05/50138320016 — CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/
+charger2.webp — "Tesla @ Home" by jurvetson — https://www.flickr.com/photos/44124348109@N01/2779858337 — CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+charger3.webp — "Hyundai IONIQ Electric Car - EV - Charing - Free Car Picture - Give Credit Via Link" by MotorVerso — https://www.flickr.com/photos/154073030@N05/42503815891 — CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+charger4.webp — "Close-up of an electric car charging. Traffic lights in a blurry background" by Ivan Radic — https://www.flickr.com/photos/26344495@N05/50981261653 — CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+charger5.webp — "Electric Vehicle Charger in St. Mary" by GlacierNPS — https://www.flickr.com/photos/43288043@N04/54005571025 — PDM 1.0 https://creativecommons.org/publicdomain/mark/1.0/
+charger6.webp — "PXL_20221029_204457672" by Mulad — https://www.flickr.com/photos/28496375@N00/52466184415 — CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+charger7.webp — "Tesla Model 3 (left) and Chevrolet Bolt EV (right) charging at a ChargePoint on street public charging station. Washington, D.C." by mariordo59 — https://www.flickr.com/photos/30998987@N03/29187090957 — CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/
+charger8.webp — "EV charger at Mt. Hood Skibowl" by OregonDOT — https://www.flickr.com/photos/28364885@N02/12796560824 — CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+charger9.webp — "Charging a vehicle" by OregonDOT — https://www.flickr.com/photos/28364885@N02/51989356669 — CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+charger10.webp — "Solar powered EV charging station" by Open Grid Scheduler / Grid Engine — https://www.flickr.com/photos/29155878@N03/33931157938 — CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+charger11.webp — "Hyundai IONIQ Electric Car - EV - Charing - Free Car Picture - Give Credit Via Link" by MotorVerso — https://www.flickr.com/photos/154073030@N05/28630953868 — CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
