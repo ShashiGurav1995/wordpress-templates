@@ -1,8 +1,7 @@
 <?php
 // ** Database settings ** //
 define( 'DB_NAME', 'wp_mossmorrow_craft_market' );
-define( 'DB_USER', 'shashi' );
-define( 'DB_PASSWORD', 'JiDymCyNGEsNBSeK' );
+require __DIR__ . '/wp-local.php';
 define( 'DB_HOST', 'localhost' );
 define( 'DB_CHARSET', 'utf8mb4' );
 define( 'DB_COLLATE', '' );
@@ -20,10 +19,10 @@ define( 'NONCE_SALT', 'EWnLW]j)!Y(p!-rejZdPb[@dNgLMNT51k>qOEw8+(]16:>VdH!TJ<VE;|
 $table_prefix = 'wp_';
 
 // ** Local development ** //
-define( 'WP_DEBUG', true );
+
 define( 'WP_DEBUG_LOG', true );
 define( 'WP_DEBUG_DISPLAY', false );
-define( 'WP_ENVIRONMENT_TYPE', 'local' );
+
 define( 'FS_METHOD', 'direct' );
 
 if ( ! defined( 'ABSPATH' ) ) {

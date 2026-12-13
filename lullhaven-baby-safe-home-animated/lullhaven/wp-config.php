@@ -7,8 +7,7 @@
 
 // ** Database settings ** //
 define( 'DB_NAME', 'wp_lullhaven_baby_safe_home_animated' );
-define( 'DB_USER', 'shashi' );
-define( 'DB_PASSWORD', 'JiDymCyNGEsNBSeK' );
+require __DIR__ . '/wp-local.php';
 define( 'DB_HOST', 'localhost' );
 define( 'DB_CHARSET', 'utf8mb4' );
 define( 'DB_COLLATE', '' );
@@ -26,10 +25,10 @@ define( 'NONCE_SALT',       '34kCis+4+W)~f?6[}eF1!W6Olhc5YXQXpH;~xKBC1(7Isyd@YyT
 $table_prefix = 'wp_';
 
 // ** Local development ** //
-define( 'WP_DEBUG', true );
+
 define( 'WP_DEBUG_LOG', true );      // wp-content/debug.log
 define( 'WP_DEBUG_DISPLAY', false );
-define( 'WP_ENVIRONMENT_TYPE', 'local' );
+
 define( 'FS_METHOD', 'direct' );
 
 /* That's all, stop editing! Happy publishing. */

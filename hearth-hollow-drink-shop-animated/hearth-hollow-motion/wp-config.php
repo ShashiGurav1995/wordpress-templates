@@ -1,8 +1,7 @@
 <?php
 // ** Database settings ** //
 define( 'DB_NAME', 'wp_hearth_hollow_drink_shop_animated' );
-define( 'DB_USER', 'shashi' );
-define( 'DB_PASSWORD', 'JiDymCyNGEsNBSeK' );
+require __DIR__ . '/wp-local.php';
 define( 'DB_HOST', 'localhost' );
 define( 'DB_CHARSET', 'utf8mb4' );
 define( 'DB_COLLATE', '' );
@@ -20,10 +19,10 @@ define( 'NONCE_SALT',        'QAwi]?:r:7VzC_J^|85?*K}=-C(~Ak#8B7}xFRIGk)//+7[d{}
 $table_prefix = 'wp_';
 
 // ** Local development ** //
-define( 'WP_DEBUG', true );
+
 define( 'WP_DEBUG_LOG', true );      // wp-content/debug.log
 define( 'WP_DEBUG_DISPLAY', false );
-define( 'WP_ENVIRONMENT_TYPE', 'local' );
+
 define( 'FS_METHOD', 'direct' );
 
 /* That's all, stop editing! Happy publishing. */

@@ -7,8 +7,7 @@
 
 // ** Database settings ** //
 define( 'DB_NAME', 'wp_wyndwares_local_makers_animated' );
-define( 'DB_USER', 'shashi' );
-define( 'DB_PASSWORD', 'JiDymCyNGEsNBSeK' );
+require __DIR__ . '/wp-local.php';
 define( 'DB_HOST', 'localhost' );
 define( 'DB_CHARSET', 'utf8mb4' );
 define( 'DB_COLLATE', '' );
@@ -28,10 +27,10 @@ define( 'NONCE_SALT',        '/cMR1s&/#9ta*Ubl8Lb08>vf4*E>fSj/W/1uo+(rsT~LKQEIsZ
 
 $table_prefix = 'wp_';
 
-define( 'WP_DEBUG', true );
+
 define( 'WP_DEBUG_LOG', true );      // wp-content/debug.log
 define( 'WP_DEBUG_DISPLAY', false );
-define( 'WP_ENVIRONMENT_TYPE', 'local' );
+
 define( 'FS_METHOD', 'direct' );
 
 /* Add any custom values between this line and the "stop editing" line. */

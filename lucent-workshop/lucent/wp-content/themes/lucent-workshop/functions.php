@@ -38,8 +38,16 @@ function lucent_workshop_primary_fallback() {
   echo '<ul class="primary-menu"><li><a href="' . esc_url( home_url( '/shop/' ) ) . '">Shop kits</a></li><li><a href="' . esc_url( home_url( '/product-category/ceramics/' ) ) . '">Ceramics</a></li><li><a href="' . esc_url( home_url( '/product-category/painting/' ) ) . '">Art + paint</a></li><li><a href="' . esc_url( home_url( '/workshops/' ) ) . '">Workshops</a></li></ul>';
 }
 
-function lucent_workshop_footer_fallback() {
-  echo '<ul class="footer-menu"><li><a href="' . esc_url( home_url( '/shop/' ) ) . '">All kits</a></li><li><a href="' . esc_url( home_url( '/product-category/new/' ) ) . '">New arrivals</a></li><li><a href="' . esc_url( home_url( '/gift-cards/' ) ) . '">Gift cards</a></li></ul>';
+function lucent_workshop_footer_fallback( $args = array() ) {
+  if ( 'footer_help' === ( $args['theme_location'] ?? '' ) ) {
+    echo '<ul class="footer-menu">';
+    foreach ( array( 'shipping-returns' => 'Shipping and returns', 'order-tracking' => 'Track an order', 'faq' => 'Common questions' ) as $slug => $label ) {
+      echo '<li><a href="' . esc_url( home_url( '/' . $slug . '/' ) ) . '">' . esc_html( $label ) . '</a></li>';
+    }
+    echo '</ul>';
+    return;
+  }
+  echo '<ul class="footer-menu"><li><a href="' . esc_url( home_url( '/shop/' ) ) . '">All kits</a></li><li><a href="' . esc_url( home_url( '/product-category/new/' ) ) . '">New arrivals</a></li><li><a href="' . esc_url( home_url( '/contact/' ) ) . '">Contact us</a></li></ul>';
 }
 
 function lucent_workshop_add_class_to_primary( $args ) {

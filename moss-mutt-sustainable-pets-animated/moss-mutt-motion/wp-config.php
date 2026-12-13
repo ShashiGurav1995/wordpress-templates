@@ -7,8 +7,7 @@
 
 // ** Database settings ** //
 define( 'DB_NAME', 'wp_moss_mutt_sustainable_pets_animated' );
-define( 'DB_USER', 'shashi' );
-define( 'DB_PASSWORD', 'JiDymCyNGEsNBSeK' );
+require __DIR__ . '/wp-local.php';
 define( 'DB_HOST', 'localhost' );
 define( 'DB_CHARSET', 'utf8mb4' );
 define( 'DB_COLLATE', '' );
@@ -28,10 +27,10 @@ define( 'NONCE_SALT',       '>L~BZy_rP+KZX0nH&}0W6P:B+]*}TO{%_20LSru6H#m0CR@S1mh
 
 $table_prefix = 'wp_';
 
-define( 'WP_DEBUG', true );
+
 define( 'WP_DEBUG_LOG', true );      // wp-content/debug.log
 define( 'WP_DEBUG_DISPLAY', false );
-define( 'WP_ENVIRONMENT_TYPE', 'local' );
+
 define( 'FS_METHOD', 'direct' );
 
 /* That's all, stop editing! Happy publishing. */

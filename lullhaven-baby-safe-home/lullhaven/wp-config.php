@@ -23,10 +23,7 @@
 define( 'DB_NAME', 'wp_lullhaven_baby_safe_home' );
 
 /** Database username */
-define( 'DB_USER', 'shashi' );
-
-/** Database password */
-define( 'DB_PASSWORD', 'JiDymCyNGEsNBSeK' );
+require __DIR__ . '/wp-local.php';
 
 /** Database hostname */
 define( 'DB_HOST', 'localhost' );
@@ -85,10 +82,10 @@ $table_prefix = 'wp_';
  *
  * @link https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/
  */
-define( 'WP_DEBUG', true );
+
 define( 'WP_DEBUG_LOG', true );      // wp-content/debug.log
 define( 'WP_DEBUG_DISPLAY', false );
-define( 'WP_ENVIRONMENT_TYPE', 'local' );
+
 define( 'FS_METHOD', 'direct' );
 
 /* Add any custom values between this line and the "stop editing" line. */

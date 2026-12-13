@@ -1,0 +1,181 @@
+/*
+Theme Name: Sayhold
+Description: Personalised keepsakes with a digital message, paired with Sayhold Core and WooCommerce.
+Version: 1.0.0
+Text Domain: sayhold
+Requires PHP: 7.4
+License: GPL-2.0-or-later
+*/
+:root {
+    --sh-paper:#fffdf9; --sh-ink:#2a2030; --sh-clay:#b4462a; --sh-plum:#3b2440;
+    --sh-line:#e6dccd; --sh-bone:#f4ede3; --sh-muted:#6c6170;
+    --sh-display:Gloock,Georgia,serif; --sh-body:"Schibsted Grotesk",system-ui,sans-serif;
+    --sh-mono:"Martian Mono",monospace; --sh-radius:16px;
+    --space:clamp(3rem,6vw,6rem);
+}
+*, *::before, *::after { box-sizing:border-box }
+body { margin:0; background:var(--sh-paper); color:var(--sh-ink); font:1rem/1.6 var(--sh-body) }
+[hidden] { display:none !important }
+img { display:block; width:auto; max-width:100%; height:auto }
+button,input,select,textarea { font:inherit; color:inherit; max-width:100% }
+button,summary { cursor:pointer }
+a { color:inherit; text-decoration-thickness:1px; text-underline-offset:.24em }
+a:hover { color:var(--sh-clay) }
+:focus-visible { outline:3px solid #bb7627; outline-offset:4px }
+h1,h2,h3,h4,p { margin:0 0 1rem }
+h1,h2,h3,h4,.sh-logo { font:400 1.4rem/1.13 var(--sh-display); letter-spacing:-.025em; text-wrap:balance }
+h1,.sh-h1 { font-size:clamp(2.5rem,4.5vw,4.3rem) }
+h2,.sh-h2 { font-size:clamp(2rem,3.5vw,3.4rem) }
+.sh-display { font-size:clamp(2.9rem,5.1vw,5.1rem); line-height:1.05; letter-spacing:-.045em; margin-bottom:1.45rem }
+.sh-eyebrow,.sh-footer__title,.sh-steps__num,.sh-card__studio,.sh-postcard__meta {
+    font:500 .75rem/1.6 var(--sh-mono); text-transform:uppercase; letter-spacing:.08em; color:var(--sh-clay)
+}
+.sh-lede { font-size:clamp(1.05rem,1.4vw,1.3rem); max-width:55ch; color:var(--sh-muted) }
+.sh-wrap { width:min(90%,1280px); margin-inline:auto }
+.sh-wrap--mid,.sh-entry,.sh-prose { max-width:780px; margin-inline:auto }
+.sh-section { padding-block:var(--space) }
+.sh-section--tight,.sh-pagehead,.sh-main--shop,.sh-hero { padding-block:clamp(2.25rem,4vw,4rem) }
+.sh-section--bone,.sh-panel--bone,.sh-pagehead,.sh-quiz__card { background:var(--sh-bone) }
+.sh-section--plum,.sh-announce,.sh-footer { background:var(--sh-plum); color:var(--sh-paper) }
+.sh-section--plum :is(.sh-eyebrow,.sh-lede),.sh-footer__title { color:#f4c5ad }
+.sh-section__head,.sh-cta-band__inner,.sh-toolbar,.sh-footer__bottom,.sh-filters__head,.sh-card__foot {
+    display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap
+}
+.sh-section__head { margin-bottom:2rem }
+.sh-section__head--center { display:block; text-align:center }
+.sh-link { font-weight:600; color:var(--sh-clay) }
+.sh-ico,.sh-mark { flex:none; vertical-align:middle }
+.screen-reader-text:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.sh-skip:focus { position:fixed; inset:1rem auto auto 1rem; z-index:9999; background:white; padding:1rem }
+.sh-header__bar,.sh-header__tools,.sh-trust-strip li,.sh-announce .sh-wrap,.sh-nav__list,.sh-logo,.sh-iconbtn,.sh-hero__tap,.sh-hero__cta,.sh-hero__rating,.sh-chips,.sh-chiprow,.sh-quiz__opts,.sh-footer__legal,.sh-footer__social {
+    display:flex; gap:1rem; align-items:center
+}
+.sh-nav ul,.sh-footer ul,.sh-trust-strip ul,.sh-steps__list,.sh-chips,.sh-grid,.sh-promise,.sh-studios__list,.sh-howsteps { padding:0; margin:0; list-style:none }
+.sh-header a,.sh-footer a,.sh-card a,.sh-occasion,.sh-postcard a,.sh-pill { text-decoration:none }
+.sh-announce .sh-wrap { justify-content:center; gap:.6rem; padding:.5rem 0; font-size:.85rem; text-align:center }
+.sh-header { position:sticky; top:0; background:var(--sh-paper); z-index:90; border-bottom:1px solid var(--sh-line) }
+.sh-header__bar { min-height:82px; justify-content:space-between }
+.sh-logo { gap:.2rem; font-size:2rem; letter-spacing:-.05em }
+.sh-mark { width:1.25em; height:auto }
+.sh-nav__list { font-size:.95rem; font-weight:600; gap:clamp(1rem,2vw,2.25rem) }
+.sh-nav li { position:relative }
+.sh-nav li a { display:block; padding:.6em 0 }
+.sh-nav .sub-menu { display:none; position:absolute; top:100%; left:0; min-width:210px; padding:1rem; background:var(--sh-paper); border:1px solid var(--sh-line); border-radius:12px }
+.sh-nav li:is(:hover,:focus-within,.is-open) > .sub-menu { display:block }
+.sh-iconbtn { padding:.35rem; background:none; border:0; justify-content:center; position:relative }
+.sh-bag__count { position:absolute; right:-.5rem; top:-.35rem; border-radius:50%; background:var(--sh-clay); color:white; font:600 .72rem/1.3rem var(--sh-body); min-width:1.3rem; text-align:center }
+.sh-header__menu,.sh-nav__head,.sh-nav__status,.sh-filters__close,.sh-toolbar__filters { display:none }
+.sh-scrim { position:fixed; inset:0; background:#24142775; z-index:80 }
+.sh-locked { overflow:hidden }
+.sh-search { padding-block:1rem }
+.sh-search form { display:flex; gap:.65rem }
+.sh-search input,.sh-filter input[type=number],.sh-toolbar select { padding:.7rem; border-radius:8px; border:1px solid var(--sh-line); min-width:0 }
+.sh-search input { flex:1 }
+
+/* Home and editorial sections */
+.sh-hero__grid,.sh-studios__grid,.sh-halves__grid,.sh-keep__grid,.sh-split,.sh-inside__grid,.sh-booklayout,.sh-pricing,.sh-shophead {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:clamp(2rem,5vw,5rem)
+}
+.sh-hero__grid { grid-template-columns:1fr 1.08fr }
+.sh-hero__media { position:relative }
+:is(.sh-hero__media,.sh-studios__media,.sh-keep__media,.sh-postcard__media,.sh-shophead__media) img {
+    width:100%; object-fit:cover; aspect-ratio:4/3; border-radius:var(--sh-radius)
+}
+.sh-hero__media img { aspect-ratio:1.15; border-radius:45% 45% 1rem 1rem }
+.sh-hero__tap { position:absolute; left:-1.2rem; bottom:6%; background:white; border-radius:1rem; padding:.85rem 1.15rem; box-shadow:0 10px 35px #321a2526; transform:rotate(-4deg) }
+.sh-hero__tap small { display:block; font: .67rem var(--sh-mono) }
+.sh-hero__tapicon,.sh-steps__icon,.sh-formatcard__icon { display:inline-grid; place-items:center; border-radius:50%; width:3rem; height:3rem; background:var(--sh-clay); color:white }
+.sh-hero__cta,.sh-hero__rating,.sh-chips,.sh-chiprow,.sh-quiz__opts,.sh-footer__legal { flex-wrap:wrap }
+.sh-hero__cta { margin-block:2rem }
+.sh-hero__rating { font-size:.9rem }
+.sh-trust-strip { padding-block:1.5rem; background:var(--sh-bone); font-size:.9rem }
+.sh-trust-strip li { gap:.7rem }
+.sh-trust-strip svg { color:var(--sh-clay) }
+.sh-trust-strip ul,.sh-occasions__grid,.sh-grid--4,.sh-footer__top,.sh-steps__list,.sh-postgrid,.sh-howsteps,.sh-formatgrid,.sh-pricegrid,.sh-reviewhub__list,.sh-promise--row {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.4rem
+}
+.sh-steps__list,.sh-postgrid,.sh-howsteps,.sh-formatgrid,.sh-pricegrid,.sh-reviewhub__list,.sh-promise--row { grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr)) }
+.sh-occasion,.sh-panel,.sh-estimator,.sh-quiz__card,.sh-formatcard,.sh-inside__half { border:1px solid var(--sh-line); border-radius:var(--sh-radius); padding:clamp(1rem,2.3vw,2rem) }
+.sh-occasion { display:grid; gap:.4rem; background:#f9ece3 }
+.sh-occasion:nth-child(3n+2) { background:#e7ede3 }
+.sh-occasion:nth-child(3n) { background:#f0e8ef }
+.sh-occasion:hover { border-color:currentColor }
+.sh-occasion__name { font:1.4rem var(--sh-display) }
+.sh-occasion__count,.sh-hint,.sh-card__rating { font-size:.84rem; color:var(--sh-muted) }
+.sh-steps__item,.sh-howsteps__item { padding:1.5rem 0; border-top:1px solid var(--sh-line) }
+.sh-steps__num { float:right }
+.sh-steps__icon,.sh-formatcard__icon,.sh-postcard__media,.sh-postcard__meta,.sh-chiprow { display:inline-flex; margin-bottom:1rem }
+.sh-quiz__q,.sh-filter { border:0; padding:0; margin:1.5rem 0; min-width:0 }
+.sh-quiz__fast,.sh-check,.sh-promise__item,.sh-studios__list li { display:block; margin-block:.65rem }
+.sh-pill,.sh-chip { display:inline-flex; align-items:center; gap:.5rem; padding:.55rem 1rem; border-radius:2rem; border:1px solid var(--sh-line); background:var(--sh-paper); cursor:pointer }
+.sh-pill:has(:checked),.sh-pill.is-active { border-color:var(--sh-clay); color:var(--sh-clay) }
+.sh-cta-band { background:var(--sh-clay); color:white; padding-block:3rem }
+.sh-footer { padding-block:4rem 2rem }
+.sh-footer a:hover { color:#ffccac }
+.sh-footer__brand { padding-right:1rem }
+.sh-footer__brand .sh-logo,.sh-footer__top { margin-bottom:2rem }
+.sh-footer li { margin-bottom:.5rem }
+.sh-footer__bottom { border-top:1px solid #ffffff40; padding-top:2rem; font-size:.85rem }
+
+/* Shop, product details and page templates */
+.sh-shop { display:grid; grid-template-columns:240px minmax(0,1fr); gap:2rem; margin-top:2rem }
+.sh-shophead { margin-bottom:2rem }
+.sh-toolbar,.sh-chips,.sh-crumbs { margin-bottom:1rem }
+.sh-toolbar { font-size:.9rem }
+.sh-filter { border-top:1px solid var(--sh-line); padding-top:1rem }
+.sh-filter__title,legend { font-weight:600; margin-bottom:.65rem }
+.sh-filter__price { display:flex; gap:.5rem }
+.sh-filter__price input { width:100% }
+.woocommerce .sh-main ul.products { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem 1rem }
+.woocommerce .sh-main ul.products::before,.woocommerce .sh-main ul.products::after { display:none }
+.woocommerce .sh-main ul.products li.product { margin:0; width:100%; float:none }
+.sh-card__media { position:relative; border-radius:var(--sh-radius); overflow:hidden; background:var(--sh-bone) }
+.sh-card__media img,.woocommerce ul.products .sh-card__media a img { width:100%; aspect-ratio:1; object-fit:cover; margin:0 }
+.sh-card__img--alt { position:absolute; inset:0; opacity:0; transition:opacity .3s }
+.sh-card:hover .sh-card__img--alt { opacity:1 }
+.sh-card__flags { position:absolute; top:.75rem; left:.75rem; pointer-events:none }
+.sh-flag { background:var(--sh-paper); border-radius:2rem; padding:.4rem .7rem; font-size:.78rem }
+.sh-card__body,.sh-postcard__body { padding:1rem 0 }
+.sh-card__title,.woocommerce .sh-card__title { font:1.3rem/1.25 var(--sh-display); margin:.4rem 0 }
+.sh-card__foot { margin-top:.65rem; font-weight:600 }
+.sh-shop__main,.sh-halves__preview,.sh-halves__copy,.sh-booklayout > * { min-width:0 }
+.sh-booklayout,.sh-pricing { align-items:start }
+.sh-table,.sh-vs,.sh-entry { overflow-x:auto }
+table { width:100%; border-collapse:collapse }
+td,th,.sh-faq__item { padding:1rem; text-align:left; border-bottom:1px solid var(--sh-line) }
+.sh-inside,.sh-promise--pdp { clear:both; padding-block:2rem }
+.woocommerce div.product .product_title { font-size:clamp(2rem,3.4vw,3.2rem) }
+.woocommerce :is(button,a).button.alt { background:var(--sh-clay); border-radius:3rem; padding:1rem 1.5rem }
+
+@media (max-width:960px) {
+    .sh-header__menu,.sh-nav__head,.sh-filters__close,.sh-toolbar__filters { display:flex; align-items:center; justify-content:space-between }
+    .sh-nav__status,.sh-nav__list { display:block }
+    .sh-nav,.sh-filters { position:fixed; inset:0 auto 0 0; z-index:110; width:min(90vw,390px); padding:1.5rem; background:var(--sh-paper); overflow:auto; visibility:hidden; transform:translateX(-100%) }
+    .sh-nav.is-open,.sh-filters.is-open { visibility:visible; transform:none }
+    .sh-nav .sub-menu { position:static }
+    .sh-header__bar { min-height:66px }
+    .sh-shop { display:block }
+    .sh-trust-strip ul,.sh-occasions__grid,.sh-grid--4,.sh-footer__top { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .sh-hero__grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .sh-hero__cta { gap:.5rem }
+    .sh-hero__cta a { font-size:.94rem; padding:.9em 1em }
+}
+@media (max-width:720px) {
+    .sh-hero__grid,.sh-studios__grid,.sh-halves__grid,.sh-keep__grid,.sh-split,.sh-inside__grid,.sh-booklayout,.sh-pricing,.sh-shophead { grid-template-columns:100% }
+    .sh-logo { font-size:1.6rem }
+    .sh-header__tools,.sh-header__bar { gap:.25rem }
+    .sh-header__account { display:none }
+    .sh-hero__tap { left:.5rem }
+    .sh-hero__media img { aspect-ratio:1.32 }
+    .sh-trust-strip ul,.sh-occasions__grid,.sh-grid--4,.sh-footer__top { gap:1rem .75rem }
+    .sh-trust-strip li { align-items:start; font-size:.8rem }
+    .sh-occasion__name,.sh-card__title,.woocommerce .sh-card__title { font-size:1.1rem }
+    .woocommerce .sh-main ul.products { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .sh-footer__brand { grid-column:1 / -1 }
+    .sh-footer { overflow-wrap:anywhere }
+}
+@media (prefers-reduced-motion:no-preference) {
+    .sh-js-reveal .sh-reveal { transition:opacity .35s,transform .35s }
+    .sh-js-reveal .sh-reveal:not(.is-in) { opacity:0; transform:translateY(12px) }
+}
+svg.sh-ico { width:1.2em; height:1.2em }

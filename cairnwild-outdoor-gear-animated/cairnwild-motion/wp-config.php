@@ -7,8 +7,7 @@
 
 // ** Database settings ** //
 define( 'DB_NAME', 'wp_cairnwild_outdoor_gear_animated' );
-define( 'DB_USER', 'shashi' );
-define( 'DB_PASSWORD', 'JiDymCyNGEsNBSeK' );
+require __DIR__ . '/wp-local.php';
 define( 'DB_HOST', 'localhost' );
 define( 'DB_CHARSET', 'utf8mb4' );
 define( 'DB_COLLATE', '' );
@@ -26,10 +25,10 @@ define( 'NONCE_SALT',       'Mtrimu|W4iWPVz9?Isl0;k2nI>hLdYkgL]q/m:&3-0$dSVx|FVr
 $table_prefix = 'wp_';
 
 // ** Local development ** //
-define( 'WP_DEBUG', true );
+
 define( 'WP_DEBUG_LOG', true );      // wp-content/debug.log
 define( 'WP_DEBUG_DISPLAY', false );
-define( 'WP_ENVIRONMENT_TYPE', 'local' );
+
 define( 'FS_METHOD', 'direct' );
 
 /* That's all, stop editing! Happy publishing. */

@@ -5,8 +5,7 @@
 
 // ** Database settings ** //
 define( 'DB_NAME', 'wp_panforge_kitchen_tools' );
-define( 'DB_USER', 'shashi' );
-define( 'DB_PASSWORD', 'JiDymCyNGEsNBSeK' );
+require __DIR__ . '/wp-local.php';
 define( 'DB_HOST', 'localhost' );
 define( 'DB_CHARSET', 'utf8mb4' );
 define( 'DB_COLLATE', '' );
@@ -23,10 +22,10 @@ define( 'NONCE_SALT',       '{_.}Q^q)nsK|43aVrzj<y3.3%6)mCS]nH4Q@J&3*Ep38+1x@1i,
 
 $table_prefix = 'wp_';
 
-define( 'WP_DEBUG', true );
+
 define( 'WP_DEBUG_LOG', true );      // wp-content/debug.log
 define( 'WP_DEBUG_DISPLAY', false );
-define( 'WP_ENVIRONMENT_TYPE', 'local' );
+
 define( 'FS_METHOD', 'direct' );
 
 /* That's all, stop editing! Happy publishing. */

@@ -9,7 +9,7 @@ RewriteBase /wordpress-templates/resonest-used-instruments/resonest/
 RewriteRule ^index\.php$ - [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /wordpress-templates/resonest-used-instruments/resonest/index.php [L]
+RewriteRule . index.php [L]
 </IfModule>
 
 # END WordPress
