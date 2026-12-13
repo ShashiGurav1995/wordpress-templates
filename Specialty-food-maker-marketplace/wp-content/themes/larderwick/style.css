@@ -417,7 +417,7 @@ fieldset legend{font-weight:650;font-size:.93rem}
 
 /* Guides */
 .steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:18px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;column-gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-content:start}
 .steps li::before{content:counter(s);grid-row:span 2;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px solid var(--damson);font-family:var(--serif);background:var(--whey)}
 .steps b{font-weight:700}
 .steps span{color:var(--ash)}

@@ -29,7 +29,7 @@ $faq_list=function($rows){ ?>
     <label class="range"><span>Guests <output id="est-n">6</output></span><input type="range" id="est-guests" min="2" max="<?=SLK_MAX_GUESTS?>" value="6"></label></div>
     <ul class="bars">
     <?php foreach($formats as $f=>$m):?>
-        <li data-each="<?=esc_attr($m)?>"><span class="bar-label"><?=slt_icon(SLK_FORMATS[$f],17)?><?=esc_html($f)?></span><span class="bar"><i></i></span><b>$0</b></li>
+        <li data-each="<?=esc_attr($m)?>"><span class="bar-label"><?=slt_icon(SLK_FORMATS[$f],17)?><?=esc_html($f)?></span><span class="meter"><i></i></span><b>$0</b></li>
     <?php endforeach?>
     </ul>
     <p class="fine">Median price per guest × guests. Real totals depend on each menu’s minimum and group price.</p>
