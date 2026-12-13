@@ -1,0 +1,7 @@
+.mm-hp { display: none }
+.mm-form fieldset { padding: 1.25rem; border: 1px solid currentColor; border-radius: 1rem; margin-bottom: 1.5rem; min-width: 0 }
+.mm-form legend { font-size: 1.25rem }
+.mm-grid-2 { display: grid; gap: 0 1.25rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)) }
+.mm-form :is(input:not([type=radio],[type=checkbox]), select, textarea) { display: block; width: 100%; padding: .8rem; border: 1px solid currentColor; border-radius: 8px; font: inherit; background: white; color: inherit }
+.mm-chip { margin-right: 1rem }
+.mm-small { font-size: .9rem }

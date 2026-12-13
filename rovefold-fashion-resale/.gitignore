@@ -1,0 +1,9 @@
+/rovefold/*
+!/rovefold/wp-content/
+/rovefold/wp-content/*
+!/rovefold/wp-content/themes/
+!/rovefold/wp-content/plugins/
+/rovefold/wp-content/themes/*
+!/rovefold/wp-content/themes/rovefold/
+/rovefold/wp-content/plugins/*
+!/rovefold/wp-content/plugins/rovefold-market/

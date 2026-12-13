@@ -1,7 +1,6 @@
 <?php
 define( 'DB_NAME', 'wp_crumbwright_baking_pantry_animated' );
-define( 'DB_USER', 'shashi' );
-define( 'DB_PASSWORD', 'JiDymCyNGEsNBSeK' );
+require __DIR__ . '/wp-local.php';
 define( 'DB_HOST', 'localhost' );
 define( 'DB_CHARSET', 'utf8mb4' );
 define( 'DB_COLLATE', '' );
@@ -17,10 +16,10 @@ define( 'NONCE_SALT', 'Gh0gLXBz4H:5BCO-=_+XgC4tIVh,7b2i2NXETSfsCxytEv)r=r~LVpQ!c
 
 $table_prefix = 'wp_';
 
-define( 'WP_DEBUG', true );
+
 define( 'WP_DEBUG_LOG', true );      // wp-content/debug.log
 define( 'WP_DEBUG_DISPLAY', false );
-define( 'WP_ENVIRONMENT_TYPE', 'local' );
+
 define( 'FS_METHOD', 'direct' );
 
 /* That's all, stop editing! Happy publishing. */

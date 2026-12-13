@@ -7,8 +7,7 @@
 
 // ** Database settings ** //
 define( 'DB_NAME', 'wp_morrow_bath' );
-define( 'DB_USER', 'shashi' );
-define( 'DB_PASSWORD', 'JiDymCyNGEsNBSeK' );
+require __DIR__ . '/wp-local.php';
 define( 'DB_HOST', 'localhost' );
 define( 'DB_CHARSET', 'utf8mb4' );
 define( 'DB_COLLATE', '' );
@@ -28,10 +27,10 @@ define( 'NONCE_SALT',        'A7:alBauV_QfZij0xp%d6Y;O!0w(3o<U~Yi3**0n5TS%9FB:MQ
 
 $table_prefix = 'wp_';
 
-define( 'WP_DEBUG', true );
+
 define( 'WP_DEBUG_LOG', true );      // wp-content/debug.log
 define( 'WP_DEBUG_DISPLAY', false );
-define( 'WP_ENVIRONMENT_TYPE', 'local' );
+
 define( 'FS_METHOD', 'direct' );
 
 /* Add any custom values between this line and the "stop editing" line. */

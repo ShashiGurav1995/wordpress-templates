@@ -69,45 +69,45 @@ html.wy-arrive.wy-arrive-out::before { transform: translateX(102%); transition: 
 /* ==========================================================================
    1. Intro (first visit to the home page in a session)
    ========================================================================== */
-.wy-intro {
+.wy-curtain {
 	position: fixed; inset: 0; z-index: 100001;
 	display: grid; place-items: center;
 	color: #fff; overflow: hidden;
 }
-.wy-intro__half {
+.wy-curtain__half {
 	position: absolute; left: 0; right: 0; height: 50.5%;
 	background: var(--enamel);
 	transition: transform .9s var(--wy-io);
 }
-.wy-intro__half--top { top: 0; }
-.wy-intro__half--bot { bottom: 0; }
-.wy-intro__half--bot::before {
+.wy-curtain__half--top { top: 0; }
+.wy-curtain__half--bot { bottom: 0; }
+.wy-curtain__half--bot::before {
 	content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
 	background: var(--wy-dash); transform: scaleX(0); transform-origin: left;
 	animation: wy-grow 1.2s var(--wy-io) .2s forwards;
 }
-.wy-intro.is-open .wy-intro__half--top { transform: translateY(-101%); }
-.wy-intro.is-open .wy-intro__half--bot { transform: translateY(101%); }
-.wy-intro__stage { position: relative; z-index: 1; display: grid; justify-items: center; gap: 1rem; text-align: center; transition: opacity .35s, transform .6s var(--wy-io); }
-.wy-intro.is-open .wy-intro__stage { opacity: 0; transform: scale(.94); }
-.wy-intro__mark { width: clamp(96px, 16vw, 148px); height: auto; overflow: visible; }
-.wy-intro__mark .wy-i-frame { stroke-dasharray: 1; stroke-dashoffset: 1; animation: wy-draw .9s var(--wy-io) .1s forwards; }
-.wy-intro__mark .wy-i-lane { stroke-dasharray: 1; stroke-dashoffset: 1; animation: wy-draw 1s var(--wy-io) .35s forwards; }
-.wy-intro__mark .wy-i-dash { opacity: 0; animation: wy-fade-in .4s 1.15s forwards, wy-march-sm .7s linear 1.15s infinite; }
-.wy-intro__word {
+.wy-curtain.is-open .wy-curtain__half--top { transform: translateY(-101%); }
+.wy-curtain.is-open .wy-curtain__half--bot { transform: translateY(101%); }
+.wy-curtain__stage { position: relative; z-index: 1; display: grid; justify-items: center; gap: 1rem; text-align: center; transition: opacity .35s, transform .6s var(--wy-io); }
+.wy-curtain.is-open .wy-curtain__stage { opacity: 0; transform: scale(.94); }
+.wy-curtain__mark { width: clamp(96px, 16vw, 148px); height: auto; overflow: visible; }
+.wy-curtain__mark .wy-i-frame { stroke-dasharray: 1; stroke-dashoffset: 1; animation: wy-draw .9s var(--wy-io) .1s forwards; }
+.wy-curtain__mark .wy-i-lane { stroke-dasharray: 1; stroke-dashoffset: 1; animation: wy-draw 1s var(--wy-io) .35s forwards; }
+.wy-curtain__mark .wy-i-dash { opacity: 0; animation: wy-fade-in .4s 1.15s forwards, wy-march-sm .7s linear 1.15s infinite; }
+.wy-curtain__word {
 	margin: 0; font-size: clamp(2.2rem, 1.2rem + 4vw, 4rem); font-weight: 780; font-stretch: 82%;
 	letter-spacing: -.03em; line-height: 1; color: #fff; display: flex;
 }
-.wy-intro__word span { display: inline-block; opacity: 0; transform: translateY(.6em) rotate(8deg); animation: wy-letter .8s var(--wy-out) forwards; animation-delay: calc(.55s + var(--i) * 45ms); }
-.wy-intro__tag { margin: 0; color: #D5DEEA; font-size: var(--t-md); opacity: 0; animation: wy-fade-up .8s var(--wy-out) 1.15s forwards; }
-.wy-intro__skip {
+.wy-curtain__word span { display: inline-block; opacity: 0; transform: translateY(.6em) rotate(8deg); animation: wy-letter .8s var(--wy-out) forwards; animation-delay: calc(.55s + var(--i) * 45ms); }
+.wy-curtain__tag { margin: 0; color: #D5DEEA; font-size: var(--t-md); opacity: 0; animation: wy-fade-up .8s var(--wy-out) 1.15s forwards; }
+.wy-curtain__skip {
 	position: absolute; right: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 32px); z-index: 2;
 	padding: .45rem 1rem; border: 1.5px solid rgba(255, 255, 255, .5); border-radius: var(--r-pill);
 	background: transparent; color: #fff; font: inherit; font-size: var(--t-xs); font-weight: 650; cursor: pointer;
 	transition: background-color .2s, color .2s, opacity .3s;
 }
-.wy-intro__skip:hover, .wy-intro__skip:focus-visible { background: #fff; color: var(--enamel); outline: none; }
-.wy-intro.is-open .wy-intro__skip { opacity: 0; }
+.wy-curtain__skip:hover, .wy-curtain__skip:focus-visible { background: #fff; color: var(--enamel); outline: none; }
+.wy-curtain.is-open .wy-curtain__skip { opacity: 0; }
 
 @keyframes wy-draw { to { stroke-dashoffset: 0; } }
 @keyframes wy-grow { to { transform: scaleX(1); } }
@@ -286,7 +286,7 @@ html.wy-motion .lane__reveal { animation-play-state: paused; }
 html.wy-motion .hero.is-go .lane__reveal { animation-play-state: running; }
 html.wy-motion .lane__road { transition: opacity 1s; }
 html.wy-motion .hero:not(.is-go) .lane__road { opacity: 0; }
-html.wy-motion .stop { will-change: transform; }
+html.wy-motion .stop { z-index: 2; will-change: transform; } /* cards ride above the lantern */
 html.wy-motion .stop--1 { --wy-sd: .35s; --wy-sx: -46px; }
 html.wy-motion .stop--2 { --wy-sd: .8s; --wy-sx: 46px; }
 html.wy-motion .stop--3 { --wy-sd: 1.25s; --wy-sx: -46px; }
@@ -308,7 +308,7 @@ html.wy-motion .stop.is-lit .stop__card { box-shadow: 0 0 0 2px var(--marigold),
 html.wy-motion .stop.is-lit .stop__price { color: var(--enamel); }
 
 .wy-walker {
-	position: absolute; left: 0; top: 0; z-index: 3; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+	position: absolute; left: 0; top: 0; z-index: 1; width: 22px; height: 22px; margin: -11px 0 0 -11px;
 	border-radius: 50%; background: var(--marigold);
 	box-shadow: 0 0 0 4px #fff, 0 0 0 5.5px var(--enamel), 0 8px 18px rgba(27, 33, 39, .35);
 	pointer-events: none; opacity: 0; transition: opacity .6s;
@@ -369,8 +369,24 @@ html.wy-motion :is(.btn--primary, .wynd-btn:not(.wynd-btn--ghost), .btn:not(.btn
    ========================================================================== */
 html.wy-motion .wy-tilt { position: relative; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px)); transition: transform .6s var(--wy-out), box-shadow .45s var(--wy-out); }
 html.wy-motion .wy-tilt.is-tilting { transition: transform .14s linear, box-shadow .45s var(--wy-out); --ty: -4px; }
-html.wy-motion .stop__card.wy-tilt.is-tilting { box-shadow: 0 26px 46px -22px rgba(27, 33, 39, .45); }
-html.wy-motion :is(.wynd-mcard, .plan).wy-tilt.is-tilting { box-shadow: 0 30px 50px -28px rgba(27, 33, 39, .45); }
+/* A transform makes the media its own layer; lift it above the card's full-size title
+   link so the save heart stays clickable (the image keeps its own link). */
+html.wy-motion .wynd-lcard__media.wy-tilt { z-index: 1; }
+/* The hero stop cards also run their entrance through opacity/translate/scale. */
+html.wy-motion .stop__card.wy-tilt {
+	transition: transform .6s var(--wy-out), box-shadow .45s var(--wy-out),
+		opacity .8s var(--wy-out) var(--wy-sd, 0s), translate 1.1s var(--wy-out) var(--wy-sd, 0s), scale 1.1s var(--wy-spring) var(--wy-sd, 0s);
+}
+html.wy-motion .stop__card.wy-tilt.is-tilting { transition-duration: .14s, .45s, .8s, 1.1s, 1.1s; transition-timing-function: linear, var(--wy-out), var(--wy-out), var(--wy-out), var(--wy-spring); box-shadow: 0 26px 46px -22px rgba(27, 33, 39, .45); }
+
+/* Maker and plan cards lift (their reveal already owns transform). */
+html.wy-motion :is(.wynd-mcard, .plan)[data-wy] {
+	transition: opacity .85s var(--wy-out) var(--wy-d, 0ms), transform 1s var(--wy-out) var(--wy-d, 0ms), translate .5s var(--wy-spring), box-shadow .45s var(--wy-out);
+}
+html.wy-motion :is(.wynd-mcard, .plan):hover { translate: 0 -6px; box-shadow: 0 30px 50px -28px rgba(27, 33, 39, .45); }
+html.wy-motion .wynd-mcard__cover { overflow: hidden; }
+html.wy-motion .wynd-mcard__cover img { transition: transform .8s var(--wy-out), scale 1.5s var(--wy-out), filter 1.3s var(--wy-out); }
+html.wy-motion .wynd-mcard:hover .wynd-mcard__cover img { transform: scale(1.06); }
 .wy-glare {
 	position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
 	background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 58%);
@@ -487,7 +503,7 @@ html.wy-motion :is(.plan--main, .book-card) { position: relative; }
 
 html.wy-motion .calc__verdict { transition: background-color .4s; }
 html.wy-motion .calc__verdict.wy-flash { animation: wy-flash .7s var(--wy-out); }
-@keyframes wy-flash { 0% { background: var(--marigold); color: var(--ink); } 100% { background: var(--enamel); } }
+@keyframes wy-flash { 0% { box-shadow: 0 0 0 0 rgba(237, 178, 58, .85); transform: scale(1.025); } 100% { box-shadow: 0 0 0 14px rgba(237, 178, 58, 0); transform: none; } }
 html.wy-motion .calc__label output { display: inline-block; }
 
 html.wy-motion .cmp tbody tr[data-wy] .cmp__us {
@@ -502,6 +518,7 @@ html.wy-motion .faq__item summary::after { transition: transform .45s var(--wy-s
 html.wy-motion .faq__item summary { transition: color .2s, padding-left .35s var(--wy-out); }
 html.wy-motion .faq__item summary:hover { color: var(--enamel); padding-left: .35rem; }
 html.wy-motion details:is(.wynd-ask, .wynd-report, .wynd-reply-box)[open] > :not(summary) { animation: wy-drop .45s var(--wy-out); }
+html.wy-motion .faq__item[open] > :not(summary) { animation: wy-fade-up .5s var(--wy-out) .08s both; }
 
 html.wy-motion .lgallery__main { position: relative; }
 html.wy-motion .lgallery__main img { transition: scale .5s var(--wy-out); }
@@ -571,7 +588,7 @@ html.wy-motion .chip:hover .icon { rotate: 90deg; }
 .wy-top.is-on { opacity: 1; translate: 0 0; scale: 1; pointer-events: auto; }
 .wy-top:hover { scale: 1.08; }
 .wy-top:focus-visible { outline: 2px solid var(--enamel); outline-offset: 3px; }
-.wy-top svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
+.wy-top .wy-top__ring { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
 .wy-top circle { fill: none; stroke-width: 3; }
 .wy-top .wy-top__track { stroke: var(--line); }
 .wy-top .wy-top__fill { stroke: var(--marigold); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: var(--wy-top, 1); }
@@ -588,7 +605,7 @@ html.wy-motion .lost__copy > :nth-child(4) { animation-delay: .36s; }
 @media (prefers-reduced-motion: reduce) {
 	html.wy-motion *, html.wy-motion *::before, html.wy-motion *::after { animation: none !important; transition: none !important; }
 	html.wy-motion [data-wy], html.wy-motion .hero * { opacity: 1 !important; transform: none !important; translate: none !important; scale: none !important; clip-path: none !important; filter: none !important; }
-	.wy-wipe, .wy-intro, html.wy-intro::before, html.wy-arrive::before { display: none !important; }
+	.wy-wipe, .wy-curtain, html.wy-intro::before, html.wy-arrive::before { display: none !important; }
 }
 
 @media print {

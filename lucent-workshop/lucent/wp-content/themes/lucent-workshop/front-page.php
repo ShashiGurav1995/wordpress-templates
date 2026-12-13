@@ -216,11 +216,7 @@ $lucent_cat_link = static function ( $slug ) use ( $lucent_shop_url ) {
 	<div><span class="eyebrow"><?php esc_html_e( 'The Lucent letter', 'lucent-workshop' ); ?></span><h2><?php esc_html_e( 'Ideas for your next free afternoon.', 'lucent-workshop' ); ?></h2></div>
 	<div>
 		<p><?php esc_html_e( 'One short email a month: new kits, workshop dates and a project you can try with what you already have.', 'lucent-workshop' ); ?></p>
-		<form class="newsletter-form" action="#" method="post" onsubmit="this.querySelector('button').textContent='Thank you';return false;">
-			<label class="screen-reader-text" for="lucent-newsletter-email"><?php esc_html_e( 'Email address', 'lucent-workshop' ); ?></label>
-			<input id="lucent-newsletter-email" type="email" required placeholder="<?php esc_attr_e( 'Your email address', 'lucent-workshop' ); ?>">
-			<button type="submit"><?php esc_html_e( 'Sign up', 'lucent-workshop' ); ?></button>
-		</form>
+		<?php if ( shortcode_exists( 'lucent_newsletter' ) ) echo do_shortcode( '[lucent_newsletter]' ); ?>
 	</div>
 </div></div></section>
 

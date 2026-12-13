@@ -5,8 +5,7 @@
 
 // ** Database settings ** //
 define( 'DB_NAME', 'wp_luma_lore_keepsakes' );
-define( 'DB_USER', 'shashi' );
-define( 'DB_PASSWORD', 'JiDymCyNGEsNBSeK' );
+require __DIR__ . '/wp-local.php';
 define( 'DB_HOST', 'localhost' );
 define( 'DB_CHARSET', 'utf8mb4' );
 define( 'DB_COLLATE', '' );
@@ -23,10 +22,10 @@ define( 'NONCE_SALT',       'jHL|ENe4=-1cC|cqkm6z5~EWMaKRL~,)XbZZ)og>]2t_suWF]1c
 
 $table_prefix = 'wp_';
 
-define( 'WP_DEBUG', true );
+
 define( 'WP_DEBUG_LOG', true );      // wp-content/debug.log
 define( 'WP_DEBUG_DISPLAY', false );
-define( 'WP_ENVIRONMENT_TYPE', 'local' );
+
 define( 'FS_METHOD', 'direct' );
 
 /* That's all, stop editing! Happy publishing. */

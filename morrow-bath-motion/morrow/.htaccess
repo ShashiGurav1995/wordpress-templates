@@ -5,11 +5,11 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
-RewriteBase /sites/morrow-bath-motion/morrow/
+RewriteBase /wordpress-templates/morrow-bath-motion/morrow/
 RewriteRule ^index\.php$ - [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /sites/morrow-bath-motion/morrow/index.php [L]
+RewriteRule . index.php [L]
 </IfModule>
 
 # END WordPress

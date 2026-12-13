@@ -460,6 +460,26 @@ add_filter(
 	2
 );
 
+/**
+ * esc_url() drops data: URLs, so put the initials avatar back into the final <img>.
+ */
+add_filter(
+	'get_avatar',
+	function ( $avatar, $id_or_email, $size ) {
+		if ( false === strpos( $avatar, "src=''" ) && false === strpos( $avatar, 'src=""' ) ) {
+			return $avatar;
+		}
+		$data = get_avatar_data( $id_or_email, array( 'size' => $size ) );
+		if ( empty( $data['url'] ) || 0 !== strpos( $data['url'], 'data:image/svg+xml;base64,' ) ) {
+			return $avatar;
+		}
+		$avatar = preg_replace( '/\ssrcset=([\'"])[^\'"]*\1/', '', $avatar );
+		return preg_replace( '/src=([\'"])\1/', "src='" . $data['url'] . "'", $avatar, 1 );
+	},
+	10,
+	3
+);
+
 /* -------------------------------------------------------------------------
  * Notices and redirects
  * ---------------------------------------------------------------------- */

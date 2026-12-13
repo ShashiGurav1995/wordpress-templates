@@ -1,1 +1,17 @@
-<?php get_header(); ?><div class="wrap woo-page"><?php if ( have_posts() ) : while ( have_posts() ) : the_post(); ?><article <?php post_class(); ?>><h1 class="section-title"><?php the_title(); ?></h1><?php the_content(); ?></article><?php endwhile; else : ?><h1 class="section-title"><?php esc_html_e( 'Nothing here yet.', 'rhythm-form' ); ?></h1><?php endif; ?></div><?php get_footer(); ?>
+<?php
+/**
+ * Front to the WordPress application. This file doesn't do anything, but loads
+ * wp-blog-header.php which does and tells WordPress to load the theme.
+ *
+ * @package WordPress
+ */
+
+/**
+ * Tells WordPress to load the WordPress theme and output it.
+ *
+ * @var bool
+ */
+define( 'WP_USE_THEMES', true );
+
+/** Loads the WordPress Environment and Template */
+require __DIR__ . '/wp-blog-header.php';

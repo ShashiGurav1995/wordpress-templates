@@ -5,11 +5,11 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
-RewriteBase /sites/coverlore-phone-accessories/coverlore/
+RewriteBase /wordpress-templates/coverlore-phone-accessories/coverlore/
 RewriteRule ^index\.php$ - [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /sites/coverlore-phone-accessories/coverlore/index.php [L]
+RewriteRule . index.php [L]
 </IfModule>
 
 # END WordPress

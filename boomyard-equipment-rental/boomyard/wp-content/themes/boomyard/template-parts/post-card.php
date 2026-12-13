@@ -1,0 +1,18 @@
+<?php
+/**
+ * Journal post card.
+ *
+ * @package Boomyard
+ */
+
+?>
+<article <?php post_class( 'by-post-card' ); ?>>
+	<?php if ( has_post_thumbnail() ) : ?>
+		<a class="by-post-card__media" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true"><?php the_post_thumbnail( 'by-card', array( 'alt' => '', 'loading' => 'lazy' ) ); ?></a>
+	<?php endif; ?>
+	<div class="by-post-card__body">
+		<h3 class="by-post-card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+		<p class="by-post-card__date"><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time></p>
+		<div class="by-post-card__excerpt"><?php the_excerpt(); ?></div>
+	</div>
+</article>

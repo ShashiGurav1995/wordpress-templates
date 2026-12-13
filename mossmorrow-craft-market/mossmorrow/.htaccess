@@ -5,11 +5,11 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
-RewriteBase /sites/mossmorrow-craft-market/mossmorrow/
+RewriteBase /wordpress-templates/mossmorrow-craft-market/mossmorrow/
 RewriteRule ^index\.php$ - [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /sites/mossmorrow-craft-market/mossmorrow/index.php [L]
+RewriteRule . index.php [L]
 </IfModule>
 
 # END WordPress

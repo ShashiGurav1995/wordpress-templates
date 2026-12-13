@@ -1,0 +1,9 @@
+/waggleby/*
+!/waggleby/wp-content/
+/waggleby/wp-content/*
+!/waggleby/wp-content/themes/
+!/waggleby/wp-content/plugins/
+/waggleby/wp-content/themes/*
+!/waggleby/wp-content/themes/waggleby/
+/waggleby/wp-content/plugins/*
+!/waggleby/wp-content/plugins/waggleby-market/

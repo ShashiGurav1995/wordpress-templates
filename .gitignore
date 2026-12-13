@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build files
+dist/
+build/
+.next/
+
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+wp-config.php
+wp-local.php
+
+# WordPress generated files
+wp-content/cache/
+wp-content/upgrade/
+wp-content/uploads/
+wp-content/backups/
+
+# Logs and backups
+*.log
+*.sql
+*.zip
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

@@ -24,6 +24,7 @@ define( 'LHC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LHC_URL', plugin_dir_url( __FILE__ ) );
 
 require_once LHC_DIR . 'includes/helpers.php';
+require_once LHC_DIR . 'includes/db.php';
 require_once LHC_DIR . 'includes/taxonomies.php';
 require_once LHC_DIR . 'includes/product-safety.php';
 require_once LHC_DIR . 'includes/filters.php';
@@ -35,6 +36,11 @@ require_once LHC_DIR . 'includes/order-status.php';
 require_once LHC_DIR . 'includes/emails.php';
 require_once LHC_DIR . 'includes/content-shortcodes.php';
 require_once LHC_DIR . 'includes/seo.php';
+require_once LHC_DIR . 'includes/contact.php';
+require_once LHC_DIR . 'includes/store-setup.php';
+if ( is_admin() ) {
+	require_once LHC_DIR . 'includes/admin-data.php';
+}
 require_once LHC_DIR . 'includes/admin.php';
 require_once LHC_DIR . 'includes/demo-content.php';
 
@@ -56,8 +62,7 @@ add_action(
  */
 function lhc_activate() {
 	lhc_register_taxonomies();
-	lhc_register_booking_post_type();
-	lhc_register_subscriber_post_type();
+	lhc_db_install();
 	flush_rewrite_rules();
 }
 register_activation_hook( __FILE__, 'lhc_activate' );
