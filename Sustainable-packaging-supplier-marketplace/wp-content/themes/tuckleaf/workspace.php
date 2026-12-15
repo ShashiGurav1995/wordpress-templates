@@ -10,7 +10,7 @@ if(!is_page('account')):
     <img class="auth-mark" src="<?=esc_url(tlt_asset('mark.svg'))?>" width="60" height="60" alt="">
     <h1><?=$join?'Join Tuckleaf':'Log in to Tuckleaf'?></h1>
     <?php if($listing):?><p class="muted">Then you’ll go straight back to <b><?=esc_html($listing->post_title)?></b>.</p><?php endif?>
-    <form method="post" class="stack" data-join>
+    <form method="post" class="stack" <?=$join?'data-join':''?>>
         <?php tlt_nonce($join?'join':'login')?>
         <input type="hidden" name="return_id" value="<?=(int)$return?>">
         <?php if($join):?>

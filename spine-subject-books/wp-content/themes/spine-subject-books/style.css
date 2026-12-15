@@ -18,3 +18,8 @@ Text Domain: spine-subject
 #studio-request { width: min(100%, 36rem); margin-block: 1rem }
 #studio-request :is(input:not([hidden]),textarea) { font:inherit; width:100%; padding:.75rem; border:1px solid currentColor; border-radius:.5rem; background:white; color:#242824 }
 .finder-search :is(input,button) { min-width:0; background:none; border:0; color:inherit; font:inherit }.finder-search input { flex:1 }.finder-search button { cursor:pointer; font-size:1.5rem }
+
+@media (max-width: 360px) {
+	.header-inner { gap: 6px; }
+	.header-inner .brand { font-size: 18px; gap: 5px; }
+}

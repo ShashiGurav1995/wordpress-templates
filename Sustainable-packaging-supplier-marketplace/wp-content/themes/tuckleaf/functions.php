@@ -77,7 +77,7 @@ function tlt_stock($p,$big=false){
     ?>
 <div class="stock<?=$big?' big':''?><?=$low?' low':''?><?=$left<$moq?' out':''?>" style="--level:<?=$pct?>%" data-shelf="<?=(int)$shelf?>">
     <span class="stock-bar" aria-hidden="true"><i></i></span>
-    <span class="stock-text"><?php if($left>=$moq):?><b data-left><?=esc_html(tkl_num($left))?></b> in stock<?php if($low):?>, running low<?php endif?><?php else:?><b>Out of stock</b>, ask for a restock date<?php endif?></span>
+    <span class="stock-text"><?php if($left>=$moq):?><b data-left><?=esc_html(tkl_num($left))?></b> <span data-stock-label>in stock</span><?php if($low):?>, running low<?php endif?><?php else:?><b>Out of stock</b>, ask for a restock date<?php endif?></span>
 </div>
 <?php }
 function tlt_claims($p,$detail=false){
@@ -233,6 +233,7 @@ add_action('wp_head',function(){
     if($description)echo '<meta name="description" content="'.esc_attr($description).'">';
     $image=is_singular('tkl_item')?tkl_media(get_queried_object()):tlt_asset('flatlay.webp');
     $url=is_singular()?get_permalink():(is_author()?get_author_posts_url(get_queried_object_id()):home_url('/'));
+    if(is_author() || is_front_page())echo '<link rel="canonical" href="'.esc_url($url).'">';
     foreach(['og:type'=>'website','og:site_name'=>'Tuckleaf','og:title'=>$title,'og:description'=>$description,'og:image'=>$image,'og:url'=>$url,'twitter:card'=>'summary_large_image'] as $k=>$v){
         if($v)echo '<meta '.(str_starts_with($k,'og:')?'property':'name').'="'.esc_attr($k).'" content="'.esc_attr($v).'">';
     }

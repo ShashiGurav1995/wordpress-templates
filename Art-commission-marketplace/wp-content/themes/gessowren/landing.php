@@ -14,7 +14,7 @@ $example=['sketch'=>[70,5,1,'Clean pencil sketch'],'colour'=>[160,10,1,'Flat col
         <h1>Commission original art from independent artists</h1>
         <p class="lede">Pet portraits, house portraits, family scenes and characters. See what a sketch, a colour study and a finished piece cost, book a slot in the artist’s month, and approve the sketch before they paint.</p>
         <form class="hero-search" role="search" action="<?=esc_url(gsw_url('commissions'))?>">
-            <label class="field grow"><span>What would you like made?</span><input type="search" name="q" placeholder="Our dog Juno, a watercolour of the lake house…"></label>
+            <label class="field grow"><span>What would you like made?</span><input type="search" name="q" placeholder="Pet portrait, watercolour"></label>
             <label class="field"><span>Style</span><select name="style"><option value="">Any style</option><?php foreach(GSW_STYLES as $k=>[$label]):?><option value="<?=esc_attr($k)?>"><?=esc_html($label)?></option><?php endforeach?></select></label>
             <button class="btn blue"><?=gst_icon('search',18)?>Find artists</button>
         </form>

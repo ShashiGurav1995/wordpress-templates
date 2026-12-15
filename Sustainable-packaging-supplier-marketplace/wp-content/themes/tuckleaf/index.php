@@ -31,7 +31,7 @@ $nav=['shop'=>'Packaging','services'=>'Book a pro','suppliers'=>'Suppliers','pri
 <div class="tools">
 <a class="icon-link saved-link" href="<?=esc_url(tkl_url('saved'))?>" aria-label="Saved packaging"><?=tlt_icon('heart',21)?><span class="saved-count" data-saved-count hidden></span></a>
 <?php if($member):?>
-<a class="btn" href="<?=esc_url(tkl_url('account'))?>"><?=tlt_icon('message-circle',18)?><span class="only-wide">Orders</span><?php if($unread):?><span class="count" aria-label="<?=(int)$unread?> unread"><?=(int)$unread?></span><?php endif?></a>
+<a class="btn" aria-label="My account and orders" href="<?=esc_url(tkl_url('account'))?>"><?=tlt_icon('message-circle',18)?><span class="only-wide">Orders</span><?php if($unread):?><span class="count" aria-label="<?=(int)$unread?> unread"><?=(int)$unread?></span><?php endif?></a>
 <?php else:?>
 <a class="text-link only-wide" href="<?=esc_url(tkl_url('login'))?>">Log in</a>
 <a class="btn" href="<?=esc_url(tkl_url('join'))?>">Sign up</a>

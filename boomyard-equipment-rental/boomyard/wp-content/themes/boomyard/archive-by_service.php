@@ -1,6 +1,6 @@
 <?php
 /**
- * Pro services archive: setups, inspections, tuning, repairs and lessons.
+ * Pro services archive: operators, inspections, transport and site work.
  *
  * @package Boomyard
  */
@@ -16,8 +16,8 @@ $total  = (int) $wp_query->found_posts;
 <div class="by-wrap by-archive by-archive--pros">
 	<?php boomyard_breadcrumbs(); ?>
 	<header class="by-archive__head">
-		<h1><?php echo esc_html( $term ? $term->name : __( 'Pros who know instruments', 'boomyard' ) ); ?></h1>
-		<p class="by-archive__intro"><?php echo esc_html( $term && $term->description ? $term->description : __( 'Luthiers, tuners, repair benches and teachers. Book a setup, have a used instrument checked before you buy, or get help choosing.', 'boomyard' ) ); ?></p>
+		<h1><?php echo esc_html( $term ? $term->name : __( 'Site services and operators', 'boomyard' ) ); ?></h1>
+		<p class="by-archive__intro"><?php echo esc_html( $term && $term->description ? $term->description : __( 'Find operators, transport providers and inspection crews. Choose a package and request a date.', 'boomyard' ) ); ?></p>
 		<?php if ( $skills && ! is_wp_error( $skills ) ) : ?>
 			<nav class="by-subnav" aria-label="<?php esc_attr_e( 'Services', 'boomyard' ); ?>">
 				<a class="by-chip" href="<?php echo esc_url( $base ); ?>" <?php echo $term ? '' : 'aria-current="page"'; ?>><?php esc_html_e( 'All services', 'boomyard' ); ?></a>
@@ -63,8 +63,8 @@ $total  = (int) $wp_query->found_posts;
 
 	<section class="by-cta-band">
 		<div>
-			<h2><?php esc_html_e( 'Fix, tune or teach instruments?', 'boomyard' ); ?></h2>
-			<p><?php /* translators: %s: fee */ echo esc_html( sprintf( __( 'List your services with three packages and take bookings from buyers who need a check before they pay. Boomyard takes %s%% of completed bookings.', 'boomyard' ), boomyard_setting( 'pro_fee_pct' ) ) ); ?></p>
+			<h2><?php esc_html_e( 'Work with construction crews?', 'boomyard' ); ?></h2>
+			<p><?php /* translators: %s: fee */ echo esc_html( sprintf( __( 'List your services with three packages and take bookings from local contractors. Boomyard takes %s%% of completed bookings.', 'boomyard' ), boomyard_setting( 'pro_fee_pct' ) ) ); ?></p>
 		</div>
 		<a class="by-btn by-btn--primary" href="<?php echo esc_url( boomyard_page_url( 'account', array( 'mode' => 'join', 'as' => 'pro' ) ) ); ?>"><?php esc_html_e( 'Join as a pro', 'boomyard' ); ?></a>
 	</section>

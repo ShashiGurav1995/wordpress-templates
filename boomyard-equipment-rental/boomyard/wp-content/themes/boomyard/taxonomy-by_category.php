@@ -1,6 +1,6 @@
 <?php
 /**
- * Instrument family archive.
+ * Equipment type archive.
  *
  * @package Boomyard
  */

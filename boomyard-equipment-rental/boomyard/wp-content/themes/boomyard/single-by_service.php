@@ -30,7 +30,7 @@ while ( have_posts() ) :
 	$skills   = get_the_terms( $id, 'by_skill' );
 	$modes    = array_filter(
 		array(
-			$s['onsite'] ? __( 'Comes to you or meets you at the play-test', 'boomyard' ) : '',
+			$s['onsite'] ? __( 'On-site service', 'boomyard' ) : '',
 			$s['dropoff'] ? __( 'Workshop drop-off', 'boomyard' ) : '',
 			$s['remote'] ? __( 'Video call', 'boomyard' ) : '',
 		)
@@ -90,7 +90,7 @@ while ( have_posts() ) :
 								<?php endif; ?>
 								<?php if ( ! $is_mine ) : ?>
 									<p class="by-field"><label for="by-sd-<?php echo esc_attr( $tier ); ?>"><?php esc_html_e( 'Preferred day', 'boomyard' ); ?></label><input id="by-sd-<?php echo esc_attr( $tier ); ?>" type="date" name="date" min="<?php echo esc_attr( $tomorrow ); ?>" value="<?php echo esc_attr( $tomorrow ); ?>" required></p>
-									<p class="by-field"><label for="by-sn-<?php echo esc_attr( $tier ); ?>"><?php esc_html_e( 'What is the instrument, and what do you need?', 'boomyard' ); ?></label><textarea id="by-sn-<?php echo esc_attr( $tier ); ?>" name="note" rows="3" maxlength="1000" required></textarea></p>
+									<p class="by-field"><label for="by-sn-<?php echo esc_attr( $tier ); ?>"><?php esc_html_e( 'What equipment and site work do you need?', 'boomyard' ); ?></label><textarea id="by-sn-<?php echo esc_attr( $tier ); ?>" name="note" rows="3" maxlength="1000" required></textarea></p>
 									<button type="submit" class="by-btn by-btn--primary by-btn--wide"><?php /* translators: %s: price */ echo esc_html( sprintf( __( 'Request booking for %s', 'boomyard' ), boomyard_money( $p['price'] ) ) ); ?></button>
 								<?php endif; ?>
 							</form>
@@ -128,7 +128,7 @@ while ( have_posts() ) :
 				<?php if ( ! $is_mine ) : ?>
 					<div class="by-askbox">
 						<h2><?php /* translators: %s: pro */ echo esc_html( sprintf( __( 'Ask %s before booking', 'boomyard' ), strtok( boomyard_member_name( $pro ), ' ' ) ) ); ?></h2>
-						<?php boomyard_message_form( $pro, $id, __( 'Describe the instrument and what it needs', 'boomyard' ), true ); ?>
+						<?php boomyard_message_form( $pro, $id, __( 'Describe your project and site requirements', 'boomyard' ), true ); ?>
 					</div>
 				<?php endif; ?>
 				<?php boomyard_report_form( 'service', $id ); ?>

@@ -48,7 +48,7 @@ $nav=['commissions'=>'Commissions','artists'=>'Artists','prices'=>'Price guide',
 <div class="tools">
 <a class="icon-link saved-link" href="<?=esc_url(gsw_url('saved'))?>" aria-label="Saved"><?=gst_icon('heart',21)?></a>
 <?php if($member):?>
-<a class="btn" href="<?=esc_url(gsw_url('account'))?>"><?=gst_icon('message-circle',18)?><span class="only-wide"><?=gsw_is_artist()?'My studio':'My commissions'?></span><?php if($unread):?><span class="count" aria-label="<?=(int)$unread?> unread"><?=(int)$unread?></span><?php endif?></a>
+<a class="btn" aria-label="My account and commissions" href="<?=esc_url(gsw_url('account'))?>"><?=gst_icon('message-circle',18)?><span class="only-wide"><?=gsw_is_artist()?'My studio':'My commissions'?></span><?php if($unread):?><span class="count" aria-label="<?=(int)$unread?> unread"><?=(int)$unread?></span><?php endif?></a>
 <?php else:?>
 <a class="text-link only-wide" href="<?=esc_url(gsw_url('sell'))?>">For artists</a>
 <a class="text-link only-wide" href="<?=esc_url(gsw_url('login'))?>">Log in</a>

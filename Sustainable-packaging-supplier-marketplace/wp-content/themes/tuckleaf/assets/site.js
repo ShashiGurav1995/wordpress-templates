@@ -12,8 +12,10 @@
   }
 
   // Counts a number to its new value so a changed total reads as a change.
+  const frames = new WeakMap()
   const tween = (el, to, format, ms = 600, from) => {
     if (!el) return
+    cancelAnimationFrame(frames.get(el))
     from = from ?? parseFloat(el.dataset.v ?? to)
     el.dataset.v = to
     if (still || from === to) { el.textContent = format(to); return }
@@ -21,9 +23,9 @@
     const step = t => {
       const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3)
       el.textContent = format(from + (to - from) * e)
-      if (k < 1) requestAnimationFrame(step)
+      if (k < 1) frames.set(el, requestAnimationFrame(step))
     }
-    requestAnimationFrame(step)
+    frames.set(el, requestAnimationFrame(step))
   }
 
   // Navigation
@@ -50,10 +52,11 @@
       })
     }
     search.addEventListener('change', e => { if (e.target.name === 'look') sync() })
-    search.addEventListener('submit', () => {
-      $$('[name=look]', search).forEach(r => { r.disabled = true })
-      $$('select', search).forEach(s => { if (!s.value) s.disabled = true })
+    search.addEventListener('formdata', e => {
+      e.formData.delete('look')
+      $$('select', search).forEach(s => { if (!s.value) e.formData.delete(s.name) })
     })
+    window.addEventListener('pageshow', sync)
     sync()
   }
 
@@ -112,7 +115,11 @@
     })
     $('#tray-text').textContent = picks.length === 1 ? 'Pick one or two more to compare.' : picks.length + ' listings ready to compare.'
     const go = $('#tray-go')
-    go.href = go.href.split('?')[0] + '?ids=' + picks.map(p => p.id).join(',')
+    go.dataset.base ||= go.href
+    const url = new URL(go.dataset.base)
+    url.searchParams.set('ids', picks.map(p => p.id).join(','))
+    if (picks.length < 2) go.removeAttribute('href')
+    else go.href = url.href
     go.setAttribute('aria-disabled', picks.length < 2)
     tray.hidden = false
     requestAnimationFrame(() => requestAnimationFrame(() => tray.classList.add('show')))
@@ -193,6 +200,7 @@
     const qty = form.elements.qty
     const rungs = $$('.ladder-box .ladder li')
     const gauge = $('.stock.big'), left = gauge ? parseInt($('[data-left]', gauge)?.textContent.replace(/,/g, '') || 0) : 0
+    if (gauge) $('[data-stock-label]', gauge).textContent = 'left after this order'
     let last = -1
     const run = snap => {
       let n = parseInt(qty.value) || moq
@@ -210,6 +218,7 @@
       const next = tiers[t + 1]
       $('#tier-note').innerHTML = !valid
         ? 'Choose ' + num(moq) + ' to ' + num(max) + ', in cases of ' + num(caseQty) + '.'
+        : next && next[0] > max ? 'Best available price for the current stock and order limit.'
         : next ? 'Add <b>' + num(next[0] - n) + '</b> more for ' + unit(next[1]) + ' each.' : 'You’re on the best price tier.'
       const fulfil = form.querySelector('[name=fulfil]:checked')?.value || 'parcel'
       const fee = fees[fulfil] || 0
@@ -236,7 +245,7 @@
     const after = $('#q-after')
     const run = () => {
       const r = form.querySelector('[name=slot]:checked')
-      after.textContent = r ? 'Held for you: ' + r.dataset.label + ' (Eastern).' : ''
+      after.textContent = r ? 'Selected: ' + r.dataset.label + ' (Eastern).' : ''
     }
     form.addEventListener('change', run)
     run()

@@ -63,9 +63,9 @@ add_action(
 				'compareUrl' => function_exists( 'boomyard_page_url' ) ? boomyard_page_url( 'compare' ) : home_url( '/' ),
 				'i18n'       => array(
 					'compare'  => __( 'Compare', 'boomyard' ),
-					'compareN' => __( 'Compare %d instruments', 'boomyard' ),
+					'compareN' => __( 'Compare %d machines', 'boomyard' ),
 					'clear'    => __( 'Clear', 'boomyard' ),
-					'max'      => __( 'You can compare up to 4 instruments.', 'boomyard' ),
+					'max'      => __( 'You can compare up to 4 machines.', 'boomyard' ),
 				),
 			)
 		);

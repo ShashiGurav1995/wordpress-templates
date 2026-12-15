@@ -46,7 +46,7 @@ $is_me    = get_current_user_id() === $uid;
 		<div class="by-profile__main">
 			<?php if ( have_posts() ) : ?>
 				<section class="by-section" aria-labelledby="by-prof-listings">
-					<h2 id="by-prof-listings"><?php esc_html_e( 'Instruments', 'boomyard' ); ?></h2>
+					<h2 id="by-prof-listings"><?php esc_html_e( 'Equipment', 'boomyard' ); ?></h2>
 					<div class="by-grid by-grid--cards by-grid--three">
 						<?php
 						while ( have_posts() ) {

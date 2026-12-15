@@ -465,7 +465,7 @@ a.button.alt,
 .pl-quote figcaption { font-size: .9rem; color: var(--muted); }
 .pl-quote figcaption strong { color: var(--ink); }
 
-.pl-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--r); }
+.pl-table-scroll { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--r); }
 .pl-vs__table { min-width: 620px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); border-collapse: separate; border-spacing: 0; overflow: hidden; }
 .pl-vs__table th, .pl-vs__table td { padding: 16px 20px; text-align: center; border-bottom: 1px solid var(--line); }
 .pl-vs__table tbody tr:last-child > * { border-bottom: 0; }
@@ -1190,7 +1190,7 @@ span.pl-status--cancelled, span.pl-status--failed, span.pl-status--refunded { ba
 	.pl-promise__grid { grid-template-columns: 1fr; }
 	.pl-statuslayout, .pl-booklayout { grid-template-columns: 1fr; }
 	.pl-statuslayout__aside, .pl-booklayout__aside { position: static; }
-	.woocommerce div.product, div.product.type-product { grid-template-columns: 1fr; }
+	.woocommerce div.product, div.product.type-product { grid-template-columns: minmax(0, 1fr); }
 	.woocommerce div.product div.images, .woocommerce div.product .woocommerce-product-gallery, .woocommerce div.product div.summary { grid-column: 1; position: static; }
 	.cart-collaterals { grid-template-columns: 1fr; }
 	.cart-collaterals .cart_totals, .cart-collaterals .cross-sells { grid-column: 1; grid-row: auto; }
@@ -1245,3 +1245,6 @@ span.pl-status--cancelled, span.pl-status--failed, span.pl-status--refunded { ba
 	.pl-header, .pl-footer, .pl-news, .pl-announce, .pl-compare-tray { display: none !important; }
 	body { background: #fff; }
 }
+
+div.product.type-product > * { min-width: 0; max-width: 100%; }
+.single-product .summary { overflow-wrap: anywhere; }

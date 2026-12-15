@@ -17,10 +17,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function boomyard_mod( $key ) {
 	$defaults = array(
-		'boomyard_announcement'    => __( 'Every payment is held until you confirm the instrument arrived as described.', 'boomyard' ),
-		'boomyard_hero_title'      => __( 'Used instruments, ready for their next player', 'boomyard' ),
-		'boomyard_hero_text'       => __( 'Buy from independent sellers near you. Play-test before you pay, rent for a week to be sure, and have a pro check it over.', 'boomyard' ),
-		'boomyard_footer_text'     => __( 'Boomyard is a marketplace for pre-owned musical instruments. Sellers and pros are independent. Payments are held by Boomyard until each deal is done.', 'boomyard' ),
+		'boomyard_announcement'    => __( 'Compare equipment rates and arrange pickup or site delivery.', 'boomyard' ),
+		'boomyard_hero_title'      => __( 'Rent equipment for your next job', 'boomyard' ),
+		'boomyard_hero_text'       => __( 'Find machines from local yards. Compare day and week rates, arrange delivery and book an operator when you need one.', 'boomyard' ),
+		'boomyard_footer_text'     => __( 'Boomyard connects contractors with independent equipment owners, operators and site crews.', 'boomyard' ),
 		'boomyard_home_description' => '',
 		'boomyard_instagram'       => '',
 		'boomyard_youtube'         => '',

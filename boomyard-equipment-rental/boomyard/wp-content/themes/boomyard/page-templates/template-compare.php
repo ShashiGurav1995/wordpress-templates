@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: Compare instruments
+ * Template Name: Compare machines
  *
  * @package Boomyard
  */
@@ -18,12 +18,12 @@ while ( have_posts() ) :
 		<?php if ( function_exists( 'boomyard_listing' ) ) : ?>
 			<?php echo do_shortcode( '[boomyard_compare]' ); ?>
 			<section class="by-section" aria-labelledby="by-cmp-faq">
-				<h2 id="by-cmp-faq"><?php esc_html_e( 'Comparing used instruments', 'boomyard' ); ?></h2>
+				<h2 id="by-cmp-faq"><?php esc_html_e( 'Comparing equipment rentals', 'boomyard' ); ?></h2>
 				<?php
 				boomyard_faq(
 					array(
-						array( __( 'How do I add instruments to compare?', 'boomyard' ), __( 'Tick Compare on any listing card or listing page. A tray appears at the bottom of the screen; when you have two to four instruments, choose Compare.', 'boomyard' ) ),
-						array( __( 'What matters most when comparing?', 'boomyard' ), __( 'Condition and known issues first, then what is included and whether you can try it. A cheaper instrument that needs a fret level can cost more in the end.', 'boomyard' ) ),
+						array( __( 'How do I add machines to compare?', 'boomyard' ), __( 'Tick Compare on any listing card or listing page. A tray appears at the bottom of the screen; when you have two to four machines, choose Compare.', 'boomyard' ) ),
+						array( __( 'What matters most when comparing?', 'boomyard' ), __( 'Check operating hours, condition, transport and deposit as well as the rate for the full rental period.', 'boomyard' ) ),
 					)
 				);
 				?>

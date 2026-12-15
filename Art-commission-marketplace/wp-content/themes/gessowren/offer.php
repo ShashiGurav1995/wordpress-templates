@@ -124,8 +124,12 @@ $credit=gsw_meta($p,'credit');
             <small><?=$left?esc_html($left.' of '.$total.' open'):'Booked up'?></small></span></label>
         <?php endforeach?>
     </fieldset>
+    <?php if($uid):?>
     <label class="brief">What should the artist make?<textarea name="message" rows="4" required minlength="20" maxlength="2000" placeholder="Who or what is in it, the mood, colours you love, anything that must be included"></textarea></label>
     <label class="upload"><?=gst_icon('upload',18)?><span>Reference photo (optional)<small>JPG, PNG or WebP up to 5 MB. Share more in messages.</small></span><input type="file" name="reference" accept="image/jpeg,image/png,image/webp"></label>
+    <?php else:?>
+    <p class="fine">Log in or sign up to write your brief and attach a reference photo.</p>
+    <?php endif?>
     <dl class="quote">
         <div><dt id="q-line">Tier</dt><dd id="q-base"><?=esc_html(gsw_money($tiers[$selected][0]))?></dd></div>
         <div id="q-extra-row" hidden><dt>Extra subjects</dt><dd id="q-extra"></dd></div>

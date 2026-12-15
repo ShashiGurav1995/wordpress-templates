@@ -31,11 +31,15 @@ $checked=count(array_filter($suppliers,fn($u)=>tkl_certs($u) && tkl_verified($u)
                 <button class="btn signal">Search</button>
             </div>
         </form>
+        <?php if($products):?>
         <ul class="proof">
             <li><b data-count="<?=count($products)?>"><?=count($products)?></b> packaging listings</li>
             <li><b data-count="<?=count($suppliers)?>"><?=count($suppliers)?></b> independent suppliers</li>
             <li><b data-count="<?=$checked?>"><?=$checked?></b> with certificates checked</li>
         </ul>
+        <?php else:?>
+        <p><a class="text-link" href="<?=esc_url(tkl_url('sell'))?>">List your packaging or services</a></p>
+        <?php endif?>
     </div>
     <?php if($board):?>
     <figure class="board" aria-labelledby="board-cap">
@@ -56,10 +60,13 @@ $checked=count(array_filter($suppliers,fn($u)=>tkl_certs($u) && tkl_verified($u)
         <figcaption id="board-cap">Each step is a volume tier. Order more and the unit price drops: the figure on the right is the best tier.</figcaption>
         <span class="board-stamp" aria-hidden="true"><?=tlt_icon('badge-check',18)?>Claims<br>checked</span>
     </figure>
+    <?php else:?>
+    <img class="hero-photo" src="<?=esc_url(tlt_asset('flatlay.webp'))?>" alt="">
     <?php endif?>
 </div>
 </section>
 
+<?php if($cat_counts):?>
 <section class="section wrap cats-band">
     <h2 class="sr">Shop by category</h2>
     <ul class="cats">
@@ -69,6 +76,7 @@ $checked=count(array_filter($suppliers,fn($u)=>tkl_certs($u) && tkl_verified($u)
     </ul>
 </section>
 
+<?php endif?>
 <?php if($low):?>
 <section class="section wrap">
     <div class="head"><div><h2>Low minimums, real volume prices</h2><p class="muted">Start small to test a size or a supplier. Every listing shows its full price ladder, so you know what the next tier costs.</p></div><a class="text-link" href="<?=esc_url(tkl_url('shop',['sort'=>'moq']))?>">See lowest minimums</a></div>

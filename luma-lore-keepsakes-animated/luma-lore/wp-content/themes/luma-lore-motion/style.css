@@ -49,3 +49,5 @@ Text Domain: luma-lore-motion
 .footer-grid{grid-template-columns:1.6fr repeat(3,1fr)}
 @media(max-width:900px){.concierge-grid{grid-template-columns:1fr;gap:30px}.concierge-aside{position:static}}
 @media(max-width:800px){.footer-pay{display:block;margin:6px 0 0;padding:0;border:0}.search-panel form{flex-wrap:wrap}.search-panel button{padding:12px 22px}}
+
+.footer-brand { min-width: 0; overflow-wrap: anywhere; }

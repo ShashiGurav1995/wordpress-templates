@@ -1,0 +1,6 @@
+# Machine-specific WordPress configuration and media
+/wp-config.php
+/wp-content/uploads/
+/wp-content/cache/
+/wp-content/upgrade/
+/wp-content/backups/

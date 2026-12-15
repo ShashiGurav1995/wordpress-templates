@@ -404,12 +404,12 @@ function tkl_slots($p,$limit=8){
         $day=$d->modify('+'.$i.' days')->format('Y-m-d');
         $row=[];
         foreach($hours as $h)if(tkl_slot_ok($p,$day,$h))$row[$h]=tkl_slot_open($p,$day,$h);
-        if($row)$out[$day]=$row;
+        if(in_array(true,$row,true))$out[$day]=$row;
     }
     return $out;
 }
 function tkl_next_slot($p){
-    foreach(tkl_slots($p,10) as $day=>$row)foreach($row as $h=>$open)if($open)return [$day,$h];
+    foreach(tkl_slots($p,1) as $day=>$row)foreach($row as $h=>$open)if($open)return [$day,$h];
     return null;
 }
 

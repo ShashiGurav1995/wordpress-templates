@@ -143,7 +143,7 @@ $includes=(array)bcl_meta($p,'includes');
             <?php foreach($modes as $m):?><label><input type="radio" name="mode" value="<?=esc_attr($m)?>" <?php checked($m,$mode)?>><span><?=bct_icon(BCL_MODES[$m],18)?><?=esc_html($m)?></span></label><?php endforeach?>
         </fieldset>
         <div class="pair tight">
-            <label>Date<input type="date" name="date" min="<?=esc_attr(array_key_first($open)??wp_date('Y-m-d'))?>" max="<?=esc_attr(wp_date('Y-m-d',strtotime('+'.BCL_HORIZON.' days')))?>" value="<?=esc_attr($date)?>" <?=$member?'required':''?>></label>
+            <label>Date<input type="date" name="date" min="<?=esc_attr(array_key_first($open)??wp_date('Y-m-d'))?>" max="<?=esc_attr(bcl_today()->modify('+'.BCL_HORIZON.' days')->format('Y-m-d'))?>" value="<?=esc_attr($date)?>" <?=$member?'required':''?>></label>
             <label>Time<?php bct_window_select('window',$window,$windows)?></label>
         </div>
         <small id="date-warn" class="warn" hidden><?=bct_icon('info',14)?><span></span></small>

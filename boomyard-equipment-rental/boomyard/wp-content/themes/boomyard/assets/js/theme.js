@@ -95,7 +95,7 @@
 		if (box.checked) {
 			if (list.length >= 4) {
 				box.checked = false;
-				alert(T.i18n.max || 'You can compare up to 4 instruments.');
+				alert(T.i18n.max || 'You can compare up to 4 machines.');
 				return;
 			}
 			list.push({ id: id, title: box.getAttribute('data-title') || id });

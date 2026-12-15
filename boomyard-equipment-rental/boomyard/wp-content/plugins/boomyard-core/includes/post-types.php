@@ -1,6 +1,6 @@
 <?php
 /**
- * Content types: instrument listings, pro services and deals; families, brands and skills.
+ * Content types: equipment listings, pro services and deals; families, brands and skills.
  *
  * @package BoomyardCore
  */

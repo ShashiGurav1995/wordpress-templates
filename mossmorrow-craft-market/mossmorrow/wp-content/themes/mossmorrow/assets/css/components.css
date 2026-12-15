@@ -261,3 +261,9 @@ a.story:hover{transform:translateY(-4px)}
 	.search-form-mm button{padding:0 14px}
 	.tools{gap:10px}
 }
+
+.newsletter-in > *, .mm-nl { min-width: 0; }
+@media (max-width: 360px) {
+	.mm-nl button { padding-inline: 12px; }
+	.newsletter h2 { font-size: 32px; }
+}

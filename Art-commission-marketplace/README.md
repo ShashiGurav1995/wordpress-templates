@@ -12,6 +12,8 @@ Start WampServer's Apache and MySQL services. The database is `wp_gessowren`. Th
 
 The site has 16 fictional sample listings from 10 fictional artists, with illustrative ratings and sample reviews. Their example images are public-domain paintings and drawings by historical artists, each credited on its listing. Search indexing is turned off. One sample artist, Hearthlight Portraits, has their portfolio left unchecked on purpose, so you can see the moderation queue with something in it. Kennel & Easel is fully booked this month, so you can see how a full month looks.
 
+When a guest follows a sign-up or login link on the request form, Gessowren keeps their quote choices in this browser tab for up to 30 minutes. The brief and photo fields appear after sign-in. The available months and the price are checked again when the client sends the request.
+
 To try every side, sign up as a client and as an artist in two browser profiles. Then use the administrator account to approve the artist's listing and check their portfolio.
 
 | Path | What it is |
@@ -65,9 +67,9 @@ Every page has its own title, meta description, Open Graph tags and a canonical 
 4. Optional, on a test site only: turn on *Discourage search engines* under **Settings → Reading**, then go to **Gessowren → Sample data → Load sample data**. Remove the samples from the same screen before going live.
 5. To give someone moderation access without full admin, create them a user with the **Moderator** role.
 
-## Local verification
+## Manual verification
 
-A scripted run drove these flows end to end over HTTP, through the same forms a browser submits. All 48 checks passed, with no PHP notices.
+Use separate browser profiles for the artist and client. These checks cover the full commission workflow.
 
 1. A filled honeypot and a form sent within two seconds are both refused, and no account is created.
 2. Sign up as an artist, fill in the profile with one slot a month, and check that a listing without the hand-made confirmation is refused. Add a listing with a photo and check it stays hidden until a moderator approves it and checks the portfolio.
@@ -82,3 +84,12 @@ A scripted run drove these flows end to end over HTTP, through the same forms a 
 - **Before public launch:** set up HTTPS, working email for password resets and notifications, backups, and spam protection on sign-up. Publish terms that cover copyright and usage rights, refunds on deposits and acceptable subjects, plus a privacy policy. Leave logged-in pages out of full-page caching. Add a payment provider if Gessowren should collect deposits, then turn indexing back on.
 
 [Design notes, motion and asset credits](wp-content/themes/gessowren/CREDITS.md) · [Sample image credits](wp-content/plugins/gessowren-market/samples/credits.txt)
+
+## Rebuild the installable files
+
+The repository ignores ZIP files. From this template's directory, run these commands in PowerShell to package the [theme](wp-content/themes/gessowren/) and [plugin](wp-content/plugins/gessowren-market/). Each archive contains one folder. Local settings, accounts and database records stay on the original site.
+
+```powershell
+tar.exe -a -c -f gessowren.zip -C wp-content/themes gessowren
+tar.exe -a -c -f gessowren-market.zip -C wp-content/plugins gessowren-market
+```

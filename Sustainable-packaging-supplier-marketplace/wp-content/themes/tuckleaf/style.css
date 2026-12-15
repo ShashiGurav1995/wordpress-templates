@@ -1,6 +1,5 @@
 /*
 Theme Name: Tuckleaf
-Theme URI: http://localhost/wordpress-templates/Sustainable-packaging-supplier-marketplace/
 Description: A sustainable packaging supplier marketplace: listings with volume price ladders, minimum orders and sample requests, certificate-checked environmental claims, bookable packaging pros, price guide and comparison pages. Requires the Tuckleaf Market plugin.
 Version: 1.0.0
 Requires PHP: 8.1
@@ -21,7 +20,9 @@ Text Domain: tuckleaf
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-@view-transition{navigation:auto}
+@media (prefers-reduced-motion:no-preference){
+    @view-transition{navigation:auto}
+}
 ::view-transition-old(root){animation:.18s ease-out both vt-out}
 ::view-transition-new(root){animation:.28s var(--ease) both vt-in}
 @keyframes vt-out{to{opacity:0}}
@@ -159,6 +160,7 @@ legend{font-weight:700;font-size:14.5px;margin-bottom:8px;padding:0}
     repeating-linear-gradient(90deg,transparent 0 13px,rgba(201,168,124,.13) 13px 15px),linear-gradient(180deg,var(--paper),#EFE7D9)}
 .hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:14px;background:radial-gradient(circle at 10px -4px,transparent 10px,var(--paper) 10.5px) 0 0/20px 14px repeat-x}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hero-photo{width:100%;height:auto;border-radius:22px}
 .hero h1{font-size:clamp(42px,5.6vw,78px);font-stretch:68%;font-weight:880;line-height:.93;letter-spacing:-.02em}
 .hero h1 em{font-style:normal;color:var(--leaf);background:linear-gradient(transparent 62%,var(--kraft-2) 62% 92%,transparent 92%);padding:0 .06em}
 .search{margin-top:26px;padding:10px;background:var(--card);border:1.5px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink)}
@@ -467,7 +469,7 @@ details summary::-webkit-details-marker{display:none}
 .supplier-layout{display:grid;grid-template-columns:1fr 340px;gap:36px;margin-bottom:12px}
 
 /* Account */
-.auth-wrap{display:grid;place-items:center}
+.auth-wrap{display:grid;grid-template-columns:minmax(0,1fr);place-items:center}
 .auth{width:min(480px,100%);padding:34px;border-radius:22px;background:var(--card);border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--ink);display:grid;gap:16px;text-align:center}
 .auth form{text-align:left}
 .auth-mark{margin:0 auto;animation:float 4s ease-in-out infinite}
@@ -629,9 +631,9 @@ details summary::-webkit-details-marker{display:none}
     @keyframes drop{from{opacity:0;transform:translateY(-8px)}}
     .tools{margin-left:auto}
     .mini-search{max-width:none}
-    .hero-grid,.split,.claims-grid,.sell-hero,.calc-wrap,.supplier-layout,.steps-cols{grid-template-columns:1fr}
+    .hero-grid,.split,.claims-grid,.sell-hero,.calc-wrap,.supplier-layout,.steps-cols{grid-template-columns:minmax(0,1fr)}
     .board-stamp{bottom:-26px;right:8px;width:84px;height:84px;font-size:10.5px}
-    .item-grid{grid-template-columns:1fr}
+    .item-grid{grid-template-columns:minmax(0,1fr)}
     .order{position:static}
     .order-jump{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;display:flex;justify-content:space-between;align-items:center;padding:10px 10px 10px 18px;border-radius:999px;background:var(--card);border:1.5px solid var(--ink);box-shadow:0 10px 30px -10px rgba(0,0,0,.35);text-decoration:none;transition:transform .35s var(--ease),opacity .35s}
     .order-jump b{font-family:var(--mono);font-weight:500;font-size:18px}
@@ -657,6 +659,18 @@ details summary::-webkit-details-marker{display:none}
     .brand span{font-size:25px}
     .brand img{width:32px;height:32px}
     .header .mini-search{display:none}
+    .bar,.tools{gap:4px}
+    .tools .btn{padding-inline:12px}
+    .browse-tools{width:100%}
+    .sort{flex:1;min-width:0}
+    .sort select{width:100%;min-width:0;padding-inline:9px}
+    #open-filters{display:inline-flex!important;padding-inline:12px}
+    .tray-inner{flex-wrap:wrap;gap:8px 12px}
+    .tray-text{min-width:110px}
+    .auth,.order-card{padding:18px;grid-template-columns:minmax(0,1fr)}
+    .search-kind span{padding-inline:9px}
+    .search-row label,.search-row input,.search-row select{min-width:0}
+    .proof{display:grid;grid-template-columns:repeat(3,1fr);font-size:13px}
     .hero{padding:32px 0 44px}
     .search{box-shadow:4px 4px 0 var(--ink)}
     .search-row{flex-direction:column;align-items:stretch}
@@ -695,6 +709,17 @@ details summary::-webkit-details-marker{display:none}
     .ladder-save{display:none}
 }
 
+@media (max-width:375px){
+  .sort span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .sort select{padding-inline:6px}
+}
+@media (max-width:359px){
+    .header .brand span{display:none}
+    .hero h1{font-size:36px}
+    .board-head{font-size:11px}
+    .board-rows a{grid-template-columns:minmax(0,1fr) auto}
+    .board-rows img{display:none}
+}
 @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;animation-delay:0s!important;scroll-behavior:auto!important}
     ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}

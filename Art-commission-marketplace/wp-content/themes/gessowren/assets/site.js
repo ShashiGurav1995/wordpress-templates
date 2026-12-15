@@ -10,8 +10,10 @@
   }
 
   // Counts a number to its new value so a changed price reads as a change.
+  const frames = new WeakMap()
   const tween = (el, to, format, ms = 550) => {
     if (!el) return
+    cancelAnimationFrame(frames.get(el))
     const from = parseFloat(el.dataset.v ?? to)
     el.dataset.v = to
     if (still || from === to) { el.textContent = format(to); return }
@@ -19,9 +21,9 @@
     const step = t => {
       const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3)
       el.textContent = format(from + (to - from) * e)
-      if (k < 1) requestAnimationFrame(step)
+      if (k < 1) frames.set(el, requestAnimationFrame(step))
     }
-    requestAnimationFrame(step)
+    frames.set(el, requestAnimationFrame(step))
   }
 
   // The one load sequence: the hero commission sheet develops from sketch to finished piece.
@@ -96,7 +98,11 @@
     })
     $('#tray-text').textContent = picks.length === 1 ? 'Pick one or two more to compare.' : picks.length + ' listings ready to compare.'
     const go = $('#tray-go')
-    go.href = go.href.split('?')[0] + '?ids=' + picks.map(p => p.id).join(',')
+    go.dataset.base ||= go.href
+    const url = new URL(go.dataset.base)
+    url.searchParams.set('ids', picks.map(p => p.id).join(','))
+    if (picks.length < 2) go.removeAttribute('href')
+    else go.href = url.href
     go.setAttribute('aria-disabled', picks.length < 2)
     tray.hidden = false
     requestAnimationFrame(() => requestAnimationFrame(() => tray.classList.add('show')))
@@ -169,6 +175,32 @@
     const extra = +form.dataset.extra, licence = +form.dataset.commercial, rushRate = +form.dataset.rush, depositRate = +form.dataset.deposit
     const names = { sketch: 'Sketch', colour: 'Colour study', finished: 'Finished piece' }
     const field = n => form.elements[n]
+    // Carry only quote choices through sign-in. Check the current offer and availability again.
+    const draftKey = 'gessowren:quote:' + location.pathname
+    const choices = ['tier', 'subjects', 'format', 'commercial', 'rush', 'month']
+    if ($('#submit-request')) {
+      try {
+        const draft = JSON.parse(sessionStorage.getItem(draftKey))
+        sessionStorage.removeItem(draftKey)
+        if (draft && Date.now() - draft.time < 30 * 60 * 1000) {
+          for (const input of form.elements) {
+            if (!choices.includes(input.name) || input.disabled) continue
+            const value = draft[input.name]
+            if (input.type === 'number') input.value = Math.min(+input.max, Math.max(1, +value || 1))
+            if (input.type === 'checkbox') input.checked = value === input.value
+            if (input.type === 'radio' && input.value === value) input.checked = true
+          }
+        }
+      } catch {}
+    } else {
+      form.addEventListener('click', e => {
+        if (!e.target.closest('a[href]')) return
+        const data = new FormData(form)
+        const draft = { time: Date.now() }
+        choices.forEach(name => { draft[name] = data.get(name) })
+        try { sessionStorage.setItem(draftKey, JSON.stringify(draft)) } catch {}
+      })
+    }
     const setRow = (id, v) => { const row = $('#' + id + '-row'); row.hidden = !v; if (v) $('#' + id).textContent = money(v) }
     const run = () => {
       const tier = document.querySelector('[form=request-form][name=tier]:checked')?.value || Object.keys(tiers).pop()

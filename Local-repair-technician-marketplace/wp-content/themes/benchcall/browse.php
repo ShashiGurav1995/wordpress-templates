@@ -34,6 +34,7 @@ foreach($all as $p){
     if($q && stripos($p->post_title.' '.$p->post_content.' '.bcl_meta($p,'fixes').' '.bcl_meta($p,'category').' '.get_the_author_meta('display_name',$p->post_author),$q)===false)continue;
     $each=bcl_quote($p,max(1,$items))['each'];
     if($budget && $each>$budget)continue;
+    if(!$valid_date && $window && !in_array($window,(array)bcl_meta($p,'windows'),true))continue;
     if($valid_date && ($window?!bcl_available($p,$date,$window):!bcl_free_windows($p,$date)))continue;
     [$score,$count]=bcl_rating($p->ID);
     if($rating && (float)$score<$rating)continue;
@@ -59,7 +60,7 @@ function bct_finder($vals,$home){
 <form class="finder <?=$home?'':'compact'?>" action="<?=esc_url(bcl_url('repairs'))?>" role="search" aria-label="Find a repair technician">
     <label class="f-cat"><span><?=bct_icon('wrench',16)?>What needs fixing?</span>
         <select name="category"><option value="">Any device</option><?php foreach(BCL_CATEGORIES as $c=>$i):?><option <?php selected($c,$category)?>><?=esc_html($c)?></option><?php endforeach?></select></label>
-    <label class="f-date"><span><?=bct_icon('calendar-days',16)?>Date</span><input type="date" name="date" min="<?=esc_attr(wp_date('Y-m-d'))?>" max="<?=esc_attr(wp_date('Y-m-d',strtotime('+'.BCL_HORIZON.' days')))?>" value="<?=esc_attr($date)?>"></label>
+    <label class="f-date"><span><?=bct_icon('calendar-days',16)?>Date</span><input type="date" name="date" min="<?=esc_attr(wp_date('Y-m-d'))?>" max="<?=esc_attr(bcl_today()->modify('+'.BCL_HORIZON.' days')->format('Y-m-d'))?>" value="<?=esc_attr($date)?>"></label>
     <label class="f-window"><span><?=bct_icon('clock',16)?>Time</span>
         <select name="window"><option value="">Any time</option><?php foreach(BCL_WINDOWS as $w=>[$h,$label]):?><option value="<?=esc_attr($w)?>" <?php selected($w,$window)?>><?=esc_html($label)?></option><?php endforeach?></select></label>
     <label class="f-items"><span><?=bct_icon('layers',16)?>Devices</span>
@@ -137,9 +138,15 @@ $from=$prices?min($prices):0;
         <g class="ticket"><g transform="translate(36 312) rotate(-5)">
             <path d="M0 0h168v28a10 10 0 0 0 0 20v28H0V48a10 10 0 0 0 0-20Z" fill="#FFD23F" stroke="#13233F" stroke-width="3"/>
             <path d="M118 6v64" stroke="#13233F" stroke-width="2" stroke-dasharray="4 5"/>
+            <?php if($prices):?>
             <text class="t-small" x="14" y="28">REPAIRS FROM</text>
-            <text class="t-big" x="14" y="60">$<tspan id="hero-price" data-to="<?=esc_attr((int)$from)?>"><?=(int)$from?></tspan></text>
+            <text class="t-big" x="14" y="60" id="hero-price"><?=esc_html(bcl_money($from))?></text>
             <text class="t-small" x="128" y="44">/DEV</text>
+            <?php else:?>
+            <text class="t-small" x="14" y="28">LOCAL REPAIR</text>
+            <text class="t-big" x="14" y="60">Austin</text>
+            <text class="t-small" x="132" y="44">TX</text>
+            <?php endif?>
         </g></g>
         <g class="sparks" fill="#FFD23F" stroke="#13233F" stroke-width="2">
             <path d="M392 130l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><path d="M540 186l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><path d="M352 404l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
@@ -169,7 +176,7 @@ if($chips):?>
 <div class="toolbar">
     <<?=$saved?'h1':'h2'?> class="results-title"><?php
         if($saved)echo 'Saved repairs';
-        elseif($home)echo 'Most-booked repairs this month';
+        elseif($home)echo 'Featured repairs in Austin';
         else echo count($list).' listing'.(count($list)===1?'':'s').($valid_date?' open '.esc_html(bct_day($date,'D, M j')).($window?' in the '.esc_html(strtolower($window)):''):'').($items?', '.$items.' device'.($items>1?'s':''):'');
     ?></<?=$saved?'h1':'h2'?>>
     <?php if($saved):?><small class="muted">Saved on this device</small>
@@ -208,9 +215,10 @@ if($chips):?>
 <?php if(!$list || $saved):?>
 <div class="empty" <?=$saved?'hidden':''?>>
     <?=bct_icon('tool-case',40)?>
-    <h2><?=$saved?'Nothing saved yet':'No technicians match that search'?></h2>
-    <p><?=$saved?'Tap the heart on a listing to keep it here while you compare.':($valid_date?'Try another day or time window. Evenings and Saturdays fill first.':'Try another device or neighborhood, or clear the filters.')?></p>
-    <a class="btn" href="<?=esc_url(bcl_url('repairs'))?>">Browse all repairs</a>
+    <h2><?=$saved?'Nothing saved yet':($all?'No technicians match that search':'No repairs listed yet')?></h2>
+    <p><?=$saved?'Tap the heart on a listing to keep it here while you compare.':(!$all?'Technicians can publish their services after a moderator reviews them.':($valid_date?'Try another day or time window. Evenings and Saturdays fill first.':'Try another device or neighborhood, or clear the filters.'))?></p>
+    <?php if(!$all && !$saved):?><a class="btn" href="<?=esc_url(bcl_url('fix-with-us'))?>">List your repair services</a>
+    <?php else:?><a class="btn" href="<?=esc_url(bcl_url('repairs'))?>">Browse all repairs</a><?php endif?>
 </div>
 <?php endif?>
 <?php if(!$home && !$saved):?>
@@ -254,6 +262,7 @@ $top=max(array_map(fn($v)=>max($v),$cat_prices?:[[1]]));
     <?php endforeach?>
     </div>
 </section>
+<?php if($cat_prices):?>
 <section class="index-band" aria-labelledby="index-title"><div class="wrap index-grid">
     <div>
         <p class="eyebrow light"><?=bct_icon('activity',16)?>Repair price index</p>
@@ -269,6 +278,7 @@ $top=max(array_map(fn($v)=>max($v),$cat_prices?:[[1]]));
     <?php endforeach?>
     </ul>
 </div></section>
+<?php endif?>
 <section class="wrap section" aria-labelledby="steps-title">
     <h2 id="steps-title">From broken to fixed in three steps</h2>
     <ol class="steps" data-reveal>

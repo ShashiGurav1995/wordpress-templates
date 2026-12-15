@@ -6,8 +6,8 @@
  */
 
 $cols = array(
-	'footer_buy'  => __( 'Buy', 'boomyard' ),
-	'footer_sell' => __( 'Sell and offer services', 'boomyard' ),
+	'footer_buy'  => __( 'Rent', 'boomyard' ),
+	'footer_sell' => __( 'Owners and operators', 'boomyard' ),
 	'footer_help' => __( 'Help', 'boomyard' ),
 );
 $social = array_filter(

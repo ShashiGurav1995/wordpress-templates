@@ -6,18 +6,20 @@
   const money = n => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))
 
   // Counts a number toward its new value so a changed total reads as a change.
+  const frames = new WeakMap()
   const tween = (el, to, format, ms = 650) => {
     if (!el) return
-    const from = parseFloat(el.dataset.v || '0')
+    cancelAnimationFrame(frames.get(el))
+    const from = parseFloat(el.dataset.v ?? to)
     el.dataset.v = to
     if (still || from === to) { el.textContent = format(to); return }
     const t0 = performance.now()
     const step = t => {
       const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3)
       el.textContent = format(from + (to - from) * e)
-      if (k < 1) requestAnimationFrame(step)
+      if (k < 1) frames.set(el, requestAnimationFrame(step))
     }
-    requestAnimationFrame(step)
+    frames.set(el, requestAnimationFrame(step))
   }
 
   // Header: compact once the page scrolls
@@ -38,7 +40,7 @@
     if (msg && !confirm(msg)) e.preventDefault()
   })
 
-  // Hero: the broken device in the headline rotates, the van drives to the pin, the price tag counts up
+  // Hero: the broken device in the headline rotates and the van drives to the pin
   const swap = $('[data-words]')
   if (swap && !still) {
     const words = JSON.parse(swap.dataset.words)
@@ -57,12 +59,6 @@
   }
   const scene = $('.scene svg')
   if (scene && still && scene.pauseAnimations) { scene.setCurrentTime(4.4); scene.pauseAnimations() }
-  const heroPrice = $('#hero-price')
-  if (heroPrice && !still) {
-    const to = +heroPrice.dataset.to
-    heroPrice.textContent = '0'
-    setTimeout(() => tween(heroPrice, to, v => Math.round(v), 900), 1200)
-  }
 
   // Filters sheet
   const sheet = $('#filters')
@@ -159,9 +155,9 @@
       $('#fine-book').hidden = ask; $('#fine-ask').hidden = !ask
       // Windows the technician has open on the chosen date
       let msg = ''
-      if (date?.value) {
-        const free = open[date.value]
-        $$('option', win).forEach(o => o.disabled = !ask && !!free && !free.includes(o.value))
+      const free = open[date.value]
+      $$('option', win).forEach(o => o.disabled = !ask && !!free && !free.includes(o.value))
+      if (date.value) {
         if (!free && !ask) {
           const nextOpen = Object.keys(open).find(d => d > date.value) || Object.keys(open)[0]
           msg = 'The technician isn’t taking bookings then.' + (nextOpen ? ' Next open: ' + fmtDate(nextOpen) + '.' : '')
@@ -178,8 +174,8 @@
       $('#q-line').textContent = money(each) + ' × ' + n + ' device' + (n > 1 ? 's' : '')
       $('#q-multi').hidden = !useMulti
       $('#q-callout').hidden = !fee
-      tween($('#q-sub'), sub, v => money(Math.round(v)))
-      tween($('#q-total'), sub + fee, v => money(Math.round(v)))
+      tween($('#q-sub'), sub, money)
+      tween($('#q-total'), sub + fee, money)
       if (send.name) {
         send.value = ask ? 'enquire' : 'book'
         send.textContent = ask ? 'Send question' : send.dataset.book

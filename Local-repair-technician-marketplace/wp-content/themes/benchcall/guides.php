@@ -28,6 +28,9 @@ $faq_list=function($rows){ ?>
 <p class="eyebrow"><?=bct_icon('receipt',16)?>Repair price index</p>
 <h1>How much does a repair cost in Austin?</h1>
 <p class="lede">Technicians on Benchcall set a price per device, plus a callout fee if they travel to you. These figures come from the <?=count($all)?> listings live right now, so they move as technicians join and change their prices.</p>
+<?php if(!$cats):?>
+<p class="panel" id="index">Prices will appear here when technicians publish their first listings. <a class="text-link" href="<?=esc_url(bcl_url('fix-with-us'))?>">List your repair services</a></p>
+<?php else:?>
 <div class="stats" data-reveal>
     <?php foreach($headline as $c=>$s):?><div><b data-count="<?=esc_attr(round($s['md']))?>" data-prefix="$"><?=esc_html(bcl_money(round($s['md'])))?></b><span>median <?=esc_html(strtolower($c))?> repair, per device</span></div><?php endforeach?>
 </div>
@@ -69,6 +72,7 @@ $faq_list=function($rows){ ?>
 <td><?=!$visit?'Bench or pickup only':((int)bcl_meta($p,'max_items')<2?'1 device per job':esc_html(bcl_money($two['total'])))?></td></tr>
 <?php endforeach?>
 </tbody></table></div>
+<?php endif?>
 <h2 class="spaced">Price questions</h2>
 <?php $faq_list(bct_price_faq())?>
 
@@ -80,7 +84,7 @@ $faq_list=function($rows){ ?>
 <h1>Local repair technician vs brand service vs mail-in vs DIY</h1>
 <p class="lede">Four ways to get a broken device working again. Here’s how they compare on cost, how long you’re without the device, warranty and who handles your data. Benchcall figures are live medians from this site.</p>
 <div class="compare-cards" data-reveal>
-    <article class="pick"><span class="badge"><?=bct_icon('wrench',16)?>Local technician</span><h2>Fixed nearby, often the same day</h2><p>An independent tech fixes it at your place, at their bench or by pickup. You meet the person doing the work.</p><b><?=esc_html(bcl_money($median))?></b><small>median price per device on Benchcall, <?=$same_day?> listing<?=$same_day===1?'':'s'?> with same-day fixes</small></article>
+    <article class="pick"><span class="badge"><?=bct_icon('wrench',16)?>Local technician</span><h2>Fixed nearby, often the same day</h2><p>An independent tech fixes it at your place, at their bench or by pickup. You meet the person doing the work.</p><b><?=$all?esc_html(bcl_money($median)):'Pending listings'?></b><small>median price per device on Benchcall, <?=$same_day?> listing<?=$same_day===1?'':'s'?> with same-day fixes</small></article>
     <article><span class="badge muted-badge"><?=bct_icon('store',16)?>Brand service center</span><h2>Official parts, longer queues</h2><p>The manufacturer’s own service or an authorized shop. Usually genuine parts, but appointments and shipping can take days.</p><b>Varies</b><small>often higher for out-of-warranty repairs</small></article>
     <article><span class="badge muted-badge"><?=bct_icon('package',16)?>Mail-in repair</span><h2>Ship it, wait, ship it back</h2><p>Convenient if nobody fixes your device locally, but you’re without it for a week or more and it travels twice.</p><b>Varies</b><small>plus shipping and insurance</small></article>
     <article><span class="badge muted-badge"><?=bct_icon('hammer',16)?>Do it yourself</span><h2>Cheapest, if it goes well</h2><p>Parts and a guide cost little. Tools, glue, tiny cables and the risk of a second fault are on you.</p><b>Parts only</b><small>no warranty on your own labor</small></article>
@@ -94,7 +98,7 @@ $faq_list=function($rows){ ?>
 <tr><th scope="row">Your data</th><td>Can stay in sight while it’s fixed</td><td>Often reset or backed up first</td><td>Leaves your hands</td><td>Yours to protect</td></tr>
 <tr><th scope="row">Warranty</th><td>30–365 days, stated per listing</td><td>Usually 90 days or more</td><td>Varies by company</td><td>Parts only, if any</td></tr>
 <tr><th scope="row">Older or unusual devices</th><td>Often, ask with a quote</td><td>Often refused once out of support</td><td>Sometimes</td><td>If parts exist</td></tr>
-<tr><th scope="row">Price on Benchcall</th><td><?=esc_html(bcl_money($median))?> median per device</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Price on Benchcall</th><td><?=$all?esc_html(bcl_money($median)):'Pending listings'?> median per device</td><td>–</td><td>–</td><td>–</td></tr>
 </tbody></table></div>
 
 <h2 class="spaced">Which way to get it fixed?</h2>
