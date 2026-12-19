@@ -2,7 +2,7 @@
 defined('ABSPATH') || exit;
 
 add_action('admin_menu',function(){
-    add_menu_page('Daysprig','Daysprig','manage_options','daysprig','ds_admin_page','dashicons-calendar-alt',26);
+    add_menu_page('Dayglint','Dayglint','manage_options','daysprig','ds_admin_page','dashicons-calendar-alt',26);
     add_submenu_page('daysprig','Overview','Overview','manage_options','daysprig','ds_admin_page');
 });
 
@@ -16,7 +16,7 @@ function ds_admin_page(){
     }
     ?>
 <div class="wrap">
-    <h1>Daysprig</h1>
+    <h1>Dayglint</h1>
     <p><?=count($orgs)?> workspaces. Monthly recurring revenue in test mode: <strong><?=esc_html(ds_money($mrr))?></strong> (people × the plan's per-person price).</p>
     <h2>Workspaces</h2>
     <table class="widefat striped">

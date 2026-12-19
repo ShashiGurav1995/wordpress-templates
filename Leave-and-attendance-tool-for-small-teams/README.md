@@ -1,16 +1,18 @@
-# Daysprig leave and attendance tool for small teams
+# Dayglint leave and attendance tool for small teams
 
-Daysprig is a WordPress theme and companion plugin for a small SaaS product: a leave and attendance tool for small teams. It is aimed at small and mid-sized businesses with 3 to 50 people, such as cafés, restaurants, salons, clinics, shops, workshops, agencies and nonprofits, that still track time off on a wall calendar and hours on paper. Prices are in US dollars.
+Dayglint is a WordPress theme and companion plugin for managing leave and attendance. It is aimed at small and mid-sized businesses with 3 to 50 people, such as cafés, restaurants, salons, clinics, shops, workshops, agencies and nonprofits, that still track time off on a wall calendar and hours on paper. Prices are in US dollars.
 
-People request time off from their phone. Daysprig counts the working days, skips weekends and holidays, and shows the balance left before they send it. The right approver gets an alert, sees whether the coverage rule would be broken, and approves or declines in one tap. The team calendar and every balance update themselves. The same people clock in and out from a phone or, on the top plan, a shared tablet kiosk with a four-digit PIN, and admins export the hours for payroll. Each business is a workspace with owners, admins, managers and members, on a Sprout, Team or Grove plan.
+People request time off from their phone. Dayglint counts the working days, skips weekends and holidays, and shows the balance left before they send it. Their approver gets an alert, sees whether the coverage rule would be broken, and approves or declines in one tap. The team calendar and every balance update themselves. Team members clock in and out from a phone or, on the top plan, a shared tablet kiosk with a four-digit PIN, and admins export the hours for payroll. Each business is a workspace with owners, admins, managers and members, on a Sprout, Team or Grove plan.
 
 [Open the local site](http://localhost/wordpress-templates/Leave-and-attendance-tool-for-small-teams/) · [Log in to the app](http://localhost/wordpress-templates/Leave-and-attendance-tool-for-small-teams/login/) · [WordPress admin](http://localhost/wordpress-templates/Leave-and-attendance-tool-for-small-teams/wp-admin/admin.php?page=daysprig) · [Desktop screenshot](desktop.png) · [Mobile screenshot](mobile.png)
+
+[Theme archive](dayglint.zip) · [Plugin archive](dayglint-leave.zip)
 
 ## Local preview
 
 Start WampServer's Apache and MySQL services. The database is `wp_daysprig`. The administrator login, the four sample workspace logins with their kiosk PINs, and the sample kiosk link are in `%USERPROFILE%\daysprig-local-admin.txt`, outside the repository.
 
-The sample workspace is *Bramble & Bean Café*, a fictional Portland café and bakery on the Grove plan with nine people in three teams (Front of house, Kitchen and Bakery). It has leave in every state, last year's vacation for carry-over, two weeks of timesheets with late starts and one missed clock-out, alerts and a test invoice. Its dates are set relative to the day it was loaded, so the dashboard always looks current. Log in as `demo_owner` to see everything, then as `demo_manager` or `demo_member` to see what each role can't do. Search indexing is turned off.
+The sample workspace is *Bramble & Bean Café*, a fictional Portland café and bakery on the Grove plan with nine people in three teams (Front of house, Kitchen and Bakery). It has leave in every state, last year's vacation for carry-over, two weeks of timesheets with late starts and one missed clock-out, alerts and a test invoice. Its sample dates are relative to the day the sample data was loaded. Log in as `demo_owner` to see everything, then as `demo_manager` or `demo_member` to see what each role can't do. Search indexing is turned off.
 
 To try the whole flow from nothing, open **Start free** in a private window, create a workspace, request a day off, then invite a second person from **Team** and approve their request.
 
@@ -18,16 +20,16 @@ To try the whole flow from nothing, open **Start free** in a private window, cre
 |---|---|
 | [wp-content/themes/daysprig/](wp-content/themes/daysprig/) | Theme: the marketing pages, the app screens, the kiosk, design, motion, SEO metadata and structured data. |
 | [wp-content/plugins/daysprig-leave/](wp-content/plugins/daysprig-leave/) | Plugin: workspaces, roles and permissions, leave requests and balances, holidays, timesheets and the kiosk, alerts, plans and billing, demo booking, the wp-admin overview and sample data. |
-| `daysprig.zip`, `daysprig-leave.zip` | Installable copies of the theme and plugin. |
+| `dayglint.zip`, `dayglint-leave.zip` | Installable copies of the theme and plugin. |
 
 ## Design references
 
-The name, the calendar-and-sprig mark, the copy and the artwork are original. The product borrows patterns from four SaaS sites:
+The public identity is Dayglint. The existing folders, database keys and integration hooks retain their daysprig identifiers so installations can upgrade in place. The homepage uses a custom sunrise logo and original meadow illustration. Its date controls change a sample roster without querying employee records.
 
-- **Calendly:** booking without back-and-forth. The [book a demo](http://localhost/wordpress-templates/Leave-and-attendance-tool-for-small-teams/book-a-demo/) page is a day-then-time picker showing only open slots, and the leave request form works the same way: pick the days, see the result straight away.
-- **Intercom:** messages that come to you. The bell shows an unread count and a feed of requests, decisions, late starts and missed clock-outs, each sent only to the people who need it, with confirmation toasts after every action. The hero animation plays a request arriving as a chat-style card.
-- **QuickBooks (QuickBooks Time):** time tracking priced per person, clock in from a phone, a shared kiosk where staff clock in with a PIN, and timesheets exported for payroll.
-- **HubSpot:** tiered plans with a free tier, a monthly or yearly switch that flips every price, a price calculator, a full comparison table and a billing FAQ.
+- [Intercom](https://www.intercom.com/) inspired the product preview and approval notification.
+- [Calendly](https://calendly.com/) informed the two-step date and time selection for demo bookings.
+- [QuickBooks](https://quickbooks.intuit.com/) informed the attendance, timesheet and payroll export workflow.
+- [HubSpot](https://www.hubspot.com/) informed the pricing comparison, self-service signup and demo options.
 
 ## MVP feature map
 
@@ -72,11 +74,11 @@ Balances are never stored: each is worked out from the allowance, any adjustment
 
 The public pages target "leave and attendance tool for small teams" and the booking, pricing, reviews and comparison searches around it:
 
-- [Home](http://localhost/wordpress-templates/Leave-and-attendance-tool-for-small-teams/): the product, with an animated approval in the hero.
+- [Home](http://localhost/wordpress-templates/Leave-and-attendance-tool-for-small-teams/): the product, with a date picker and animated approval in the sample team preview.
 - [Pricing](http://localhost/wordpress-templates/Leave-and-attendance-tool-for-small-teams/pricing/): plans, a price calculator, a feature table and a billing FAQ.
-- [Compare leave and attendance tools](http://localhost/wordpress-templates/Leave-and-attendance-tool-for-small-teams/compare/): Daysprig against spreadsheets, payroll add-on time clocks and full HR suites, by category rather than by named competitor.
+- [Compare leave and attendance tools](http://localhost/wordpress-templates/Leave-and-attendance-tool-for-small-teams/compare/): Dayglint against spreadsheets, payroll add-on time clocks and full HR suites, by category rather than by named competitor.
 - [Customer reviews](http://localhost/wordpress-templates/Leave-and-attendance-tool-for-small-teams/reviews/): filterable by kind of business.
-- [Book a demo](http://localhost/wordpress-templates/Leave-and-attendance-tool-for-small-teams/book-a-demo/): a 20-minute call booked from open slots. Each slot can only be taken once.
+- [Book a demo](http://localhost/wordpress-templates/Leave-and-attendance-tool-for-small-teams/book-a-demo/): a 20-minute call booked from open slots. Each slot can only be taken once. The host sends the meeting link separately using the contact details in the WordPress overview.
 - [Leave and attendance guides](http://localhost/wordpress-templates/Leave-and-attendance-tool-for-small-teams/guides/): a PTO accrual calculator, a leave policy template builder that writes a policy you can copy, this year's and next year's US federal holidays with observed dates, and what attendance records to keep. Each guide cites its sources (BLS, the Department of Labor, 5 U.S.C. 6103, OPM and 29 CFR 516).
 
 Every page has its own title, meta description, Open Graph tags and canonical URL. The home and pricing pages carry SoftwareApplication structured data with the three plans as per-person offers. Pricing adds FAQPage, guides carry Article and BreadcrumbList, and the demo page carries Service. The app, the kiosk, log-in and sign-up are marked noindex and left out of the sitemap. The sample reviews and the sample workspace never appear in structured data.
@@ -84,14 +86,14 @@ Every page has its own title, meta description, Open Graph tags and canonical UR
 ## Install on another WordPress site
 
 1. Use a fresh single-site WordPress install with PHP 8.1 or later. Set **Settings → Permalinks** to *Post name*, **Settings → Reading** to *Your latest posts*, and **Settings → General → Timezone** to your city (the local copy uses Los Angeles). Leave dates, late starts and the kiosk clock all use this time zone.
-2. Upload and activate **daysprig-leave.zip** under **Plugins → Add Plugin → Upload Plugin**. This creates the pages `pricing`, `compare`, `reviews`, `book-a-demo`, `guides` (with four child guides), `login` and `signup`. The app lives at `/app/` and each workspace's kiosk at `/kiosk/<32-character code>/`.
-3. Upload and activate **daysprig.zip** under **Appearance → Themes → Add Theme → Upload Theme**.
-4. Optional, on a test site only: turn on *Discourage search engines* under **Settings → Reading**, then go to **Daysprig → Overview → Sample data → Load sample data**. The four sample passwords and kiosk PINs are shown once on that screen. Remove the samples from the same screen before going live.
-5. **Daysprig → Overview** lists every workspace with its plan, status, people, pending requests and who is clocked in now, test-mode monthly recurring revenue, and upcoming demo calls.
+2. Upload and activate **dayglint-leave.zip** under **Plugins → Add Plugin → Upload Plugin**. This creates the pages `pricing`, `compare`, `reviews`, `book-a-demo`, `guides` (with four child guides), `login` and `signup`. The app lives at `/app/` and each workspace's kiosk at `/kiosk/<32-character code>/`.
+3. Upload and activate **dayglint.zip** under **Appearance → Themes → Add Theme → Upload Theme**.
+4. Optional, on a test site only: turn on *Discourage search engines* under **Settings → Reading**, then go to **Dayglint → Overview → Sample data → Load sample data**. The four sample passwords and kiosk PINs are shown once on that screen. Remove the samples from the same screen before going live.
+5. **Dayglint → Overview** lists every workspace with its plan, status, people, pending requests and who is clocked in now, test-mode monthly recurring revenue, and upcoming demo calls.
 
 ## Connecting payments
 
-Plan changes run in test mode: they apply at once and record an invoice marked *Paid (test mode)*. To take real payments, a developer adds two things:
+Plan changes take effect immediately in test mode. Paid plans create an invoice marked *Paid (test mode)*. No card is charged. A live integration must handle checkout, recurring payments, cancellation, verified webhooks and duplicate event protection with the selected provider. The existing hooks support the following integration points.
 
 ```php
 // 1. Send the owner to your provider's checkout instead of applying the change.
@@ -107,21 +109,7 @@ ds_change_plan($org, $plan, $cycle, true); // records a Paid invoice
 
 ## Local verification
 
-These flows were run end to end against the local copy with a scripted HTTP test that logs in as each role and posts the real forms (CHECKS checks, all passing):
-
-1. Render every public page and guide, check titles, descriptions, canonical links, structured data, `noindex` on log-in, the sitemap and the 404 page. Check `/app/` sends logged-out visitors to log in.
-2. Log in as the owner, admin, manager and member and open all 15 app screens and tabs for each, with no PHP warnings. Unknown app screens return 404.
-3. As a member, check that changing policies, inviting people and exporting CSVs are refused; as an admin, that changing the plan is refused; as a manager, that editing timesheets is refused; and that a forged form without a valid nonce is refused.
-4. Request two days of vacation as a member. Check an overlapping request, one larger than the balance and one that runs into a new year are refused. Check the member can't approve it, the manager sees it, declining without a reason is refused, approving works, a second decision is refused, and the member gets the alert.
-5. Log leave for two teammates on one day, then check a third person's request that day is blocked by the coverage rule until *Approve anyway* is ticked.
-6. Send two requests at the same moment that together exceed the balance, and check exactly one is saved.
-7. Sign up a new business and check it can't open, decide or see another workspace's requests. Check short passwords and duplicate emails are refused.
-8. Clock in, out and back in from a break.
-9. Check a downgrade to Sprout is refused while the workspace has more leave types than Sprout allows, upgrade to Team yearly ($38.40 test invoice for one person), add a type, change the work week, add a holiday, and check a Monday-to-Friday request then counts 3 days. Export attendance and leave as CSV.
-10. Invite a manager, check the invite fails for another address, join, check the role and workspace, and check the invite can't be used twice.
-11. On the kiosk, check a wrong PIN is refused, the right PIN clocks the member in and greets them by name once, and an unknown kiosk link is 404.
-12. Book a demo slot, check the same slot can't be booked again and the honeypot stops bots.
-13. Save settings and a profile, check a weak PIN is refused, and mark alerts as read.
+Chrome checks cover the homepage date controls, mobile menu, pricing calculator, review filters, demo date and time selection, metadata and 11 workspace screens. Local HTTP checks use temporary owner and member accounts for signup, login, invitations, requesting and editing leave, owner approval, member permissions, alerts, cancellation and deletion, clock-in, breaks and test subscription changes. Test mail uses addresses ending in .invalid. Live delivery, payment processing and video conferencing require configuration before launch.
 
 ## Adapting it and launching
 

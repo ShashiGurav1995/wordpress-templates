@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 if(!dst_ready()){
-    wp_die('Activate the Daysprig Leave plugin to use this theme.');
+    wp_die('Activate the Dayglint Leave plugin to use this theme.');
 }
 $view=dst_view();
 if($view==='app'){ require __DIR__.'/app/shell.php'; return; }
@@ -16,24 +16,40 @@ $is_auth=in_array($view,['login','signup'],true);
 <?php wp_head()?>
 </head>
 <body <?php body_class('view-'.$view)?>>
+<?php wp_body_open()?>
 <a class="skip" href="#main">Skip to content</a>
 <?php if(!$is_auth):?>
 <header class="site-head" data-head>
     <div class="wrap head-row">
         <?php dst_brand()?>
         <nav class="nav" id="nav" aria-label="Main">
-            <a href="<?=esc_url(home_url('/#how'))?>">How it works</a>
+            <details class="nav-drop" name="main-nav">
+                <summary>Product <?=dst_icon('chevron-down',15)?></summary>
+                <div>
+                    <a href="<?=esc_url(home_url('/#how'))?>"><?=dst_icon('calendar-check')?>Leave requests</a>
+                    <a href="<?=esc_url(home_url('/#attendance'))?>"><?=dst_icon('clock')?>Attendance tracking</a>
+                    <a href="<?=esc_url(home_url('/#features'))?>"><?=dst_icon('layout-dashboard')?>All features</a>
+                    <a href="<?=esc_url(ds_url('book-a-demo'))?>"><?=dst_icon('calendar-plus')?>Book a demo</a>
+                </div>
+            </details>
             <a href="<?=esc_url(ds_url('pricing'))?>" <?=$view==='pricing'?'aria-current="page"':''?>>Pricing</a>
-            <a href="<?=esc_url(ds_url('guides'))?>" <?=in_array($view,['guides','guide'],true)?'aria-current="page"':''?>>Guides</a>
             <a href="<?=esc_url(ds_url('compare'))?>" <?=$view==='compare'?'aria-current="page"':''?>>Compare</a>
             <a href="<?=esc_url(ds_url('reviews'))?>" <?=$view==='reviews'?'aria-current="page"':''?>>Reviews</a>
+            <details class="nav-drop" name="main-nav">
+                <summary>Resources <?=dst_icon('chevron-down',15)?></summary>
+                <div>
+                    <a href="<?=esc_url(ds_url('guides'))?>"><?=dst_icon('book-open')?>All guides</a>
+                    <?php foreach(DS_GUIDES as $slug=>$guide):?>
+                    <a href="<?=esc_url(ds_url('guides/'.$slug))?>"><?=dst_icon($guide['icon'])?><?=esc_html($guide['short'])?></a>
+                    <?php endforeach?>
+                </div>
+            </details>
             <span class="nav-end">
                 <?php if(is_user_logged_in()):?>
-                    <a class="btn ghost" href="<?=esc_url(ds_app_url())?>">Open Daysprig</a>
+                    <a class="btn ghost" href="<?=esc_url(ds_app_url())?>">Open Dayglint</a>
                 <?php else:?>
                     <a href="<?=esc_url(ds_url('login'))?>">Log in</a>
-                    <a class="btn ghost" href="<?=esc_url(ds_url('book-a-demo'))?>">Book a demo</a>
-                    <a class="btn primary" href="<?=esc_url(ds_url('signup'))?>">Start free</a>
+                    <a class="btn primary" href="<?=esc_url(ds_url('signup'))?>">Get started free <?=dst_icon('arrow-right',17)?></a>
                 <?php endif?>
             </span>
         </nav>
@@ -94,7 +110,7 @@ switch($view){
         </nav>
     </div>
     <div class="wrap foot-base">
-        <p>&copy; <?=esc_html(date('Y'))?> Daysprig. A WordPress template; businesses and people in reviews and sample data are fictional.</p>
+        <p>&copy; <?=esc_html(date('Y'))?> Dayglint. Sample workspaces and reviews use fictional businesses and names.</p>
     </div>
 </footer>
 <?php endif?>

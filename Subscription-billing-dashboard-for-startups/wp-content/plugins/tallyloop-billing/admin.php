@@ -2,7 +2,7 @@
 defined('ABSPATH') || exit;
 
 add_action('admin_menu',function(){
-    add_menu_page('Tallyloop','Tallyloop','manage_options','tallyloop','tl_admin_page','dashicons-update',26);
+    add_menu_page('Recurveil','Recurveil','manage_options','tallyloop','tl_admin_page','dashicons-update',26);
     add_submenu_page('tallyloop','Overview','Overview','manage_options','tallyloop','tl_admin_page');
 });
 
@@ -19,8 +19,8 @@ function tl_admin_page(){
     }
     ?>
 <div class="wrap">
-    <h1>Tallyloop</h1>
-    <p><?=count($orgs)?> workspaces. Tallyloop's own monthly recurring revenue in test mode: <strong><?=esc_html(tl_money($mrr))?></strong>.</p>
+    <h1>Recurveil</h1>
+    <p><?=count($orgs)?> workspaces. Recurveil's own monthly recurring revenue in test mode: <strong><?=esc_html(tl_money($mrr))?></strong>.</p>
     <h2>Workspaces</h2>
     <table class="widefat striped">
         <thead><tr><th>Workspace</th><th>Sells</th><th>Plan</th><th>Status</th><th>Members</th><th>Live subscriptions</th><th>Their MRR</th></tr></thead>
@@ -59,7 +59,7 @@ function tl_admin_page(){
     <ul style="list-style:disc;padding-left:2em">
         <li><code>tallyloop_collect</code>: charge a workspace's customer for a renewal invoice and return <code>true</code> or <code>false</code>.</li>
         <li><code>tallyloop_pay_url</code>: send a customer from the hosted invoice page to the provider's checkout; the webhook then calls <code>tl_invoice_paid($inv, 'link')</code>.</li>
-        <li><code>tallyloop_checkout_url</code>: take payment for a workspace's own Tallyloop plan; the webhook calls <code>tl_change_plan($org, $plan, $cycle, true)</code>.</li>
+        <li><code>tallyloop_checkout_url</code>: take payment for a workspace's own Recurveil plan; the webhook calls <code>tl_change_plan($org, $plan, $cycle, true)</code>.</li>
     </ul>
     <h2 style="margin-top:2em" id="sample">Sample data</h2>
     <?php

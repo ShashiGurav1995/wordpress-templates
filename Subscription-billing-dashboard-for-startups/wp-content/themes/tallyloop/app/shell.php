@@ -35,7 +35,7 @@ $done_msgs=[
     'inv_reminded'=>'Reminder sent with the pay link.','inv_voided'=>'Invoice voided.',
     'automations'=>'Automations saved.',
     'invited'=>'Invite sent.','revoked'=>'Invite revoked.','role'=>'Role updated.','removed'=>'Removed from the workspace.',
-    'settings'=>'Settings saved.','plan'=>'Tallyloop plan updated.','cancelled'=>'Your Tallyloop plan will cancel at the end of the period.','resumed'=>'Your Tallyloop plan will renew as usual.',
+    'settings'=>'Settings saved.','plan'=>'Recurveil plan updated.','cancelled'=>'Your Recurveil plan will cancel at the end of the period.','resumed'=>'Your Recurveil plan will renew as usual.',
     'read'=>'All alerts marked as read.',
 ];
 $done=$done_msgs[tl_query('done')]??'';
@@ -55,7 +55,7 @@ if($screen==='subscription' && !get_query_var('tl_id'))$title='New subscription'
 <head>
 <meta charset="<?php bloginfo('charset')?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?=esc_html($title.' | '.tl_name($org).' | Tallyloop')?></title>
+<title><?=esc_html($title.' | '.tl_name($org).' | Recurveil')?></title>
 <?php wp_head()?>
 </head>
 <body class="app-body">
@@ -91,17 +91,17 @@ if($screen==='subscription' && !get_query_var('tl_id'))$title='New subscription'
                         <?php tlt_feed(tl_alerts($org,6),(int)get_user_meta($uid,'tl_seen_alert',true),'No alerts yet. You\'ll see one when a payment fails or a trial is about to end.')?>
                     </div>
                 </details>
-                <?php if(tl_can('sub.manage')):?><a class="btn primary" href="<?=esc_url(tl_app_url('subscription'))?>"><?=tlt_icon('plus',18)?><span>New subscription</span></a><?php endif?>
+                <?php if(tl_can('sub.manage')):?><a class="btn primary" aria-label="New subscription" href="<?=esc_url(tl_app_url('subscription'))?>"><?=tlt_icon('plus',18)?><span>New subscription</span></a><?php endif?>
             </div>
         </header>
         <?php if($done):?><div class="toast<?=$bad?' bad':''?>" role="status" data-toast><?=tlt_icon($bad?'triangle-alert':'circle-check',19)?><span><?=esc_html($done)?></span><button type="button" class="icon-btn" data-toast-close><?=tlt_icon('x',16)?><span class="sr">Dismiss</span></button></div><?php endif?>
-        <div class="app-content" id="app-main">
+        <main class="app-content" id="app-main">
             <?php
             $file=__DIR__.'/'.$screen.'.php';
             if(isset($done_msgs) && is_file($file) && $screens[$screen][0]!=='Not found')require $file;
             else echo '<p class="empty-state">That screen doesn\'t exist. <a href="'.esc_url(tl_app_url()).'">Go to the dashboard</a></p>';
             ?>
-        </div>
+        </main>
     </div>
 </div>
 <?php wp_footer()?>

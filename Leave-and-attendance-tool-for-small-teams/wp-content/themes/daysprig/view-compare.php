@@ -3,7 +3,7 @@ $fits=[
     ['Paper calendar and spreadsheet','file-spreadsheet','Fine for two or three people who sit together. It breaks the first time two people ask for the same week, or someone asks how many days they have left.','Free, but the owner pays in time'],
     ['Payroll add-on time clock','clock','Good at hours, because it feeds payroll. Leave is usually a balance field rather than a request with an approval, and there\'s rarely a shared calendar.','Usually a monthly base fee plus a per-person fee'],
     ['Full HR suite','building-2','Onboarding, documents, reviews, benefits and leave in one system. Worth it at a hundred people; heavy for a café with twelve.','Often sold per person with annual contracts and setup'],
-    ['Daysprig','sprout','Leave requests, approvals, balances, holidays, a shared calendar and a time clock. Nothing else. Set up in under an hour.','Free up to 5 people, then $4 or $7 per person'],
+    ['Dayglint','sprout','Leave requests, approvals, balances, holidays, a shared calendar and a time clock. Nothing else. Set up in under an hour.','Free up to 5 people, then $4 or $7 per person'],
 ];
 ?>
 <section class="page-hero">

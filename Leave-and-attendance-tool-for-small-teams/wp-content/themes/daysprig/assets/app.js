@@ -1,4 +1,4 @@
-/* Daysprig app: live request preview, running clock timers and the kiosk keypad. */
+/* Dayglint app: live request preview, running clock timers and the kiosk keypad. */
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);

@@ -18,12 +18,13 @@ add_action('wp_enqueue_scripts',function(){
     wp_dequeue_style('classic-theme-styles');
 },20);
 add_action('wp_head',function(){
+    if(dst_view()==='home')echo '<link rel="preload" href="'.esc_url(dst_asset('meadow.webp')).'" as="image" fetchpriority="high">'."\n";
     // Reveal animations only hide content once we know scripts run.
     echo "<script>document.documentElement.classList.add('js')</script>\n";
     echo '<link rel="preload" href="'.esc_url(dst_asset('bricolage.woff2')).'" as="font" type="font/woff2" crossorigin>'."\n";
     echo '<link rel="preload" href="'.esc_url(dst_asset('figtree.woff2')).'" as="font" type="font/woff2" crossorigin>'."\n";
     echo '<link rel="icon" href="'.esc_url(dst_asset('mark.svg')).'" type="image/svg+xml">'."\n";
-    echo '<meta name="theme-color" content="#FBF8F1">'."\n";
+    echo '<meta name="theme-color" content="#FFFAED">'."\n";
     echo '<style>@font-face{font-family:"Bricolage";src:url('.esc_url(dst_asset('bricolage.woff2')).') format("woff2");font-weight:500 800;font-stretch:87.5% 100%;font-display:swap}@font-face{font-family:"Figtree";src:url('.esc_url(dst_asset('figtree.woff2')).') format("woff2");font-weight:400 800;font-display:swap}</style>'."\n";
 },1);
 remove_action('wp_head','print_emoji_detection_script',7);
@@ -35,14 +36,11 @@ function dst_icon($name,$size=20,$label=''){
     $a11y=$label?'role="img" aria-label="'.esc_attr($label).'"':'aria-hidden="true"';
     return '<svg '.$a11y.' class="icon" width="'.(int)$size.'" height="'.(int)$size.'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'.($icons[$name]??'').'</svg>';
 }
-// The mark inline, so the stem can draw itself and the leaves can open.
-function dst_mark($size=36){
-    return '<svg class="mark" width="'.(int)$size.'" height="'.(int)$size.'" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#173A2E"/><path d="M7 15h34" stroke="#2E5E4B" stroke-width="2.2" stroke-linecap="round"/><rect x="12" y="5" width="4" height="7.5" rx="2" fill="#2E5E4B"/><rect x="32" y="5" width="4" height="7.5" rx="2" fill="#2E5E4B"/>'
-        .'<path class="m-stem" pathLength="1" d="M16.5 41c.6-8.4 4.2-15.6 12.8-22.6" fill="none" stroke="#F6F1E4" stroke-width="2.6" stroke-linecap="round"/>'
-        .'<path class="m-leaf m-l1" d="M18.4 31.6c-5.9.7-9.8-2.5-10.4-7.4 5.4-.9 9.7 1.8 10.4 7.4z" fill="#8ED6A4"/><path class="m-leaf m-l2" d="M21.7 25.3c.4-5.8 4.6-9.3 9.7-9.1.1 5.2-3.6 9.1-9.7 9.1z" fill="#8ED6A4"/><path class="m-leaf m-l3" d="M29.6 18.2c1.3-5.6 5.9-8.5 10.6-7.6-.6 5.1-4.7 8.5-10.6 7.6z" fill="#FFB938"/></svg>';
+function dst_mark($size=38){
+    return '<img class="mark" src="'.esc_url(dst_asset('mark.svg')).'" alt="" width="'.(int)$size.'" height="'.(int)$size.'">';
 }
 function dst_brand($class='brand'){ ?>
-<a class="<?=esc_attr($class)?>" href="<?=esc_url(home_url('/'))?>" aria-label="Daysprig home"><?=dst_mark(34)?><span>daysprig</span></a>
+<a class="<?=esc_attr($class)?>" href="<?=esc_url(home_url('/'))?>" aria-label="Dayglint home"><?=dst_mark()?><span>Dayglint</span></a>
 <?php }
 function dst_nonce($action){
     wp_nonce_field('ds_form','ds_nonce',false);
@@ -89,7 +87,7 @@ function dst_guide_title($key){
 // Fictional testimonials written for this template. They are labelled on the page and never sent to structured data.
 const DST_REVIEWS=[
     ['Maribel Ortega','Ortega Family Bakery','cafe','San Antonio, TX','We had a paper calendar taped inside the flour closet. Now the bakers ask for days off on their phones and I approve them between batches. Nobody has double-booked Christmas week since.','No more calendar in the flour closet'],
-    ['Dr. Samuel Price','Lakeside Family Dental','clinic','Madison, WI','The coverage rule is the feature I didn\'t know I needed. We can\'t have three hygienists off on the same day, and Daysprig warns me before I approve the request that would do it.','Coverage checked before I say yes'],
+    ['Dr. Samuel Price','Lakeside Family Dental','clinic','Madison, WI','The coverage rule is the feature I didn\'t know I needed. We can\'t have three hygienists off on the same day, and Dayglint warns me before I approve the request that would do it.','Coverage checked before I say yes'],
     ['Tasha Greene','Copper & Comb Studio','salon','Atlanta, GA','My stylists are booked months out, so they plan time off early. They can see their balance and the team calendar themselves, which ended a lot of "can I check something with you" messages.','Balances people can see for themselves'],
     ['Will Brandt','Brandt Cabinetry','trades','Spokane, WA','The shop tablet by the door is the time clock. Four digits in, four digits out. At the end of the month I export the CSV and hand it to our bookkeeper.','Shop tablet as the time clock'],
     ['Noor Haddad','Fig Leaf Kitchen','restaurant','Dearborn, MI','Line cooks call in sick at 6am. My kitchen manager logs it from her phone and it\'s on the calendar before service. The missed clock-out alerts alone saved us an afternoon of timesheet fixes every week.','Sick calls logged before service'],
@@ -103,10 +101,10 @@ const DST_FAQ=[
     ['Do we need a time clock?','No. People clock in and out from their own phone or computer. On Grove you can also turn any tablet into a shared kiosk where people clock in with a four-digit PIN.'],
     ['Can sick days skip the approval step?','Yes. Each leave type has its own allowance, color and approval setting. Sick leave starts without approval, so a sick call goes straight on the calendar and the approvers get an alert.'],
     ['Can managers approve only their own team?','On Team and Grove, yes. Owners and admins approve anyone. A manager approves requests from people on their own team and sees that team\'s timesheets.'],
-    ['Does Daysprig handle state leave laws for us?','No. Daysprig tracks the policy you set: allowances, holidays and who approves. Paid sick leave rules differ by state and city, so check what applies where you are and set your allowances to match.'],
+    ['Does Dayglint handle state leave laws for us?','No. Dayglint tracks the policy you set: allowances, holidays and who approves. Paid sick leave rules differ by state and city, so check what applies where you are and set your allowances to match.'],
     ['Can I cancel?','Owners can switch plans or cancel from the Billing page at any time. A cancelled plan stays active until the end of the period you paid for, then the workspace moves to Sprout. Your history stays.'],
 ];
-// Category comparison. The Daysprig column describes this template; the others describe a category, not a named product.
+// Category comparison. The Dayglint column describes this template; the others describe a category, not a named product.
 const DST_COMPARE=[
     ['Request leave from a phone, approve in one tap',[false,'partial',true,true]],
     ['Balances that update themselves',[false,'partial',true,true]],
@@ -119,18 +117,30 @@ const DST_COMPARE=[
     ['Set up in under an hour',[true,'partial',false,true]],
     ['Free for up to five people',[true,false,false,true]],
 ];
-const DST_COMPARE_COLS=['Paper calendar and spreadsheet','Payroll add-on time clock','Full HR suite','Daysprig'];
+const DST_COMPARE_COLS=['Paper calendar and spreadsheet','Payroll add-on time clock','Full HR suite','Dayglint'];
 
-/* SEO */
+/* SEO. Public screens provide their own canonical URLs. */
+remove_action('wp_head','rel_canonical');
+add_action('wp',function(){
+    if(in_array(dst_view(),['app','kiosk'],true))remove_action('wp_head','_wp_render_title_tag',1);
+});
+add_filter('wp_robots',function($robots){
+    if(in_array(dst_view(),['app','kiosk','login','signup','404'],true)){
+        unset($robots['index'],$robots['follow']);
+        $robots['noindex']=true;
+        $robots['nofollow']=true;
+    }
+    return $robots;
+});
 function dst_meta(){
     $view=dst_view();
     $g=$view==='guide' && dst_guide_key()?DS_GUIDES[dst_guide_key()]:null;
     return match($view){
-        'home'=>['Leave and attendance tool for small teams','Daysprig lets small teams request time off, approve it in one tap and clock in from a phone or a shared tablet. Balances, holidays and a who\'s-off calendar update themselves. Free for up to 5 people.'],
-        'pricing'=>['Pricing for leave and attendance software','Daysprig is free for up to 5 people. Team is $4 per person a month and Grove is $7 per person a month, or 20% less billed yearly. 14-day trial, no card.'],
-        'compare'=>['Compare leave and attendance tools for small teams','How Daysprig compares with a paper calendar and spreadsheet, a payroll add-on time clock and a full HR suite for teams of 3 to 50.'],
-        'reviews'=>['Leave and attendance software reviews','What cafés, clinics, salons, workshops and shops say about tracking time off and attendance with Daysprig.'],
-        'demo'=>['Book a demo','Pick a 20-minute slot and we\'ll set up your leave types, holidays and team in Daysprig with you.'],
+        'home'=>['Leave and attendance tool for small teams','Track attendance, approve time off and see who’s working with Dayglint. One shared calendar for your small team. Free for up to five people.'],
+        'pricing'=>['Pricing for leave and attendance software','Dayglint is free for up to 5 people. Team is $4 per person a month and Grove is $7 per person a month, or 20% less billed yearly. 14-day trial, no card.'],
+        'compare'=>['Compare leave and attendance tools for small teams','How Dayglint compares with a paper calendar and spreadsheet, a payroll add-on time clock and a full HR suite for teams of 3 to 50.'],
+        'reviews'=>['Leave and attendance software reviews','Explore sample reviews showing how small teams can use Dayglint for leave requests, attendance and scheduling.'],
+        'demo'=>['Book a leave and attendance demo','Pick a 20-minute slot and we\'ll set up your leave types, holidays and team in Dayglint with you.'],
         'guides'=>['Leave and attendance guides for small businesses','A PTO accrual calculator, a leave policy template, the US federal holiday calendar and a plain guide to attendance records for small teams.'],
         'guide'=>$g?[dst_guide_title(dst_guide_key()),$g['desc']]:['Guide',''],
         'login'=>['Log in',''],
@@ -141,22 +151,22 @@ function dst_meta(){
 add_filter('pre_get_document_title',function($title){
     $v=dst_view();
     if(in_array($v,['app','kiosk'],true))return $title;
-    if($v==='home')return 'Daysprig | Leave and attendance tool for small teams';
-    if($v==='page' || $v==='404')return $title;
-    return dst_meta()[0].' | Daysprig';
+    if($v==='home')return 'Dayglint | Leave and attendance tool for small teams';
+    if($v==='404')return 'Page not found | Dayglint';
+    if($v==='page')return get_the_title().' | Dayglint';
+    return dst_meta()[0].' | Dayglint';
 });
 add_action('wp_head',function(){
     $view=dst_view();
     if(in_array($view,['app','kiosk','login','signup','404'],true)){
-        echo '<meta name="robots" content="noindex, nofollow">'."\n";
         return;
     }
     [$title,$desc]=dst_meta();
     $url=$view==='home'?home_url('/'):get_permalink();
     if($desc)echo '<meta name="description" content="'.esc_attr($desc).'">'."\n";
     echo '<link rel="canonical" href="'.esc_url($url).'">'."\n";
-    echo '<meta property="og:type" content="website"><meta property="og:site_name" content="Daysprig"><meta property="og:title" content="'.esc_attr($title).'"><meta property="og:description" content="'.esc_attr($desc).'"><meta property="og:url" content="'.esc_url($url).'"><meta property="og:image" content="'.esc_url(dst_asset('photos/cafe.webp')).'"><meta name="twitter:card" content="summary_large_image">'."\n";
-    $graph=[['@type'=>'Organization','@id'=>home_url('/#org'),'name'=>'Daysprig','url'=>home_url('/'),'logo'=>dst_asset('mark.svg')]];
+    echo '<meta property="og:type" content="website"><meta property="og:site_name" content="Dayglint"><meta property="og:title" content="'.esc_attr($title).'"><meta property="og:description" content="'.esc_attr($desc).'"><meta property="og:url" content="'.esc_url($url).'"><meta property="og:image" content="'.esc_url(dst_asset('meadow.webp')).'"><meta name="twitter:card" content="summary_large_image">'."\n";
+    $graph=[['@type'=>'Organization','@id'=>home_url('/#org'),'name'=>'Dayglint','url'=>home_url('/'),'logo'=>dst_asset('mark.svg')]];
     if(in_array($view,['home','pricing'],true)){
         $offers=[];
         foreach(DS_PLANS as $key=>$p){
@@ -164,7 +174,7 @@ add_action('wp_head',function(){
             if($p['seat'])$o['priceSpecification']=['@type'=>'UnitPriceSpecification','price'=>(string)$p['seat'],'priceCurrency'=>'USD','unitText'=>'per person per month'];
             $offers[]=$o;
         }
-        $graph[]=['@type'=>'SoftwareApplication','name'=>'Daysprig','applicationCategory'=>'BusinessApplication','applicationSubCategory'=>'Leave and attendance management','operatingSystem'=>'Web','description'=>dst_meta()[1],'offers'=>$offers,'publisher'=>['@id'=>home_url('/#org')]];
+        $graph[]=['@type'=>'SoftwareApplication','name'=>'Dayglint','applicationCategory'=>'BusinessApplication','applicationSubCategory'=>'Leave and attendance management','operatingSystem'=>'Web','description'=>dst_meta()[1],'offers'=>$offers,'publisher'=>['@id'=>home_url('/#org')]];
     }
     if($view==='pricing')$graph[]=['@type'=>'FAQPage','mainEntity'=>array_map(fn($f)=>['@type'=>'Question','name'=>$f[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$f[1]]],DST_FAQ)];
     if($view==='guide' && ($key=dst_guide_key())){
@@ -173,7 +183,7 @@ add_action('wp_head',function(){
             ['@type'=>'ListItem','position'=>1,'name'=>'Guides','item'=>ds_url('guides')],
             ['@type'=>'ListItem','position'=>2,'name'=>DS_GUIDES[$key]['short'],'item'=>get_permalink()]]];
     }
-    if($view==='demo')$graph[]=['@type'=>'Service','name'=>'Daysprig product demo','provider'=>['@id'=>home_url('/#org')],'description'=>dst_meta()[1]];
+    if($view==='demo')$graph[]=['@type'=>'Service','name'=>'Dayglint product demo','provider'=>['@id'=>home_url('/#org')],'description'=>dst_meta()[1]];
     echo '<script type="application/ld+json">'.wp_json_encode(['@context'=>'https://schema.org','@graph'=>$graph],JSON_UNESCAPED_SLASHES).'</script>'."\n";
 },2);
 
@@ -194,6 +204,10 @@ add_action('template_redirect',function(){
 add_filter('body_class',fn($c)=>array_merge($c,['ds-'.dst_view()]));
 
 /* Shared bits */
+// Older automatic shift alerts contain the original product name.
+function dst_alert_text($alert){
+    return str_replace('. Daysprig closed the shift at ','. Dayglint closed the shift at ',$alert->post_title);
+}
 function dst_alert_icon($kind){
     $map=['requested'=>'inbox','approved'=>'circle-check','declined'=>'circle-x','cancelled'=>'calendar-x','logged'=>'thermometer','late'=>'clock','missed'=>'triangle-alert','timesheet'=>'pencil','team'=>'user-plus','billing'=>'credit-card'];
     return '<span class="a-ico">'.dst_icon($map[$kind]??'bell',17).'</span>';
@@ -228,7 +242,7 @@ function dst_plan_cards($current='',$form=false){ ?>
     <article class="plan<?=$featured?' featured':''?><?=$current===$key?' current':''?>" data-reveal>
         <header>
             <h3><?=esc_html($p['name'])?></h3>
-            <?php if($featured):?><span class="plan-flag">Most teams pick this</span><?php endif?>
+            <?php if($featured):?><span class="plan-flag">For growing teams</span><?php endif?>
             <p><?=esc_html($p['blurb'])?></p>
         </header>
         <p class="price">

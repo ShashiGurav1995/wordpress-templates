@@ -7,13 +7,13 @@ $members=ds_members($org);
 $types=ds_types($org);
 $off_today=ds_off_between($org,$today,$today);
 $off_ids=array_map(fn($l)=>(int)$l->post_author,$off_today);
-$week_end=$now->modify('+6 days')->format('Y-m-d');
+$week_end=$now->modify('+7 days')->format('Y-m-d');
 $off_week=array_filter(ds_off_between($org,$now->modify('+1 day')->format('Y-m-d'),$week_end),fn($l)=>ds_meta($l,'start')>$today || !in_array((int)$l->post_author,$off_ids,true));
 $is_workday=ds_is_workday($org,$today);
 // Who's working today: everyone visible to me, by status.
 $board=[];
 foreach($members as $m){
-    if(!ds_can_see_attendance($m->ID) && !ds_is_approver())continue;
+    if(!ds_can_see_attendance($m->ID))continue;
     $d=ds_day_record($org,$m->ID,$today);
     $st='notin';
     if(in_array($m->ID,$off_ids,true))$st='off';
@@ -90,7 +90,7 @@ $status_labels=['in'=>'Working','late'=>'Late','done'=>'Finished','notin'=>'Not 
             <div class="bal" style="--c:<?=esc_attr(ds_color($t['color']))?>;--v:<?=$b['limited'] && $b['allowance']>0?round(max(0,$b['left'])/$b['allowance']*100):100?>">
                 <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="track" cx="22" cy="22" r="18"/><circle class="fill" cx="22" cy="22" r="18" pathLength="100"/></svg>
                 <span class="bal-ico"><?=dst_icon($t['icon']??'sun',16)?></span>
-                <div><b><?=$b['limited']?esc_html(ds_days_label($b['left'])):esc_html(ds_days_label($b['taken']).' taken')?></b><small><?=esc_html($t['label'])?><?=$b['limited']?' · of '.esc_html(rtrim(rtrim(number_format($b['allowance'],1),'0'),'.')):' · no limit'?><?=$b['pending']?' · '.esc_html(ds_days_label($b['pending'])).' pending':''?><?=$b['carry']?' · incl. '.esc_html(ds_days_label($b['carry'])).' carried over':''?></small></div>
+                <div><b><?=$b['limited']?esc_html(ds_days_label($b['left'])):esc_html(ds_days_label($b['taken']).' taken')?></b><small><?=esc_html($t['label'])?><?=$b['limited']?' · allowance of '.esc_html(rtrim(rtrim(number_format($b['allowance'],1),'0'),'.')):' · no limit'?><?=$b['pending']?' · '.esc_html(ds_days_label($b['pending'])).' pending':''?><?=$b['carry']?' · incl. '.esc_html(ds_days_label($b['carry'])).' carried over':''?></small></div>
             </div>
         <?php endforeach?>
         </div>
@@ -117,13 +117,13 @@ $status_labels=['in'=>'Working','late'=>'Late','done'=>'Finished','notin'=>'Not 
         <ul class="offlist">
             <?php foreach($off_today as $l): $u=get_userdata($l->post_author); if(!$u)continue;?>
                 <li><?=dst_avatar($u->display_name,$u->ID,30)?><span><b><?=esc_html($u->display_name)?></b><small><?=ds_meta($l,'half')?esc_html(ds_meta($l,'half')==='am'?'Off this morning':'Off this afternoon'):(ds_meta($l,'end')===$today?'Back next work day':'Off until '.esc_html(ds_date_label(ds_meta($l,'end'),'D M j')))?></small></span><?=dst_type_chip($org,ds_meta($l,'type'))?></li>
-            <?php endforeach; if(!$off_today):?><li class="empty">Everyone's in today.</li><?php endif?>
+            <?php endforeach; if(!$off_today):?><li class="empty">No leave booked today.</li><?php endif?>
         </ul>
         <h3 class="mini-h">Next 7 days</h3>
         <ul class="offlist">
             <?php foreach(array_slice($off_week,0,5) as $l): $u=get_userdata($l->post_author); if(!$u)continue;?>
                 <li><?=dst_avatar($u->display_name,$u->ID,30)?><span><b><?=esc_html($u->display_name)?></b><small><?=esc_html(ds_range_label(ds_meta($l,'start'),ds_meta($l,'end'),ds_meta($l,'half')))?></small></span><?=dst_type_chip($org,ds_meta($l,'type'))?></li>
-            <?php endforeach; if(!$off_week):?><li class="empty">No leave booked this week.</li><?php endif?>
+            <?php endforeach; if(!$off_week):?><li class="empty">No leave booked in the next seven days.</li><?php endif?>
         </ul>
     </section>
 
@@ -146,7 +146,7 @@ $status_labels=['in'=>'Working','late'=>'Late','done'=>'Finished','notin'=>'Not 
                     <a class="btn sm ghost" href="<?=esc_url(ds_app_url('leave',$l->ID))?>"><?=$clash?'Review':'Details'?></a>
                 </div>
             </li>
-        <?php endforeach; if(!$pending):?><li class="empty"><?=dst_icon('sparkles',18)?>Nothing waiting. Nice.</li><?php endif?>
+        <?php endforeach; if(!$pending):?><li class="empty"><?=dst_icon('sparkles',18)?>No requests waiting for approval.</li><?php endif?>
         </ul>
         <?php dst_error('leave_decide')?>
     </section>
@@ -168,9 +168,9 @@ $status_labels=['in'=>'Working','late'=>'Late','done'=>'Finished','notin'=>'Not 
     <section class="card feedcard" data-reveal style="--d:.12s">
         <div class="card-head"><h2>Recent alerts</h2><a href="<?=esc_url(ds_app_url('alerts'))?>">See all</a></div>
         <ul class="feed">
-            <?php $seen=(int)get_user_meta($uid,'ds_seen_alert',true); foreach(ds_alerts($org,$uid,6) as $a):?>
-                <li class="k-<?=esc_attr(ds_meta($a,'kind'))?><?=$a->ID>$seen?' unread':''?>"><?=dst_alert_icon(ds_meta($a,'kind'))?><a href="<?=esc_url(dst_alert_link($a))?>"><?=esc_html($a->post_title)?></a><time><?=esc_html(ds_ago($a->post_date))?></time></li>
-            <?php endforeach?>
+            <?php foreach($recent as $a):?>
+                <li class="k-<?=esc_attr(ds_meta($a,'kind'))?><?=$a->ID>$seen?' unread':''?>"><?=dst_alert_icon(ds_meta($a,'kind'))?><a href="<?=esc_url(dst_alert_link($a))?>"><?=esc_html(dst_alert_text($a))?></a><time><?=esc_html(ds_ago($a->post_date))?></time></li>
+            <?php endforeach; if(!$recent):?><li class="empty">Requests and decisions will appear here.</li><?php endif?>
         </ul>
     </section>
 </div>

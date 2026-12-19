@@ -23,7 +23,7 @@ $unread=count(array_filter($all,fn($a)=>$a->ID>$seen));
     <?php foreach($list as $i=>$a): $k=ds_meta($a,'kind');?>
         <li class="k-<?=esc_attr($k)?><?=$a->ID>$seen?' unread':''?>" style="--i:<?=(int)$i?>">
             <?=dst_alert_icon($k)?>
-            <span class="grow"><a href="<?=esc_url(dst_alert_link($a))?>"><?=esc_html($a->post_title)?></a><small><?=esc_html($kinds[$k]??'Workspace')?> · <?=esc_html(mysql2date('D M j, g:i a',$a->post_date))?></small></span>
+            <span class="grow"><a href="<?=esc_url(dst_alert_link($a))?>"><?=esc_html(dst_alert_text($a))?></a><small><?=esc_html($kinds[$k]??'Workspace')?> · <?=esc_html(mysql2date('D M j, g:i a',$a->post_date))?></small></span>
             <time><?=esc_html(ds_ago($a->post_date))?></time>
         </li>
     <?php endforeach?>

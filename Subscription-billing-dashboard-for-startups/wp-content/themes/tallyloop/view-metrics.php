@@ -55,7 +55,7 @@ $g=TL_GUIDES[$key];
         <aside class="guide-side">
             <div class="side-card">
                 <h2>Stop calculating it by hand</h2>
-                <p>Tallyloop works out <?=esc_html(strtolower($g['short']))?> from your real subscriptions every day.</p>
+                <p>Recurveil works out <?=esc_html(strtolower($g['short']))?> from your real subscriptions every day.</p>
                 <a class="btn primary block" href="<?=esc_url(tl_url('signup'))?>">Start free</a>
             </div>
             <nav class="side-card" aria-label="Other calculators">

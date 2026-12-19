@@ -20,7 +20,7 @@ function ds_demo_install($credfile=''){
         'hana'=>['sample_hana','Hana Kim','member','Front of house',false],
     ];
     $ids=[];$pins=[];
-    $creds="Daysprig sample workspace logins (local only)\nLog in at ".ds_url('login')."\n\n";
+    $creds="Dayglint sample workspace logins (local only)\nLog in at ".ds_url('login')."\n\n";
     foreach($people as $key=>[$login,$name,$role,$team,$shown]){
         $pass=wp_generate_password(16,false);
         $uid=wp_insert_user(['user_login'=>$login,'user_email'=>$login.'@'.DS_SAMPLE_DOMAIN,'user_pass'=>$pass,'display_name'=>$name,'first_name'=>strtok($name,' '),'role'=>'ds_member']);
@@ -154,7 +154,7 @@ function ds_demo_install($credfile=''){
             if($late)$events[]=[$at,'late',$people[$key][1].' clocked in '.($in-$start).' minutes late at '.ds_time_label($hm($in)),'approvers',['member'=>$uid,'link'=>'attendance']];
             if($auto){
                 $events[]=[$d->setTime(23,59),'missed',$people[$key][1].' didn\'t clock out on '.$d->format('D, M j').'. The shift was closed at '.ds_time_label($outv).'.','approvers',['member'=>$uid,'link'=>'attendance']];
-                $events[]=[$d->setTime(23,59),'missed','You didn\'t clock out on '.$d->format('D, M j').'. Daysprig closed the shift at '.ds_time_label($outv).'; ask an admin to fix it if that\'s wrong.',(string)$uid,['link'=>'attendance']];
+                $events[]=[$d->setTime(23,59),'missed','You didn\'t clock out on '.$d->format('D, M j').'. Dayglint closed the shift at '.ds_time_label($outv).'; ask an admin to fix it if that\'s wrong.',(string)$uid,['link'=>'attendance']];
             }
         }
     }

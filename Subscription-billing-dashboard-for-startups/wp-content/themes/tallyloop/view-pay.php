@@ -59,7 +59,7 @@ $cust=$inv?(int)tl_meta($inv,'customer'):0;
         <?php if(tl_limit($org,'branding') && tl_meta($org,'footer')):?><p class="pay-foot"><?=nl2br(esc_html(tl_meta($org,'footer')))?></p><?php endif?>
         <span class="stamp" aria-hidden="true">Paid</span>
     </section>
-    <p class="pay-by">Billing by <a href="<?=esc_url(home_url('/'))?>"><img src="<?=esc_url(tlt_asset('mark.svg'))?>" width="18" height="18" alt="">Tallyloop</a></p>
+    <p class="pay-by">Billing by <a href="<?=esc_url(home_url('/'))?>"><img src="<?=esc_url(tlt_asset('mark.svg'))?>" width="18" height="18" alt="">Recurveil</a></p>
 <?php endif?>
 </main>
 <?php wp_footer()?>

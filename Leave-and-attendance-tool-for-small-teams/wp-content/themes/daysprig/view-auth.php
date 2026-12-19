@@ -6,14 +6,14 @@ $logged=is_user_logged_in();
 $plan=ds_query('plan');
 ?>
 <div class="auth">
-    <div class="auth-side" aria-hidden="true">
-        <?php dst_brand('brand light')?>
-        <div class="auth-art">
+    <div class="auth-side">
+        <?php dst_brand()?>
+        <div class="auth-art" aria-hidden="true">
             <div class="aa-card c1"><span class="chip" style="--c:<?=esc_attr(ds_color('amber'))?>"><?=dst_icon('tree-palm',14)?>Vacation</span><b>Thu to Fri · 2 days</b><span class="state st-approved">Approved</span></div>
             <div class="aa-card c2"><span class="live"></span><b>Clocked in 6:58 am</b><small>On time</small></div>
             <div class="aa-card c3"><svg viewBox="0 0 44 44"><circle class="track" cx="22" cy="22" r="18"/><circle class="fill" cx="22" cy="22" r="18" pathLength="100"/></svg><b>13</b><small>days left</small></div>
         </div>
-        <p class="auth-quote">"Nobody has double-booked Christmas week since."<small>Sample review, Ortega Family Bakery</small></p>
+        <p class="auth-quote">One calendar for every shift and day off.</p>
     </div>
     <div class="auth-main">
         <a class="back" href="<?=esc_url(home_url('/'))?>"><?=dst_icon('chevron-left',16)?>Back to the site</a>
@@ -32,7 +32,7 @@ $plan=ds_query('plan');
                 </form>
             <?php endif?>
 <?php elseif($signup):?>
-            <h1 class="h-sub"><?=$invite?'Join '.esc_html(ds_name($invite['org'])).' on Daysprig':'Start free'?></h1>
+            <h1 class="h-sub"><?=$invite?'Join '.esc_html(ds_name($invite['org'])).' on Dayglint':'Start free'?></h1>
             <p class="muted"><?=$invite?'You were invited as '.esc_html(DS_ROLES[$invite['role']][0]).'. Create your login to request time off and clock in.':($plan && isset(DS_PLANS[$plan]) && $plan!=='sprout'?'Your workspace starts on a 14-day '.esc_html(DS_PLANS[DS_TRIAL_PLAN]['name']).' trial. No card needed.':'Free for up to five people. Every new workspace gets a 14-day Team trial.')?></p>
             <form method="post" class="stack-form">
                 <?php dst_nonce('signup'); dst_error('signup')?>

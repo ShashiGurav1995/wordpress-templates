@@ -438,7 +438,7 @@ function ds_do_invite(){
     ds_set($org,'invites',$all);
     add_option('ds_invite_'.$token,$org,'',false);
     ds_mail($email,wp_get_current_user()->display_name.' invited you to '.ds_name($org),
-        "You've been invited to join ".ds_name($org).' on Daysprig as '.DS_ROLES[$role][0].". You'll be able to request time off and clock in from your phone.\n\nAccept the invite here:",ds_url('signup',['invite'=>$token]));
+        "You've been invited to join ".ds_name($org).' on Dayglint as '.DS_ROLES[$role][0].". You'll be able to request time off and clock in from your phone.\n\nAccept the invite here:",ds_url('signup',['invite'=>$token]));
     ds_done(ds_app_url('team'),'invited');
 }
 function ds_do_invite_revoke(){
@@ -555,7 +555,7 @@ function ds_do_plan_resume(){
     $org=ds_org();
     if(!ds_can('billing.manage'))return ds_fail('plan_resume','Only an owner can change the plan.');
     delete_post_meta($org,'_ds_cancel_at');
-    ds_done(ds_app_url('billing'),'resumed');
+    ds_done(ds_app_url('billing'),'plan_resumed');
 }
 function ds_do_alerts_read(){
     $a=ds_alerts(ds_org(),get_current_user_id(),1);
@@ -577,8 +577,8 @@ function ds_do_demo_book(){
         'industry'=>isset(DS_INDUSTRIES[ds_post('industry')])?ds_post('industry'):'','team'=>ds_post('team_size'),'note'=>mb_substr(ds_post_text('demo_note'),0,600)]);
     update_option($key,$id,false);
     $when=DateTimeImmutable::createFromFormat('Y-m-d H:i',$date.' '.$time,wp_timezone());
-    ds_mail($email,'Your demo is booked',"Hi $name,\n\nYour 20-minute Daysprig walkthrough is booked for ".$when->format('l, F j \a\t g:i a T').".\nBring your current leave policy, or a photo of the wall calendar, and we'll set it up together.");
-    wp_mail(get_option('admin_email'),'New Daysprig demo booking',"$name ($email) booked ".$when->format('D M j g:i a').'.');
+    ds_mail($email,'Your demo is booked',"Hi $name,\n\nYour 20-minute Dayglint walkthrough is booked for ".$when->format('l, F j \a\t g:i a T').".\nBring your current leave policy, or a photo of the wall calendar, and we'll set it up together.");
+    wp_mail(get_option('admin_email'),'New Dayglint demo booking',"$name ($email) booked ".$when->format('D M j g:i a').'.');
     ds_done(ds_url('book-a-demo',['when'=>$date.' '.$time]),'booked');
 }
 
@@ -612,7 +612,7 @@ function ds_export(){
     }
     nocache_headers();
     header('Content-Type: text/csv; charset=utf-8');
-    header('Content-Disposition: attachment; filename="daysprig-'.$what.'-'.$from.'-to-'.$to.'.csv"');
+    header('Content-Disposition: attachment; filename="dayglint-'.$what.'-'.$from.'-to-'.$to.'.csv"');
     $out=fopen('php://output','w');
     foreach($rows as $r)fputcsv($out,array_map('ds_csv_cell',$r),',','"','');
     fclose($out);

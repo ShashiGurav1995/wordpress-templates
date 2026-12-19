@@ -15,7 +15,7 @@ const DS_GUIDES=[
     'leave-policy-template'=>[
         'title'=>'Leave policy template for small teams','short'=>'Leave policy template','icon'=>'file-text',
         'desc'=>'A plain-English leave policy template for teams of 3 to 50: vacation, sick and personal days, how to ask for time off, approvals, carry-over and holidays. Fill in the blanks and copy it.',
-        'lead'=>'Fill in five blanks and copy a one-page policy your team can actually read. It matches how Daysprig handles requests, so you can paste it straight into your handbook.',
+        'lead'=>'Fill in five blanks and copy a one-page policy your team can actually read. It matches how Dayglint handles requests, so you can paste it straight into your handbook.',
         'sources'=>[
             ['U.S. Department of Labor, "Vacation Leave"','https://www.dol.gov/general/topic/workhours/vacation_leave'],
             ['U.S. Department of Labor, "Sick Leave"','https://www.dol.gov/general/topic/workhours/sickleave'],

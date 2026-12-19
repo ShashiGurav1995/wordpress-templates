@@ -9,19 +9,18 @@ $plan=tl_query('plan');
     <div class="auth-side">
         <?php tlt_brand('brand light')?>
         <div class="auth-pitch">
-            <h2><?=$signup?'Your first renewal runs tonight.':'Welcome back.'?></h2>
+            <h2><?=$signup?'Set up your first subscription.':'Welcome back.'?></h2>
             <ul class="ticks light">
                 <li><?=tlt_icon('check',18)?>Starter plans for what you sell, ready to edit</li>
-                <li><?=tlt_icon('check',18)?>14 days of Growth, no card needed</li>
+                <li><?=tlt_icon('check',18)?>14 days of <?=$plan==='scale'?'Scale':'Growth'?>, no card needed</li>
                 <li><?=tlt_icon('check',18)?>Test mode until you connect payments</li>
             </ul>
         </div>
-        <svg class="auth-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="80" class="spin" pathLength="100"/></svg>
     </div>
     <div class="auth-main">
         <a class="auth-back" href="<?=esc_url(home_url('/'))?>"><?=tlt_icon('chevron-left',18)?>Back to the site</a>
         <?php if(!$signup):?>
-            <h1>Log in to Tallyloop</h1>
+            <h1>Log in to Recurveil</h1>
             <form method="post" class="stack">
                 <?php tlt_nonce('login'); tlt_error('login')?>
                 <input type="hidden" name="next" value="<?=esc_attr(tl_query('next'))?>">
@@ -30,7 +29,7 @@ $plan=tl_query('plan');
                 <label class="check"><input type="checkbox" name="remember" value="1"> Keep me logged in</label>
                 <button class="btn primary big block" type="submit">Log in</button>
             </form>
-            <p class="auth-alt">New to Tallyloop? <a href="<?=esc_url(tl_url('signup'))?>">Create a workspace</a></p>
+            <p class="auth-alt">New to Recurveil? <a href="<?=esc_url(tl_url('signup'))?>">Create a workspace</a></p>
             <p class="auth-alt"><a href="<?=esc_url(wp_lostpassword_url())?>">Forgot your password?</a></p>
         <?php elseif($logged && !tl_org()):?>
             <h1><?=$invite?'Join '.esc_html(tl_name($invite['org'])):'Create your workspace'?></h1>
@@ -52,7 +51,7 @@ $plan=tl_query('plan');
                 </form>
             <?php endif?>
         <?php else:?>
-            <h1><?=$invite?'Join '.esc_html(tl_name($invite['org'])).' on Tallyloop':'Start free'?></h1>
+            <h1><?=$invite?'Join '.esc_html(tl_name($invite['org'])).' on Recurveil':'Start free'?></h1>
             <p class="auth-sub"><?=$invite?'You were invited as '.esc_html(TL_ROLES[$invite['role']][0]).'. Sign up with '.esc_html($invite['email']).'.':($plan && isset(TL_PLANS[$plan]) && $plan!=='seed'?'You\'ll start with 14 days of '.esc_html(TL_PLANS[$plan]['name']).'. Choose a plan any time.':'Free up to 50 subscriptions. Upgrade when you need retries and exports.')?></p>
             <form method="post" class="stack">
                 <?php tlt_nonce('signup'); tlt_error('signup')?>

@@ -21,8 +21,8 @@ foreach(DS_PLANS as $k=>$p)$calc[$k]=['name'=>$p['name'],'month'=>$p['seat'],'ye
 <section class="page-hero center">
     <div class="wrap narrow">
         <p class="eyebrow" data-reveal>Pricing</p>
-        <h1 class="h-page" data-words><?=dst_words('Simple per-person pricing for small teams')?></h1>
-        <p class="lead" data-reveal style="--d:.3s">Free for up to five people. When you grow, pay only for the people who have joined. Every paid plan starts with a 14-day trial and no card.</p>
+        <h1 class="h-page" data-words><?=dst_words('Simple pricing for small teams')?></h1>
+        <p class="lead" data-reveal style="--d:.3s">Free for up to five people. When you grow, pay only for the people who have joined. Try Team for 14 days without a credit card.</p>
         <div data-reveal style="--d:.4s"><?php dst_cycle_toggle()?></div>
     </div>
 </section>

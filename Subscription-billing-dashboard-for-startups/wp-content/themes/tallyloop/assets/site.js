@@ -1,4 +1,4 @@
-/* Tallyloop: marketing pages and shared behaviour. No dependencies. */
+/* Recurveil: marketing pages and shared behaviour. No dependencies. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -49,64 +49,6 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { menuBtn.click(); menuBtn.focus(); } });
   }
 
-  /* Hero headline: words rise in one after another */
-  const hero = $('.h-hero');
-  if (hero && !still) {
-    const words = hero.textContent.trim().split(/\s+/);
-    hero.setAttribute('aria-label', hero.textContent.trim());
-    hero.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="--w:${i}">${w.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join(' ');
-  }
-
-  /* The renewal ring: twelve months fill in, tonight's receipts arrive, one card fails and recovers */
-  const ring = $('[data-ring]');
-  if (ring) {
-    const segs = $$('[data-seg]', ring);
-    const dot = $('[data-ring-dot]', ring);
-    const mrr = $('[data-ring-mrr]', ring);
-    const delta = $('[data-ring-delta]', ring);
-    const receipts = $$('[data-receipt]', ring);
-    const failing = receipts.find(r => r.dataset.receipt === 'failed');
-    const target = parseInt(mrr.textContent.replace(/\D/g, ''), 10) || 0;
-    const last = segs[segs.length - 1];
-    const play = async () => {
-      segs.forEach((s, i) => s.style.setProperty('--k', still ? 0 : i));
-      receipts.forEach(r => r.classList.add('wait'));
-      delta.classList.add('wait');
-      if (failing) {
-        failing.classList.add('is-failing');
-        $('[data-receipt-state]', failing).textContent = 'Card declined';
-      }
-      ring.classList.add('go');
-      tween(mrr, 0, target, 1900, v => '$' + fmt(v));
-      // The dot travels around the ring in step with the segments.
-      if (!still && dot) {
-        dot.style.opacity = 1;
-        const t0 = performance.now(), dur = segs.length * 160 + 300;
-        const move = now => {
-          const p = Math.min(1, (now - t0) / dur);
-          const a = (-90 + 360 * ease(p) * (11 * 30 + 27.8) / 360) * Math.PI / 180;
-          dot.setAttribute('cx', (160 + 124 * Math.cos(a)).toFixed(2));
-          dot.setAttribute('cy', (160 + 124 * Math.sin(a)).toFixed(2));
-          if (p < 1) requestAnimationFrame(move);
-        };
-        requestAnimationFrame(move);
-      }
-      await wait(50);
-      receipts.forEach(r => r.classList.remove('wait'));
-      await wait(2300);
-      if (failing) {
-        last.classList.add('fail');
-        await wait(1500);
-        failing.classList.remove('is-failing');
-        $('[data-receipt-state]', failing).textContent = 'Recovered on retry';
-        last.classList.remove('fail');
-      }
-      delta.classList.remove('wait');
-      if (!still) last.classList.add('now');
-    };
-    play();
-  }
-
   /* Magnetic primary button on the hero */
   if (!still && matchMedia('(pointer: fine)').matches) {
     $$('.magnet').forEach(b => {
@@ -138,11 +80,24 @@
       title.textContent = li.dataset.title; text.textContent = li.dataset.text;
       restart(card, 'swap');
     };
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) setStage(+e.target.dataset.step); });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    steps.forEach(s => io.observe(s));
-    setStage(1);
+    // Use a line below the sticky dial on phones, and the center of the viewport on desktop.
+    let pending = false;
+    function updateStage() {
+      pending = false;
+      const anchor = innerWidth <= 980 ? Math.min(innerHeight - 12, 380) : innerHeight * .5;
+      let active = 1;
+      for (const step of steps) {
+        if (step.getBoundingClientRect().top <= anchor) active = Number(step.dataset.step);
+      }
+      setStage(active);
+    }
+    function onMove() {
+      if (!pending) requestAnimationFrame(updateStage);
+      pending = true;
+    }
+    addEventListener('scroll', onMove, {passive:true});
+    addEventListener('resize', onMove);
+    updateStage();
   }
 
   /* Things that animate once on arrival */
@@ -223,7 +178,7 @@
 
   /* Monthly and yearly price toggle */
   $$('.cycle').forEach(group => {
-    const scope = group.closest('section, main') || document;
+    const scope = group.closest('main') || document;
     group.addEventListener('click', e => {
       const btn = e.target.closest('[data-cycle]');
       if (!btn) return;
@@ -236,8 +191,14 @@
         const note = $('[data-cycle-note]', b.closest('.price'));
         if (note) note.textContent = cycle === 'year' ? `billed yearly, $${fmt(per * 12)}` : 'billed monthly';
       });
+      $$('[data-plan-link]', scope).forEach(link => {
+        const url = new URL(link.href);
+        url.searchParams.set('cycle',cycle);
+        link.href = url.href;
+      });
       $$('[data-cycle-input]', scope).forEach(i => { i.value = cycle; });
     });
+    if (group.dataset.initial === 'year') group.querySelector('[data-cycle="year"]').click();
   });
 
   /* Review filter */
@@ -394,4 +355,30 @@
     if ($('[data-unread]', bell) && !still) setTimeout(() => bell.classList.add('ring'), 900);
     document.addEventListener('click', e => { if (bell.open && !bell.contains(e.target)) bell.open = false; });
   }
+})();
+
+(() => {
+  const nav = document.querySelector('#nav');
+  if (!nav) return;
+  const groups = [...nav.querySelectorAll('details')];
+  const close = target => groups.forEach(group => {
+    if (!target || !group.contains(target)) group.open = false;
+  });
+  document.addEventListener('click', event => {
+    close(event.target);
+    if (nav.contains(event.target) && event.target.closest('a')) {
+      close();
+      if (nav.classList.contains('open')) document.querySelector('[data-menu]').click();
+    }
+  });
+  document.addEventListener('focusin', e => close(e.target));
+  nav.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const group = groups.find(item => item.open);
+    if (group) {
+      e.stopPropagation();
+      group.querySelector('summary').focus();
+      close();
+    }
+  });
 })();

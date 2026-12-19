@@ -1,8 +1,8 @@
 <?php defined('ABSPATH') || exit; ?>
 <section class="page-hero">
     <div class="wrap narrow center">
-        <h1 class="h-page">What founders say about running billing with Tallyloop</h1>
-        <p class="lead">From SaaS teams, consumer apps, API tools, agencies on retainer and membership publishers.</p>
+        <h1 class="h-page">What founders say about running billing with Recurveil</h1>
+        <p class="lead">Explore sample reviews for SaaS teams, agencies and membership businesses. All names and stories are fictional.</p>
     </div>
 </section>
 <section class="sec tight" data-filter-scope>

@@ -1,4 +1,4 @@
-/* Daysprig: site-wide behaviour and motion. No dependencies. */
+/* Dayglint: site-wide behaviour and motion. No dependencies. */
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -60,70 +60,63 @@ if (menuBtn) {
         menuBtn.setAttribute('aria-expanded', open);
         nav.classList.toggle('open', open);
     });
-    $$('a', nav).forEach(a => a.addEventListener('click', () => { menuBtn.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); }));
+    const closeMenu = () => {
+        menuBtn.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('open');
+        $$('details',nav).forEach(d => d.open = false);
+    };
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && nav.classList.contains('open') && !$('details[open]',nav)) {
+            closeMenu();
+            menuBtn.focus();
+        }
+    });
+    document.addEventListener('click', e => { if (!head.contains(e.target)) closeMenu(); });
+    head.addEventListener('focusout', e => { if (e.relatedTarget && !head.contains(e.relatedTarget)) closeMenu(); });
+    $$('a', nav).forEach(a => a.addEventListener('click', closeMenu));
 }
 
-/* Hero: a request arrives, gets approved, and lands on the calendar. */
-const hero = $('[data-hero]');
-if (hero) {
-    const num = $('[data-ring-num]', hero), cover = $('[data-cover]', hero), replay = $('[data-replay]', hero);
-    const approve = $('[data-approve]', hero), cursor = $('[data-cursor]', hero);
-    const coverStart = cover ? cover.textContent : '';
-    const states = ['st-req', 'st-cursor', 'st-press', 'st-stamp', 'st-bar', 'st-ring', 'st-bubble', 'st-done'];
-    const finish = () => {
-        hero.classList.add('st-req', 'st-stamp', 'st-bar', 'st-ring', 'st-bubble');
-        if (num) num.textContent = '10';
-        if (cover) cover.textContent = '2 of 5 off Thursday';
+/* Browse a seven-day window of fictional shifts without touching a real workspace. */
+const preview = $('[data-overview]');
+if (preview) {
+    const reset = $('[data-today]', preview);
+    const week = $$('.preview-week button', preview);
+    const people = $$('.preview-person', preview);
+    const base = Date.parse(reset.dataset.today + 'T12:00:00Z');
+    // Use UTC throughout to keep adjacent dates stable across daylight saving changes.
+    const day = index => new Date(base + index * 86400000);
+    const format = (index, options) => day(index).toLocaleDateString('en-US', { timeZone:'UTC', ...options });
+    const short = index => format(index, {month:'short', day:'numeric'});
+    const full = index => format(index, {weekday:'long', month:'long', day:'numeric'});
+    let selected = 0, center = 0;
+    const showDay = index => {
+        selected = index;
+        if (Math.abs(selected - center) > 3) center = selected;
+        reset.textContent = format(selected, {month:'short',day:'numeric',year:'numeric'});
+        $('[data-day-label]',preview).textContent = full(selected);
+        week.forEach((btn,i) => {
+            const date = center + i - 3;
+            btn.setAttribute('aria-pressed',String(date === selected));
+            btn.setAttribute('aria-label',full(date));
+            $('span',btn).textContent = format(date,{weekday:'short'});
+            $('b',btn).textContent = day(date).getUTCDate();
+        });
+        const cycle = [ ['in','9:02 AM'], ['in','8:45 AM'], ['vacation','2 days'], ['in','8:58 AM'], ['sick','1 day'], ['out','4:30 PM'], ['in','9:05 AM'] ];
+        const away = ((Math.floor(selected / 2) + 2) % people.length + people.length) % people.length;
+        people.forEach((row,i) => {
+            let [state,detail] = cycle[((selected + i) % cycle.length + cycle.length) % cycle.length];
+            if (i === away) [state,detail] = cycle[2];
+            else if (state === 'vacation') [state,detail] = cycle[1];
+            $('.roster-state',row).textContent = detail;
+            $$('.roster-tags span',row).forEach(tag => tag.hidden = !tag.classList.contains('rs-' + state));
+        });
+        const start = Math.floor(selected / 2) * 2;
+        $('[data-notice]',preview).textContent = $('b',people[away]).textContent + ' · ' + short(start) + ' – ' + short(start + 1);
+        if (!calm) $('.roster',preview).animate([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240});
     };
-    let run = 0;
-    const play = async () => {
-        const id = ++run;
-        const live = () => id === run;
-        hero.classList.remove(...states);
-        if (num) num.textContent = '12';
-        if (cover) cover.textContent = coverStart;
-        if (replay) replay.hidden = true;
-        const box = hero.getBoundingClientRect();
-        if (cursor) { cursor.style.setProperty('--cx', box.width * 0.88 + 'px'); cursor.style.setProperty('--cy', box.height + 30 + 'px'); }
-        await wait(500); if (!live()) return;
-        hero.classList.add('st-req');
-        await wait(1100); if (!live()) return;
-        if (cursor && approve) {
-            const b = approve.getBoundingClientRect(), h = hero.getBoundingClientRect();
-            cursor.style.setProperty('--cx', b.left - h.left + b.width * 0.55 + 'px');
-            cursor.style.setProperty('--cy', b.top - h.top + b.height * 0.4 + 'px');
-        }
-        hero.classList.add('st-cursor');
-        await wait(1150); if (!live()) return;
-        hero.classList.add('st-press');
-        await wait(260); if (!live()) return;
-        hero.classList.remove('st-press');
-        hero.classList.add('st-stamp');
-        await wait(700); if (!live()) return;
-        hero.classList.add('st-bar');
-        if (cover) cover.textContent = '2 of 5 off Thursday';
-        await wait(350); if (!live()) return;
-        hero.classList.add('st-ring');
-        if (num) { num.textContent = '11'; setTimeout(() => { if (live()) num.textContent = '10'; }, 300); }
-        await wait(450); if (!live()) return;
-        hero.classList.add('st-bubble');
-        await wait(1800); if (!live()) return;
-        hero.classList.add('st-done');
-        if (replay) replay.hidden = false;
-    };
-    if (calm) finish();
-    else {
-        let started = false;
-        const hio = new IntersectionObserver(es => { if (es[0].isIntersecting && !started) { started = true; play(); } }, { threshold: 0.3 });
-        hio.observe(hero);
-    }
-    if (replay) replay.addEventListener('click', play);
-    // The clock chip counts up like a real shift.
-    const el = $('[data-elapsed]', hero);
-    if (el && !calm) {
-        let m = 134;
-        setInterval(() => { m++; el.textContent = Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm'; }, 4000);
-    }
+    week.forEach((btn,i) => btn.addEventListener('click',() => showDay(center + i - 3)));
+    $$('[data-shift]',preview).forEach(btn => btn.addEventListener('click',() => showDay(selected + Number(btn.dataset.shift))));
+    reset.addEventListener('click',() => { center = 0; showDay(0); });
 }
 
 /* How it works: the phone follows the step in view. */
@@ -431,11 +424,11 @@ if (sideBtn && side) {
 
 /* Popovers built on <details>: close on outside click or Escape. */
 document.addEventListener('click', e => {
-    $$('details[open].bell, details[open].row-edit').forEach(d => { if (!d.contains(e.target)) d.open = false; });
+    $$('details[open].bell, details[open].row-edit, details[open].nav-drop').forEach(d => { if (!d.contains(e.target)) d.open = false; });
 });
 document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    $$('details[open].bell, details[open].row-edit').forEach(d => { d.open = false; $('summary', d).focus(); });
+    $$('details[open].bell, details[open].row-edit, details[open].nav-drop').forEach(d => { d.open = false; $('summary', d).focus(); });
 });
 
 /* Confirm before destructive actions; submit filters on change. */

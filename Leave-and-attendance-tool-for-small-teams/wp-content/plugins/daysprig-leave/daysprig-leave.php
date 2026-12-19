@@ -1,8 +1,8 @@
 <?php
 /*
-Plugin Name: Daysprig Leave
+Plugin Name: Dayglint Leave
 Description: Leave and attendance for small teams: workspaces, role permissions, leave requests with approvals and balances, clock in and out, a shared kiosk, team calendar, alerts, demo booking and a per-person plan structure ready for billing.
-Version: 1.0.0
+Version: 1.1.0
 Requires PHP: 8.1
 Text Domain: daysprig
 */
@@ -89,7 +89,7 @@ add_filter('query_vars',fn($v)=>array_merge($v,['ds_app','ds_id','ds_kiosk']));
 
 register_activation_hook(__FILE__,function(){
     ds_register();
-    add_role('ds_member','Daysprig member',['read'=>true]);
+    add_role('ds_member','Dayglint member',['read'=>true]);
     foreach(DS_PAGES as $slug=>$title){
         if(!get_page_by_path($slug))wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_name'=>$slug,'post_title'=>$title]);
     }
@@ -451,7 +451,9 @@ function ds_change_plan($org,$plan,$cycle,$paid=false){
     if($plan!=='sprout'){
         $people=count(ds_members($org));
         $inv=(array)ds_meta($org,'invoices');
-        array_unshift($inv,['date'=>$now->format('Y-m-d'),'plan'=>$plan,'cycle'=>$cycle,'people'=>$people,'amount'=>ds_charge($plan,$cycle,$people),'number'=>'DS-'.$org.'-'.(count($inv)+1),'status'=>$paid?'Paid':'Paid (test mode)']);
+        $serial=max(count($inv),(int)ds_meta($org,'invoice_serial'))+1;
+        ds_set($org,'invoice_serial',$serial);
+        array_unshift($inv,['date'=>$now->format('Y-m-d'),'plan'=>$plan,'cycle'=>$cycle,'people'=>$people,'amount'=>ds_charge($plan,$cycle,$people),'number'=>'DG-'.$org.'-'.$serial,'status'=>$paid?'Paid':'Paid (test mode)']);
         ds_set($org,'invoices',array_slice($inv,0,24));
     }
     do_action('daysprig_plan_changed',$org,$plan,$cycle);
@@ -553,7 +555,7 @@ function ds_unread($org,$uid){
 }
 function ds_mail($to,$subject,$text,$link=''){
     if(!$to || str_ends_with($to,'.invalid'))return;
-    wp_mail($to,'[Daysprig] '.$subject,$text.($link?"\n\n".$link:''));
+    wp_mail($to,'[Dayglint] '.$subject,$text.($link?"\n\n".$link:''));
 }
 function ds_approvers_for($author){
     $org=ds_org($author);
@@ -594,7 +596,7 @@ function ds_sweep_org($org){
         $who=get_userdata($uid);
         if(!$who)continue;
         $when=ds_date_label(ds_meta($day,'date'),'D, M j');
-        ds_alert($org,'missed','You didn\'t clock out on '.$when.'. Daysprig closed the shift at '.ds_time_label($end).'; ask an admin to fix it if that\'s wrong.',$uid,['link'=>'attendance']);
+        ds_alert($org,'missed','You didn\'t clock out on '.$when.'. Dayglint closed the shift at '.ds_time_label($end).'; ask an admin to fix it if that\'s wrong.',$uid,['link'=>'attendance']);
         ds_alert($org,'missed',$who->display_name.' didn\'t clock out on '.$when.'. The shift was closed at '.ds_time_label($end).'.','approvers',['member'=>$uid,'link'=>'attendance']);
     }
     if(ds_meta($org,'status')==='trialing' && ds_meta($org,'trial_ends')<$today){

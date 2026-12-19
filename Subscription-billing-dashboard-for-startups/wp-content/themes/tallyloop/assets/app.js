@@ -1,4 +1,4 @@
-/* Tallyloop app screens: subscription form preview, unsaved-change warnings, automation switches. */
+/* Recurveil app screens: subscription form preview, unsaved-change warnings, automation switches. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);

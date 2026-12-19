@@ -40,7 +40,7 @@ $checklist=[
     ['Start your first subscription',(bool)$subs,tl_app_url('subscription')],
     ['Set your retry schedule',(bool)tl_meta($org,'automations_seen') || count($subs)>3,tl_app_url('automations')],
     ['Invite your team',count(tl_members($org))>1,tl_app_url('team')],
-    ['Choose a Tallyloop plan',tl_meta($org,'status')==='active',tl_app_url('billing')],
+    ['Choose a Recurveil plan',tl_meta($org,'status')==='active',tl_app_url('billing')],
 ];
 $todo=count(array_filter($checklist,fn($c)=>!$c[1]));
 $first=strtok(wp_get_current_user()->display_name,' ');
@@ -69,8 +69,8 @@ $mv_max=max(1,max(array_map('abs',$moves)));
         <div class="kpi lead-kpi"><span>MRR</span><b data-count="<?=(int)round($mrr)?>" data-prefix="$"><?=esc_html(tl_money($mrr,false))?></b>
             <small class="<?=$change!==null && $change<0?'down':'up'?>"><?php if($change!==null):?><?=tlt_icon($change<0?'trending-down':'trending-up',15)?><?=esc_html(($change>=0?'+':'').$change.'%')?> since last month<?php else:?>ARR <?=esc_html(tl_money($mrr*12,false))?><?php endif?></small></div>
         <div class="kpi"><span>Net new MRR, <?=esc_html($now->format('F'))?></span><b data-count="<?=(int)round($net_new)?>" data-prefix="<?=$net_new<0?'-$':'$'?>" data-abs><?=esc_html(($net_new<0?'-':'').tl_money(abs($net_new),false))?></b><small>ARR <?=esc_html(tl_money($mrr*12,false))?></small></div>
-        <div class="kpi"><span>Customer churn, 30 days</span><b><?=$churn!==null?esc_html($churn.'%'):'No data yet'?></b><small><?=(int)$churned30?> canceled of <?=(int)($paying_n+$churned30)?> customers</small></div>
-        <div class="kpi"><span>Average revenue per account</span><b data-count="<?=(int)round($arpa)?>" data-prefix="$"><?=esc_html(tl_money($arpa,false))?></b><small><?=(int)$paying_n?> paying customers</small></div>
+        <div class="kpi"><span>Customer churn, 30 days</span><b><?=$churn!==null?esc_html($churn.'%'):'No data yet'?></b><small><?=(int)$churned30?> canceled of <?=(int)($paying_n+$churned30)?> <?=($paying_n+$churned30===1?'customer':'customers')?></small></div>
+        <div class="kpi"><span>Average revenue per account</span><b data-count="<?=(int)round($arpa)?>" data-prefix="$"><?=esc_html(tl_money($arpa,false))?></b><small><?=(int)$paying_n?> paying <?=((int)$paying_n===1?'customer':'customers')?></small></div>
         <div class="kpi risk<?=$at_risk>0?' hot':''?>"><span>At risk from failed payments</span><b data-count="<?=(int)round($at_risk)?>" data-prefix="$"><?=esc_html(tl_money($at_risk,false))?></b><small><?=esc_html(tl_money($recovered,false))?> recovered this month</small></div>
     </section>
 
@@ -79,7 +79,7 @@ $mv_max=max(1,max(array_map('abs',$moves)));
             <h2>MRR, last 12 months</h2>
             <figure class="mrr-chart" data-draw>
                 <svg viewBox="0 0 640 200" preserveAspectRatio="none" role="img" aria-label="MRR by month: <?=esc_attr(implode(', ',array_map(fn($k,$v)=>date('M',strtotime($k.'-01')).' '.tl_money($v,false),array_keys($series),$vals)))?>">
-                    <defs><linearGradient id="mrrfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0E766B" stop-opacity=".28"/><stop offset="1" stop-color="#0E766B" stop-opacity="0"/></linearGradient></defs>
+                    <defs><linearGradient id="mrrfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7959ee" stop-opacity=".28"/><stop offset="1" stop-color="#7959ee" stop-opacity="0"/></linearGradient></defs>
                     <?php foreach([.25,.5,.75] as $g):?><line class="grid" x1="0" x2="640" y1="<?=round(14+(172)*$g,1)?>" y2="<?=round(14+(172)*$g,1)?>"/><?php endforeach?>
                     <path class="area" d="<?=esc_attr($area)?>" fill="url(#mrrfill)"/>
                     <path class="line" d="<?=esc_attr($line)?>" pathLength="1"/>

@@ -1,116 +1,98 @@
 <?php defined('ABSPATH') || exit;
-// The hero board shows the current week, so the product looks alive on the day it's opened.
-$mon=ds_now()->modify('monday this week');
-if((int)ds_now()->format('N')>5)$mon=ds_now()->modify('monday next week');
-$week=[];
-for($i=0;$i<5;$i++)$week[]=$mon->modify("+$i days");
-$today=ds_now()->format('Y-m-d');
-// Fictional team for the animation: [name, role note, bars as [first col, span, color, label]]
-$crew=[
-    ['Maya Brooks','Front of house',[[1,2,'amber','Vacation']]],
-    ['Jonah Bell','Kitchen',[]],
-    ['Ines Duarte','Kitchen',[[3,1,'sky','Sick']]],
-    ['Sam Okoro','Bakery',[[5,1,'plum','Personal']]],
-    ['Priti Nair','Front of house',[]],
+// A self-contained example. The preview never reads workspace data.
+$today=ds_now()->setTime(12,0);
+$people=['Maya Chen','Alex Morgan','Zoe Davis','James Wilson','Sofia Patel'];
+$status=[
+    'in'=>['Clocked in','clock'],
+    'vacation'=>['On leave','tree-palm'],
+    'sick'=>['Sick leave','heart-pulse'],
+    'out'=>['Clocked out','log-out'],
 ];
-$ind=DS_INDUSTRIES;
+$roster=[
+    ['in','9:02 AM'],['in','8:45 AM'],['vacation','2 days'],['in','8:58 AM'],['sick','1 day']
+];
 ?>
-<section class="hero" data-hero-scope>
-    <div class="hero-bg" aria-hidden="true">
-        <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
-        <svg class="drift d1" viewBox="0 0 40 40"><path d="M6 30C6 16 16 6 34 6c0 18-10 28-28 24z"/></svg>
-        <svg class="drift d2" viewBox="0 0 40 40"><path d="M6 30C6 16 16 6 34 6c0 18-10 28-28 24z"/></svg>
-        <svg class="drift d3" viewBox="0 0 40 40"><path d="M6 30C6 16 16 6 34 6c0 18-10 28-28 24z"/></svg>
-    </div>
+<section class="hero" aria-labelledby="intro">
     <div class="wrap hero-grid">
         <div class="hero-copy">
-            <p class="eyebrow" data-reveal><span class="pulse-dot"></span>Leave and attendance for teams of 3 to 50</p>
-            <h1 class="h-hero" data-words><?=dst_words('The leave and attendance tool small teams actually use.')?></h1>
-            <p class="lead" data-reveal style="--d:.35s">Your team asks for time off from their phones and you approve it in one tap. Balances, holidays and the who's-off calendar update themselves, and clocking in takes four digits on the tablet by the door.</p>
-            <div class="hero-cta" data-reveal style="--d:.5s">
-                <a class="btn primary lg magnet" href="<?=esc_url(ds_url('signup'))?>">Start free<?=dst_icon('arrow-right',18)?></a>
-                <a class="btn ghost lg" href="<?=esc_url(ds_url('book-a-demo'))?>"><?=dst_icon('calendar-plus',18)?>Book a 20-minute demo</a>
+            <h1 id="intro">Leave &amp; <br>attendance for<br><span>small teams.<svg viewBox="0 0 424 19" preserveAspectRatio="none" aria-hidden="true"><path d="M3 16Q161 -6 419 11Q209 4 3 16Z" fill="#ff931d" stroke="#ff931d" stroke-width="3" stroke-linejoin="round"/></svg></span></h1>
+            <p>Track attendance, manage time off, and see who’s in or out. One shared calendar keeps everyone in sync.</p>
+            <div class="hero-cta">
+                <?php if(is_user_logged_in()):?>
+                <a class="btn primary lg" href="<?=esc_url(ds_app_url())?>">Open dashboard <?=dst_icon('arrow-right',20)?></a>
+                <?php else:?>
+                <a class="btn primary lg" href="<?=esc_url(ds_url('signup'))?>">Get started free <?=dst_icon('arrow-right',20)?></a>
+                <?php endif?>
+                <a class="btn ghost lg" href="<?=esc_url(ds_url('book-a-demo'))?>"><?=dst_icon('calendar-days',19)?>Book a demo</a>
             </div>
-            <ul class="hero-proof" data-reveal style="--d:.65s">
-                <li><?=dst_icon('check',16)?>Free for up to 5 people</li>
-                <li><?=dst_icon('check',16)?>14-day Team trial, no card</li>
-                <li><?=dst_icon('check',16)?>US holidays pre-loaded</li>
+            <ul class="hero-proof">
+                <li><?=dst_icon('check',17)?>Free for up to 5 people</li>
+                <li><?=dst_icon('check',17)?>No credit card required</li>
             </ul>
         </div>
-
-        <div class="hero-stage" data-hero aria-label="Animated preview: a leave request is approved and lands on the team calendar" role="img">
-            <div class="board tilt" data-tilt>
-                <div class="board-top">
-                    <span class="dots"><i></i><i></i><i></i></span>
-                    <b>Who's off this week</b>
-                    <span class="cover" data-cover>1 of 5 off today</span>
-                </div>
-                <div class="board-grid">
-                    <span class="corner"></span>
-                    <?php foreach($week as $d):?>
-                        <span class="day<?=$d->format('Y-m-d')===$today?' today':''?>"><small><?=esc_html($d->format('D'))?></small><?=esc_html($d->format('j'))?></span>
-                    <?php endforeach?>
-                    <?php foreach($crew as $r=>[$name,$team,$bars]):?>
-                        <span class="who"><?=dst_avatar($name,1,28)?><span><b><?=esc_html(strtok($name,' '))?></b><small><?=esc_html($team)?></small></span></span>
-                        <span class="lane" style="--r:<?=$r?>">
-                            <?php foreach($bars as $j=>[$from,$span,$c,$label]):?>
-                                <i class="bar" style="--from:<?=$from?>;--span:<?=$span?>;--c:<?=esc_attr(ds_color($c))?>;--k:<?=$r+$j?>"><b><?=esc_html($label)?></b></i>
-                            <?php endforeach?>
-                            <?php if($r===1):?><i class="bar new" data-newbar style="--from:4;--span:2;--c:<?=esc_attr(ds_color('amber'))?>"><b>Vacation</b></i><?php endif?>
-                        </span>
-                    <?php endforeach?>
+        <section class="overview" aria-label="Interactive sample team overview" data-overview>
+            <div class="overview-head">
+                <h2>Team overview</h2>
+                <div class="preview-date">
+                    <button type="button" data-shift="-1" aria-label="Previous day"><?=dst_icon('chevron-left',17)?></button>
+                    <button type="button" data-today="<?=esc_attr($today->format('Y-m-d'))?>" aria-label="Return to today"><?=esc_html($today->format('M j, Y'))?></button>
+                    <button type="button" data-shift="1" aria-label="Next day"><?=dst_icon('chevron-right',17)?></button>
                 </div>
             </div>
-
-            <div class="req-card" data-req>
-                <div class="req-head"><?=dst_avatar('Jonah Bell',1,34)?><span><b>Jonah Bell</b><small>asked for time off · just now</small></span></div>
-                <p class="req-what"><span class="chip" style="--c:<?=esc_attr(ds_color('amber'))?>"><?=dst_icon('tree-palm',14)?>Vacation</span><b><?=esc_html($week[3]->format('D M j'))?> to <?=esc_html($week[4]->format('D j'))?></b><em>2 days</em></p>
-                <p class="req-note">"Brother's wedding in Tacoma. Ines covers prep."</p>
-                <div class="req-act"><span class="fake-btn decline">Decline</span><span class="fake-btn approve" data-approve>Approve</span></div>
-                <span class="stamp" aria-hidden="true"><?=dst_icon('check',18)?>Approved</span>
+            <div class="preview-week" aria-label="Select a day">
+                <?php for($i=-3;$i<=3;$i++): $date=$today->modify("$i days");?>
+                <button type="button" aria-label="<?=esc_attr($date->format('l, F j'))?>" aria-pressed="<?=$i===0?'true':'false'?>">
+                    <span><?=esc_html($date->format('D'))?></span><b><?=esc_html($date->format('j'))?></b>
+                </button>
+                <?php endfor?>
             </div>
-
-            <div class="ring-card" data-ring>
-                <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="track" cx="22" cy="22" r="18"/><circle class="fill" cx="22" cy="22" r="18" pathLength="100" style="--v:80"/></svg>
-                <span><b data-ring-num>12</b><small>vacation days left</small></span>
+            <div class="roster" aria-live="polite" aria-atomic="true">
+                <span class="sr" data-day-label><?=esc_html($today->format('l, F j'))?></span>
+                <?php foreach($people as $i=>$person):?>
+                <div class="preview-person" style="--order:<?=$i?>">
+                    <img src="<?=esc_url(dst_asset("photos/member-$i.jpg"))?>" width="35" height="35" alt="">
+                    <b><?=esc_html($person)?></b>
+                    <span class="roster-state"><?=esc_html($roster[$i][1])?></span>
+                    <span class="roster-tags">
+                        <?php foreach($status as $key=>[$label,$icon]):?>
+                        <span class="rs-<?=esc_attr($key)?>" <?=$roster[$i][0]===$key?'':'hidden'?>><?=dst_icon($icon,14)?><?=esc_html($label)?></span>
+                        <?php endforeach?>
+                    </span>
+                </div>
+                <?php endforeach?>
             </div>
-
-            <div class="toast-bubble" data-bubble>
-                <span class="tb-ico"><?=dst_icon('bell',16)?></span>
-                <span><b>Approved by Rosa</b>Jonah's vacation is on the calendar</span>
+            <div class="approval-note">
+                <span><?=dst_icon('check',22)?></span>
+                <div><b>Leave approved</b><small data-notice>Zoe Davis · <?=esc_html($today->format('M j').' – '.$today->modify('+1 day')->format('M j'))?></small></div>
+                <?=dst_icon('sparkles',20)?>
             </div>
-
-            <div class="clock-chip" data-clockchip>
-                <span class="live"></span><?=dst_avatar('Ines Duarte',1,24)?>
-                <span>Ines clocked in <b>8:52 am</b> · <b data-elapsed>2h 14m</b></span>
-            </div>
-            <span class="cursor" data-cursor aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l16 9-7 2-3 7z" fill="#14261F" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
-            <button class="replay" type="button" data-replay hidden><?=dst_icon('rotate-ccw',15)?>Play again</button>
-        </div>
+        </section>
     </div>
 </section>
 
-<section class="marquee-band" aria-label="Who uses Daysprig">
-    <p class="wrap marquee-label">Built for teams that don't sit at desks all day</p>
-    <div class="marquee" data-marquee>
-        <div class="marquee-track">
-            <?php for($k=0;$k<2;$k++): foreach($ind as $key=>[$label,$icon]):?>
-                <span class="m-item" <?=$k?'aria-hidden="true"':''?>><?=dst_icon($icon,20)?><?=esc_html($label)?></span>
-            <?php endforeach; endfor?>
-        </div>
+<section class="highlights" aria-label="Product features">
+    <div class="wrap highlights-grid">
+        <?php foreach([
+            ['tree-palm','Leave management','Request and approve time off.','how'],
+            ['clock','Attendance tracking','Clock in from any device.','attendance'],
+            ['calendar-days','Team calendar','See who’s away at a glance.','calendar'],
+            ['chart-column','Reports & exports','Get hours ready for payroll.','reports'],
+        ] as [$icon,$title,$line,$id]):?>
+        <a href="#<?=$id?>"><span><?=dst_icon($icon,25)?></span><div><h2><?=esc_html($title)?></h2><p><?=esc_html($line)?></p></div></a>
+        <?php endforeach?>
     </div>
 </section>
 
 <section class="how" id="how">
     <div class="wrap">
         <header class="sec-head" data-reveal>
-            <p class="eyebrow">How a request moves</p>
-            <h2 class="h-sec">From "can I take Friday?" to clocked back in, without a single text thread</h2>
+            <p class="eyebrow">How it works</p>
+            <h2 class="h-sec">From leave request to first day back</h2>
         </header>
         <div class="how-grid">
             <ol class="how-steps" data-steps>
                 <?php $steps=[
-                    ['Ask','calendar-plus','Maya picks Vacation and taps Thursday and Friday. Daysprig counts two working days, skips weekends and holidays, and shows what her balance will be after.'],
+                    ['Ask','calendar-plus','Maya picks Vacation and taps Thursday and Friday. Dayglint counts two working days, skips weekends and holidays, and shows what her balance will be after.'],
                     ['Route','send','Her manager gets an alert and an email. If your coverage rule says two people is the most you can spare, the warning shows before anyone says yes.'],
                     ['Approve','circle-check','One tap. Maya hears back straight away, the team calendar fills in and her balance drops from 15 to 13 days. Nobody updates a spreadsheet.'],
                     ['Show up','clock','The day she\'s back, Maya clocks in from her phone or the tablet by the door. Late starts and forgotten clock-outs flag themselves.'],
@@ -161,10 +143,10 @@ $ind=DS_INDUSTRIES;
     </div>
 </section>
 
-<section class="bento-sec">
+<section class="bento-sec" id="features">
     <div class="wrap">
         <header class="sec-head center" data-reveal>
-            <p class="eyebrow">Everything a small team needs, nothing it doesn't</p>
+            <p class="eyebrow">Product features</p>
             <h2 class="h-sec">Leave, balances and time clocks in one calm place</h2>
         </header>
         <div class="bento">
@@ -176,7 +158,7 @@ $ind=DS_INDUSTRIES;
                     <?php endforeach?>
                 </div>
             </article>
-            <article class="tile spot" data-reveal style="--d:.08s">
+            <article class="tile spot" id="calendar" data-reveal style="--d:.08s">
                 <div class="tile-copy"><h3>A calendar of who's off</h3><p>Everyone sees the same month, with holidays marked and each leave type in its own color.</p></div>
                 <div class="dotcal" aria-hidden="true">
                     <?php $dots=[3=>'amber',4=>'amber',9=>'sky',12=>'plum',17=>'amber',18=>'amber',19=>'amber',23=>'rose',26=>'sky'];
@@ -208,7 +190,7 @@ $ind=DS_INDUSTRIES;
                 </div>
             </article>
             <article class="tile t-wide spot" data-reveal>
-                <div class="tile-copy"><h3>Roles that fit a small team</h3><p>Owners, admins, managers and members. A manager approves their own team and nobody else's. Checked on the server for every action, not just hidden buttons.</p></div>
+                <div class="tile-copy"><h3>Roles that fit a small team</h3><p>Owners, admins, managers and members. A manager approves their own team and nobody else's. Only owners can change the subscription.</p></div>
                 <div class="roles" aria-hidden="true">
                     <?php foreach(DS_ROLES as $k=>[$label,$desc,$perms]):?>
                         <div class="role-col"><b><?=esc_html($label)?></b><?php foreach(['leave.request'=>'Request','leave.approve_team'=>'Approve team','leave.approve_any'=>'Approve all','attendance.edit'=>'Fix timesheets','billing.manage'=>'Billing'] as $p=>$pl):?><span class="<?=in_array($p,$perms,true) || ($p==='leave.approve_team' && in_array('leave.approve_any',$perms,true))?'on':''?>"><?=esc_html($pl)?></span><?php endforeach?></div>
@@ -217,7 +199,7 @@ $ind=DS_INDUSTRIES;
             </article>
             <article class="tile spot" data-reveal style="--d:.08s">
                 <div class="tile-copy"><h3>Payroll-ready exports</h3><p>Hours by person and day, or leave by type, as a CSV your bookkeeper can open.</p></div>
-                <pre class="csv" aria-hidden="true" data-type>Date,Person,In,Out,Hours
+                <pre id="reports" class="csv" aria-hidden="true" data-type>Date,Person,In,Out,Hours
 <?=esc_html(ds_now()->format("M j"))?>,Maya Brooks,6:58,15:31,8.05
 <?=esc_html(ds_now()->format("M j"))?>,Sam Okoro,5:59,14:40,8.18
 <?=esc_html(ds_now()->format("M j"))?>,Ines Duarte,7:02,15:30,7.97</pre>
@@ -226,7 +208,7 @@ $ind=DS_INDUSTRIES;
     </div>
 </section>
 
-<section class="clock-sec">
+<section class="clock-sec" id="attendance">
     <div class="wrap clock-grid">
         <div class="photo-stack" data-reveal>
             <figure class="ph p1" data-parallax="-0.06"><img src="<?=esc_url(dst_asset('photos/cafe.webp'))?>" width="880" height="660" alt="Three baristas working behind a café counter" loading="lazy"></figure>
@@ -236,23 +218,14 @@ $ind=DS_INDUSTRIES;
         <div class="clock-copy" data-reveal style="--d:.1s">
             <p class="eyebrow">Attendance without the punch cards</p>
             <h2 class="h-sec">A time clock that lives on their phone, or the tablet by the door</h2>
-            <p>Daysprig keeps the four things the US Department of Labor expects for hourly staff: the day, the time in, the time out and the total. Late starts are measured against your start time and grace period. If someone forgets to clock out, the shift closes at your end time and both of you get an alert to check it.</p>
+            <p>Dayglint records each shift’s date, start time, end time and total hours. Late starts are measured against your start time and grace period. If someone forgets to clock out, the shift closes at your end time and both of you get an alert to check it.</p>
             <ul class="ticks">
                 <li><?=dst_icon('check',18)?>Weekly timesheets per person, with totals</li>
-                <li><?=dst_icon('check',18)?>Admins fix entries; every change is logged and the person is told</li>
+                <li><?=dst_icon('check',18)?>Admins can correct entries. Each change is logged and the person gets an alert.</li>
                 <li><?=dst_icon('check',18)?>Export hours for payroll as a CSV on Team and Grove</li>
             </ul>
-            <a class="link-arrow" href="<?=esc_url(ds_url('guides/attendance-tracking'))?>">Read: what attendance records you need to keep<?=dst_icon('arrow-right',16)?></a>
+            <a class="link-arrow" href="<?=esc_url(ds_url('guides/attendance-tracking'))?>">Learn which attendance records to keep<?=dst_icon('arrow-right',16)?></a>
         </div>
-    </div>
-</section>
-
-<section class="stats" data-count-scope>
-    <div class="wrap stats-grid">
-        <div data-reveal><b><span data-count="10">0</span> days</b><p>Average paid vacation after one year of service in US private industry.</p><small>Source: <a href="https://www.bls.gov/opub/ted/2018/private-industry-workers-received-average-of-15-paid-vacation-days-after-5-years-of-service-in-2017.htm" rel="noopener">BLS</a></small></div>
-        <div data-reveal style="--d:.1s"><b><span data-count="2">0</span> years</b><p>How long employers should keep time cards and work schedules under the FLSA.</p><small>Source: <a href="https://www.dol.gov/agencies/whd/fact-sheets/21-flsa-recordkeeping" rel="noopener">DOL Fact Sheet #21</a></small></div>
-        <div data-reveal style="--d:.2s"><b><span data-count="11">0</span> holidays</b><p>US federal holidays loaded into every new workspace, with their observed dates.</p><small>Source: <a href="https://www.law.cornell.edu/uscode/text/5/6103" rel="noopener">5 U.S.C. 6103</a></small></div>
-        <div data-reveal style="--d:.3s"><b><span data-count="5">0</span> people</b><p>Free on Sprout, for good. No card, no trial clock ticking.</p><small><a href="<?=esc_url(ds_url('pricing'))?>">See plans</a></small></div>
     </div>
 </section>
 
@@ -293,7 +266,7 @@ $ind=DS_INDUSTRIES;
     <div class="wrap">
         <header class="sec-head" data-reveal>
             <p class="eyebrow">Sample reviews</p>
-            <h2 class="h-sec">What small teams say after the first month</h2>
+            <h2 class="h-sec">A month with Dayglint</h2>
         </header>
     </div>
     <div class="quote-rail" data-rail>
@@ -308,7 +281,7 @@ $ind=DS_INDUSTRIES;
             <?php endforeach?>
         </div>
     </div>
-    <p class="wrap small-note">These reviews are written for this template; the businesses and people are fictional. <a href="<?=esc_url(ds_url('reviews'))?>">Read all reviews</a></p>
+    <p class="wrap small-note">These examples use fictional businesses and people. <a href="<?=esc_url(ds_url('reviews'))?>">Read all reviews</a></p>
 </section>
 
 <section class="guides-teaser">
@@ -333,7 +306,7 @@ $ind=DS_INDUSTRIES;
 <section class="cta-band">
     <div class="cta-leaves" aria-hidden="true"><?php for($i=0;$i<9;$i++):?><svg style="--i:<?=$i?>" viewBox="0 0 40 40"><path d="M6 30C6 16 16 6 34 6c0 18-10 28-28 24z"/></svg><?php endfor?></div>
     <div class="wrap cta-inner" data-reveal>
-        <h2 class="h-sec">Take the calendar off the fridge door</h2>
+        <h2 class="h-sec">Bring your team onto one calendar</h2>
         <p>Set up your leave types, holidays and team in under an hour. Free for up to five people.</p>
         <div class="hero-cta center">
             <a class="btn sun lg magnet" href="<?=esc_url(ds_url('signup'))?>">Start free<?=dst_icon('arrow-right',18)?></a>

@@ -4,7 +4,7 @@ $used=array_unique(array_column(DST_REVIEWS,2));
 <section class="page-hero">
     <div class="wrap narrow">
         <p class="eyebrow" data-reveal>Reviews</p>
-        <h1 class="h-page" data-words><?=dst_words('What small teams say about Daysprig')?></h1>
+        <h1 class="h-page" data-words><?=dst_words('What small teams say about Dayglint')?></h1>
         <p class="lead" data-reveal style="--d:.3s">Cafés, clinics, salons, workshops, shops and nonprofits on how they track time off and attendance now. Filter by the kind of business that looks most like yours.</p>
         <p class="sample-flag" data-reveal style="--d:.4s"><?=dst_icon('info',16)?>Sample reviews written for this template. The people and businesses are fictional.</p>
     </div>

@@ -4,6 +4,10 @@ $uid=get_current_user_id();
 $me=wp_get_current_user();
 $screen=get_query_var('ds_app');
 $admin=ds_can('team.manage');
+if($screen==='billing' && !$admin){
+    wp_safe_redirect(ds_app_url());
+    exit;
+}
 // screen => [title, icon, shown in the sidebar]
 $screens=[
     'dashboard'=>['Home','layout-dashboard',true],
@@ -20,6 +24,8 @@ $screens=[
 ];
 ds_sweep_org($org);
 $unread=ds_unread($org,$uid);
+$seen=(int)get_user_meta($uid,'ds_seen_alert',true);
+$recent=ds_alerts($org,$uid,6);
 $to_approve=0;
 if(ds_is_approver()){
     foreach(ds_posts('leave',$org,['meta_query'=>[['key'=>'_ds_state','value'=>'pending']]]) as $l)if(ds_can_approve_for((int)$l->post_author))$to_approve++;
@@ -36,7 +42,7 @@ $done_msgs=[
     'holiday_saved'=>'Holiday added.','holiday_deleted'=>'Holiday removed.','holidays_seeded'=>'Federal holidays added.',
     'invited'=>'Invite sent.','revoked'=>'Invite revoked.','member'=>'Role and team updated.','removed'=>'Removed from the workspace.','adjusted'=>'Balance adjusted.',
     'profile'=>'Profile saved.','settings'=>'Settings saved.','kiosk'=>'New kiosk link created. The old one no longer works.',
-    'plan'=>'Plan updated.','cancelled_plan'=>'Your plan will cancel at the end of the period.','resumed'=>'Your plan will renew as usual.',
+    'plan'=>'Plan updated.','cancelled_plan'=>'Your plan will cancel at the end of the period.','plan_resumed'=>'Your plan will renew as usual.',
     'read'=>'All alerts marked as read.',
 ];
 $done=$done_msgs[ds_query('done')]??'';
@@ -53,10 +59,11 @@ $clocked=$myday && ds_meta($myday,'out')==='';
 <head>
 <meta charset="<?php bloginfo('charset')?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?=esc_html($title.' | '.ds_name($org).' | Daysprig')?></title>
+<title><?=esc_html($title.' | '.ds_name($org).' | Dayglint')?></title>
 <?php wp_head()?>
 </head>
 <body class="app-body-wrap screen-<?=esc_attr($screen)?>">
+<?php wp_body_open()?>
 <a class="skip" href="#app-main">Skip to content</a>
 <div class="app">
     <aside class="side" id="side" data-side>
@@ -93,10 +100,10 @@ $clocked=$myday && ds_meta($myday,'out')==='';
                     <summary aria-label="Alerts, <?=(int)$unread?> unread"><?=dst_icon('bell',20)?><?php if($unread):?><em data-unread><?=(int)min(99,$unread)?></em><?php endif?></summary>
                     <div class="bell-panel">
                         <p class="bell-head"><b>Alerts</b><a href="<?=esc_url(ds_app_url('alerts'))?>">See all</a></p>
-                        <?php $seen=(int)get_user_meta($uid,'ds_seen_alert',true); $recent=ds_alerts($org,$uid,6);?>
+
                         <ul class="feed compact">
                         <?php foreach($recent as $a):?>
-                            <li class="k-<?=esc_attr(ds_meta($a,'kind'))?><?=$a->ID>$seen?' unread':''?>"><?=dst_alert_icon(ds_meta($a,'kind'))?><a href="<?=esc_url(dst_alert_link($a))?>"><?=esc_html($a->post_title)?></a><time><?=esc_html(ds_ago($a->post_date))?></time></li>
+                            <li class="k-<?=esc_attr(ds_meta($a,'kind'))?><?=$a->ID>$seen?' unread':''?>"><?=dst_alert_icon(ds_meta($a,'kind'))?><a href="<?=esc_url(dst_alert_link($a))?>"><?=esc_html(dst_alert_text($a))?></a><time><?=esc_html(ds_ago($a->post_date))?></time></li>
                         <?php endforeach; if(!$recent):?><li class="empty">No alerts yet. Requests and decisions show up here.</li><?php endif?>
                         </ul>
                     </div>

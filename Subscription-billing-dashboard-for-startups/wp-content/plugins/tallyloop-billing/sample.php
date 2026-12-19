@@ -16,7 +16,7 @@ function tl_sample_install(){
         'finance'=>['demo_finance','Rachel Kim'],
         'viewer'=>['demo_viewer','Theo Lindqvist'],
     ];
-    $ids=[];$creds="Tallyloop sample workspace logins (local only)\nLog in at ".tl_url('login')."\n\n";
+    $ids=[];$creds="Recurveil sample workspace logins (local only)\nLog in at ".tl_url('login')."\n\n";
     foreach($people as $role=>[$login,$name]){
         $pass=wp_generate_password(16,false);
         $uid=wp_insert_user(['user_login'=>$login,'user_email'=>$login.'@quillstack.invalid','user_pass'=>$pass,'display_name'=>$name,'first_name'=>strtok($name,' '),'role'=>'tl_member']);

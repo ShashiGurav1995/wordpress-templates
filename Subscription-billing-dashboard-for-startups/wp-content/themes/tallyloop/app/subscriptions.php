@@ -54,7 +54,7 @@ $mrr_of=fn($s)=>tl_meta($s,'interval')==='year'?tl_sub_amount($s)/12:tl_sub_amou
 <?php else:?>
     <div class="empty-state">
         <?=tlt_icon('repeat',28)?>
-        <p><?=$all?'No subscriptions match that filter.':'No subscriptions yet. Start one for your first customer and Tallyloop handles every renewal after it.'?></p>
+        <p><?=$all?'No subscriptions match that filter.':'No subscriptions yet. Start one for your first customer and Recurveil handles every renewal after it.'?></p>
         <?php if(!$all && tl_can('sub.manage')):?><a class="btn primary" href="<?=esc_url(tl_app_url('subscription'))?>"><?=tlt_icon('plus',18)?>New subscription</a><?php endif?>
     </div>
 <?php endif?>

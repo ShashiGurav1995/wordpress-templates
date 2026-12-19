@@ -6,7 +6,7 @@ $pick=tl_old('demo_date',$first);
 ?>
 <section class="page-hero">
     <div class="wrap narrow center">
-        <h1 class="h-page">Book a 30-minute walkthrough</h1>
+        <h1 class="h-page">Book a 30&#8209;minute demo</h1>
         <p class="lead">Pick a time that suits you. We'll set up your plans, run a renewal in test mode and answer questions about connecting payments. Times are shown in <?=esc_html(wp_timezone_string())?>.</p>
     </div>
 </section>

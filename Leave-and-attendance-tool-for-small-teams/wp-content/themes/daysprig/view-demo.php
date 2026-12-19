@@ -8,7 +8,7 @@ if(!$pick_day || empty($cal[$pick_day]))foreach($cal as $d=>$times)if($times){$p
 <section class="page-hero">
     <div class="wrap narrow">
         <p class="eyebrow" data-reveal>Book a demo</p>
-        <h1 class="h-page" data-words><?=dst_words('See Daysprig with your own leave policy')?></h1>
+        <h1 class="h-page" data-words><?=dst_words('See Dayglint with your own leave policy')?></h1>
         <p class="lead" data-reveal style="--d:.3s">Twenty minutes on a video call. Bring your current policy or a photo of the wall calendar, and we'll set up your leave types, holidays and first team with you.</p>
     </div>
 </section>
@@ -17,21 +17,21 @@ if(!$pick_day || empty($cal[$pick_day]))foreach($cal as $d=>$times)if($times){$p
     <div class="booked" data-reveal>
         <span class="booked-ico"><?=dst_icon('calendar-check',34)?></span>
         <h2 class="h-sub">You're booked</h2>
-        <p><b><?=esc_html($when->format('l, F j'))?></b> at <b><?=esc_html($when->format('g:i a T'))?></b>. A confirmation is on its way to your inbox with the call link.</p>
+        <p><b><?=esc_html($when->format('l, F j'))?></b> at <b><?=esc_html($when->format('g:i a T'))?></b>. Your time is reserved. The demo host will send the video link separately.</p>
         <p class="actions"><a class="btn primary" href="<?=esc_url(ds_url('signup'))?>">Start your workspace now</a> <a class="btn ghost" href="<?=esc_url(ds_url('guides'))?>">Read the guides first</a></p>
     </div>
 <?php else:?>
     <form method="post" class="booker" data-booker>
         <?php dst_nonce('demo_book')?>
         <aside class="book-info">
-            <?=dst_avatar('Daysprig Team',0,48)?>
-            <h2>Daysprig walkthrough</h2>
+            <?=dst_avatar('Dayglint Team',0,48)?>
+            <h2>Dayglint walkthrough</h2>
             <ul>
                 <li><?=dst_icon('clock',17)?>20 minutes</li>
                 <li><?=dst_icon('laptop',17)?>Video call, link by email</li>
                 <li><?=dst_icon('map-pin',17)?>Times shown in <?=esc_html(wp_timezone_string())?></li>
             </ul>
-            <p>We'll cover:</p>
+            <p>What we’ll cover</p>
             <ol><li>Your leave types and allowances</li><li>Holidays and your work week</li><li>Who approves what</li><li>Clocking in: phones or a kiosk</li></ol>
         </aside>
         <div class="book-cal">

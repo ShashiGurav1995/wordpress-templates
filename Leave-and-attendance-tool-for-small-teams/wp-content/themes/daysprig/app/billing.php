@@ -20,7 +20,7 @@ $next=$plan!=='sprout'?ds_charge($plan,$cycle,$people):0;
         <p><?=esc_html(ds_status_label($org))?><?=$plan!=='sprout' && !$trial?' · billed '.($cycle==='year'?'yearly':'monthly'):''?></p>
         <?php if($trial):?>
             <div class="trial-meter" style="--p:<?=round((DS_TRIAL_DAYS-$days_left)/DS_TRIAL_DAYS*100)?>%"><i></i></div>
-            <p class="small muted"><?=(int)$days_left?> <?=$days_left===1?'day':'days'?> left. When the trial ends you move to Sprout unless you pick a plan; nothing is deleted.</p>
+            <p class="small muted"><?=(int)$days_left?> <?=$days_left===1?'day':'days'?> left. When the trial ends you move to Sprout unless you pick a plan. Your data stays in the workspace.</p>
         <?php endif?>
         <?php if(ds_meta($org,'cancel_at')):?>
             <p class="warn"><?=dst_icon('calendar-x',16)?>Set to cancel on <?=esc_html(ds_date_label(ds_meta($org,'cancel_at'),'M j, Y'))?>. You'll drop to Sprout then.</p>
@@ -30,7 +30,7 @@ $next=$plan!=='sprout'?ds_charge($plan,$cycle,$people):0;
     <dl class="bh-stats">
         <div><dt>People</dt><dd><b data-count="<?=(int)$people?>"><?=(int)$people?></b> of <?=(int)$p['people']?></dd></div>
         <div><dt>Price per person</dt><dd><b><?=$p['seat']?'$'.esc_html(dst_price(ds_seat_price($plan,$cycle))):'Free'?></b><?=$p['seat']?' a month':''?></dd></div>
-        <div><dt><?=$trial?'After the trial':($cycle==='year'?'Next yearly bill':'Next monthly bill')?></dt><dd><b><?=$next?esc_html(ds_money($next)):'$0'?></b><?=$next?' for '.(int)$people.' '.($people===1?'person':'people'):''?></dd></div>
+        <div><dt><?=$trial?'Team estimate per month':($cycle==='year'?'Next yearly bill':'Next monthly bill')?></dt><dd><b><?=$next?esc_html(ds_money($next)):'$0'?></b><?=$next?' for '.(int)$people.' '.($people===1?'person':'people'):''?></dd></div>
     </dl>
 </section>
 

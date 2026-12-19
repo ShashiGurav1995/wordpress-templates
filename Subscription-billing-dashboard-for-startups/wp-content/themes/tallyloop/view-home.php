@@ -1,19 +1,4 @@
 <?php defined('ABSPATH') || exit;
-// The renewal ring: twelve monthly segments drawn as arcs around one centre.
-$months=[];
-$m=new DateTimeImmutable('first day of this month');
-for($i=11;$i>=0;$i--)$months[]=$m->modify("-$i months")->format('M');
-$arc=function($i,$r=124,$c=160){
-    $a0=deg2rad(-90+$i*30+2.2);$a1=deg2rad(-90+$i*30+27.8);
-    $p=fn($a)=>round($c+$r*cos($a),2).' '.round($c+$r*sin($a),2);
-    return 'M'.$p($a0).' A'.$r.' '.$r.' 0 0 1 '.$p($a1);
-};
-$receipts=[
-    ['INV-1182','Fernhill Studio','$180.00','paid'],
-    ['INV-1183','Kestrel Robotics','$4,800.00','paid'],
-    ['INV-1184','Orchard & Vale','$60.00','failed'],
-    ['INV-1185','Juniper Dental Group','$359.10','paid'],
-];
 // MRR movement for the "why it moved" chart: [label, amount, kind].
 $water=[['Start of month',44960,'base'],['New',2840,'new'],['Expansion',1630,'expansion'],['Contraction',-410,'contraction'],['Churn',-810,'churn'],['End of month',48210,'base']];
 // The axis starts at $40,000 so the month's movements are visible next to the totals; the chart says so.
@@ -27,45 +12,7 @@ $board=[
 ];
 $roles_matrix=['view','sub.manage','export','invoice.void','catalog.edit','team.manage','billing.manage'];
 ?>
-<section class="hero">
-    <div class="wrap hero-grid">
-        <div class="hero-copy">
-            <h1 class="h-hero">Subscription billing that renews, collects and explains itself.</h1>
-            <p class="lead">Tallyloop runs billing for startups: it renews every plan on time, sends the invoice, retries cards that fail, and shows you exactly why MRR moved this month. For teams past the spreadsheet and nowhere near an enterprise billing project.</p>
-            <p class="actions">
-                <a class="btn primary big magnet" href="<?=esc_url(tl_url('signup'))?>">Start free</a>
-                <a class="btn ghost big" href="<?=esc_url(tl_url('book-a-demo'))?>"><?=tlt_icon('calendar',19)?>Book a demo</a>
-            </p>
-            <p class="fine-print"><?=tlt_icon('shield-check',17)?>Free up to 50 subscriptions. Flat pricing, never a cut of your revenue.</p>
-        </div>
-        <div class="ring-stage" data-ring>
-            <svg class="ring" viewBox="0 0 320 320" role="img" aria-label="A year of monthly renewals filling in, with monthly recurring revenue of $48,210 in the centre">
-                <circle class="ring-track" cx="160" cy="160" r="124"/>
-                <?php foreach($months as $i=>$label):
-                    $a=deg2rad(-90+$i*30+15);?>
-                    <path class="seg" d="<?=esc_attr($arc($i))?>" data-seg="<?=$i?>" pathLength="1"/>
-                    <text class="seg-label" x="<?=round(160+152*cos($a),1)?>" y="<?=round(160+152*sin($a)+4,1)?>"><?=esc_html($label)?></text>
-                <?php endforeach?>
-                <circle class="ring-dot" r="9" cx="160" cy="36" data-ring-dot/>
-            </svg>
-            <div class="ring-core">
-                <span>MRR</span>
-                <b data-ring-mrr>$48,210</b>
-                <em data-ring-delta><?=tlt_icon('trending-up',16)?>+$3,250 this month</em>
-            </div>
-            <ol class="receipts" aria-label="Tonight's renewals">
-                <?php foreach($receipts as $i=>[$num,$who,$amt,$state]):?>
-                <li class="receipt r-<?=$state?>" data-receipt="<?=$state?>" style="--i:<?=$i?>">
-                    <span class="r-num"><?=esc_html($num)?></span>
-                    <b><?=esc_html($who)?></b>
-                    <span class="r-amt"><?=esc_html($amt)?></span>
-                    <span class="r-state" data-receipt-state><?=$state==='paid'?'Paid':'Recovered on retry'?></span>
-                </li>
-                <?php endforeach?>
-            </ol>
-        </div>
-    </div>
-</section>
+<?php require __DIR__.'/preview.php' ?>
 
 <section class="strip">
     <div class="wrap strip-row">
@@ -93,12 +40,12 @@ $roles_matrix=['view','sub.manage','export','invoice.void','catalog.edit','team.
         </div>
         <div class="loop-steps">
             <h2 class="h-sec">One renewal, five steps, no one chasing it.</h2>
-            <p class="lead">Every night Tallyloop walks each subscription that's due through the same loop. You only hear about the ones that need a person.</p>
+            <p class="lead">Every night Recurveil walks each subscription that's due through the same loop. You only hear about the ones that need a person.</p>
             <ol class="steps">
                 <li data-step="1" data-title="Renew" data-text="Fernhill Studio, Team x15 renews today"><h3>Renew on the right day</h3><p>Monthly and yearly plans renew on their own anniversary. Trials convert to paid on the day they end, with an alert three days before.</p></li>
                 <li data-step="2" data-title="Invoice" data-text="INV-1182 for $180.00 issued"><h3>Send the invoice</h3><p>Each renewal gets a numbered invoice with your tax rate, discounts and a private page the customer can pay from.</p></li>
                 <li data-step="3" data-title="Collect" data-text="Card charged, invoice paid"><h3>Collect the payment</h3><p>Cards on file are charged straight away. Customers without one get the invoice by email and pay through the link.</p></li>
-                <li data-step="4" data-title="Retry" data-text="Declined. Retrying on day 3, 5 and 7"><h3>Retry when it fails</h3><p>A declined card moves the subscription to past due. Tallyloop retries on the days you choose and emails a pay link each time.</p></li>
+                <li data-step="4" data-title="Retry" data-text="Declined. Retrying on day 3, 5 and 7"><h3>Retry when it fails</h3><p>A declined card moves the subscription to past due. Recurveil retries on the days you choose and emails a pay link each time.</p></li>
                 <li data-step="5" data-title="Recover or let go" data-text="Recovered $60.00 on the second retry"><h3>Recover it, or let it go cleanly</h3><p>Most failures recover. The ones that don't are canceled after the last try and counted as involuntary churn, so your churn number stays honest.</p></li>
             </ol>
         </div>
@@ -108,7 +55,7 @@ $roles_matrix=['view','sub.manage','export','invoice.void','catalog.edit','team.
 <section class="sec why-sec">
     <div class="wrap">
         <div class="sec-head">
-            <h2 class="h-sec">See why MRR moved, not just where it ended.</h2>
+            <h2 class="h-sec">What changed your monthly revenue?</h2>
             <p class="lead">Every start, upgrade, downgrade, pause and cancellation is recorded as a movement on the day it happens. Your dashboard adds them up for any month, so board updates take minutes.</p>
         </div>
         <div class="water" data-water role="img" aria-label="MRR went from $44,960 to $48,210: $2,840 new, $1,630 expansion, minus $410 contraction, minus $810 churn">
@@ -134,7 +81,7 @@ $roles_matrix=['view','sub.manage','export','invoice.void','catalog.edit','team.
     </div>
 </section>
 
-<section class="sec board-sec">
+<section class="sec board-sec" id="subscriptions">
     <div class="wrap">
         <div class="sec-head row">
             <div>
@@ -163,12 +110,12 @@ $roles_matrix=['view','sub.manage','export','invoice.void','catalog.edit','team.
     </div>
 </section>
 
-<section class="sec auto-sec">
+<section class="sec auto-sec" id="automations">
     <div class="wrap auto-grid">
         <div>
             <h2 class="h-sec">Automations you can read out loud.</h2>
-            <p class="lead">No flowchart builder. Each rule is one sentence with the parts you can change underlined, and each one runs every night.</p>
-            <a class="btn ghost" href="<?=esc_url(tl_url('metrics/failed-payment-recovery-calculator'))?>"><?=tlt_icon('calculator',18)?>What do failed payments cost you?</a>
+            <p class="lead">Set a retry schedule, choose when to flag a trial, and decide what happens after the last failed payment. Your rules run every night.</p>
+            <a class="btn ghost" href="<?=esc_url(tl_url('metrics/failed-payment-recovery-calculator'))?>"><?=tlt_icon('calculator',18)?>Calculate lost revenue</a>
         </div>
         <ul class="recipes">
             <li class="recipe on"><span class="sw" aria-hidden="true"></span><p>When a payment fails, retry on day <u>3</u>, <u>5</u> and <u>7</u> and email the customer a link to pay.</p></li>
@@ -179,15 +126,15 @@ $roles_matrix=['view','sub.manage','export','invoice.void','catalog.edit','team.
     </div>
 </section>
 
-<section class="sec roles-sec">
+<section class="sec roles-sec" id="roles">
     <div class="wrap roles-grid">
         <figure class="photo-card">
             <img src="<?=esc_url(tlt_asset('photos/cofounders.webp'))?>" width="600" height="400" alt="Two people working side by side on laptops at a wooden table" loading="lazy">
             <figcaption>Photo: Burst, StockSnap (CC0)</figcaption>
         </figure>
         <div>
-            <h2 class="h-sec">Made for the four people who touch billing.</h2>
-            <p class="lead">Give your support lead enough access to fix a customer's card without letting them change prices. Every permission is checked on the server, not just hidden in the menu.</p>
+            <h2 class="h-sec">Choose who can change your billing.</h2>
+            <p class="lead">Give your support lead enough access to fix a customer's card without letting them change prices. Give investors read-only access to the same reports.</p>
             <div class="table-scroll">
             <table class="matrix">
                 <thead><tr><th scope="col"><span class="sr">Permission</span></th><?php foreach(TL_ROLES as $r):?><th scope="col"><?=esc_html($r[0])?></th><?php endforeach?></tr></thead>
@@ -232,7 +179,7 @@ $roles_matrix=['view','sub.manage','export','invoice.void','catalog.edit','team.
         <div class="sec-head row">
             <div>
                 <h2 class="h-sec">Flat pricing. Your revenue stays yours.</h2>
-                <p class="lead">Every workspace starts with 14 days of Growth. No card until you choose a plan.</p>
+                <p class="lead">Try Growth or Scale for 14 days without a card. Seed stays free for up to 50 live subscriptions.</p>
             </div>
             <?php tlt_cycle_toggle()?>
         </div>

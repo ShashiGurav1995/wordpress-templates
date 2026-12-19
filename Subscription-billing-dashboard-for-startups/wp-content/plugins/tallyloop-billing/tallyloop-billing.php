@@ -1,8 +1,8 @@
 <?php
 /*
-Plugin Name: Tallyloop Billing
+Plugin Name: Recurveil Billing
 Description: Subscription billing dashboard for startups: workspaces, role permissions, customers, plans, subscriptions, renewal invoices, failed-payment recovery, MRR reporting, alerts, demo bookings and a billing-ready plan structure.
-Version: 1.0.0
+Version: 2.0.0
 Requires PHP: 8.1
 Text Domain: tallyloop
 */
@@ -19,8 +19,8 @@ const TL_MODELS=[
 const TL_STAGES=['pre'=>'Not charging yet','early'=>'Under $10k MRR','growing'=>'$10k to $100k MRR','scaling'=>'Over $100k MRR'];
 // Workspace role => [label, what it is for, permissions].
 const TL_ROLES=[
-    'owner'=>['Owner','Runs the workspace, the team and the Tallyloop plan.',['view','sub.manage','export','invoice.void','catalog.edit','automation.edit','team.manage','settings.edit','billing.manage']],
-    'admin'=>['Admin','Manages everything except the Tallyloop plan.',['view','sub.manage','export','invoice.void','catalog.edit','automation.edit','team.manage','settings.edit']],
+    'owner'=>['Owner','Runs the workspace, the team and the Recurveil plan.',['view','sub.manage','export','invoice.void','catalog.edit','automation.edit','team.manage','settings.edit','billing.manage']],
+    'admin'=>['Admin','Manages everything except the Recurveil plan.',['view','sub.manage','export','invoice.void','catalog.edit','automation.edit','team.manage','settings.edit']],
     'finance'=>['Finance','Runs day-to-day billing: customers, subscriptions, payments and exports.',['view','sub.manage','export']],
     'viewer'=>['Viewer','Sees the dashboard and every record without changing anything.',['view']],
 ];
@@ -33,9 +33,9 @@ const TL_PERMS=[
     'automation.edit'=>'Change payment recovery and alert automations',
     'team.manage'=>'Invite people and change roles',
     'settings.edit'=>'Change workspace and invoice settings',
-    'billing.manage'=>'Change the Tallyloop plan',
+    'billing.manage'=>'Change the Recurveil plan',
 ];
-// Tallyloop's own plans. 0 means no limit. "year" is the monthly price when billed yearly.
+// Recurveil's own plans. 0 means no limit. "year" is the monthly price when billed yearly.
 const TL_PLANS=[
     'seed'=>['name'=>'Seed','month'=>0,'year'=>0,'seats'=>2,'subs'=>50,'plans'=>3,'dunning'=>false,'export'=>false,'branding'=>false,
         'blurb'=>'For founders sending their first invoices.',
@@ -91,7 +91,7 @@ add_filter('query_vars',fn($v)=>array_merge($v,['tl_app','tl_id','tl_token']));
 
 register_activation_hook(__FILE__,function(){
     tl_register();
-    add_role('tl_member','Tallyloop member',['read'=>true]);
+    add_role('tl_member','Recurveil member',['read'=>true]);
     foreach(TL_PAGES as $slug=>$title){
         if(!get_page_by_path($slug))wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_name'=>$slug,'post_title'=>$title]);
     }
@@ -218,7 +218,7 @@ function tl_next_number($org){
     return tl_oset($org,'prefix','INV-').($n-1);
 }
 
-/* Tallyloop's own plans and billing */
+/* Recurveil's own plans and billing */
 function tl_plan($org){
     $p=tl_meta($org,'plan');
     return isset(TL_PLANS[$p])?$p:'seed';
@@ -507,7 +507,7 @@ function tl_alert_link($a){
     return $type==='tl_invoice'?tl_app_url('invoice',$ref):($type==='tl_sub'?tl_app_url('subscription',$ref):tl_app_url('alerts'));
 }
 
-/* Daily sweep: billing run, payment retries, trial warnings and Tallyloop's own trial. Also runs when a dashboard loads. */
+/* Daily sweep: billing run, payment retries, trial warnings and Recurveil's own trial. Also runs when a dashboard loads. */
 function tl_sweep_org($org){
     $today=tl_today();
     // One sweep per workspace per day. The claim is a single conditional UPDATE, so two page loads
@@ -552,13 +552,13 @@ function tl_sweep_org($org){
     if(tl_meta($org,'status')==='trialing' && tl_meta($org,'trial_ends')<$today){
         tl_set($org,'plan','seed');
         tl_set($org,'status','free');
-        tl_alert($org,'billing','Your Growth trial ended and the workspace moved to Seed. Automatic payment retries are off until you choose a paid plan.');
+        tl_alert($org,'billing','Your trial ended and the workspace moved to Seed. Automatic payment retries are off until you choose a paid plan.');
     }
     if(tl_meta($org,'cancel_at') && tl_meta($org,'cancel_at')<=$today){
         delete_post_meta($org,'_tl_cancel_at');
         tl_set($org,'plan','seed');
         tl_set($org,'status','free');
-        tl_alert($org,'billing','Your paid Tallyloop plan ended and the workspace moved to Seed.');
+        tl_alert($org,'billing','Your paid Recurveil plan ended and the workspace moved to Seed.');
     }
 }
 add_action('tl_daily',function(){

@@ -63,7 +63,7 @@ if($editing):
             </section>
         </div>
         <aside class="form-side">
-            <section class="panel preview" data-preview>
+            <section class="panel" data-preview>
                 <h2>What happens next</h2>
                 <p class="pv-amt"><b data-pv-amt>$0</b><span data-pv-per>per month</span></p>
                 <p class="pv-line"><?=tlt_icon('chart-line',17)?><span>Adds <b data-pv-mrr>$0</b> to MRR</span></p>
@@ -123,7 +123,7 @@ $mrr=(float)tl_meta($sub,'mrr');
         <?php endif?>
     </header>
     <?php foreach(['sub_pause','sub_resume','sub_cancel','sub_uncancel','sub_reactivate','sub_delete'] as $a)tlt_error($a)?>
-    <?php if($st==='past_due'):?><p class="banner bad"><?=tlt_icon('triangle-alert',19)?><span>A payment failed. Tallyloop is retrying it on schedule. You can retry now, send a reminder or mark it paid from the invoice.</span></p><?php endif?>
+    <?php if($st==='past_due'):?><p class="banner bad"><?=tlt_icon('triangle-alert',19)?><span>A payment failed. Recurveil is retrying it on schedule. You can retry now, send a reminder or mark it paid from the invoice.</span></p><?php endif?>
     <?php if(tl_meta($sub,'cancel_at_end')):?><p class="banner warn"><?=tlt_icon('clock',19)?><span>Set to cancel on <?=esc_html(tl_date_label(tl_meta($sub,'period_end'),'F j, Y'))?> (<?=esc_html(tl_meta($sub,'cancel_reason'))?>). It keeps working until then.</span></p><?php endif?>
     <div class="rec-grid">
         <section class="panel flush">

@@ -9,19 +9,20 @@ if($msg){ delete_transient('ds_kiosk_msg_'.$mkey); if((int)$msg['org']!==$org)$m
 <html <?php language_attributes()?>>
 <head>
 <meta charset="<?php bloginfo('charset')?>">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title><?=esc_html(($org?ds_name($org).' ':'').'Kiosk | Daysprig')?></title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><?=esc_html(($org?ds_name($org).' ':'').'Kiosk | Dayglint')?></title>
 <?php wp_head()?>
 </head>
 <body class="kiosk-body">
+<?php wp_body_open()?>
 <main class="kiosk" data-kiosk>
     <header class="k-head">
         <?=dst_mark(40)?>
-        <span><b><?=esc_html($org?ds_name($org):'Daysprig')?></b>Time clock</span>
+        <span><b><?=esc_html($org?ds_name($org):'Dayglint')?></b>Time clock</span>
         <time class="k-clock" data-kclock><?=esc_html(ds_now()->format('g:i'))?><small><?=esc_html(ds_now()->format('a'))?></small></time>
     </header>
 <?php if(!$active):?>
-    <div class="k-off"><?=dst_icon('lock',36)?><h1>This kiosk isn't active</h1><p>Ask your Daysprig admin for the current kiosk link. Kiosks are part of the Grove plan.</p></div>
+    <div class="k-off"><?=dst_icon('lock',36)?><h1>This kiosk isn't active</h1><p>Ask your Dayglint admin for the current kiosk link. Kiosks are part of the Grove plan.</p></div>
 <?php else:?>
     <p class="k-date"><?=esc_html(ds_now()->format('l, F j'))?></p>
     <?php if($msg):?>
@@ -48,7 +49,7 @@ if($msg){ delete_transient('ds_kiosk_msg_'.$mkey); if((int)$msg['org']!==$org)$m
         <noscript><button class="btn primary lg">Clock in or out</button></noscript>
     </form>
 <?php endif?>
-    <p class="k-foot">Powered by Daysprig</p>
+    <p class="k-foot">Powered by Dayglint</p>
 </main>
 <?php wp_footer()?>
 </body>

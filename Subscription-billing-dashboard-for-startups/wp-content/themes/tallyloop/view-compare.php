@@ -8,7 +8,7 @@ $notes=[
 <section class="page-hero">
     <div class="wrap narrow center">
         <h1 class="h-page">Compare subscription billing tools for startups</h1>
-        <p class="lead">Most startups move through the same three options before billing settles down. Here is how they differ from Tallyloop, by kind of tool rather than by brand.</p>
+        <p class="lead">Most startups move through the same three options before billing settles down. Here is how they differ from Recurveil, by kind of tool rather than by brand.</p>
     </div>
 </section>
 <section class="sec tight">
@@ -33,8 +33,8 @@ $notes=[
             <?php foreach($notes as [$h,$p]):?><article class="note-card"><h3><?=esc_html($h)?></h3><p><?=esc_html($p)?></p></article><?php endforeach?>
         </div>
         <article class="note-card us-card">
-            <h3>Where Tallyloop fits</h3>
-            <p>You have paying customers on several plans, more than one person touches billing, and you want MRR, churn and failed payments handled without hiring for it. Tallyloop sits on top of the payment provider you already use, at a flat price.</p>
+            <h3>Where Recurveil fits</h3>
+            <p>You have paying customers on several plans, more than one person touches billing, and you want MRR, churn and failed payments handled without hiring for it. Recurveil sits on top of the payment provider you already use, at a flat price.</p>
             <p class="actions"><a class="btn primary" href="<?=esc_url(tl_url('signup'))?>">Start free</a> <a class="btn ghost" href="<?=esc_url(tl_url('pricing'))?>">See pricing</a></p>
         </article>
     </div>

@@ -61,7 +61,7 @@ $yr=ds_guide_year();
         <p>The Bureau of Labor Statistics found that US private industry workers with paid vacation received an average of <b>10 days after one year</b> of service, <b>15 after five years</b>, 17 after ten and 20 after twenty (March 2017). Many small employers start at 10 to 15 days and add a day for each year of service up to a cap.</p>
         <h2>Accrue or give it all up front?</h2>
         <ul>
-            <li><b>Up front</b> is simpler, and it's how Daysprig works by default: each leave type has a yearly allowance that's available from the start of the year.</li>
+            <li><b>Up front</b> is simpler, and it's how Dayglint works by default: each leave type has a yearly allowance that's available from the start of the year.</li>
             <li><b>Accrual</b> protects you if someone takes three weeks in February and leaves in March. If you accrue, use this calculator to set the hours, and adjust balances on the Team page as the year goes on.</li>
             <li>Whatever you choose, check your state's rules on paying out unused vacation when someone leaves; they differ from state to state.</li>
         </ul>
@@ -79,10 +79,10 @@ $yr=ds_guide_year();
                 <div class="policy-text" data-policy-text tabindex="0" aria-live="polite">
                     <h3><span data-v="biz">Your business</span> leave policy</h3>
                     <p><b>Vacation.</b> Full-time team members get <span data-v="vac">15</span> paid vacation days a year, available from January 1. Part-time team members get the same number of days in proportion to their usual hours.</p>
-                    <p><b>Sick leave.</b> You get <span data-v="sick">6</span> paid sick days a year. You don't need approval: log the day in Daysprig as soon as you can, before your shift if possible. Where local law gives you more, the law applies.</p>
-                    <p><b>Asking for time off.</b> Request vacation in Daysprig at least <span data-v="notice">14</span> days ahead. Your manager approves or declines within two working days. Approved leave appears on the team calendar.</p>
+                    <p><b>Sick leave.</b> You get <span data-v="sick">6</span> paid sick days a year. You don't need approval: log the day in Dayglint as soon as you can, before your shift if possible. Where local law gives you more, the law applies.</p>
+                    <p><b>Asking for time off.</b> Request vacation in Dayglint at least <span data-v="notice">14</span> days ahead. Your manager approves or declines within two working days. Approved leave appears on the team calendar.</p>
                     <p><b>Coverage.</b> No more than <span data-v="max">2</span> people can be off on the same day. Requests are approved in the order they arrive, so ask early for busy weeks.</p>
-                    <p><b>Holidays.</b> We close on the public holidays listed in Daysprig. They don't count against your vacation.</p>
+                    <p><b>Holidays.</b> We close on the public holidays listed in Dayglint. They don't count against your vacation.</p>
                     <p><b>Carry-over.</b> Up to <span data-v="carry">5</span> unused vacation days move into the next year. Anything above that is lost on December 31.</p>
                     <p><b>Changes.</b> You can cancel approved leave before it starts. If plans change after it starts, talk to your manager.</p>
                 </div>
@@ -115,7 +115,7 @@ $yr=ds_guide_year();
         <p>Federal law lists eleven holidays in 5 U.S.C. 6103. Most fall on a fixed weekday, like the third Monday of January. Five have fixed dates (New Year's Day, Juneteenth, Independence Day, Veterans Day and Christmas Day). For federal workers, when one of those falls on a Saturday the holiday is observed on the Friday before, and on a Sunday it's observed the Monday after.</p>
         <h2>Do private employers have to give these days off?</h2>
         <p>No. Federal holidays apply to federal employees. Private employers choose which holidays to close or pay for, and most small businesses pick six to ten. Retail and hospitality often stay open and give a different day off instead.</p>
-        <p>Every new Daysprig workspace starts with this year's and next year's federal holidays already on the calendar. Remove the ones you work through, add your own, and the leave day count skips them automatically.</p>
+        <p>Every new Dayglint workspace starts with this year's and next year's federal holidays already on the calendar. Remove the ones you work through, add your own, and the leave day count skips them automatically.</p>
 <?php else:?>
         <h2>What you need to record</h2>
         <p>Under the Fair Labor Standards Act, every covered employer keeps records for each non-exempt worker. The Department of Labor's Fact Sheet #21 lists what's required. For attendance, the parts that matter are:</p>
@@ -133,7 +133,7 @@ $yr=ds_guide_year();
                 <tr><th scope="row">Time cards, work schedules and wage rate tables</th><td>2 years</td></tr>
             </tbody>
         </table></div>
-        <p>Your state may ask for longer. Daysprig keeps every timesheet until you delete the workspace, and Team and Grove can export any date range as a CSV.</p>
+        <p>Your state may ask for longer. Dayglint keeps every timesheet until you delete the workspace, and Team and Grove can export any date range as a CSV.</p>
         <h2>A routine that takes ten seconds a day</h2>
         <ol class="switch">
             <li><b>Clock in when you start.</b> From a phone, or on the shared kiosk with a four-digit PIN.</li>
@@ -162,7 +162,7 @@ $yr=ds_guide_year();
             <ul><?php foreach($g['sources'] as [$label,$url]):?><li><a href="<?=esc_url($url)?>" rel="noopener"><?=esc_html($label)?></a></li><?php endforeach?></ul>
         </aside>
         <div class="guide-cta" data-reveal>
-            <h2>Let Daysprig keep track for you</h2>
+            <h2>Let Dayglint keep track for you</h2>
             <p>Leave requests, balances, holidays and a time clock for teams of 3 to 50. Free for up to five people.</p>
             <a class="btn primary" href="<?=esc_url(ds_url('signup'))?>">Start free</a>
         </div>

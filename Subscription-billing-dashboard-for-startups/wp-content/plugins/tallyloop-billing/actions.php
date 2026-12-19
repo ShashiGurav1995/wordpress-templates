@@ -84,7 +84,11 @@ function tl_do_signup(){
     $uid=wp_insert_user(['user_login'=>$login,'user_email'=>$email,'user_pass'=>$pass,'display_name'=>$name,'first_name'=>strtok($name,' '),'role'=>'tl_member']);
     if(is_wp_error($uid))return tl_fail('signup',$uid->get_error_message());
     if($invite)tl_join($uid,$invite,$token);
-    else tl_create_org($company,$uid,$model,['stage'=>isset(TL_STAGES[tl_post('stage')])?tl_post('stage'):'']);
+    else {
+        $org=tl_create_org($company,$uid,$model,['stage'=>isset(TL_STAGES[tl_post('stage')])?tl_post('stage'):'']);
+        if(tl_query('plan')==='scale')tl_set($org,'plan','scale');
+        if(tl_query('cycle')==='year')tl_set($org,'cycle','year');
+    }
     wp_set_current_user($uid);
     wp_set_auth_cookie($uid,true);
     tl_done(tl_app_url(),$invite?'joined':'welcome');
@@ -229,7 +233,7 @@ function tl_do_sub_save(){
     if($qty<1)return tl_fail('sub_save','Quantity must be at least 1.');
     if(!$sub){
         $max=tl_limit($org,'subs');
-        if($max && tl_live_subs($org)>=$max)return tl_fail('sub_save',TL_PLANS[tl_plan($org)]['name'].' includes '.number_format($max).' live subscriptions. Upgrade your Tallyloop plan to add more.');
+        if($max && tl_live_subs($org)>=$max)return tl_fail('sub_save',TL_PLANS[tl_plan($org)]['name'].' includes '.number_format($max).' live subscriptions. Upgrade your Recurveil plan to add more.');
         $cid=tl_post('customer_id');
         if($cid==='new'){
             $f=tl_customer_fields('new_');
@@ -325,7 +329,7 @@ function tl_do_sub_reactivate(){
     $org=tl_org();
     if(tl_meta($sub,'status')!=='canceled')return tl_fail('sub_reactivate','Only canceled subscriptions can be reactivated.');
     $max=tl_limit($org,'subs');
-    if($max && tl_live_subs($org)>=$max)return tl_fail('sub_reactivate','Your Tallyloop plan is at its live subscription limit. Upgrade to add more.');
+    if($max && tl_live_subs($org)>=$max)return tl_fail('sub_reactivate','Your Recurveil plan is at its live subscription limit. Upgrade to add more.');
     tl_set($sub,'status','active');
     delete_post_meta($sub->ID,'_tl_canceled_at');
     tl_history($sub,'Reactivated by '.wp_get_current_user()->display_name,get_current_user_id());
@@ -480,7 +484,7 @@ function tl_do_invite(){
     tl_set($org,'invites',$all);
     add_option('tl_invite_'.$token,$org,'',false);
     $link=tl_url('signup',['invite'=>$token]);
-    if(!str_ends_with($email,'.invalid'))wp_mail($email,wp_get_current_user()->display_name.' invited you to '.tl_name($org).' on Tallyloop',
+    if(!str_ends_with($email,'.invalid'))wp_mail($email,wp_get_current_user()->display_name.' invited you to '.tl_name($org).' on Recurveil',
         "You've been invited to join ".tl_name($org).' as '.TL_ROLES[$role][0].".\n\nAccept the invite here:\n".$link);
     tl_done(tl_app_url('team'),'invited');
 }
@@ -518,7 +522,7 @@ function tl_do_member_remove(){
     tl_done(tl_app_url('team'),'removed');
 }
 
-/* Settings and the Tallyloop plan */
+/* Settings and the Recurveil plan */
 function tl_do_settings_save(){
     $org=tl_org();
     if(!tl_can('settings.edit'))return tl_fail('settings_save','Your role can\'t change settings.');
@@ -543,13 +547,14 @@ function tl_do_plan_change(){
     if(!tl_can('billing.manage'))return tl_fail('plan_change','Only an owner can change the plan.');
     $plan=tl_post('tl_plan');$cycle=tl_post('cycle')==='year'?'year':'month';
     if(!isset(TL_PLANS[$plan]))return tl_fail('plan_change','Choose a plan.');
+    if(tl_plan($org)===$plan && tl_meta($org,'status')!=='trialing')return tl_fail('plan_change','This is already your active plan.');
     $p=TL_PLANS[$plan];
     if(tl_seats_used($org)>$p['seats'])return tl_fail('plan_change',$p['name'].' allows '.$p['seats'].' team members. Remove people or invites first.');
     if($p['subs'] && tl_live_subs($org)>$p['subs'])return tl_fail('plan_change',$p['name'].' allows '.number_format($p['subs']).' live subscriptions and you have '.number_format(tl_live_subs($org)).'.');
     if($p['plans'] && count(tl_posts('plan',$org,['fields'=>'ids','meta_query'=>[['key'=>'_tl_active','value'=>1]]]))>$p['plans'])return tl_fail('plan_change',$p['name'].' allows '.$p['plans'].' active plans. Archive some first.');
     $url=tl_change_plan($org,$plan,$cycle);
     if($url){wp_redirect($url);exit;}
-    tl_alert($org,'billing','Tallyloop plan changed to '.$p['name'].($plan!=='seed'?', billed '.($cycle==='year'?'yearly':'monthly'):'').' by '.wp_get_current_user()->display_name);
+    tl_alert($org,'billing','Recurveil plan changed to '.$p['name'].($plan!=='seed'?', billed '.($cycle==='year'?'yearly':'monthly'):'').' by '.wp_get_current_user()->display_name);
     tl_done(tl_app_url('billing'),'plan');
 }
 function tl_do_plan_cancel(){
@@ -557,7 +562,7 @@ function tl_do_plan_cancel(){
     if(!tl_can('billing.manage') || tl_plan($org)==='seed')return tl_fail('plan_cancel','There is no paid plan to cancel.');
     $end=tl_meta($org,'status')==='trialing'?tl_meta($org,'trial_ends'):tl_meta($org,'period_end');
     tl_set($org,'cancel_at',$end?:tl_today());
-    tl_alert($org,'billing','Tallyloop plan set to cancel on '.tl_date_label($end,'M j, Y').' by '.wp_get_current_user()->display_name);
+    tl_alert($org,'billing','Recurveil plan set to cancel on '.tl_date_label($end,'M j, Y').' by '.wp_get_current_user()->display_name);
     tl_done(tl_app_url('billing'),'cancelled');
 }
 function tl_do_plan_resume(){
@@ -586,7 +591,7 @@ function tl_do_demo_book(){
         'stage'=>isset(TL_STAGES[tl_post('stage')])?tl_post('stage'):'','note'=>mb_substr(tl_post_text('demo_note'),0,600)]);
     update_option($key,$id,false);
     $when=DateTimeImmutable::createFromFormat('Y-m-d H:i',$date.' '.$time,wp_timezone());
-    if(!str_ends_with($email,'.invalid'))wp_mail($email,'Your Tallyloop demo is booked',"Hi $name,\n\nYour 30-minute Tallyloop walkthrough is booked for ".$when->format('l, F j \a\t g:i a T').".\nBring your plan list and we'll set up your first renewal together.");
+    if(!str_ends_with($email,'.invalid'))wp_mail($email,'Your Recurveil demo is booked',"Hi $name,\n\nYour 30-minute Recurveil walkthrough is booked for ".$when->format('l, F j \a\t g:i a T').".\nBring your plan list and we'll set up your first renewal together.");
     $admin=get_option('admin_email');
     if($admin && !str_ends_with($admin,'.invalid'))wp_mail($admin,'New demo booking',"$name ($email) booked ".$when->format('D M j g:i a').'.');
     tl_done(tl_url('book-a-demo',['when'=>$date.' '.$time]),'booked');
