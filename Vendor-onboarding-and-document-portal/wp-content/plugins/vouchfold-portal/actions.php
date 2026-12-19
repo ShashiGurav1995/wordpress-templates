@@ -337,9 +337,11 @@ function vf_do_vendor_decide(){
     $note=mb_substr(vf_post_text('decision_note'),0,800);
     if(!$v)return vf_fail('vendor_decide','That vendor no longer exists.');
     $lock='vf_lock_vendor_'.$v->ID;
-    if(!add_option($lock,time(),'',false)){
+    if(!vf_claim($lock,time())){
+        // A lock older than 30 seconds belongs to a request that died. Clear it and try once more.
         if((int)get_option($lock)>time()-30)return vf_fail('vendor_decide','Someone else is deciding on this vendor right now. Reload in a moment.');
-        update_option($lock,time(),false);
+        delete_option($lock);
+        if(!vf_claim($lock,time()))return vf_fail('vendor_decide','Someone else is deciding on this vendor right now. Reload in a moment.');
     }
     wp_cache_delete($v->ID,'post_meta');
     $state=vf_meta($v,'state');
@@ -591,7 +593,7 @@ function vf_do_demo_book(){
     if(mb_strlen($name)<2)return vf_fail('demo_book','Enter your name.');
     if(!is_email($email))return vf_fail('demo_book','Enter a valid work email.');
     $key='vf_demo_'.$date.'_'.str_replace(':','',$time);
-    if(!add_option($key,-1,'',false))return vf_fail('demo_book','Someone just booked that time. Pick another slot.');
+    if(!vf_claim($key,-1))return vf_fail('demo_book','Someone just booked that time. Pick another slot.');
     $id=vf_insert('demo',0,$name.', '.$date.' '.$time,['date'=>$date,'time'=>$time,'email'=>$email,'company'=>mb_substr(vf_post('company'),0,80),
         'industry'=>isset(VF_INDUSTRIES[vf_post('industry')])?vf_post('industry'):'','volume'=>vf_post('volume'),'note'=>mb_substr(vf_post_text('demo_note'),0,600)]);
     update_option($key,$id,false);

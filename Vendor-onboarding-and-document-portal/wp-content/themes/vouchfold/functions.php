@@ -94,6 +94,10 @@ const VFT_REVIEWS=[
     ['Sam Whitfield','Whitfield Freight','logistics','Kansas City, MO','Carrier insurance expires constantly. The documents page shows what lapses this month, and the reminders go out without me lifting a finger.','Carrier insurance, tracked'],
     ['Grace Liu','Lantern Bookshop','retail','Madison, WI','We have eleven publishers and distributors, so the free plan covers us. Having every bank letter and W-9 in one place made switching bookkeepers painless.','Free for our eleven suppliers'],
     ['Ruth Mensah','Riverside Youth League','nonprofit','Columbus, OH','Our board wanted two people to sign off on every new vendor. Vouchfold won\'t let the person who invited a vendor approve it too, which is exactly the rule we wrote.','Two signatures, built in'],
+    ['Nate Alvarez','Harbor Street Hospitality Group','hospitality','Charleston, SC','The fish market owner did the whole thing from his phone between deliveries, signed the code of conduct with his thumb and booked a call for Tuesday. That used to take three weeks of email.','Set up between deliveries'],
+    ['Dana Kowalski','Kowalski Property Services','construction','Grand Rapids, MI','We manage forty buildings and every plumber, roofer and snow crew needs a current COI. The expiring list on the dashboard is the first thing I open on Monday.','Forty buildings, one Monday list'],
+    ['Priya Nair','Brightside Dental Partners','healthcare','Tempe, AZ','Our lab, our linen service and our IT company each needed different paperwork. One checklist per kind of vendor means nobody gets asked for something that doesn\'t apply to them.','A checklist for each kind of vendor'],
+    ['Leo Brandt','Brandt Outdoor Supply','retail','Bozeman, MT','A "new bank details" email came in from a supplier we\'d paid for years. Their payment details were locked after approval, so we called the number on file. It was a scam.','The scam email that didn\'t work'],
 ];
 const VFT_FAQ=[
     ['Is there a free plan?','Yes. Starter is free for up to 15 vendors, 2 teammates and one onboarding checklist, with the vendor portal, uploads, e-signatures and document review. Every new workspace also gets a 14-day trial of Growth, with no card needed.'],
@@ -140,7 +144,11 @@ function vft_meta(){
 }
 add_filter('pre_get_document_title',function($title){
     $v=vft_view();
-    if(in_array($v,['app','portal'],true))return $title;
+    if($v==='portal' && vft_ready()){
+        $vendor=vf_portal_vendor();
+        return $vendor?'Vendor setup for '.vf_name((int)vf_meta($vendor,'org')).' | Vouchfold':'Link not found | Vouchfold';
+    }
+    if($v==='app')return $title;
     if($v==='home')return 'Vouchfold | Vendor onboarding and document portal';
     if($v==='page' || $v==='404')return $title;
     return vft_meta()[0].' | Vouchfold';
@@ -155,7 +163,7 @@ add_action('wp_head',function(){
     $url=$view==='home'?home_url('/'):get_permalink();
     if($desc)echo '<meta name="description" content="'.esc_attr($desc).'">'."\n";
     echo '<link rel="canonical" href="'.esc_url($url).'">'."\n";
-    echo '<meta property="og:type" content="website"><meta property="og:site_name" content="Vouchfold"><meta property="og:title" content="'.esc_attr($title).'"><meta property="og:description" content="'.esc_attr($desc).'"><meta property="og:url" content="'.esc_url($url).'"><meta property="og:image" content="'.esc_url(vft_asset('photos/dock.webp')).'"><meta name="twitter:card" content="summary_large_image">'."\n";
+    echo '<meta property="og:type" content="website"><meta property="og:site_name" content="Vouchfold"><meta property="og:title" content="'.esc_attr($title).'"><meta property="og:description" content="'.esc_attr($desc).'"><meta property="og:url" content="'.esc_url($url).'"><meta property="og:image" content="'.esc_url(vft_asset('og.jpg')).'"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'."\n";
     $graph=[['@type'=>'Organization','@id'=>home_url('/#org'),'name'=>'Vouchfold','url'=>home_url('/'),'logo'=>vft_asset('mark.svg')]];
     if(in_array($view,['home','pricing'],true)){
         $offers=[];

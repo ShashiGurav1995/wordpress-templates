@@ -211,7 +211,8 @@ function vf_events($post){
 
 /* Workspace, membership and permissions */
 // Raw title: get_the_title() would prefix private posts with "Private:".
-function vf_name($id){ return get_post_field('post_title',$id); }
+// Plain text: titles are saved with & as &amp;, which would show up in CSV exports, emails and initials. Escape on output.
+function vf_name($id){ return html_entity_decode((string)get_post_field('post_title',$id,'raw'),ENT_QUOTES|ENT_HTML5,'UTF-8'); }
 function vf_org($uid=0){
     $uid=$uid?:get_current_user_id();
     $org=$uid?(int)get_user_meta($uid,'vf_org',true):0;
@@ -355,7 +356,9 @@ function vf_storage_dir($sub=''){
     if(!is_dir($base)){
         wp_mkdir_p($base);
     }
-    if(!file_exists($base.'/.htaccess'))file_put_contents($base.'/.htaccess',"Require all denied\nDeny from all\n");
+    // Apache 2.4 without mod_access_compat rejects a bare "Deny from all" with a 500, so each rule is wrapped in its module check.
+    $deny="<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nOrder deny,allow\nDeny from all\n</IfModule>\n";
+    if(!file_exists($base.'/.htaccess') || file_get_contents($base.'/.htaccess')!==$deny)file_put_contents($base.'/.htaccess',$deny);
     if(!file_exists($base.'/index.php'))file_put_contents($base.'/index.php',"<?php\n// Silence.\n");
     if($sub){
         $dir=$base.'/'.$sub;
@@ -502,7 +505,15 @@ function vf_mail_team($vendor,$subject,$text){
     }
 }
 
-/* Slots. Each kickoff or demo time is one option row, so add_option() can only succeed once for it. */
+/* Slots. Each kickoff or demo time is one option row. add_option() isn't safe here: it runs INSERT ... ON DUPLICATE KEY UPDATE,
+ * so two requests at the same moment would both succeed. INSERT IGNORE reports one affected row only to the request that wins. */
+function vf_claim($key,$value){
+    global $wpdb;
+    $won=$wpdb->query($wpdb->prepare("INSERT IGNORE INTO {$wpdb->options} (option_name,option_value,autoload) VALUES (%s,%s,'off')",$key,maybe_serialize($value)))===1;
+    wp_cache_delete($key,'options');
+    wp_cache_delete('notoptions','options');
+    return $won;
+}
 function vf_slot_key($org,$date,$time){ return 'vf_kick_'.(int)$org.'_'.$date.'_'.str_replace(':','',$time); }
 function vf_kick_ok($org,$date,$time){
     $d=vf_date($date);

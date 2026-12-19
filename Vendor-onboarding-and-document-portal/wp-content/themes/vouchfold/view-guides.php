@@ -183,6 +183,7 @@ $sources=VF_GUIDE_SOURCES[$key]??[];
         <aside class="sources">
             <h2>Sources</h2>
             <ul><?php foreach($sources as [$label,$url]):?><li><a href="<?=esc_url($url)?>" rel="noopener"><?=esc_html($label)?></a></li><?php endforeach?></ul>
+            <p class="small-note">General information for US businesses, not tax, legal or insurance advice. Rules change, so check the source or ask your accountant, lawyer or broker before relying on it.</p>
         </aside>
         <?php endif?>
         <div class="guide-cta fold" data-reveal>

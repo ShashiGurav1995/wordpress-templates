@@ -32,6 +32,7 @@ The catalog uses the WordPress installation folder for each link. Some projects 
 | [Fableboard game shop](http://localhost/wordpress-templates/fableboard-game-shop/fableboard/) | fableboard | `wp_fableboard_game_shop` |
 | [Fableboard motion](http://localhost/wordpress-templates/fableboard-motion/fableboard/) | fableboard-motion | `wp_fableboard_motion` |
 | [Fettlebox repair parts](http://localhost/wordpress-templates/fettlebox-repair-parts/fettlebox/) | fettlebox | `wp_fettlebox_repair_parts` |
+| [Field service job dispatch software](http://localhost/wordpress-templates/Field-service-job-dispatch-software/) | routefinch | `wp_routefinch` |
 | [Fretkeep musician accessories](http://localhost/wordpress-templates/fretkeep-musician-accessories/fretkeep/) | fretkeep | `wp_fretkeep_musician_accessories` |
 | [Furrowkin farm market](http://localhost/wordpress-templates/furrowkin-farm-market/furrowkin/) | furrowkin | `wp_furrowkin` |
 | [Hearth hollow drink shop](http://localhost/wordpress-templates/hearth-hollow-drink-shop/hearth-hollow/) | hearth-hollow | `wp_hearth_hollow_drink_shop` |
@@ -54,6 +55,7 @@ The catalog uses the WordPress installation folder for each link. Some projects 
 | [Moss mutt sustainable pets animated](http://localhost/wordpress-templates/moss-mutt-sustainable-pets-animated/moss-mutt-motion/) | moss-mutt-motion | `wp_moss_mutt_sustainable_pets_animated` |
 | [Mossmorrow craft market](http://localhost/wordpress-templates/mossmorrow-craft-market/mossmorrow/) | mossmorrow | `wp_mossmorrow_craft_market` |
 | [Mossmorrow motion](http://localhost/wordpress-templates/mossmorrow-motion/) | mossmorrow-motion | `wp_mossmorrow_motion` |
+| [Multi-location franchise operations dashboard](http://localhost/wordpress-templates/Multi-location-franchise-operations-dashboard/) | branchlume | `wp_branchlume` |
 | [Musician accessories niche store](http://localhost/wordpress-templates/Musician-accessories-niche-store/) | fretkeep | `wp_musician_accessories_niche_store` |
 | [Orrisi ethical skincare](http://localhost/wordpress-templates/orrisi-ethical-skincare/orrisi/) | orrisi | `wp_orrisi_ethical_skincare` |
 | [Orrisi motion](http://localhost/wordpress-templates/orrisi-motion/) | orrisi-motion | `wp_orrisi_motion` |
@@ -62,6 +64,7 @@ The catalog uses the WordPress installation folder for each link. Some projects 
 | [Pairloom bundle shop](http://localhost/wordpress-templates/pairloom-bundle-shop/pairloom/) | pairloom | `wp_pairloom_bundle_shop` |
 | [Panforge kitchen tools](http://localhost/wordpress-templates/panforge-kitchen-tools/panforge/) | panforge | `wp_panforge_kitchen_tools` |
 | [Parking space rental marketplace](http://localhost/wordpress-templates/Parking-space-rental-marketplace/) | spotwren | `wp_spotwren` |
+| [Proposal and e-sign workflow for consultants](http://localhost/wordpress-templates/Proposal-and-e-sign-workflow-for-consultants/) | pactwing | `wp_pactwing` |
 | [Plumbline ergonomics shop](http://localhost/wordpress-templates/plumbline-ergonomics-shop/plumbline/) | plumbline | `wp_plumbline_ergonomics_shop` |
 | [Plumbline ergonomics shop animated](http://localhost/wordpress-templates/plumbline-ergonomics-shop-animated/plumbline/) | plumbline | `wp_plumbline_ergonomics_shop_animated` |
 | [Quillbyte personalized bundles](http://localhost/wordpress-templates/quillbyte-personalized-bundles/quillbyte/) | quillbyte | `wp_quillbyte_personalized_bundles` |
@@ -75,6 +78,7 @@ The catalog uses the WordPress installation folder for each link. Some projects 
 | [Seedlark organic garden supply](http://localhost/wordpress-templates/seedlark-organic-garden-supply/seedlark/) | seedlark | `wp_seedlark_organic_garden_supply` |
 | [Seedlark organic garden supply animated](http://localhost/wordpress-templates/seedlark-organic-garden-supply-animated/) | seedlark | `wp_seedlark_organic_garden_supply_animated` |
 | [Short term studio and rehearsal space marketplace](http://localhost/wordpress-templates/Short-term-studio-and-rehearsal-space-marketplace/) | riffloft | `wp_riffloft` |
+| [Simple CRM for niche distributors](http://localhost/wordpress-templates/Simple-CRM-for-niche-distributors/) | cratevale | `wp_cratevale` |
 | [Specialty baking ingredients store](http://localhost/wordpress-templates/Specialty-baking-ingredients-store/) | crumbwright | `wp_specialty_baking_ingredients_store` |
 | [Specialty food maker marketplace](http://localhost/wordpress-templates/Specialty-food-maker-marketplace/) | larderwick | `wp_larderwick` |
 | [Specialty kitchen tools shop](http://localhost/wordpress-templates/Specialty-kitchen-tools-shop/) | panforge | `wp_specialty_kitchen_tools_shop` |
@@ -83,6 +87,7 @@ The catalog uses the WordPress installation folder for each link. Some projects 
 | [Student housing roommate marketplace](http://localhost/wordpress-templates/Student-housing-roommate-marketplace/) | bunkfern | `wp_bunkfern` |
 | [Sustainable packaging supplier marketplace](http://localhost/wordpress-templates/Sustainable-packaging-supplier-marketplace/) | tuckleaf | `wp_tuckleaf` |
 | [Tutorplume home tutors](http://localhost/wordpress-templates/tutorplume-home-tutors/tutorplume/) | tutorplume | `wp_tutorplume` |
+| [Vendor onboarding and document portal](http://localhost/wordpress-templates/Vendor-onboarding-and-document-portal/) | vouchfold | `wp_vouchfold` |
 | [Vowfern wedding marketplace](http://localhost/wordpress-templates/vowfern-wedding-marketplace/vowfern/) | vowfern | `vowfern_market` |
 | [Waggleby pet care](http://localhost/wordpress-templates/waggleby-pet-care/waggleby/) | waggleby | `wp_waggleby` |
 | [Weftmark regional fashion](http://localhost/wordpress-templates/weftmark-regional-fashion/weftmark/) | weftmark | `wp_weftmark_regional_fashion` |

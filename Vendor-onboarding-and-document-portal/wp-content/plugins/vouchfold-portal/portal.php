@@ -32,7 +32,9 @@ add_action('template_redirect',function(){
         return;
     }
     // The first visit moves an invited vendor to "In progress" and tells the team.
-    if($_SERVER['REQUEST_METHOD']==='GET' && vf_meta($v,'state')==='invited'){
+    // A teammate checking the link from the app doesn't count as the vendor opening it.
+    $teammate=is_user_logged_in() && vf_org()===(int)vf_meta($v,'org');
+    if($_SERVER['REQUEST_METHOD']==='GET' && vf_meta($v,'state')==='invited' && !$teammate){
         vf_set($v,'state','started');
         vf_set($v,'opened_at',current_time('mysql'));
         vf_history($v,vf_meta($v,'contact_name').' opened the portal','0',vf_meta($v,'contact_name'));
@@ -193,7 +195,7 @@ function vf_do_portal_book(){
     $key=vf_slot_key($org,$date,$time);
     $old=vf_meta($v,'kickoff');
     if(is_array($old) && ($old['date']??'')===$date && ($old['time']??'')===$time)vf_portal_done($v,'booked','kickoff');
-    if(!add_option($key,$v->ID,'',false))return vf_fail('portal_book','Someone just took that time. Pick another one.');
+    if(!vf_claim($key,$v->ID))return vf_fail('portal_book','Someone just took that time. Pick another one.');
     if(is_array($old) && !empty($old['date'])){
         $ok=vf_slot_key($org,$old['date'],$old['time']);
         if((int)get_option($ok)===$v->ID)delete_option($ok);

@@ -184,7 +184,7 @@ function vf_sample_install(){
     $v=$made['Coldline Refrigeration Services'];
     foreach($items($v) as $k=>$it){
         if($k==='w9'){ $mkdoc($v,$it,'approved',-2,['by'=>$H,'rn'=>-1]); continue; }
-        $mkdoc($v,$it,'uploaded',-2,['stated'=>$it['expires']?$day($k==='coi'?290:$k==='license'?410:180):'']);
+        $mkdoc($v,$it,'uploaded',-2,['stated'=>$it['expires']?$day($k==='coi'?290:($k==='license'?410:180)):'']);
     }
     vf_set($v,'submitted_at',$at(-1,'17:40'));
     $ev($v,-2,'10:15','Andre Kim uploaded 5 documents and signed the Mutual NDA',0,'Andre Kim');
@@ -192,7 +192,7 @@ function vf_sample_install(){
     $ev($v,-1,'15:10','Form W-9 approved by Hannah Cho',$H);
     // Canyon Electric: just sent everything in, also booked a call.
     $v=$made['Canyon Electric LLC'];
-    foreach($items($v) as $k=>$it)$mkdoc($v,$it,'uploaded',-1,['stated'=>$it['expires']?$day($k==='coi'?330:$k==='license'?520:240):'','signer'=>'Ben Okafor','title'=>'Managing member']);
+    foreach($items($v) as $k=>$it)$mkdoc($v,$it,'uploaded',-1,['stated'=>$it['expires']?$day($k==='coi'?330:($k==='license'?520:240)):'','signer'=>'Ben Okafor','title'=>'Managing member']);
     vf_set($v,'submitted_at',$at(0,'07:55'));
     $ev($v,0,'07:55','Ben Okafor sent everything for review',0,'Ben Okafor');
     foreach([['Coldline Refrigeration Services',0],['Canyon Electric LLC',2]] as [$company,$i]){

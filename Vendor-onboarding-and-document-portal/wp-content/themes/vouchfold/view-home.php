@@ -1,9 +1,9 @@
 <?php defined('ABSPATH') || exit;
 $photos=[
-    ['dock','Receiving docks','Goods suppliers and distributors','Warehouse loading dock exterior view, rawpixel, CC0'],
-    ['produce','Kitchens and their suppliers','Produce, seafood, bakery and linen','"Produce Delivery" by Visitor7, Wikimedia Commons, CC BY-SA 3.0'],
-    ['electrician','Trades on site','Electricians, refrigeration and cleaning crews','"Electrician at work (2)" by Sid Mbog, Wikimedia Commons, CC BY-SA 4.0'],
-    ['warehouse','Warehouses and wholesale','Carriers, packaging and pallets','"Forklift operator managing pallets", U.S. Department of Agriculture via rawpixel, CC0'],
+    ['dock','Receiving docks','Goods suppliers and distributors','Warehouse loading dock exterior view, rawpixel, CC0','Loading dock doors at the side of a warehouse'],
+    ['produce','Kitchens and their suppliers','Produce, seafood, bakery and linen','"Produce Delivery" by Visitor7, Wikimedia Commons, CC BY-SA 3.0','Crates of fresh produce being delivered'],
+    ['electrician','Trades on site','Electricians, refrigeration and cleaning crews','"Electrician at work (2)" by Sid Mbog, Wikimedia Commons, CC BY-SA 4.0','An electrician working on a wall installation'],
+    ['warehouse','Warehouses and wholesale','Carriers, packaging and pallets','"Forklift operator managing pallets", U.S. Department of Agriculture via rawpixel, CC0','A forklift moving pallets in a warehouse'],
 ];
 ?>
 <section class="hero">
@@ -230,9 +230,9 @@ Mile High Linen Supply,Denver,CO,xxx9031,No,Net 30</pre>
         <p class="lead" data-reveal>Restaurants, builders, clinics, makers, shops and nonprofits each have their own vendor paperwork. Start from a ready-made checklist and change it to fit.</p>
     </div>
     <div class="wrap photo-row">
-        <?php foreach($photos as $i=>[$file,$h,$sub]):?>
+        <?php foreach($photos as $i=>[$file,$h,$sub,,$alt]):?>
         <figure class="photo" data-reveal style="--d:<?=$i*0.08?>s">
-            <div class="ph-img"><img src="<?=esc_url(vft_asset('photos/'.$file.'.webp'))?>" alt="" width="900" height="675" loading="lazy" decoding="async" data-parallax="<?=$i%2?'-0.05':'0.05'?>"></div>
+            <div class="ph-img"><img src="<?=esc_url(vft_asset('photos/'.$file.'.webp'))?>" alt="<?=esc_attr($alt)?>" width="720" height="900" loading="lazy" decoding="async" data-parallax="<?=$i%2?'-0.05':'0.05'?>"></div>
             <figcaption><b><?=esc_html($h)?></b><?=esc_html($sub)?></figcaption>
         </figure>
         <?php endforeach?>
