@@ -1,0 +1,8 @@
+wp-config.php
+/wp-admin/
+/wp-includes/
+/*.php
+/license.txt
+/readme.html
+/wp-content/languages/
+/wp-content/uploads/

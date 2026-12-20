@@ -1,0 +1,17 @@
+# Track marketplace sources and documentation only.
+/*
+!/.gitignore
+!/README.md
+!/CREDITS.md
+!/desktop.png
+!/mobile.png
+!/levelwend.zip
+!/levelwend-market.zip
+!/wp-content/
+/wp-content/*
+!/wp-content/themes/
+!/wp-content/plugins/
+/wp-content/themes/*
+!/wp-content/themes/levelwend/
+/wp-content/plugins/*
+!/wp-content/plugins/levelwend-market/

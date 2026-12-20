@@ -1,6 +1,6 @@
 <?php
 /**
- * Search results. Instrument searches use the instrument archive with its filters.
+ * Search results. Machine searches use the machine archive with its filters.
  *
  * @package Boomyard
  */

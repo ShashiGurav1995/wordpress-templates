@@ -962,3 +962,10 @@ mark.order-status { background: var(--brass-l); padding: .1em .5em; border-radiu
 .comment-list { list-style: none; padding: 0; }
 .comment-body { padding: 1.25rem 0; border-top: 1px solid var(--line); }
 .comment-form { display: grid; gap: 1rem; }
+
+@media (max-width: 360px) {
+	.site-header .header-row { column-gap: .25rem; }
+	.site-header .header-row .brand { gap: .35rem; }
+	.site-header .header-row .brand-mark { width: 32px; height: 32px; }
+	.site-header .header-actions { gap: 0; }
+}

@@ -876,7 +876,7 @@ form.checkout #order_review { grid-column: 2; grid-row: 2 / span 3; position: st
 	.wm-filters.is-open { transform: none; }
 	.wm-filter-close { display: block; }
 
-	.single-product div.product { grid-template-columns: 1fr; }
+	.single-product div.product { grid-template-columns: minmax(0, 1fr); }
 	.single-product div.product .woocommerce-product-gallery { position: relative; top: 0; }
 
 	form.checkout { grid-template-columns: 1fr; }
@@ -954,3 +954,5 @@ form.checkout #order_review { grid-column: 2; grid-row: 2 / span 3; position: st
 	.wm-header, .wm-footer, .wm-tray, .wm-filters, .wm-announce { display: none !important; }
 	body { background: #fff; }
 }
+
+.wm-region-grid > *, .single-product div.product > * { min-width: 0; overflow-wrap: anywhere; }

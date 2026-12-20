@@ -1,6 +1,6 @@
 <?php
 /**
- * Pro services: setups, repairs, inspections, tuning and lessons, each with three packages.
+ * Pro services: operators, transport, inspections and site work, each with three packages.
  *
  * @package BoomyardCore
  */

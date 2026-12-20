@@ -851,7 +851,7 @@ form.checkout #order_review { padding: 22px; border-radius: var(--cw-radius); ba
 	.cw-filter-close { display: inline-flex; }
 	.admin-bar .cw-filters { top: 46px; }
 
-	.woocommerce div.product, .single-product div.product { grid-template-columns: 1fr; }
+	.woocommerce div.product, .single-product div.product { grid-template-columns: minmax(0, 1fr); }
 	div.product .woocommerce-product-gallery, div.product .summary { grid-column: 1; }
 	form.checkout { grid-template-columns: 1fr; }
 	form.checkout #order_review_heading, form.checkout #order_review { grid-column: 1; position: static; }
@@ -923,4 +923,13 @@ form.checkout #order_review { padding: 22px; border-radius: var(--cw-radius); ba
 
 @media print {
 	.cw-announce, .cw-header, .cw-footer, .cw-compare-tray, .cw-filters { display: none !important; }
+}
+
+.single-product div.product > * { min-width: 0; }
+.single-product div.product .summary { overflow-wrap: anywhere; }
+
+@media (max-width: 360px) {
+	.cw-header__main { column-gap: 4px; }
+	.cw-header__main .cw-brand { gap: 5px; }
+	.cw-header__actions { gap: 2px; }
 }

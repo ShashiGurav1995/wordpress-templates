@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>Dayglint</title>
+  <g stroke="#F57A20" stroke-width="4.6" stroke-linecap="round">
+    <path d="M24 5v5m-11  -2 2.5 4.3M5 16l4.3 2.5M2.5 27h5M35 8l-2.5 4.3M43 16l-4.3 2.5M45.5 27h-5"/>
+  </g>
+  <path fill="#F57A20" d="M24 14a13 13 0 1 1 0 26 13 13 0 1 1 0-26Z"/>
+  <path stroke="white" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="m17.5 26 5 5 8-9"/>
+</svg>

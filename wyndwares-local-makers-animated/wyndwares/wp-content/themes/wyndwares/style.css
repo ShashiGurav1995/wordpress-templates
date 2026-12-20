@@ -1069,3 +1069,6 @@ body.has-tray .toast { bottom: 90px; }
 	.site-head, .site-foot, .compare-tray, .rail, .listing__aside .wynd-ask { display: none !important; }
 	body { background: #fff; }
 }
+@media (max-width: 600px) {
+	.step::after { right: 0; }
+}

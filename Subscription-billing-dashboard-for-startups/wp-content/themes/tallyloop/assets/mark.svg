@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
+<title>Recurveil</title>
+<defs>
+ <linearGradient id="a" x1="0" x2=".9" y2=".7"><stop stop-color="#e1d8ff"/><stop offset=".52" stop-color="#af90ff"/><stop offset="1" stop-color="#7650fc"/></linearGradient>
+ <linearGradient id="b" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#5530cf"/><stop offset="1" stop-color="#b89dff"/></linearGradient>
+</defs>
+<path fill="url(#b)" d="M13 15h12L12 36H1zM18 22h12l8 14H26l-6-10z"/>
+<path fill="url(#a)" d="M2 13 8 3h19c11 0 14 13 6 19-2.1 1.6-4.6 2.3-8.5 2.3H13l5.5-9H26c2 0 2-2.3.2-2.3z"/>
+</svg>

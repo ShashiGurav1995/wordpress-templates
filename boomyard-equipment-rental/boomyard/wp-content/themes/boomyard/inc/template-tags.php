@@ -85,7 +85,7 @@ function boomyard_icon( $name, $size = 20 ) {
 }
 
 /**
- * A hang tag showing the condition grade as filled holes (6 = mint, 1 = project).
+ * A hang tag showing the condition grade using the scale configured by the plugin.
  *
  * @param string $key   Condition key.
  * @param bool   $hang  Draw it as a hanging tag with a string.
@@ -100,7 +100,7 @@ function boomyard_condition_tag( $key, $hang = false ) {
 		return '';
 	}
 	$dots = '';
-	for ( $i = 6; $i >= 1; $i-- ) {
+	for ( $i = boomyard_grade_max(); $i >= 1; $i-- ) {
 		$dots .= '<i class="' . ( $i <= $c[ $key ]['grade'] ? 'on' : '' ) . '"></i>';
 	}
 	return sprintf(
@@ -110,8 +110,8 @@ function boomyard_condition_tag( $key, $hang = false ) {
 		esc_attr( $c[ $key ]['desc'] ),
 		esc_html( $c[ $key ]['label'] ),
 		$dots,
-		/* translators: 1: grade, 2: label */
-		esc_html( sprintf( __( 'Condition %1$d of 6: %2$s', 'boomyard' ), $c[ $key ]['grade'], $c[ $key ]['desc'] ) )
+		/* translators: 1: grade, 2: highest grade, 3: description */
+		esc_html( sprintf( __( 'Condition %1$d of %2$d. %3$s', 'boomyard' ), $c[ $key ]['grade'], boomyard_grade_max(), $c[ $key ]['desc'] ) )
 	);
 }
 
@@ -176,7 +176,7 @@ function boomyard_category_image( $term_id ) {
 }
 
 /**
- * Number of live, unsold listings in a family.
+ * Number of active equipment listings in a family.
  *
  * @param int $term_id Term.
  * @return int
@@ -189,7 +189,7 @@ function boomyard_category_count( $term_id ) {
 			'posts_per_page' => 1,
 			'fields'         => 'ids',
 			'tax_query'      => array( array( 'taxonomy' => 'by_category', 'terms' => $term_id, 'include_children' => true ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
-			'meta_query'     => array( array( 'key' => '_by_sold', 'compare' => 'NOT EXISTS' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_query'     => array( array( 'key' => '_by_paused', 'compare' => 'NOT EXISTS' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
 		)
 	);
 	return (int) $q->found_posts;
@@ -203,7 +203,7 @@ function boomyard_category_count( $term_id ) {
 function boomyard_breadcrumb_items() {
 	$items = array( array( __( 'Home', 'boomyard' ), home_url( '/' ) ) );
 	if ( is_singular( 'by_listing' ) ) {
-		$items[] = array( __( 'Instruments', 'boomyard' ), get_post_type_archive_link( 'by_listing' ) );
+		$items[] = array( __( 'Equipment', 'boomyard' ), get_post_type_archive_link( 'by_listing' ) );
 		$terms   = get_the_terms( get_the_ID(), 'by_category' );
 		if ( $terms && ! is_wp_error( $terms ) ) {
 			$t = $terms[0];
@@ -222,7 +222,7 @@ function boomyard_breadcrumb_items() {
 		}
 		$items[] = array( get_the_title(), '' );
 	} elseif ( is_tax( 'by_category' ) || is_tax( 'by_make' ) ) {
-		$items[] = array( __( 'Instruments', 'boomyard' ), get_post_type_archive_link( 'by_listing' ) );
+		$items[] = array( __( 'Equipment', 'boomyard' ), get_post_type_archive_link( 'by_listing' ) );
 		$t       = get_queried_object();
 		foreach ( array_reverse( get_ancestors( $t->term_id, $t->taxonomy ) ) as $a ) {
 			$at      = get_term( $a, $t->taxonomy );
@@ -233,7 +233,7 @@ function boomyard_breadcrumb_items() {
 		$items[] = array( __( 'Pros', 'boomyard' ), get_post_type_archive_link( 'by_service' ) );
 		$items[] = array( single_term_title( '', false ), '' );
 	} elseif ( is_post_type_archive( 'by_listing' ) ) {
-		$items[] = array( __( 'Instruments', 'boomyard' ), '' );
+		$items[] = array( __( 'Equipment', 'boomyard' ), '' );
 	} elseif ( is_post_type_archive( 'by_service' ) ) {
 		$items[] = array( __( 'Pros', 'boomyard' ), '' );
 	} elseif ( is_author() ) {

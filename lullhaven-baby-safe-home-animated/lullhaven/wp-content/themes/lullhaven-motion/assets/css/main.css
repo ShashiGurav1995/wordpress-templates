@@ -595,3 +595,12 @@ body.has-compare-bar .lh-footer { padding-bottom: 96px; }
 	.lh-passport-card { animation: none; }
 	*, *::before, *::after { transition-duration: 0s !important; }
 }
+
+@media (max-width: 360px) {
+	.lh-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.lh-cat-grid > li { min-width: 0; }
+	.lh-cat__name { overflow-wrap: anywhere; }
+	.lh-header__bar, .lh-header__bar .lh-logo { gap: 3px; }
+	.lh-header__actions { gap: 0; }
+	.lh-header__bar .lh-logo .lh-mark { width: 28px; height: 28px; }
+}

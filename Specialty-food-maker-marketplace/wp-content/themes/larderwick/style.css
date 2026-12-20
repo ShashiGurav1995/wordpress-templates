@@ -624,3 +624,9 @@ fieldset legend{font-weight:650;font-size:.93rem}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+@media (max-width: 360px) {
+	.header .brand { gap: 4px; font-size: 20px; }
+	.header .tools .btn { padding-inline: 8px; }
+	.header .tools .icon-link { width: 36px; }
+}

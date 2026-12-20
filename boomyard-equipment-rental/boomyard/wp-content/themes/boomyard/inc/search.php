@@ -1,9 +1,9 @@
 <?php
 /**
- * Search and filters for the instrument and pro archives.
+ * Search and filters for the machine and pro archives.
  *
- * Listing archive query args: s, family, brand, condition[], min, max, playtest, rental,
- * offers, ship, pickup, verified, city, sort, sold.
+ * Listing archive query args: s, family, brand, condition[], min, max, viewing, instant,
+ * quotes, operator, delivery, pickup, verified, city, sort.
  * Pro archive query args: s, skill, remote, onsite, dropoff, max, sort.
  *
  * @package Boomyard
@@ -75,13 +75,13 @@ function boomyard_active_filters() {
 		}
 	}
 	$flags = array(
-		'playtest' => __( 'Play-test', 'boomyard' ),
-		'rental'   => __( 'Rent-to-try', 'boomyard' ),
-		'offers'   => __( 'Takes offers', 'boomyard' ),
-		'ship'     => __( 'Ships', 'boomyard' ),
-		'pickup'   => __( 'Local pickup', 'boomyard' ),
-		'verified' => __( 'Verified sellers', 'boomyard' ),
-		'sold'     => __( 'Including sold', 'boomyard' ),
+		'operator' => __( 'Operator available', 'boomyard' ),
+		'viewing' => __( 'Yard inspection', 'boomyard' ),
+		'instant'   => __( 'Instant booking', 'boomyard' ),
+		'quotes'   => __( 'Long-term quotes', 'boomyard' ),
+		'delivery'     => __( 'Site delivery', 'boomyard' ),
+		'pickup'   => __( 'Yard pickup', 'boomyard' ),
+		'verified' => __( 'Verified owners', 'boomyard' ),
 		'remote'   => __( 'Remote', 'boomyard' ),
 		'onsite'   => __( 'Comes to you', 'boomyard' ),
 		'dropoff'  => __( 'Drop-off workshop', 'boomyard' ),
@@ -108,7 +108,7 @@ function boomyard_active_filters() {
 /**
  * URL with one filter removed.
  *
- * @param string $key Filter key (condition:mint for one condition).
+ * @param string $key Filter key (condition:excellent for one condition).
  * @return string
  */
 function boomyard_remove_filter_url( $key ) {
@@ -143,7 +143,7 @@ add_action(
 			return;
 		}
 
-		// Site search goes to instruments unless asked otherwise.
+		// Site search goes to machines unless asked otherwise.
 		if ( $q->is_search() && ! $q->get( 'post_type' ) && boomyard_core_active() ) {
 			$q->set( 'post_type', array( 'by_listing', 'by_service', 'post' ) );
 		}
@@ -154,13 +154,11 @@ add_action(
 			$meta = array( 'relation' => 'AND' );
 			$tax  = array( 'relation' => 'AND' );
 
-			if ( ! boomyard_filter( 'sold' ) ) {
-				$meta['unsold'] = array(
-					'relation' => 'OR',
-					array( 'key' => '_by_sold', 'compare' => 'NOT EXISTS' ),
-					array( 'key' => '_by_sold', 'value' => '1', 'compare' => '!=' ),
-				);
-			}
+			$meta['available'] = array(
+				'relation' => 'OR',
+				array( 'key' => '_by_paused', 'compare' => 'NOT EXISTS' ),
+				array( 'key' => '_by_paused', 'value' => '1', 'compare' => '!=' ),
+			);
 			$fam = boomyard_filter( 'family' );
 			if ( $fam ) {
 				$tax[] = array( 'taxonomy' => 'by_category', 'field' => 'slug', 'terms' => $fam, 'include_children' => true );
@@ -181,13 +179,13 @@ add_action(
 			if ( $max ) {
 				$meta[] = array( 'key' => '_by_price', 'value' => $max, 'compare' => '<=', 'type' => 'NUMERIC' );
 			}
-			foreach ( array( 'playtest', 'rental', 'offers' ) as $flag ) {
+			foreach ( array( 'viewing', 'instant', 'quotes', 'operator' ) as $flag ) {
 				if ( boomyard_filter( $flag ) ) {
 					$meta[] = array( 'key' => '_by_' . $flag, 'value' => '1' );
 				}
 			}
-			if ( boomyard_filter( 'ship' ) ) {
-				$meta[] = array( 'key' => '_by_fulfil', 'value' => array( 'both', 'ship' ), 'compare' => 'IN' );
+			if ( boomyard_filter( 'delivery' ) ) {
+				$meta[] = array( 'key' => '_by_fulfil', 'value' => array( 'both', 'delivery' ), 'compare' => 'IN' );
 			}
 			if ( boomyard_filter( 'pickup' ) ) {
 				$meta[] = array( 'key' => '_by_fulfil', 'value' => array( 'both', 'pickup' ), 'compare' => 'IN' );

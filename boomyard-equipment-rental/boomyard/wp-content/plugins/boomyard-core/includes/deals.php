@@ -353,11 +353,12 @@ function boomyard_handle_deal_request() {
 				if ( $weeks < 4 || $weeks > 52 ) {
 					$fail( __( 'Long-term quotes run from 4 to 52 weeks.', 'boomyard-core' ) );
 				}
-				$end = $start ? wp_date( 'Y-m-d', strtotime( $start . ' +' . ( $weeks * 7 - 1 ) . ' days' ) ) : '';
+				$first = DateTimeImmutable::createFromFormat( '!Y-m-d', $start, wp_timezone() );
+				$end = $first ? $first->modify( '+' . ( $weeks * 7 - 1 ) . ' days' )->format( 'Y-m-d' ) : '';
 			} else {
 				$end = isset( $_POST['end'] ) ? sanitize_text_field( wp_unslash( $_POST['end'] ) ) : '';
 			}
-			if ( ! boomyard_valid_future_date( $start, 180 ) || ! $end || $end < $start ) {
+			if ( ! boomyard_valid_future_date( $start, 180 ) || ! boomyard_valid_future_date( $end, 180 + 52 * 7 ) || $end < $start ) {
 				$fail( __( 'Choose a start day from tomorrow and an end day after it.', 'boomyard-core' ) );
 			}
 			$days = boomyard_days_between( $start, $end );

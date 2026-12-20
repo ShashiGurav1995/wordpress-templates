@@ -185,7 +185,7 @@ html.sl-intro { --sl-d0: 2.25s; }
 /* =========================================================
    4. Velocity marquee (driven by motion.js; static without motion)
    ========================================================= */
-.sl-marquee { overflow: hidden; background: var(--sl-forest); padding: 10px 0; transform: rotate(-1.4deg) scale(1.02); margin: 6px 0 -6px; position: relative; z-index: 2; }
+.sl-marquee { overflow: hidden; background: var(--sl-forest); padding: 10px 0; transform: skewY(-1.4deg); margin: 6px 0 -6px; position: relative; z-index: 2; }
 .sl-marquee__row { overflow: hidden; }
 .sl-marquee__track { display: flex; width: max-content; will-change: transform; }
 .sl-marquee__item { flex: none; font-family: var(--sl-font-head); font-style: italic; font-size: clamp(1.15rem, 2.4vw, 1.7rem); color: var(--sl-paper); padding: 2px 22px; white-space: nowrap; display: inline-flex; align-items: center; gap: 22px; }

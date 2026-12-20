@@ -23,7 +23,7 @@ get_header();
 			?>
 		</h1>
 		<?php if ( is_home() ) : ?>
-			<p class="by-archive__intro"><?php esc_html_e( 'Buying guides, price notes and care advice for used instruments, from the people who fix and sell them.', 'boomyard' ); ?></p>
+			<p class="by-archive__intro"><?php esc_html_e( 'Rental advice and site planning from independent yards and crews.', 'boomyard' ); ?></p>
 		<?php else : ?>
 			<?php the_archive_description( '<div class="by-archive__intro">', '</div>' ); ?>
 		<?php endif; ?>

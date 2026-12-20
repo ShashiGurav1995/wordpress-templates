@@ -1,6 +1,6 @@
 <?php
 /**
- * Instrument archive: all listings, a family, or a maker. Filters in the sidebar.
+ * Machine archive: all listings, a family, or a maker. Filters in the sidebar.
  *
  * @package Boomyard
  */
@@ -12,12 +12,12 @@ $total = (int) $wp_query->found_posts;
 $s     = boomyard_filter( 's' );
 if ( $term && 'by_category' === $term->taxonomy ) {
 	/* translators: %s: family */
-	$title = sprintf( __( 'Used %s', 'boomyard' ), strtolower( $term->name ) );
+	$title = sprintf( __( '%s for rent', 'boomyard' ), strtolower( $term->name ) );
 } elseif ( $term ) {
 	/* translators: %s: maker */
-	$title = sprintf( __( 'Used %s instruments', 'boomyard' ), $term->name );
+	$title = sprintf( __( '%s equipment rentals', 'boomyard' ), $term->name );
 } else {
-	$title = __( 'Used instruments for sale', 'boomyard' );
+	$title = __( 'Construction equipment for rent', 'boomyard' );
 }
 $on = boomyard_active_filters();
 ?>
@@ -28,7 +28,7 @@ $on = boomyard_active_filters();
 		<?php if ( $term && $term->description ) : ?>
 			<p class="by-archive__intro"><?php echo esc_html( $term->description ); ?></p>
 		<?php elseif ( ! $term ) : ?>
-			<p class="by-archive__intro"><?php esc_html_e( 'Every instrument is listed by the person who played it, graded for condition and covered by held payment until you say it arrived as described.', 'boomyard' ); ?></p>
+			<p class="by-archive__intro"><?php esc_html_e( 'Compare equipment by daily rate, condition and yard location. Choose a machine to see discounts and availability.', 'boomyard' ); ?></p>
 		<?php endif; ?>
 		<?php
 		$subs = $term && 'by_category' === $term->taxonomy ? get_terms( array( 'taxonomy' => 'by_category', 'parent' => $term->term_id, 'hide_empty' => true ) ) : ( $term ? array() : get_terms( array( 'taxonomy' => 'by_category', 'parent' => 0, 'hide_empty' => true ) ) );
@@ -51,10 +51,10 @@ $on = boomyard_active_filters();
 					<?php
 					if ( $s ) {
 						/* translators: 1: count, 2: search */
-						echo esc_html( sprintf( _n( '%1$s instrument matching “%2$s”', '%1$s instruments matching “%2$s”', $total, 'boomyard' ), number_format_i18n( $total ), $s ) );
+						echo esc_html( sprintf( _n( '%1$s machine matching “%2$s”', '%1$s machines matching “%2$s”', $total, 'boomyard' ), number_format_i18n( $total ), $s ) );
 					} else {
 						/* translators: %s: count */
-						echo esc_html( sprintf( _n( '%s instrument', '%s instruments', $total, 'boomyard' ), number_format_i18n( $total ) ) );
+						echo esc_html( sprintf( _n( '%s machine', '%s machines', $total, 'boomyard' ), number_format_i18n( $total ) ) );
 					}
 					?>
 				</p>
@@ -94,63 +94,18 @@ $on = boomyard_active_filters();
 						'mid_size'           => 1,
 						'prev_text'          => __( 'Previous', 'boomyard' ),
 						'next_text'          => __( 'Next', 'boomyard' ),
-						'screen_reader_text' => __( 'More instruments', 'boomyard' ),
+						'screen_reader_text' => __( 'More machines', 'boomyard' ),
 					)
 				);
 				?>
 			<?php else : ?>
 				<div class="by-empty">
 					<h2><?php esc_html_e( 'Nothing matches those filters yet', 'boomyard' ); ?></h2>
-					<p><?php esc_html_e( 'Remove a filter or widen the price range. New instruments are listed every day, so save a search by bookmarking this page.', 'boomyard' ); ?></p>
+					<p><?php esc_html_e( 'Remove a filter or widen the price range. New machines are listed every day, so save a search by bookmarking this page.', 'boomyard' ); ?></p>
 					<p><a class="by-btn" href="<?php echo esc_url( $term ? get_term_link( $term ) : get_post_type_archive_link( 'by_listing' ) ); ?>"><?php esc_html_e( 'Clear filters', 'boomyard' ); ?></a></p>
 				</div>
 			<?php endif; ?>
 		</div>
 	</div>
-
-	<?php
-	// Price notes and FAQs on family pages give buyers context and search engines something to cite.
-	if ( $term && 'by_category' === $term->taxonomy && ! $on && ! is_paged() ) :
-		$anc = get_ancestors( $term->term_id, 'by_category' );
-		$top = $anc ? get_term( end( $anc ), 'by_category' ) : $term;
-		$row = null;
-		foreach ( boomyard_price_guide() as $r ) {
-			if ( $r['term']->term_id === $top->term_id ) {
-				$row = $r;
-			}
-		}
-		$name = strtolower( $term->name );
-		?>
-		<section class="by-familynotes" aria-labelledby="by-familynotes-h">
-			<div class="by-familynotes__prices">
-				<h2 id="by-familynotes-h"><?php /* translators: %s: family */ echo esc_html( sprintf( __( 'What used %s sell for', 'boomyard' ), $name ) ); ?></h2>
-				<?php if ( $row ) : ?>
-					<dl class="by-pricefacts">
-						<div><dt><?php esc_html_e( 'Typical asking price', 'boomyard' ); ?></dt><dd><?php echo esc_html( boomyard_money( round( $row['median'] ) ) ); ?></dd></div>
-						<div><dt><?php esc_html_e( 'Range on Boomyard', 'boomyard' ); ?></dt><dd><?php echo esc_html( boomyard_money( $row['min'] ) . '–' . boomyard_money( $row['max'] ) ); ?></dd></div>
-						<?php if ( $row['sold'] ) : ?><div><dt><?php esc_html_e( 'Typical sold price', 'boomyard' ); ?></dt><dd><?php echo esc_html( boomyard_money( round( $row['sold_median'] ) ) ); ?></dd></div><?php endif; ?>
-						<?php if ( $row['common'] ) : ?><div><dt><?php esc_html_e( 'Most common condition', 'boomyard' ); ?></dt><dd><?php echo esc_html( boomyard_condition_label( $row['common'] ) ); ?></dd></div><?php endif; ?>
-					</dl>
-				<?php endif; ?>
-				<p><a href="<?php echo esc_url( boomyard_page_url( 'pricing' ) ); ?>"><?php esc_html_e( 'See the full used instrument price guide', 'boomyard' ); ?></a>. <a href="<?php echo esc_url( boomyard_page_url( 'compare', array( 'family' => $top->slug ) ) ); ?>"><?php /* translators: %s: family */ echo esc_html( sprintf( __( 'Compare %s side by side', 'boomyard' ), strtolower( $top->name ) ) ); ?></a>.</p>
-			</div>
-			<div class="by-familynotes__faq">
-				<h2><?php /* translators: %s: family */ echo esc_html( sprintf( __( 'Buying used %s on Boomyard', 'boomyard' ), $name ) ); ?></h2>
-				<?php
-				boomyard_faq(
-					array(
-						/* translators: %s: family */
-						array( sprintf( __( 'Can I try a used %s before I buy it?', 'boomyard' ), rtrim( $name, 's' ) ), __( 'Many sellers offer a free play-test at their home or a shop, and some offer rent-to-try for up to 14 days. Use the filters to show only instruments you can try first.', 'boomyard' ) ),
-						array( __( 'How do condition grades work?', 'boomyard' ), __( 'Sellers grade every instrument from Mint to Project, and list known issues and repairs separately. If it arrives in worse condition than described, report a problem during the inspection window and your payment stays held.', 'boomyard' ) ),
-						array( __( 'Can a pro check it for me?', 'boomyard' ), __( 'Yes. Book a pre-purchase inspection with a local luthier, tuner or repair tech. They can join your play-test or look over the instrument on a video call.', 'boomyard' ) ),
-						/* translators: 1: fee */
-						array( __( 'What does it cost to buy?', 'boomyard' ), __( 'Buyers pay the listed price plus any shipping shown on the listing. Sellers pay the Boomyard fee when the instrument sells.', 'boomyard' ) ),
-					)
-				);
-				?>
-			</div>
-		</section>
-	<?php endif; ?>
 </div>
-<?php
-get_footer();
+<?php get_footer();

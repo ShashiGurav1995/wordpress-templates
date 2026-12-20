@@ -975,3 +975,10 @@ mark.order-status { background: var(--brass-l); padding: .1em .5em; border-radiu
 
 /* Footer logo: ink strokes switch to paper on the dark footer */
 .site-footer .brand-mark [stroke="#173b36"] { stroke: var(--paper); }
+
+@media (max-width: 360px) {
+	.site-header .header-row { column-gap: .25rem; }
+	.site-header .header-row .brand { gap: .35rem; }
+	.site-header .header-row .brand-mark { width: 32px; height: 32px; }
+	.site-header .header-actions { gap: 0; }
+}

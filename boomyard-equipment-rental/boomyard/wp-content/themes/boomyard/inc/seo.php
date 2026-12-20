@@ -28,21 +28,21 @@ function boomyard_meta_description() {
 	$d = '';
 	if ( is_front_page() ) {
 		$d = boomyard_mod( 'boomyard_home_description' );
-		$d = $d ? $d : ( __( 'Buy and sell used guitars, keys, drums, brass, strings and studio gear from independent sellers. Play-test before you buy, rent to try, and book pro setups and inspections.', 'boomyard' ) );
+		$d = $d ? $d : ( __( 'Rent construction equipment, compare daily rates and book operators, inspections or site delivery.', 'boomyard' ) );
 	} elseif ( is_singular( 'by_listing' ) && boomyard_core_active() ) {
 		$id = get_queried_object_id();
 		$l  = boomyard_listing( $id );
 		/* translators: 1: title, 2: condition, 3: price, 4: city */
-		$d = sprintf( __( 'Used %1$s in %2$s condition for %3$s from a seller in %4$s.', 'boomyard' ), get_the_title( $id ), strtolower( boomyard_condition_label( $l['condition'] ) ), boomyard_money( $l['price'] ), $l['city'] ? $l['city'] : __( 'the US', 'boomyard' ) );
+		$d = sprintf( __( 'Rent %1$s in %2$s condition for %3$s per day in %4$s.', 'boomyard' ), get_the_title( $id ), strtolower( boomyard_condition_label( $l['condition'] ) ), boomyard_money( $l['price'] ), $l['city'] ? $l['city'] : __( 'the US', 'boomyard' ) );
 		$extra = array();
-		if ( $l['playtest'] ) {
-			$extra[] = __( 'play-test available', 'boomyard' );
+		if ( $l['viewing'] ) {
+			$extra[] = __( 'yard visits available', 'boomyard' );
 		}
-		if ( $l['rental'] ) {
-			$extra[] = __( 'rent to try', 'boomyard' );
+		if ( $l['instant'] ) {
+			$extra[] = __( 'instant booking', 'boomyard' );
 		}
-		if ( $l['offers'] ) {
-			$extra[] = __( 'offers considered', 'boomyard' );
+		if ( $l['quotes'] ) {
+			$extra[] = __( 'long-term quotes', 'boomyard' );
 		}
 		if ( $extra ) {
 			$d .= ' ' . ucfirst( implode( ', ', $extra ) ) . '.';
@@ -59,19 +59,19 @@ function boomyard_meta_description() {
 		$d = term_description( $t->term_id, $t->taxonomy );
 		if ( ! $d ) {
 			/* translators: %s: term */
-			$d = sprintf( __( 'Used %s for sale from independent sellers, with condition grades, play-tests and buyer protection.', 'boomyard' ), $t->name );
+			$d = sprintf( __( '%s for rent with daily, weekly and monthly rates.', 'boomyard' ), $t->name );
 		}
 	} elseif ( is_post_type_archive( 'by_listing' ) ) {
-		$d = __( 'Browse used musical instruments for sale: filter by family, maker, condition, price and whether you can play-test or rent before you buy.', 'boomyard' );
+		$d = __( 'Compare equipment by machine type, day rate, condition and pickup location.', 'boomyard' );
 	} elseif ( is_post_type_archive( 'by_service' ) ) {
-		$d = __( 'Book guitar setups, pre-purchase inspections, piano tuning, brass repairs and lessons from reviewed local pros.', 'boomyard' );
+		$d = __( 'Book operators, inspections, transport or site crews.', 'boomyard' );
 	} elseif ( is_author() && boomyard_core_active() ) {
 		$uid = get_queried_object_id();
 		$bio = get_user_meta( $uid, 'description', true );
 		/* translators: %s: member */
-		$d = $bio ? $bio : sprintf( __( 'Instruments, services and reviews from %s on Boomyard.', 'boomyard' ), boomyard_member_name( $uid ) );
+		$d = $bio ? $bio : sprintf( __( 'Equipment, services and reviews from %s on Boomyard.', 'boomyard' ), boomyard_member_name( $uid ) );
 	} elseif ( is_home() ) {
-		$d = __( 'Buying guides, price notes and care advice for used instruments.', 'boomyard' );
+		$d = __( 'Equipment guides, rental costs and handover checklists.', 'boomyard' );
 	}
 	$d = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) $d ) ) );
 	return mb_strlen( $d ) > 158 ? rtrim( mb_substr( $d, 0, 155 ) ) . '…' : $d;
@@ -218,7 +218,14 @@ function boomyard_offer_schema( $id ) {
 		'price'         => number_format( $l['price'], 2, '.', '' ),
 		'priceCurrency' => boomyard_setting( 'currency_code' ),
 		'itemCondition' => 'https://schema.org/UsedCondition',
-		'availability'  => $l['sold'] ? 'https://schema.org/SoldOut' : ( get_post_meta( $id, '_by_reserved', true ) ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock' ),
+		'availability'  => $l['paused'] ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+		'businessFunction' => 'http://purl.org/goodrelations/v1#LeaseOut',
+		'priceSpecification' => array(
+			'@type'         => 'UnitPriceSpecification',
+			'price'         => $l['price'],
+			'priceCurrency' => boomyard_setting( 'currency_code' ),
+			'unitCode'      => 'DAY',
+		),
 		'seller'        => array(
 			'@type' => 'Person',
 			'name'  => boomyard_member_name( (int) get_post_field( 'post_author', $id ) ),
@@ -313,7 +320,7 @@ function boomyard_schema_graph() {
 		}
 		foreach ( $s['packages'] as $p ) {
 			if ( $p['price'] > 0 ) {
-				$svc['offers'][] = array(
+				$svc['quotes'][] = array(
 					'@type'         => 'Offer',
 					'name'          => $p['name'],
 					'price'         => number_format( $p['price'], 2, '.', '' ),
@@ -431,21 +438,21 @@ add_filter(
 	'document_title_parts',
 	function ( $parts ) {
 		if ( is_post_type_archive( 'by_listing' ) ) {
-			$parts['title'] = __( 'Used musical instruments for sale', 'boomyard' );
+			$parts['title'] = __( 'Equipment rentals', 'boomyard' );
 		} elseif ( is_post_type_archive( 'by_service' ) ) {
-			$parts['title'] = __( 'Instrument setups, repairs, inspections and lessons', 'boomyard' );
+			$parts['title'] = __( 'Operators and construction site services', 'boomyard' );
 		} elseif ( is_tax( 'by_category' ) ) {
 			/* translators: %s: family */
-			$parts['title'] = sprintf( __( 'Used %s for sale', 'boomyard' ), single_term_title( '', false ) );
+			$parts['title'] = sprintf( __( '%s for rent', 'boomyard' ), single_term_title( '', false ) );
 		} elseif ( is_tax( 'by_make' ) ) {
 			/* translators: %s: maker */
-			$parts['title'] = sprintf( __( 'Used %s instruments', 'boomyard' ), single_term_title( '', false ) );
+			$parts['title'] = sprintf( __( '%s equipment rentals', 'boomyard' ), single_term_title( '', false ) );
 		} elseif ( is_tax( 'by_skill' ) ) {
 			/* translators: %s: skill */
 			$parts['title'] = sprintf( __( '%s: book a local pro', 'boomyard' ), single_term_title( '', false ) );
 		} elseif ( is_singular( 'by_listing' ) && boomyard_core_active() ) {
 			$l              = boomyard_listing( get_queried_object_id() );
-			$parts['title'] = get_the_title( get_queried_object_id() ) . ', ' . boomyard_money( $l['price'] );
+			$parts['title'] = get_the_title( get_queried_object_id() ) . ', ' . boomyard_money( $l['price'] ) . __( ' per day', 'boomyard' );
 		} elseif ( is_author() && boomyard_core_active() ) {
 			/* translators: %s: member */
 			$parts['title'] = sprintf( __( '%s on Boomyard', 'boomyard' ), boomyard_member_name( get_queried_object_id() ) );

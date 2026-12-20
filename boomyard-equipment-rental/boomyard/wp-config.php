@@ -3,7 +3,7 @@
  * WordPress configuration for the Resonest demo site (local WAMP).
  */
 
-define( 'DB_NAME', 'wp_boomyard_equipment_rental' );
+define( 'DB_NAME', 'wp_boomyard_rentals' );
 define( 'DB_USER', 'root' );
 define( 'DB_PASSWORD', '' );
 define( 'DB_HOST', 'localhost' );

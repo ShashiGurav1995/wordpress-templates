@@ -23,8 +23,8 @@ while ( have_posts() ) :
 			<?php wp_link_pages(); ?>
 			<?php if ( function_exists( 'boomyard_listing' ) ) : ?>
 				<aside class="by-article__cta">
-					<p><?php esc_html_e( 'Looking for an instrument you can try first?', 'boomyard' ); ?></p>
-					<a class="by-btn by-btn--primary" href="<?php echo esc_url( add_query_arg( 'playtest', 1, get_post_type_archive_link( 'by_listing' ) ) ); ?>"><?php esc_html_e( 'Browse play-test instruments', 'boomyard' ); ?></a>
+					<p><?php esc_html_e( 'Want to inspect equipment before booking?', 'boomyard' ); ?></p>
+					<a class="by-btn by-btn--primary" href="<?php echo esc_url( add_query_arg( 'viewing', 1, get_post_type_archive_link( 'by_listing' ) ) ); ?>"><?php esc_html_e( 'Browse machines with yard visits', 'boomyard' ); ?></a>
 				</aside>
 			<?php endif; ?>
 		</article>

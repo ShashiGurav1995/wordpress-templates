@@ -1,0 +1,14 @@
+/wp-config.php
+/.htaccess
+/wp-admin/
+/wp-includes/
+/*.php
+/license.txt
+/readme.html
+/wp-content/*
+!/wp-content/themes/
+!/wp-content/plugins/
+/wp-content/themes/*
+!/wp-content/themes/bowfolk/
+/wp-content/plugins/*
+!/wp-content/plugins/bowfolk-market/

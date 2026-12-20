@@ -925,7 +925,7 @@ form.checkout #order_review { padding: 22px; border-radius: var(--pf-radius); ba
 	.pf-filter-close { display: inline-flex; }
 	.admin-bar .pf-filters { top: 46px; }
 
-	.woocommerce div.product, .single-product div.product { grid-template-columns: 1fr; }
+	.woocommerce div.product, .single-product div.product { grid-template-columns: minmax(0, 1fr); }
 	div.product .woocommerce-product-gallery, div.product .summary { grid-column: 1; }
 	form.checkout { grid-template-columns: 1fr; }
 	form.checkout #order_review_heading, form.checkout #order_review { grid-column: 1; position: static; }
@@ -998,3 +998,6 @@ form.checkout #order_review { padding: 22px; border-radius: var(--pf-radius); ba
 @media print {
 	.pf-announce, .pf-header, .pf-footer, .pf-compare-tray, .pf-filters { display: none !important; }
 }
+
+.single-product div.product > * { min-width: 0; }
+.single-product div.product .summary { overflow-wrap: anywhere; }
