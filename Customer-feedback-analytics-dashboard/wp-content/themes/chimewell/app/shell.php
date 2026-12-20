@@ -48,6 +48,7 @@ if(!isset($screens[$screen])){
 }
 $title=$screens[$screen][0];
 if($screen==='item' && ($rr=cw_row($id)))$title='Feedback #'.$rr->id;
+elseif($screen==='item')status_header(404);
 ?><!doctype html>
 <html <?php language_attributes()?>>
 <head>
@@ -105,6 +106,7 @@ if($screen==='item' && ($rr=cw_row($id)))$title='Feedback #'.$rr->id;
                 <?php if(cw_can('feedback.add') && $screen!=='add'):?><a class="btn primary" href="<?=esc_url(cw_app_url('add'))?>"><?=cwt_icon('plus',18)?><span>Add feedback</span></a><?php endif?>
             </div>
         </header>
+        <?php if(!empty($GLOBALS['cw_form']['denied'])):?><div class="toast bad" role="alert" data-toast><?=cwt_icon('lock',19)?><span><?=esc_html($GLOBALS['cw_form']['error'])?></span><button type="button" class="icon-btn" data-toast-close><?=cwt_icon('x',16)?><span class="sr">Dismiss</span></button></div><?php endif?>
         <?php if($done):?><div class="toast" role="status" data-toast><?=cwt_icon('circle-check',19)?><span><?=esc_html($done)?></span><button type="button" class="icon-btn" data-toast-close><?=cwt_icon('x',16)?><span class="sr">Dismiss</span></button></div><?php endif?>
         <div class="app-content" id="app-main">
             <?php

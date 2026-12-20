@@ -90,6 +90,7 @@ The catalog uses the WordPress installation folder for each link. Some projects 
 | [Vendor onboarding and document portal](http://localhost/wordpress-templates/Vendor-onboarding-and-document-portal/) | vouchfold | `wp_vouchfold` |
 | [Vowfern wedding marketplace](http://localhost/wordpress-templates/vowfern-wedding-marketplace/vowfern/) | vowfern | `vowfern_market` |
 | [Waggleby pet care](http://localhost/wordpress-templates/waggleby-pet-care/waggleby/) | waggleby | `wp_waggleby` |
+| [Warranty registration and claims portal](http://localhost/wordpress-templates/Warranty-registration-and-claims-portal/) | coverlark | `wp_coverlark` |
 | [Weftmark regional fashion](http://localhost/wordpress-templates/weftmark-regional-fashion/weftmark/) | weftmark | `wp_weftmark_regional_fashion` |
 | [Wyndwares local makers](http://localhost/wordpress-templates/wyndwares-local-makers/wyndwares/) | wyndwares | `wp_wyndwares_local_makers` |
 | [Wyndwares local makers animated](http://localhost/wordpress-templates/wyndwares-local-makers-animated/wyndwares/) | wyndwares | `wp_wyndwares_local_makers_animated` |

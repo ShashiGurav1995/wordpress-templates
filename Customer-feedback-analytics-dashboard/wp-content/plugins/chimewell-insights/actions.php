@@ -48,8 +48,10 @@ add_action('template_redirect',function(){
 },5);
 
 function cw_need($perm,$action){
-    if(!cw_can($perm))return cw_fail($action,'Your role can\'t do that. Ask an owner or admin.') ?? false;
-    return true;
+    if(cw_can($perm))return true;
+    cw_fail($action,'Your role can\'t do that. Ask an owner or admin.');
+    $GLOBALS['cw_form']['denied']=true;
+    return false;
 }
 
 /* Authentication */
@@ -143,7 +145,8 @@ function cw_do_invite_accept(){
 function cw_row_for_action($action){
     $row=cw_row((int)cw_post('item_id'));
     if(!$row){cw_fail($action,'That feedback no longer exists.');return null;}
-    if(!cw_can_work($row)){cw_fail($action,'This feedback is assigned to someone else. Ask an admin or analyst to reassign it.');return null;}
+    if(!cw_need('feedback.triage_own',$action))return null;
+    if(!cw_can_work($row)){cw_fail($action,'This feedback is assigned to someone else. Ask an admin or analyst to reassign it.');$GLOBALS['cw_form']['denied']=true;return null;}
     return $row;
 }
 // Applies a status change with its timestamps and timeline entry.
@@ -638,7 +641,7 @@ function cw_do_plan_resume(){
 function cw_do_demo_book(){
     if(cw_post('website')!=='')return cw_fail('demo_book','Booking could not be completed.');
     $name=cw_post('your_name');$email=sanitize_email(cw_post('work_email'));$company=cw_post('company');
-    $date=cw_post('day');$time=cw_post('slot');
+    $date=cw_post('demo_day');$time=cw_post('slot');
     if(mb_strlen($name)<2)return cw_fail('demo_book','Enter your name.');
     if(!is_email($email))return cw_fail('demo_book','Enter a valid work email.');
     if(mb_strlen($company)<2)return cw_fail('demo_book','Enter your business name.');

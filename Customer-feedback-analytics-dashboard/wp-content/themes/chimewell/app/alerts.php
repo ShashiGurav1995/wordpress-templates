@@ -107,7 +107,7 @@ $email_ok=cw_limit($org,'email_alerts');
         </div>
         <?php if($manage):?>
         <div class="r-actions">
-            <form method="post"><?php cwt_nonce('rule_toggle')?><input type="hidden" name="rule_id" value="<?=esc_attr($r['id'])?>"><button class="switch<?=empty($r['on'])?'':' on'?>" type="submit" role="switch" aria-checked="<?=empty($r['on'])?'false':'true'?>" title="<?=empty($r['on'])?'Turn on':'Turn off'?>"><i></i><span class="sr"><?=empty($r['on'])?'Turn on':'Turn off'?></span></button></form>
+            <form method="post"><?php cwt_nonce('rule_toggle')?><input type="hidden" name="rule_id" value="<?=esc_attr($r['id'])?>"><button class="toggle<?=empty($r['on'])?'':' on'?>" type="submit" role="switch" aria-checked="<?=empty($r['on'])?'false':'true'?>" title="<?=empty($r['on'])?'Turn on':'Turn off'?>"><i></i><span class="sr"><?=empty($r['on'])?'Turn on':'Turn off'?></span></button></form>
             <a class="icon-btn" href="<?=esc_url(cw_app_url('alerts',0,['tab'=>'rules','rule'=>$r['id']]))?>" title="Edit"><?=cwt_icon('pencil',16)?><span class="sr">Edit</span></a>
             <form method="post" data-confirm="Delete this alert rule?"><?php cwt_nonce('rule_delete')?><input type="hidden" name="rule_id" value="<?=esc_attr($r['id'])?>"><button class="icon-btn" type="submit" title="Delete"><?=cwt_icon('trash-2',16)?><span class="sr">Delete</span></button></form>
         </div>

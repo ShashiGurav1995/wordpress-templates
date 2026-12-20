@@ -26,7 +26,7 @@ $sample="date,score,comment,name,email,channel,location\n".cw_now()->modify('-3 
         </fieldset>
         <fieldset class="score-pick" data-score-for="csat" <?=$kind!=='csat'?'hidden':''?>>
             <legend>Score <span class="muted">How satisfied were they?</span></legend>
-            <div class="csat-row"><?php foreach([1=>'Very unhappy',2=>'Unhappy',3=>'Okay',4=>'Happy',5=>'Very happy'] as $i=>$l):?><label class="c-<?=$i?>"><input type="radio" name="score" value="<?=$i?>" <?=$kind==='csat' && $score===(string)$i?'checked':''?>><span><b><?=$i?></b><small><?=$l?></small></span></label><?php endforeach?></div>
+            <div class="csat-pick"><?php foreach([1=>'Very unhappy',2=>'Unhappy',3=>'Okay',4=>'Happy',5=>'Very happy'] as $i=>$l):?><label class="c-<?=$i?>"><input type="radio" name="score" value="<?=$i?>" <?=$kind==='csat' && $score===(string)$i?'checked':''?>><span><b><?=$i?></b><small><?=$l?></small></span></label><?php endforeach?></div>
         </fieldset>
         <label class="field"><span>What did they say?</span><textarea name="comment" rows="5" maxlength="5000" data-analyze placeholder="Type it in their words, e.g. “Waited 25 minutes for a latte and nobody said sorry.”"><?=esc_textarea(cw_old_text('comment'))?></textarea></label>
         <div class="analyze-preview" data-analyze-out aria-live="polite">

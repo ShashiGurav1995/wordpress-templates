@@ -27,15 +27,15 @@ const LW_GUIDES=[
 // Primary sources the guides rely on, listed under each guide.
 const LW_GUIDE_SOURCES=[
     'expiry-reminder-schedule'=>[
-        ['U.S. Department of State: passport validity requirements for travel','https://travel.state.gov/content/travel/en/international-travel/before-you-go/travelers-with-special-considerations/passport-validity.html'],
-        ['USCIS I-9 Central: reverification','https://www.uscis.gov/i-9-central/complete-correct-form-i-9/completing-supplement-b-reverification-and-rehires'],
+        ['U.S. Department of State: passport FAQ, six months of validity','https://travel.state.gov/en/passports/contact-support/faq.html'],
+        ['USCIS I-9 Central: reverification','https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/60-completing-supplement-b-reverification-and-rehire-of-form-i-9/61-reverifying-employment-authorization-for-current-employees'],
         ['FMCSA: medical examiner\'s certificate (49 CFR 391.45)','https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-391/subpart-E/section-391.45'],
     ],
     'employee-certification-tracking'=>[
         ['OSHA 29 CFR 1910.178(l): powered industrial truck operator training','https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.178'],
         ['American Red Cross: certification validity','https://www.redcross.org/take-a-class/digital-certificate'],
         ['FMCSA: medical examiner\'s certificate (49 CFR 391.45)','https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-391/subpart-E/section-391.45'],
-        ['USCIS I-9 Central: reverification','https://www.uscis.gov/i-9-central/complete-correct-form-i-9/completing-supplement-b-reverification-and-rehires'],
+        ['USCIS I-9 Central: reverification','https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/60-completing-supplement-b-reverification-and-rehire-of-form-i-9/61-reverifying-employment-authorization-for-current-employees'],
     ],
     'expiry-tracking-spreadsheet'=>[
         ['Microsoft Support: TODAY function','https://support.microsoft.com/en-us/office/today-function-5eb3078d-a82c-4736-8930-2f51a028fdd9'],

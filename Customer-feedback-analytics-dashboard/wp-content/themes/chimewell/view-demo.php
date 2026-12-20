@@ -3,7 +3,7 @@ $cal=cw_demo_calendar();
 $booked=cw_query('booked');
 $bk=null;
 if(preg_match('/^(\d{4}-\d{2}-\d{2})_(\d{2})(\d{2})$/',$booked,$m))$bk=[$m[1],$m[2].':'.$m[3]];
-$sel_day=cw_old('day');$sel_slot=cw_old('slot');
+$sel_day=cw_old('demo_day');$sel_slot=cw_old('slot');
 ?>
 <section class="wrap page-pad demo-grid">
     <div class="demo-copy">
@@ -16,7 +16,7 @@ $sel_day=cw_old('day');$sel_slot=cw_old('slot');
             <li><?=cwt_icon('check',17)?>Alert rules for low scores and urgent words</li>
             <li><?=cwt_icon('check',17)?>Which plan fits, with no pressure</li>
         </ul>
-        <p class="small" data-reveal>Times are in <?=esc_html(str_replace('_',' ',wp_timezone_string()))?> time. We send the video call link by email the day before.</p>
+        <p class="small demo-tz" data-reveal>Times are shown in <?=esc_html(wp_date('T'))?> (<?=esc_html(str_replace('_',' ',wp_timezone_string()))?>). We send the video call link by email the day before.</p>
     </div>
     <div class="demo-card" data-reveal>
         <?php if($bk && cw_demo_taken($bk[0],$bk[1])):?>
@@ -33,7 +33,7 @@ $sel_day=cw_old('day');$sel_slot=cw_old('slot');
                 <legend>1. Pick a day</legend>
                 <div class="days" role="radiogroup" aria-label="Day">
                     <?php $first=true; foreach($cal as $ymd=>$times): $d=cw_date($ymd);?>
-                        <label class="day<?=$times?'':' full'?>"><input type="radio" name="day" value="<?=esc_attr($ymd)?>" <?=$times?'':'disabled'?> <?=$sel_day===$ymd?'checked':''?> data-times="<?=esc_attr(wp_json_encode($times))?>"><span><small><?=esc_html($d->format('D'))?></small><b><?=esc_html($d->format('j'))?></b><small><?=esc_html($d->format('M'))?></small></span></label>
+                        <label class="day<?=$times?'':' full'?>"><input type="radio" name="demo_day" value="<?=esc_attr($ymd)?>" <?=$times?'':'disabled'?> <?=$sel_day===$ymd?'checked':''?> data-times="<?=esc_attr(wp_json_encode($times))?>"><span><small><?=esc_html($d->format('D'))?></small><b><?=esc_html($d->format('j'))?></b><small><?=esc_html($d->format('M'))?></small></span></label>
                     <?php endforeach?>
                 </div>
             </fieldset>

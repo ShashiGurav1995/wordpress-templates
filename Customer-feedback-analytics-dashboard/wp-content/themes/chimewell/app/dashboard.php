@@ -80,8 +80,8 @@ $link=fn($args)=>cw_app_url('feedback',0,$args+['from'=>$from,'to'=>$to]+($loc!=
 
 <div class="dash-grid">
     <section class="card chart-card" data-reveal data-draw>
-        <header class="card-head"><h2>NPS and responses</h2><p class="legend"><span><i class="lg-line"></i>NPS</span><span><i class="lg-bar"></i>Responses</span></p></header>
-        <?=$m['total']?cwt_trend_chart($trend['points'],['label'=>'NPS and responses by '.$trend['unit']]):'<p class="empty-state">No responses in this range yet.</p>'?>
+        <header class="card-head"><h2>NPS and responses</h2><p class="legend"><span><i class="lg-line"></i><?=$trend['rolling']?'NPS, 7-day rolling':'NPS'?></span><span><i class="lg-bar"></i>Responses</span></p></header>
+        <?=$m['total']?cwt_trend_chart($trend['points'],['label'=>($trend['rolling']?'7-day rolling NPS':'NPS').' and responses by '.$trend['unit']]):'<p class="empty-state">No responses in this range yet.</p>'?>
     </section>
     <section class="card" data-reveal>
         <header class="card-head"><h2>Sentiment</h2></header>

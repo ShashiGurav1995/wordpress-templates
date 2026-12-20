@@ -178,7 +178,20 @@ function cw_trend($org,$from,$to,$extra=[]){
         $bk['csat']=$bk['csat_n']?cw_csat($bk['sat'],$bk['csat_n']):null;
     }
     unset($bk);
-    return ['unit'=>$unit,'points'=>array_values($buckets)];
+    $points=array_values($buckets);
+    // A day holds only a handful of scores, so daily points plot the NPS of the 7 days ending that day.
+    if($unit==='day'){
+        $orig=$points;
+        foreach($points as $i=>&$p){
+            $win=array_slice($orig,max(0,$i-6),min(7,$i+1));
+            $n=array_sum(array_column($win,'nps_n'));
+            $p['nps_day']=$p['nps'];
+            $p['nps']=$n?cw_nps(array_sum(array_column($win,'prom')),array_sum(array_column($win,'det')),$n):null;
+            $p['nps_n']=$n;
+        }
+        unset($p);
+    }
+    return ['unit'=>$unit,'points'=>$points,'rolling'=>$unit==='day'];
 }
 /* Per topic: mentions, share of negative comments, NPS among mentions and the change in mentions from the previous range. */
 function cw_topic_stats($org,$from,$to){

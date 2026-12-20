@@ -629,7 +629,7 @@ function lw_do_import_csv(){
 function lw_csv_cell($v){
     $v=(string)$v;
     // Stop spreadsheet apps from running a cell as a formula.
-    return preg_match('/^[=+\-@\t\r]/',$v)?"'".$v:$v;
+    return !is_numeric($v) && preg_match('/^[=+\-@\t\r]/',$v)?"'".$v:$v;
 }
 function lw_export(){
     $org=lw_org();
@@ -664,7 +664,8 @@ function lw_app_file(){
 /* Demo booking */
 function lw_do_demo_book(){
     if(lw_post('website')!=='')return lw_fail('demo_book','The booking could not be completed.');
-    $date=lw_post('date');$time=lw_post('time');
+    // The picker posts one "date|time" value; date and time can also come separately.
+    [$date,$time]=lw_post('slot')!==''?array_pad(explode('|',lw_post('slot'),2),2,''):[lw_post('date'),lw_post('time')];
     $name=lw_post('your_name');$email=sanitize_email(lw_post('work_email'));$company=lw_post('company');
     if(!lw_demo_ok($date,$time))return lw_fail('demo_book','Pick one of the open times.');
     if(mb_strlen($name)<2)return lw_fail('demo_book','Enter your name.');

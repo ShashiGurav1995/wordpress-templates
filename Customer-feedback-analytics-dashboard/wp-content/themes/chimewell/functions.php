@@ -31,6 +31,7 @@ remove_action('wp_print_styles','print_emoji_styles');
 function cwt_icon($name,$size=20,$label=''){
     static $icons;
     $icons??=json_decode(file_get_contents(__DIR__.'/assets/icons.json'),true);
+    if(!isset($icons[$name]) && defined('WP_DEBUG') && WP_DEBUG)error_log('Chimewell: no icon named "'.$name.'" in assets/icons.json');
     $a11y=$label?'role="img" aria-label="'.esc_attr($label).'"':'aria-hidden="true"';
     return '<svg '.$a11y.' class="icon" width="'.(int)$size.'" height="'.(int)$size.'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'.($icons[$name]??'').'</svg>';
 }
@@ -91,7 +92,7 @@ const CWT_REVIEWS=[
     ['Ana Souza','Lumen Studio Salon','beauty','San Diego, CA','The agent role is perfect for my front desk. They reply to every unhappy client, but they can\'t touch billing or delete anything.','Front desk replies, nothing more'],
     ['Raj Mehta','Tallow & Thread, online shop','retail','Austin, TX','Starter was free for our first few months of surveys. When we added a second warehouse we upgraded, and nothing had to be set up again.','Free until we grew'],
     ['Claire Dubois','Northwind Tutoring','education','Minneapolis, MN','Parents fill in a CSAT after each month. The topic list shows that homework help matters more to them than price, which changed how we sell.','Parents care about homework'],
-    ['Ben Carter','Carter HVAC','home','Raleigh, NC','"Technician arrived late" was our top complaint and I had no idea. We now text an arrival window and the complaints stopped within six weeks.','The late-technician problem'],
+    ['Ben Carter','Carter HVAC','home','Raleigh, NC','Our top complaint was "technician arrived late" and I had no idea. We now text an arrival window and the complaints stopped within six weeks.','The late-technician problem'],
     ['Sofia Romano','Pane Bakery','hospitality','Providence, RI','The urgent words rule caught an allergy comment on a Sunday. I saw it within minutes and called the customer before lunch. That alone paid for the year.','Caught on a Sunday'],
     ['Tom Nguyen','Brightpath Apps','software','Denver, CO','We send NPS in the app every quarter. Feature requests get their own topic, and the export goes straight into our roadmap sheet.','Feature requests, sorted'],
     ['Grace Kim','Kim Physical Therapy','health','Portland, OR','Viewers can read the dashboard but not see patient emails. That made our privacy officer happy and let the whole clinic see the numbers.','The whole clinic sees the numbers'],
@@ -260,12 +261,15 @@ function cwt_trend_chart($points,$opts=[]){
     $maxN=max(1,...array_map(fn($p)=>$p['n'],$points));
     if(!$points)return '';
     $lo=$vals?min(0,floor((min($vals)-10)/20)*20):-20;$hi=$vals?min(100,max(40,ceil((max($vals)+10)/20)*20)):60;
+    $gs=20;
+    if($hi-$lo>120){$gs=50;$lo=floor($lo/50)*50;$hi=ceil($hi/50)*50;}
+    $lo=max(-100,$lo);$hi=min(100,$hi);
     $cw=$w-$pad[3]-$pad[1];$ch=$h-$pad[0]-$pad[2];
     $n=count($points);
     $x=fn($i)=>$pad[3]+($n===1?$cw/2:$i*$cw/($n-1));
     $y=fn($v)=>$pad[0]+($hi-$v)/($hi-$lo)*$ch;
     $svg='<svg class="trend" viewBox="0 0 '.$w.' '.$h.'" role="img" aria-label="'.esc_attr($opts['label']??'NPS over time').'" preserveAspectRatio="none">';
-    for($g=$lo;$g<=$hi;$g+=20){
+    for($g=$lo;$g<=$hi;$g+=$gs){
         $svg.='<line class="grid'.($g===0?' zero':'').'" x1="'.$pad[3].'" x2="'.($w-$pad[1]).'" y1="'.round($y($g),1).'" y2="'.round($y($g),1).'"/><text class="ax" x="'.($pad[3]-8).'" y="'.round($y($g)+4,1).'" text-anchor="end">'.$g.'</text>';
     }
     $bw=max(3,min(22,$cw/$n*0.55));
@@ -287,7 +291,7 @@ function cwt_trend_chart($points,$opts=[]){
         $svg.='<path class="line" pathLength="1" d="'.trim($d).'"/>'.$dots;
     }
     $step=max(1,(int)ceil($n/8));
-    foreach($points as $i=>$p)if($i%$step===0 || $i===$n-1)$svg.='<text class="ax" x="'.round($x($i),1).'" y="'.($h-8).'" text-anchor="middle">'.esc_html($p['label']).'</text>';
+    foreach($points as $i=>$p)if(($i%$step===0 && ($i===$n-1 || $n-1-$i>=$step*0.6)) || $i===$n-1)$svg.='<text class="ax" x="'.round($x($i),1).'" y="'.($h-8).'" text-anchor="middle">'.esc_html($p['label']).'</text>';
     return $svg.'</svg>';
 }
 function cwt_donut($parts,$center='',$sub=''){

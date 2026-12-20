@@ -176,6 +176,7 @@ $industries=[['coffee','Cafés & bakeries'],['heart-pulse','Clinics & dental'],[
         <?php endforeach?>
     </div>
     <p class="more-ind" data-reveal>Also ready for clinics and dental practices, salons and spas, home and field services, software and apps, agencies, tutors and schools.</p>
+    <p class="photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Barista_prepares_espresso_at_coffee_shop.jpg" rel="noopener">barista</a> by Shixart1985, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener">CC BY 2.0</a>, cropped · <a href="https://stocksnap.io/photo/restaurant-kitchen-0HCMIT272C" rel="noopener">kitchen</a> by Michael Browning, CC0 · <a href="https://commons.wikimedia.org/wiki/File:Addyman_Books_21.jpg" rel="noopener">bookshop</a> by Immanuel Giel, CC0.</p>
 </section>
 
 <section class="section tint">
