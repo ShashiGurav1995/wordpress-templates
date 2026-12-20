@@ -107,7 +107,7 @@ $stamp=in_array($st,NQ_COMMITTED,true);
                     <label>Invoice number<input name="invoice_no" required value="<?=esc_attr(nq_old('invoice_no'))?>"></label>
                     <label>Invoice total<span class="money-in"><span>$</span><input name="invoice_amount" inputmode="decimal" required value="<?=esc_attr(nq_old('invoice_amount'))?>"></span></label>
                     <label>Invoice date<input type="date" name="invoice_date" value="<?=esc_attr(nq_old('invoice_date'))?>"></label>
-                    <label>File <small>PDF, JPG or PNG</small><input type="file" name="invoice_upload" accept=".pdf,.jpg,.jpeg,.png"></label>
+                    <label><span>File <small>PDF, JPG or PNG</small></span><input type="file" name="invoice_upload" accept=".pdf,.jpg,.jpeg,.png"></label>
                     <button class="btn primary" type="submit">Check the invoice</button>
                 </form>
             </details>
@@ -181,7 +181,7 @@ $stamp=in_array($st,NQ_COMMITTED,true);
                 <input type="hidden" name="po_id" value="<?=$po->ID?>">
                 <label>Sign with your name<input name="signature" value="<?=esc_attr(nq_old('signature',$user->display_name))?>" autocomplete="name" data-sig-input></label>
                 <p class="sig-preview" aria-hidden="true" data-sig-preview><?=esc_html($user->display_name)?></p>
-                <label>Note <small>Needed to send back or reject</small><textarea name="decision_note" rows="2"><?=esc_textarea(nq_old_text('decision_note'))?></textarea></label>
+                <label><span>Note <small>Needed to send back or reject</small></span><textarea name="decision_note" rows="2"><?=esc_textarea(nq_old_text('decision_note'))?></textarea></label>
                 <div class="decide-btns">
                     <button class="btn primary" type="submit" name="nq_action" value="po_approve"><?=nqt_icon('stamp',18)?>Approve and sign</button>
                     <button class="btn ghost" type="submit" name="nq_action" value="po_return"><?=nqt_icon('undo-2',17)?>Send back</button>
@@ -235,7 +235,7 @@ $stamp=in_array($st,NQ_COMMITTED,true);
                 <button class="btn danger-ghost" type="submit">Cancel the order</button></form>
         </details>
         <?php elseif(in_array($st,['pending'],true) && ($req===$uid || nq_can('po.edit'))):?>
-        <details class="card danger"><summary>Cancel this request</summary><form method="post"><?php nqt_nonce('po_cancel')?><input type="hidden" name="po_id" value="<?=$po->ID?>"><label>Reason <small>Optional</small><textarea name="cancel_note" rows="2"></textarea></label><button class="btn danger-ghost" type="submit">Cancel the request</button></form></details>
+        <details class="card danger"><summary>Cancel this request</summary><form method="post"><?php nqt_nonce('po_cancel')?><input type="hidden" name="po_id" value="<?=$po->ID?>"><label><span>Reason <small>Optional</small></span><textarea name="cancel_note" rows="2"></textarea></label><button class="btn danger-ghost" type="submit">Cancel the request</button></form></details>
         <?php endif?>
 
         <?php if(in_array($st,['rejected','cancelled'],true) && nq_can('po.cancel')):?>

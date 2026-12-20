@@ -121,7 +121,7 @@ $total=array_sum(array_map(fn($l)=>$l[1]*$l[2],$lines));
                 <li><?=nqt_icon('check',18)?>Approvers by name, by role, or the department's head</li>
                 <li><?=nqt_icon('check',18)?>The requester never signs their own order</li>
             </ul>
-            <a class="text-link" href="<?=esc_url(nq_url('guides/purchase-approval-limits'))?>">How to choose your limits<?=nqt_icon('arrow-right',16)?></a>
+            <a class="text-link" href="<?=esc_url(nq_url('guides/purchase-approval-limits'))?>">How to choose your limits</a>
         </div>
         <div class="tryer" data-tryer>
             <div class="tryer-in">
@@ -193,7 +193,7 @@ $total=array_sum(array_map(fn($l)=>$l[1]*$l[2],$lines));
             <figure class="quote"><blockquote><p><?=esc_html($q)?></p></blockquote><figcaption><?=nqt_avatar($n,36)?><span><b><?=esc_html($n)?></b><small><?=esc_html($role)?>, <?=esc_html($place)?></small></span></figcaption></figure>
             <?php endforeach?>
         </div>
-        <p class="center"><a class="text-link" href="<?=esc_url(nq_url('reviews'))?>">Read all reviews<?=nqt_icon('arrow-right',16)?></a></p>
+        <p class="center"><a class="text-link" href="<?=esc_url(nq_url('reviews'))?>">Read all reviews</a></p>
     </div>
 </section>
 
@@ -201,7 +201,7 @@ $total=array_sum(array_map(fn($l)=>$l[1]*$l[2],$lines));
     <div class="wrap">
         <header class="sec-head center"><h2 class="h-sec">One price for the workspace</h2><p class="lead">Not per seat. Start free and move up when you add departments.</p><?php nqt_cycle_toggle()?></header>
         <?php nqt_plan_cards()?>
-        <p class="center"><a class="text-link" href="<?=esc_url(nq_url('pricing'))?>">Compare plans in detail<?=nqt_icon('arrow-right',16)?></a></p>
+        <p class="center"><a class="text-link" href="<?=esc_url(nq_url('pricing'))?>">Compare plans in detail</a></p>
     </div>
 </section>
 

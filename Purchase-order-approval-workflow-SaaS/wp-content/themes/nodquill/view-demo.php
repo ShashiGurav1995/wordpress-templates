@@ -73,7 +73,7 @@ $first=array_key_first(array_filter($cal));
                 <label>Work email<input type="email" name="work_email" autocomplete="email" required value="<?=esc_attr(nq_old('work_email'))?>"></label>
                 <label>Business name<input name="company" autocomplete="organization" required value="<?=esc_attr(nq_old('company'))?>"></label>
                 <label>Purchase orders a month<select name="po_volume"><?php foreach([''=>'Choose one','1-20'=>'Up to 20','21-100'=>'21 to 100','101-500'=>'101 to 500','500+'=>'More than 500'] as $k=>$v):?><option value="<?=esc_attr($k)?>" <?=selected(nq_old('po_volume'),$k,false)?>><?=esc_html($v)?></option><?php endforeach?></select></label>
-                <label>Anything we should know? <small>Optional</small><textarea name="note" rows="3"><?=esc_textarea(nq_old_text('note'))?></textarea></label>
+                <label><span>Anything we should know? <small>Optional</small></span><textarea name="note" rows="3"><?=esc_textarea(nq_old_text('note'))?></textarea></label>
                 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
                 <button class="btn primary big wide" type="submit" <?=$first?'':'disabled'?>><?=nqt_icon('calendar-check',18)?><span data-sched-label>Book the demo</span></button>
             </div>

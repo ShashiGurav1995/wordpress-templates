@@ -37,7 +37,7 @@ $approvers=array_filter(nq_members($org),fn($m)=>$m->ID!==$uid && nq_can('po.app
             <fieldset class="<?=nq_limit($org,'delegate')?'':'locked'?>">
                 <legend>Out of office<?=nq_limit($org,'delegate')?'':': on the Business plan'?></legend>
                 <div class="grid2">
-                    <label>Away until <small>Leave empty when you're in</small><input type="date" name="away_until" min="<?=esc_attr(nq_today())?>" value="<?=esc_attr(nq_old('away_until',(string)get_user_meta($uid,'nq_away_until',true)))?>" <?=nq_limit($org,'delegate')?'':'disabled'?>></label>
+                    <label><span>Away until <small>Leave empty when you're in</small></span><input type="date" name="away_until" min="<?=esc_attr(nq_today())?>" value="<?=esc_attr(nq_old('away_until',(string)get_user_meta($uid,'nq_away_until',true)))?>" <?=nq_limit($org,'delegate')?'':'disabled'?>></label>
                     <label>Send my approvals to<select name="delegate" <?=nq_limit($org,'delegate')?'':'disabled'?>><option value="0">Choose a teammate</option><?php foreach($approvers as $m):?><option value="<?=$m->ID?>" <?=selected((int)nq_old('delegate',(string)get_user_meta($uid,'nq_delegate',true)),$m->ID,false)?>><?=esc_html($m->display_name)?></option><?php endforeach?></select></label>
                 </div>
             </fieldset>

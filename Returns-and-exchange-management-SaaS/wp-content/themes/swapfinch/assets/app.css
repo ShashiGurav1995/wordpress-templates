@@ -1,0 +1,120 @@
+/* Swapfinch workspace */
+#app,#finch-dialog{color:#222321;background:#fff;border-radius:19px;font:14px/1.5 Inter,sans-serif;letter-spacing:-.012em;box-shadow:0 7px 25px #3a25150a;overflow-wrap:anywhere}
+#app{border:1px solid var(--line);overflow:hidden;scroll-margin:16px}
+.view-demo .inner,.view-dashboard .inner{padding-top:10px}
+.view-demo .notice{margin-top:0}
+.workspace-bar,.workspace-bar strong,.tabs,.tabs button,.spread,.primary,.secondary,.filters,.member{display:flex;align-items:center}
+.workspace-bar,.spread{justify-content:space-between;gap:12px}
+.workspace-bar{padding:22px 30px 12px;font-size:14px}
+.workspace-bar strong{gap:10px;font:750 19px var(--display);letter-spacing:-.04em}
+.workspace-bar strong svg{height:35px;width:35px;padding:7px;border-radius:10px;color:#b34b18;background:#ffe8d8}
+.workspace-bar span{color:var(--muted);font-size:13px;text-transform:capitalize}
+.tabs{border-bottom:1px solid var(--line);gap:28px;padding:0 30px;overflow-x:auto;position:relative;scrollbar-width:thin}
+.tabs button{gap:7px;white-space:nowrap;color:#6d6b68;font-weight:550;padding:16px 0;border-bottom:2px solid transparent}
+.tabs button:hover,.tabs button.selected{color:#c14110;border-color:var(--orange)}
+.tabs b{background:#ffebdf;color:#b5370a;border-radius:7px;min-width:19px;font-size:12px}
+.tabs svg,.filters svg,.primary svg,.secondary svg{width:17px;height:17px}
+.desk{padding:30px}
+.desk h2{font-size:clamp(22px,2.4vw,33px)}
+.desk h3,#finch-dialog h3{font-size:20px;letter-spacing:-.035em}
+.desk>.spread:first-child{margin-bottom:26px}
+.desk p,#finch-dialog p{margin:15px 0 20px}
+.primary,.secondary{display:inline-flex;justify-content:center;min-height:40px;padding:0 16px;gap:8px;border-radius:10px;background:var(--ink);color:#fff;font-size:14px;font-weight:590;white-space:nowrap;transition:transform .2s}
+.primary:hover,.secondary:hover{transform:translateY(-2px);background:#3e3b38;color:white}
+.secondary{border:1px solid var(--line);background:white;color:var(--ink)}
+.link{color:#ae370c;font-weight:620}
+.danger{color:#bc2e17}
+.link:hover,.danger:hover{text-decoration:underline}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 32px}
+.metrics>div{background:#f6f5f2;border-radius:14px;padding:20px;font-weight:530;color:#494744;animation:rise .35s both}
+.metrics>div:nth-child(2){background:#fff0df;animation-delay:.06s}
+.metrics>div:nth-child(3){background:#eeebff;animation-delay:.12s}
+.metrics>div:nth-child(4){background:#def6e9;animation-delay:.18s}
+.metrics b{display:block;font:760 30px var(--display);letter-spacing:-.05em;margin-top:10px;color:#1f211e}
+.request-grid{display:grid;grid-template-columns:1fr 1.35fr 1.6fr 1fr .85fr 1.05fr 18px;gap:14px;width:100%;text-align:left;align-items:center;padding:16px 12px;border-bottom:1px solid #eeeae6;font-size:14px}
+.request-grid span{min-width:0;overflow-wrap:anywhere}
+.column-titles{font-size:12px;background:#f8f7f5;color:#625e59;border-radius:9px;font-weight:560;margin-top:16px;padding-block:12px}
+.record:last-child{border:0}
+.record:hover{background:#fffaf5}
+.record svg{width:15px;color:#736e69}
+.record span:first-child{font-weight:650}
+.record small{display:block;color:#726f6b;font-weight:440;font-size:12px}
+.badge{display:inline-block;border-radius:7px;padding:4px 9px;background:#ede8ff;color:#6445a3;font-size:12px;font-weight:600}
+.Approved{background:#e3f0ff;color:#215891}
+.Received{background:#fff0db;color:#995303}
+.Completed{background:#dff6ea;color:#197446}
+.Declined{background:#ffe2df;color:#983a2f}
+.record .late{color:#b93710;font-size:11px;margin-top:3px}
+.empty{padding:60px 16px;text-align:center;color:var(--muted);background:#faf9f7;margin-top:18px;border-radius:14px}
+.filters{gap:10px;flex-wrap:wrap}
+.filters label{position:relative;flex:1;min-width:230px}
+.filters svg{position:absolute;top:12px;left:12px;color:#555}
+.filters button svg{position:static;color:inherit}
+.filters input{padding-left:36px}
+.filters input,.filters select,.member select{margin:0;height:40px;padding-block:7px;font-size:13px}
+.filters select,.member select{width:auto}
+.member{padding:16px 0;margin-bottom:16px;border-bottom:1px solid var(--line);text-transform:capitalize}
+.desk .primary+.secondary{margin-left:10px}
+#app fieldset,#finch-dialog fieldset{border:none;padding:0;margin:0;min-width:0}
+#app fieldset{max-width:420px}
+#app fieldset label,#finch-dialog fieldset label{margin-bottom:16px}
+#app fieldset[disabled]{opacity:.7}
+#finch-dialog{border:none;padding:26px;width:min(94%,570px);max-height:92dvh;box-shadow:0 25px 95px #26140830}
+#finch-dialog[open]{animation:rise .23s both}
+#finch-dialog::backdrop{background:#261b1659;backdrop-filter:blur(3px)}
+#finch-dialog>.spread{margin-bottom:20px}
+#finch-dialog fieldset .spread,#finch-dialog>input+.primary,#finch-dialog form>button{margin-top:18px}
+#finch-dialog .pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+#finch-dialog label{min-width:0}
+#finch-dialog label[hidden]{display:none}
+#finch-dialog input,#finch-dialog select,#finch-dialog textarea{padding:9px 10px}
+#finch-dialog textarea{resize:vertical;display:block}
+#finch-dialog small{display:block;font-size:12px;color:var(--muted)}
+#finch-dialog summary{font-weight:620;margin-bottom:14px}
+#finch-dialog summary:after{content:'+'}
+#finch-dialog [open] summary:after{content:'−'}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:30;background:#20211f;color:#fff;padding:13px 20px;border-radius:14px;font-size:14px;box-shadow:0 12px 32px #33251026;max-width:92%;width:max-content}
+dialog .toast{position:sticky;left:0;bottom:0;margin:auto;transform:none}
+@media(max-width:1000px){
+.desk{padding:20px}
+.workspace-bar{padding:17px 20px 9px}
+.tabs{gap:21px;padding:0 20px}
+.request-grid{gap:8px;font-size:13px;padding-inline:5px}
+.metrics>div{padding:15px}
+.metrics{gap:10px;font-size:12px}
+}
+@media(max-width:820px){
+.request-grid{grid-template-columns:1fr 1.3fr 1fr 1fr 16px}
+.request-grid span:nth-child(3),.request-grid span:nth-child(5){display:none}
+.metrics{grid-template-columns:1fr 1fr}
+.filters label{flex-basis:100%}
+}
+@media(max-width:600px){
+.workspace-bar{padding:14px}
+.workspace-bar strong{font-size:16px}
+.workspace-bar span{font-size:11px;text-align:right}
+.desk{padding:15px 12px}
+.tabs{padding:0 14px;gap:17px}
+.tabs button{font-size:13px;padding:10px 0}
+.primary,.secondary{padding:0 10px;font-size:12px;gap:5px;min-height:37px}
+.desk>.spread:first-child{margin-bottom:18px}
+.metrics{margin-bottom:20px}
+.metrics>div{padding:12px 9px;font-size:11px}
+.metrics b{font-size:23px}
+.desk h3{font-size:17px}
+.desk h2{font-size:20px}
+.column-titles{display:none}
+.request-grid.record{grid-template-columns:1fr auto;gap:3px 8px;position:relative;padding:12px 3px}
+.record span:nth-child(2){grid-row:2}
+.record span:nth-child(4){grid-column:2;grid-row:2;text-align:right;color:var(--muted);font-size:12px}
+.record span:nth-child(6){text-align:right}
+.record span:first-child small{display:inline;margin-left:6px}
+.record svg{display:none}
+.filters{gap:6px}
+.filters select{flex:1;min-width:0;font-size:12px;padding-inline:5px}
+.filters .secondary svg{display:none}
+.desk .primary+.secondary{margin:10px 0}
+#finch-dialog{padding:18px}
+#finch-dialog .pair{grid-template-columns:1fr;gap:0}
+#finch-dialog input,#finch-dialog select,#finch-dialog textarea{font-size:16px}
+}

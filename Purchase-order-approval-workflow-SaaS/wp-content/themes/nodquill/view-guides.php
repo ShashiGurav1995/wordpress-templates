@@ -78,7 +78,7 @@ $g=NQ_GUIDES[$key];
             <label class="tol">Tolerance<span class="money-in"><input type="number" min="0" max="20" step="0.5" value="2" data-m-tol><span>%</span></span></label>
             <div class="table-scroll">
                 <table class="m-table">
-                    <thead><tr><th>Item</th><th>PO qty</th><th>PO price</th><th>Received qty</th><th>Invoiced qty</th><th>Invoiced price</th><th>Result</th></tr></thead>
+                    <thead><tr><th>Item</th><th>PO qty</th><th>PO price</th><th>Received qty</th><th>Invoiced qty</th><th>Invoiced price</th><th>Result</th><th><span class="sr">Remove</span></th></tr></thead>
                     <tbody data-m-rows></tbody>
                 </table>
             </div>

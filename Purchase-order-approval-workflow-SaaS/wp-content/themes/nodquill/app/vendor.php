@@ -27,7 +27,7 @@ $pos=$v?nq_visible_pos($org,$uid,['meta_query'=>[['key'=>'_nq_vendor','value'=>$
             <label>Payment terms<select name="terms"><?php foreach(NQ_TERMS as $t):?><option <?=selected($f('terms','Net 30'),$t,false)?>><?=esc_html($t)?></option><?php endforeach?></select></label>
             <label>Usual category<select name="vendor_category"><?php foreach(NQ_CATEGORIES as $c):?><option <?=selected($f('category'),$c,false)?>><?=esc_html($c)?></option><?php endforeach?></select></label>
             <label>Address<textarea name="vendor_address" rows="3"><?=esc_textarea(nq_old_text('vendor_address',$v?(string)nq_meta($v,'address'):''))?></textarea></label>
-            <label class="full">Notes <small>Only your team sees these</small><textarea name="vendor_notes" rows="2"><?=esc_textarea(nq_old_text('vendor_notes',$v?(string)nq_meta($v,'vnotes'):''))?></textarea></label>
+            <label class="full"><span>Notes <small>Only your team sees these</small></span><textarea name="vendor_notes" rows="2"><?=esc_textarea(nq_old_text('vendor_notes',$v?(string)nq_meta($v,'vnotes'):''))?></textarea></label>
             <button class="btn primary" type="submit"><?=$v?'Save vendor':'Add vendor'?></button>
         </form>
         <?php if($v):?><form method="post" class="danger-zone"><?php nqt_nonce('vendor_archive')?><input type="hidden" name="vendor_id" value="<?=$v->ID?>"><button class="btn ghost small" type="submit"><?=nqt_icon(nq_meta($v,'archived')?'archive-restore':'archive',16)?><?=nq_meta($v,'archived')?'Restore vendor':'Archive vendor'?></button><small>Archived vendors can't get new orders. Their history stays.</small></form><?php endif?>

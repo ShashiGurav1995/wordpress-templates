@@ -67,10 +67,12 @@ The catalog uses the WordPress installation folder for each link. Some projects 
 | [Panforge kitchen tools](http://localhost/wordpress-templates/panforge-kitchen-tools/panforge/) | panforge | `wp_panforge_kitchen_tools` |
 | [Parking space rental marketplace](http://localhost/wordpress-templates/Parking-space-rental-marketplace/) | spotwren | `wp_spotwren` |
 | [Proposal and e-sign workflow for consultants](http://localhost/wordpress-templates/Proposal-and-e-sign-workflow-for-consultants/) | pactwing | `wp_pactwing` |
+| [Purchase order approval workflow SaaS](http://localhost/wordpress-templates/Purchase-order-approval-workflow-SaaS/) | nodquill | `wp_nodquill` |
 | [Plumbline ergonomics shop](http://localhost/wordpress-templates/plumbline-ergonomics-shop/plumbline/) | plumbline | `wp_plumbline_ergonomics_shop` |
 | [Plumbline ergonomics shop animated](http://localhost/wordpress-templates/plumbline-ergonomics-shop-animated/plumbline/) | plumbline | `wp_plumbline_ergonomics_shop_animated` |
 | [Quillbyte personalized bundles](http://localhost/wordpress-templates/quillbyte-personalized-bundles/quillbyte/) | quillbyte | `wp_quillbyte_personalized_bundles` |
 | [Recurring maintenance management software](http://localhost/wordpress-templates/Recurring-maintenance-management-software/) | rivetloop | `wp_rivetloop` |
+| [Returns and exchange management SaaS](http://localhost/wordpress-templates/Returns-and-exchange-management-SaaS/) | swapfinch | `wp_swapfinch` |
 | [Resonest used instruments](http://localhost/wordpress-templates/resonest-used-instruments/resonest/) | resonest | `wp_resonest_used_instruments` |
 | [Rhythm form ergonomics](http://localhost/wordpress-templates/rhythm-form-ergonomics/rhythm-form/) | rhythm-form | `wp_rhythm_form_ergonomics` |
 | [Rhythm form ergonomics animated](http://localhost/wordpress-templates/rhythm-form-ergonomics-animated/rhythm-form/) | rhythm-form | `wp_rhythm_form_ergonomics_animated` |
@@ -90,6 +92,7 @@ The catalog uses the WordPress installation folder for each link. Some projects 
 | [Spine subject books motion](http://localhost/wordpress-templates/spine-subject-books-motion/) | spine-subject-books-motion | `wp_spine_subject_books_motion` |
 | [Student housing roommate marketplace](http://localhost/wordpress-templates/Student-housing-roommate-marketplace/) | bunkfern | `wp_bunkfern` |
 | [Sustainable packaging supplier marketplace](http://localhost/wordpress-templates/Sustainable-packaging-supplier-marketplace/) | tuckleaf | `wp_tuckleaf` |
+| [Team knowledge base for operations](http://localhost/wordpress-templates/Team-knowledge-base-for-operations/) | sopwren | `wp_sopwren` |
 | [Tutorplume home tutors](http://localhost/wordpress-templates/tutorplume-home-tutors/tutorplume/) | tutorplume | `wp_tutorplume` |
 | [Vendor onboarding and document portal](http://localhost/wordpress-templates/Vendor-onboarding-and-document-portal/) | vouchfold | `wp_vouchfold` |
 | [Vowfern wedding marketplace](http://localhost/wordpress-templates/vowfern-wedding-marketplace/vowfern/) | vowfern | `vowfern_market` |

@@ -42,7 +42,7 @@ foreach($depts as $d=>$c){
                     <?php if(nq_can('vendors.edit')):?><small><a href="<?=esc_url(nq_app_url('vendor',0,['back'=>'new']))?>">Add a new vendor</a></small><?php endif?></label>
                 <label>Department<select name="department" required data-dept><?php foreach(array_keys($depts) as $d):?><option <?=selected($val('dept',$my_dept),$d,false)?>><?=esc_html($d)?></option><?php endforeach?></select></label>
                 <label>Category<select name="category"><?php foreach(NQ_CATEGORIES as $c):?><option <?=selected($val('category'),$c,false)?>><?=esc_html($c)?></option><?php endforeach?></select></label>
-                <label>Needed by <small>Optional</small><input type="date" name="needed_by" value="<?=esc_attr($val('needed_by'))?>"></label>
+                <label><span>Needed by <small>Optional</small></span><input type="date" name="needed_by" value="<?=esc_attr($val('needed_by'))?>"></label>
             </div>
         </section>
         <section class="card">
@@ -74,10 +74,10 @@ foreach($depts as $d=>$c){
         </section>
         <section class="card">
             <h2 class="h-card">Details</h2>
-            <label class="full">Why we need it <small>Only your team sees this</small><textarea name="reason" rows="2"><?=esc_textarea(nq_old_text('reason',$po?(string)nq_meta($po,'reason'):''))?></textarea></label>
+            <label class="full"><span>Why we need it <small>Only your team sees this</small></span><textarea name="reason" rows="2"><?=esc_textarea(nq_old_text('reason',$po?(string)nq_meta($po,'reason'):''))?></textarea></label>
             <div class="grid2">
                 <label>Ship to<textarea name="ship_to" rows="3"><?=esc_textarea(nq_old_text('ship_to',$po?(string)nq_meta($po,'ship_to'):(string)nq_meta($org,'address')))?></textarea></label>
-                <label>Note to the vendor <small>Printed on the order</small><textarea name="notes" rows="3"><?=esc_textarea(nq_old_text('notes',$po?(string)nq_meta($po,'notes'):''))?></textarea></label>
+                <label><span>Note to the vendor <small>Printed on the order</small></span><textarea name="notes" rows="3"><?=esc_textarea(nq_old_text('notes',$po?(string)nq_meta($po,'notes'):''))?></textarea></label>
             </div>
             <label class="drop">Quote or estimate <small>PDF, JPG or PNG up to <?=esc_html(nq_size_label(nq_upload_limit()))?></small><input type="file" name="quote_file" accept=".pdf,.jpg,.jpeg,.png"></label>
             <?php $q=$po?nq_meta($po,'quote'):null;if(is_array($q)):?><p class="attach"><?=nqt_icon('paperclip',16)?><?=esc_html($q['name'])?> <label class="check"><input type="checkbox" name="remove_quote" value="1"> Remove</label></p><?php endif?>

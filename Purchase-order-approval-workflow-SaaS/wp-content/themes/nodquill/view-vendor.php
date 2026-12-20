@@ -82,7 +82,7 @@ $color=$org && nq_limit($org,'brand')?nq_oset($org,'color',NQ_COLORS[0]):NQ_COLO
                 <?php nqt_nonce('vendor_ack')?><?php nqt_error('vendor_ack')?>
                 <label>Your name<input name="ack_name" required autocomplete="name" value="<?=esc_attr(nq_old('ack_name'))?>"></label>
                 <label>Expected ship date<input type="date" name="ship_date" required min="<?=esc_attr(nq_today())?>" value="<?=esc_attr(nq_old('ship_date'))?>"></label>
-                <label class="full">Note <small>Optional</small><textarea name="ack_note" rows="2"><?=esc_textarea(nq_old_text('ack_note'))?></textarea></label>
+                <label class="full"><span>Note <small>Optional</small></span><textarea name="ack_note" rows="2"><?=esc_textarea(nq_old_text('ack_note'))?></textarea></label>
                 <button class="btn primary" type="submit"><?=nqt_icon('handshake',18)?>Acknowledge order</button>
             </form>
         <?php endif?>

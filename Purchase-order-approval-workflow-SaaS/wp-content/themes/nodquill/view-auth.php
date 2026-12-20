@@ -57,7 +57,7 @@ $logged=is_user_logged_in();
                 <input type="hidden" name="plan" value="<?=esc_attr($plan)?>">
                 <label>Your name<input name="your_name" autocomplete="name" required value="<?=esc_attr(nq_old('your_name'))?>"></label>
                 <label>Work email<input type="email" name="work_email" autocomplete="email" required value="<?=esc_attr(nq_old('work_email',$invite['email']??''))?>" <?=$invite?'readonly':''?>></label>
-                <label>Password <small>At least 10 characters</small><input type="password" name="pass" autocomplete="new-password" minlength="10" required></label>
+                <label><span>Password <small>At least 10 characters</small></span><input type="password" name="pass" autocomplete="new-password" minlength="10" required></label>
                 <?php if(!$invite):?>
                 <label>Business name<input name="company" autocomplete="organization" required value="<?=esc_attr(nq_old('company'))?>"></label>
                 <label>Team size<select name="team_size" required><option value="">Choose one</option><?php foreach(NQ_SIZES as $k=>$v):?><option value="<?=esc_attr($k)?>" <?=selected(nq_old('team_size'),$k,false)?>><?=esc_html($v)?></option><?php endforeach?></select></label>
