@@ -8,8 +8,13 @@ $arch=lw_query('archived')==='1';
 $all=lw_sort_by_expiry(lw_visible_docs($org,$uid));
 $docs=array_filter($all,function($d) use($q,$fs,$fc,$fo,$arch){
     if($arch!==(lw_meta($d,'state')==='archived'))return false;
-    if($fs==='renewing' && lw_meta($d,'state')!=='renewing')return false;
-    if($fs && $fs!=='renewing' && lw_status($d)!==$fs)return false;
+    if($fs==='due30'){
+        if(!lw_due_in_30_days($d))return false;
+    }elseif($fs==='renewed30'){
+        if(!lw_renewed_recently($d))return false;
+    }elseif($fs==='renewing'){
+        if(lw_meta($d,'state')!=='renewing')return false;
+    }elseif($fs && lw_status($d)!==$fs)return false;
     if($fc && lw_meta($d,'category')!==$fc)return false;
     if($fo && (int)lw_meta($d,'owner')!==$fo)return false;
     if($q!==''){
@@ -40,7 +45,7 @@ $base=['q'=>$q,'status'=>$fs,'category'=>$fc,'owner'=>$fo?:'','archived'=>$arch?
 
 <form class="filters" method="get" action="<?=esc_url(lw_app_url('documents'))?>" data-autosubmit>
     <label class="f-search"><?=lwt_icon('search',17)?><span class="sr">Search</span><input type="search" name="q" value="<?=esc_attr($q)?>" placeholder="Search"></label>
-    <label><span class="sr">Status</span><select name="status"><option value="">Any status</option><?php foreach(['expired'=>'Expired','critical'=>'Expires this week','due'=>'Due soon','valid'=>'Valid','renewing'=>'Renewal in progress'] as $k=>$l):?><option value="<?=$k?>" <?=selected($fs,$k,false)?>><?=esc_html($l)?></option><?php endforeach?></select></label>
+    <label><span class="sr">Status</span><select name="status"><option value="">Any status</option><?php foreach(['expired'=>'Expired','critical'=>'Expires this week','due'=>'Due soon','due30'=>'Due in 30 days','valid'=>'Valid','renewing'=>'Renewal in progress','renewed30'=>'Renewed in 30 days'] as $k=>$l):?><option value="<?=$k?>" <?=selected($fs,$k,false)?>><?=esc_html($l)?></option><?php endforeach?></select></label>
     <label><span class="sr">Category</span><select name="category"><option value="">All categories</option><?php foreach(lw_categories($org) as $c):?><option <?=selected($fc,$c,false)?>><?=esc_html($c)?></option><?php endforeach?></select></label>
     <?php if(lw_can('doc.view')):?><label><span class="sr">Owner</span><select name="owner"><option value="">Any owner</option><?php foreach($members as $m):?><option value="<?=$m->ID?>" <?=selected($fo,$m->ID,false)?>><?=esc_html($m->display_name)?></option><?php endforeach?></select></label><?php endif?>
     <?php if($view==='timeline'):?><input type="hidden" name="view" value="timeline"><?php endif?>

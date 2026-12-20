@@ -31,7 +31,7 @@ $filtered=array_diff_key($f,array_flip(['status','assignee','segment']));
 ?>
 <div class="list-head">
     <nav class="tabs" aria-label="Views">
-        <?php foreach($tabs as $k=>[$label,$args]):?><a href="<?=esc_url(cw_app_url('feedback',0,$args+$filtered+($view==='board'?['view'=>'board']:[])))?>" <?=$cur_tab===$k?'aria-current="true"':''?>><?=esc_html($label)?><?php if($k==='me' || $k==='new'):$c=cw_feedback_count($org,['status'=>$k==='new'?'new':'open']+($k==='me'?['assignee'=>(string)$uid]:[]));if($c):?><em><?=$c?></em><?php endif;endif?></a><?php endforeach?>
+        <?php foreach($tabs as $k=>[$label,$args]):?><a href="<?=esc_url(cw_app_url('feedback',0,$args+$filtered+($view==='board'?['view'=>'board']:[])))?>" <?=$cur_tab===$k?'aria-current="true"':''?>><?=esc_html($label)?><?php if($k==='me' || $k==='new'):$c=cw_feedback_count($org,$filtered+['status'=>$k==='new'?'new':'open']+($k==='me'?['assignee'=>(string)$uid]:[]));if($c):?><em><?=$c?></em><?php endif;endif?></a><?php endforeach?>
     </nav>
     <div class="list-tools">
         <div class="seg small" role="group" aria-label="Layout">
@@ -39,7 +39,7 @@ $filtered=array_diff_key($f,array_flip(['status','assignee','segment']));
             <a href="<?=esc_url($here(['view'=>'board'],['pg','status']))?>" <?=$view==='board'?'aria-current="true"':''?>><?=cwt_icon('layers',16)?>Board</a>
         </div>
         <?php if(cw_can('reports.export')):?>
-            <?php if(cw_limit($org,'csv')):?><a class="btn ghost small" href="<?=esc_url(add_query_arg(array_merge($f,['_wpnonce'=>wp_create_nonce('cw_export')]),cw_app_url('export')))?>"><?=cwt_icon('download',16)?>Export CSV</a>
+            <?php if(cw_limit($org,'csv')):?><a class="btn ghost small" href="<?=esc_url(cw_app_url('export',0,$f+['_wpnonce'=>wp_create_nonce('cw_export')]))?>"><?=cwt_icon('download',16)?>Export CSV</a>
             <?php else:?><a class="btn ghost small" href="<?=esc_url(cw_app_url('billing'))?>" title="CSV export is on Growth and Scale"><?=cwt_icon('lock',15)?>Export CSV</a><?php endif?>
         <?php endif?>
     </div>

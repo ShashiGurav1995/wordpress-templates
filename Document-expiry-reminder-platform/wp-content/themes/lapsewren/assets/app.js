@@ -117,8 +117,14 @@ if(df){
     var typeSel=$('[data-type]',df),cat=$('[data-cat]',df),issued=$('[data-issued]',df),exp=$('[data-expires]',df),hint=$('[data-type-hint]',df),prev=$('[data-rule-preview]',df),daysOut=$('[data-type-days]',d);
     var isNew=$('input[name=doc_id]',df).value==='0',catTouched=!isNew,expTouched=!!exp.value;
     cat.addEventListener('change',function(){catTouched=true;preview()});
-    exp.addEventListener('input',function(){expTouched=!!exp.value});
-    var addMonths=function(s,m){var p=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);if(!p)return '';var x=new Date(+p[1],p[2]-1+m,+p[3]);var pad=function(n){return (n<10?'0':'')+n};return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
+    exp.addEventListener('input',function(){expTouched=!!exp.value;updateHint()});
+    var addMonths=function(s,m){
+        // Clamp leap-day anniversaries to the last day of the destination month.
+        var date=new Date(s+'T00:00:00Z'),day=date.getUTCDate();
+        date.setUTCMonth(date.getUTCMonth()+m+1,0);
+        date.setUTCDate(Math.min(day,date.getUTCDate()));
+        return date.toISOString().slice(0,10);
+    };
     var preview=function(){
         var t=typeSel.value,c=cat.value,list=rules.filter(function(r){return r.scope==='all'||(r.scope==='type' && r.match===t)||(r.scope==='cat' && r.match===c)});
         prev.innerHTML=list.length?list.map(function(r){return '<li>'+esc(r.text)+'</li>'}).join(''):'<li class="sub">No active rule covers this document yet. Add one on the Rules page.</li>';
@@ -127,17 +133,23 @@ if(df){
         var ty=types[typeSel.value];if(!ty)return;
         if(!catTouched && !initial){for(var i=0;i<cat.options.length;i++)if(cat.options[i].value===ty.cat||cat.options[i].text===ty.cat){cat.selectedIndex=i;break}}
         if(daysOut)daysOut.textContent=ty.days.join(', ');
-        hint.textContent=ty.months?'Usually valid for '+(ty.months%12===0?(ty.months/12)+' year'+(ty.months===12?'':'s'):ty.months+' months')+'.'+(issued.value && !expTouched?' Expiry filled in from the issue date; check it against the document.':' Fill in the issue date and we suggest the expiry.'):'Expiry varies for this type. Copy it from the document.';
-        suggest();preview();
+        if(!expTouched){
+            var suggested=ty.months && issued.value?addMonths(issued.value,ty.months):'';
+            if(exp.value!==suggested){
+                exp.value=suggested;
+                if(suggested){exp.classList.add('flash');setTimeout(function(){exp.classList.remove('flash')},800)}
+            }
+        }
+        updateHint();preview();
     };
-    var suggest=function(){
+    var updateHint=function(){
         var ty=types[typeSel.value];
-        if(!ty||!ty.months||expTouched||!issued.value)return;
-        exp.value=addMonths(issued.value,ty.months);
-        exp.classList.add('flash');setTimeout(function(){exp.classList.remove('flash')},800);
+        if(!ty||!ty.months){hint.textContent='Expiry varies for this type. Copy it from the document.';return}
+        var duration=ty.months%12===0?(ty.months/12)+' year'+(ty.months===12?'':'s'):ty.months+' months';
+        hint.textContent='Usually valid for '+duration+'. '+(expTouched?'Check the expiry against the document.':exp.value?'Expiry filled in from the issue date. Check it against the document.':'Enter the issue date to suggest an expiry.');
     };
     typeSel.addEventListener('change',function(){onType(false)});
-    issued.addEventListener('change',function(){suggest();onType(true)});
+    issued.addEventListener('change',function(){onType(true)});
     onType(true);
 }
 
@@ -173,7 +185,7 @@ if(csv){
     var show=function(){
         var lines=csv.value.split(/\r?\n/).filter(function(l){return l.trim()});
         if(!lines.length){pv.innerHTML='';return}
-        var head=split(lines[0]).map(function(h){return h.toLowerCase()}),used=head.filter(function(h){return known.indexOf(h)>-1}),skip=head.filter(function(h){return h && known.indexOf(h)<0});
+        var head=split(lines[0]).map(function(h){return h.toLowerCase().replace(/_/g,' ')}),used=head.filter(function(h){return known.indexOf(h)>-1}),skip=head.filter(function(h){return h && known.indexOf(h)<0});
         var hasT=head.some(function(h){return ['title','document','name','document name'].indexOf(h)>-1}),hasE=head.some(function(h){return ['expires','expiry','expiry date','expiration','expiration date','expires on'].indexOf(h)>-1});
         pv.innerHTML='<b>'+(lines.length-1)+' row'+(lines.length===2?'':'s')+'</b> found. Columns we read: '+(used.length?esc(used.join(', ')):'none')+'.'+(skip.length?' Ignored: '+esc(skip.join(', '))+'.':'')+(!hasT||!hasE?' <b>Needs a title and an expiry column.</b>':'');
     };

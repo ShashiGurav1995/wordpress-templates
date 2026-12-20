@@ -209,7 +209,7 @@ if(sc){
     var pickDay=function(btn){
         var day=btn.getAttribute('data-day');
         days.forEach(function(x){x.classList.toggle('sel',x===btn);x.setAttribute('aria-pressed',x===btn)});
-        sets.forEach(function(s){var on=s.getAttribute('data-times')===day;s.classList.toggle('on',on);if(!on)$$('input',s).forEach(function(i){i.checked=false})});
+        sets.forEach(function(s){var on=s.getAttribute('data-times')===day;s.classList.toggle('on',on);s.disabled=!on;if(!on)$$('input',s).forEach(function(i){i.checked=false})});
         updateLabel();
     };
     var updateLabel=function(){
@@ -230,12 +230,9 @@ if(ics){
     var link=$('[data-ics-link]',ics);
     link.addEventListener('click',function(e){
         e.preventDefault();
-        var dt=ics.getAttribute('data-date').replace(/-/g,''),tm=ics.getAttribute('data-time').replace(':','')+'00',tz=ics.getAttribute('data-tz');
-        var h=+tm.slice(0,2),m=+tm.slice(2,4)+25,endH=h+Math.floor(m/60),endM=m%60;
-        var end=pad(endH)+pad(endM)+'00';
+        var start=ics.getAttribute('data-ics');
         var stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
-        var tzp=/^[A-Za-z_]+\/[A-Za-z_]+/.test(tz)?';TZID='+tz:'';
-        var body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lapsewren//Demo//EN','BEGIN:VEVENT','UID:demo-'+dt+tm+'@lapsewren','DTSTAMP:'+stamp,'DTSTART'+tzp+':'+dt+'T'+tm,'DTEND'+tzp+':'+dt+'T'+end,'SUMMARY:Lapsewren product walkthrough','DESCRIPTION:We send the video link by email before the call.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+        var body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lapsewren//Demo//EN','BEGIN:VEVENT','UID:demo-'+start+'@lapsewren','DTSTAMP:'+stamp,'DTSTART:'+start,'DURATION:PT25M','SUMMARY:Lapsewren product walkthrough','DESCRIPTION:We send the video link by email before the call.','END:VEVENT','END:VCALENDAR',''].join('\r\n');
         download('lapsewren-demo.ics',body,'text/calendar');
     });
 }

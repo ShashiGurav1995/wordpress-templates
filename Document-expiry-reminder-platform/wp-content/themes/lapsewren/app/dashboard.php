@@ -6,8 +6,7 @@ $total=count($docs);
 $score=$total?(int)floor(($total-count($by['expired']))/$total*100):100;
 $renewing=array_filter($docs,fn($d)=>lw_meta($d,'state')==='renewing');
 $uploads=array_filter($docs,fn($d)=>is_array(lw_meta($d,'submission')));
-$since=lw_now()->modify('-30 days')->format('Y-m-d');
-$renewed=count(array_filter($docs,fn($d)=>(lw_versions($d)[0]['replaced']??'')>=$since));
+$renewed=count(array_filter($docs,'lw_renewed_recently'));
 // Twelve weeks of expiries, starting this week.
 $weeks=array_fill(0,12,0);
 $wstart=lw_now()->setTime(0,0)->modify('-'.((int)lw_now()->format('N')-1).' days');
@@ -20,7 +19,7 @@ foreach($docs as $d){
 $wmax=max(1,...$weeks);
 $soon=[];
 $horizon=lw_now()->modify('+14 days')->format('Y-m-d');
-foreach($docs as $d)foreach(lw_schedule($d) as $s)if(!$s['sent'] && $s['date']>=lw_today() && $s['date']<=$horizon)$soon[]=$s+['doc'=>$d];
+foreach($docs as $d)foreach(lw_schedule($d) as $s)if($s['state']==='next' && $s['date']>=lw_today() && $s['date']<=$horizon)$soon[]=$s+['doc'=>$d];
 usort($soon,fn($a,$b)=>strcmp($a['date'],$b['date']));
 $attention=array_slice(array_merge($by['expired'],$by['critical'],$by['due']),0,8);
 $hour=(int)lw_now()->format('G');
@@ -58,12 +57,12 @@ if(lw_can('doc.create')){
 
 <div class="kpis">
     <?php foreach([
-        ['files','Tracked',$total,'','documents'],
-        ['alarm-clock','Due in 30 days',count($by['critical'])+count(array_filter($by['due'],fn($d)=>lw_days_until(lw_meta($d,'expires'))<=30)),'due','documents'],
-        ['triangle-alert','Expired',count($by['expired']),'expired','documents'],
-        ['badge-check','Renewed',$renewed,'valid','in the last 30 days'],
-    ] as $i=>[$ic,$label,$n,$tone,$unit]):?>
-    <a class="kpi k-<?=$tone?:'base'?>" href="<?=esc_url(lw_app_url('documents',0,$tone && $tone!=='valid'?['status'=>$tone]:[]))?>" data-reveal style="--i:<?=$i?>">
+        ['files','Tracked',$total,'','documents',''],
+        ['alarm-clock','Due in 30 days',count(array_filter($docs,'lw_due_in_30_days')),'due','documents','due30'],
+        ['triangle-alert','Expired',count($by['expired']),'expired','documents','expired'],
+        ['badge-check','Renewed',$renewed,'valid','in the last 30 days','renewed30'],
+    ] as $i=>[$ic,$label,$n,$tone,$unit,$status]):?>
+    <a class="kpi k-<?=$tone?:'base'?>" href="<?=esc_url(lw_app_url('documents',0,['status'=>$status]))?>" data-reveal style="--i:<?=$i?>">
         <span class="kpi-ico"><?=lwt_icon($ic,19)?></span>
         <span class="kpi-label"><?=esc_html($label)?></span>
         <b data-count-up="<?=(int)$n?>"><?=(int)$n?></b>
@@ -94,8 +93,10 @@ if(lw_can('doc.create')){
 
     <section class="panel score-panel" data-reveal>
         <header class="panel-head"><h2 class="h-panel">On time</h2></header>
-        <div class="score-big"><?=lwt_ring($score,132,$score.'% of documents are not expired')?></div>
-        <p class="center sub">of your documents are in date</p>
+        <?php if($total):?>
+            <div class="score-big"><?=lwt_ring($score,132,$score.'% of documents are not expired')?></div>
+            <p class="center sub">of your documents are in date</p>
+        <?php else:?><p class="empty">Add a document to see your on-time percentage.</p><?php endif?>
         <ul class="legend">
             <?php foreach(['valid'=>'Valid','due'=>'Due soon','critical'=>'This week','expired'=>'Expired'] as $k=>$l):?>
             <li><span class="dot st-<?=$k?>"></span><?=esc_html($l)?><b><?=count($by[$k])?></b></li>

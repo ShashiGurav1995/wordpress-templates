@@ -3,6 +3,7 @@ $cal=lw_demo_calendar();
 $booked=lw_query('done')==='booked';
 $when=lw_query('when');
 [$bd,$bt]=array_pad(explode(' ',$when,2),2,'');
+$booking=$booked && lw_date($bd) && in_array($bt,LW_DEMO_TIMES,true)?(int)get_option(lw_demo_key($bd,$bt)):0;
 $picked=lw_old('slot');
 $first=array_key_first(array_filter($cal));
 ?>
@@ -14,12 +15,13 @@ $first=array_key_first(array_filter($cal));
 </section>
 <section class="section tight">
     <div class="wrap">
-        <?php if($booked && lw_date($bd)):?>
-        <div class="booked" data-reveal data-ics data-date="<?=esc_attr($bd)?>" data-time="<?=esc_attr($bt)?>" data-tz="<?=esc_attr(wp_timezone_string())?>">
+        <?php if($booking && get_post_type($booking)==='lw_demo'):
+            $start_utc=(new DateTimeImmutable($bd.' '.$bt,wp_timezone()))->setTimezone(new DateTimeZone('UTC'));?>
+        <div class="booked" data-reveal data-ics="<?=esc_attr($start_utc->format('Ymd\THis\Z'))?>">
             <span class="booked-ico"><?=lwt_icon('calendar-check',30)?></span>
             <h2 class="h-sec small">You're booked</h2>
             <p class="lead"><?=esc_html(lw_date_label($bd,'l, F j').' at '.lw_time_label($bt))?> (<?=esc_html(wp_timezone_string())?>), 25 minutes.</p>
-            <p>We sent a confirmation to your email and will send the video link the day before. Bring a list of the documents you track today, even a rough one.</p>
+            <p><?=lw_meta($booking,'confirmation_mail')==='failed'?'Your booking is saved, but we couldn’t send the confirmation email. Add it to your calendar below.':'Bring a list of the documents you track today, even a rough one.'?></p>
             <p class="actions"><a class="btn primary" href="#" data-ics-link><?=lwt_icon('download',17)?>Add to calendar</a> <a class="btn ghost" href="<?=esc_url(home_url('/'))?>">Back to the homepage</a></p>
         </div>
         <?php else:?>
@@ -75,7 +77,7 @@ $first=array_key_first(array_filter($cal));
                 <label>Documents you track<select name="docs_count"><?php foreach([''=>'Choose one','1-25'=>'Up to 25','26-100'=>'26 to 100','101-500'=>'101 to 500','500+'=>'More than 500'] as $k=>$v):?><option value="<?=esc_attr($k)?>" <?=selected(lw_old('docs_count'),$k,false)?>><?=esc_html($v)?></option><?php endforeach?></select></label>
                 <label>Anything we should know? <small>Optional</small><textarea name="note" rows="3"><?=esc_textarea(lw_old_text('note'))?></textarea></label>
                 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-                <button class="btn primary big wide" type="submit" data-sched-submit><?=lwt_icon('calendar-check',18)?><span data-sched-label>Book the demo</span></button>
+                <button class="btn primary big wide" type="submit" data-sched-submit <?=$first?'':'disabled'?>><?=lwt_icon('calendar-check',18)?><span data-sched-label>Book the demo</span></button>
             </div>
         </form>
         <?php endif?>

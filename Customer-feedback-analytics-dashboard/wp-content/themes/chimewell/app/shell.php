@@ -32,7 +32,7 @@ $n=(int)cw_query('n');$sk=(int)cw_query('skipped');
 $done_msgs=[
     'welcome'=>'Your workspace is ready, with topics for your industry and two alert rules. Create your first survey link next.',
     'joined'=>'You joined the workspace. Welcome aboard.',
-    'added'=>'Feedback added and tagged.','updated'=>'Saved.','noted'=>'Note added.','replied'=>'Reply saved and sent.','deleted'=>'Feedback deleted.','moved'=>'Moved.',
+    'added'=>'Feedback added and tagged.','updated'=>'Saved.','noted'=>'Note added.','replied'=>'Reply saved and sent.','reply_saved'=>'Reply saved. No customer email is on file.','reply_failed'=>'Reply saved, but the email could not be sent.','deleted'=>'Feedback deleted.','moved'=>'Moved.',
     'bulk'=>$n.' '.($n===1?'item':'items').' updated'.($sk?', '.$sk.' skipped because they\'re assigned to someone else':'').'.',
     'imported'=>$n.' rows imported and tagged'.($sk?', '.$sk.' skipped':'').'.',
     'survey_created'=>'Survey link created. Copy it below and share it.','survey_saved'=>'Survey saved.','survey_deleted'=>'Survey deleted. Its link no longer works.',

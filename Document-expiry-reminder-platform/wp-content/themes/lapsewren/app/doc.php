@@ -11,6 +11,7 @@ $sub=lw_meta($doc,'submission');
 $file=lw_meta($doc,'file');
 $members=lw_members($org);
 $schedule=lw_schedule($doc);
+$reminder_labels=['sent'=>'Sent','paused'=>'Paused','skipped'=>'Skipped','next'=>'Scheduled','processing'=>'Sending','in_app'=>'In-app alert only','failed'=>'Email failed','partial'=>'Some emails failed'];
 $snooze=(string)lw_meta($doc,'snooze');
 $holder_ok=lw_limit($org,'holder');
 $token=(string)lw_meta($doc,'token');
@@ -18,7 +19,11 @@ $open_renew=lw_error('doc_renew_done')!=='' || lw_query('record')==='1';
 // Default renewal due date: a week before expiry, or today if that has passed.
 $exp_d=lw_date((string)lw_meta($doc,'expires'));
 $due_default=$exp_d?max(lw_today(),$exp_d->modify('-7 days')->format('Y-m-d')):'';
-$sug=LW_TYPES[$t][3]?lw_date((string)lw_meta($doc,'expires'))?->modify('+'.LW_TYPES[$t][3].' months')->format('Y-m-d'):'';
+$sug='';
+if($exp_d && LW_TYPES[$t][3]){
+    $month=$exp_d->modify('first day of this month')->modify('+'.LW_TYPES[$t][3].' months');
+    $sug=sprintf('%s-%02d',$month->format('Y-m'),min((int)$exp_d->format('d'),(int)$month->format('t')));
+}
 ?>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="<?=esc_url(lw_app_url('documents'))?>">Documents</a><?=lwt_icon('chevron-right',14)?><a href="<?=esc_url(lw_app_url('documents',0,['category'=>lw_meta($doc,'category')]))?>"><?=esc_html(lw_meta($doc,'category'))?></a></nav>
 <div class="page-head doc-head">
@@ -120,10 +125,10 @@ $sug=LW_TYPES[$t][3]?lw_date((string)lw_meta($doc,'expires'))?->modify('+'.LW_TY
             <?php else:?>
             <ol class="sched-list">
                 <?php foreach($schedule as $s):
-                    $state=$s['sent']?'sent':($s['date']<lw_today()?'missed':(($snooze && $snooze>=$s['date'])?'paused':'next'));?>
-                <li class="s-<?=$state?>"><span class="s-dot"><?=$state==='sent'?lwt_icon('check',13):''?></span>
+                    $state=$s['state'];?>
+                <li class="s-<?=esc_attr($state)?>"><span class="s-dot"><?=$state==='sent'?lwt_icon('check',13):''?></span>
                     <div><b><?=esc_html(lw_date_label($s['date'],'D, M j, Y'))?></b> <span class="sub"><?=$s['days']?esc_html($s['days'].' days before'):'On the day'?></span>
-                    <small><?=$state==='sent'?'Sent':($state==='paused'?'Paused':($state==='missed'?'Skipped':'Scheduled'))?> · to <?=esc_html(implode(', ',array_map(fn($k)=>LW_RECIPIENTS[$k],$s['rule']['to'])))?><?=in_array('holder',$s['rule']['to'],true) && !$holder_ok?' (holder reminders need Team)':''?></small></div></li>
+                    <small><?=esc_html($reminder_labels[$state]??'Unknown')?> · Rule recipients: <?=esc_html(implode(', ',array_map(fn($k)=>LW_RECIPIENTS[$k],$s['rule']['to'])))?><?=in_array('holder',$s['rule']['to'],true) && !$holder_ok?' (holder reminders need Team)':''?></small></div></li>
                 <?php endforeach?>
             </ol>
             <?php if($can_renew && !$archived):?>

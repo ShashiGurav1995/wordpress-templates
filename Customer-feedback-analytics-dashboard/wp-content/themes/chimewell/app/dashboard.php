@@ -10,17 +10,18 @@ $m=cw_metrics($org,$from,$to,$x);
 $pm=cw_metrics($org,$pf,$pt,$x);
 $trend=cw_trend($org,$from,$to,$x);
 $topics=cw_topics($org);
-$tstats=array_filter(cw_topic_stats($org,$from,$to),fn($s)=>$s['n'] || $s['prev']);
+$tstats=array_filter(cw_topic_stats($org,$from,$to,$x),fn($s)=>$s['n'] || $s['prev']);
 $maxT=max(1,...array_map(fn($s)=>$s['n'],$tstats?:[['n'=>1]]));
-$byloc=cw_group_counts($org,$from,$to,'location');
-$bych=cw_group_counts($org,$from,$to,'channel');
-$det=cw_feedback($org,$x+['status'=>'open','segment'=>'detractors'],6);
-$mine=cw_feedback($org,['status'=>'open','assignee'=>(string)$uid],5);
+$byloc=cw_group_counts($org,$from,$to,'location',$x);
+$bych=cw_group_counts($org,$from,$to,'channel',$x);
+$filters=$x+['from'=>$from,'to'=>$to];
+$det=cw_feedback($org,$filters+['status'=>'open','segment'=>'detractors'],6);
+$mine=cw_feedback($org,$filters+['status'=>'open','assignee'=>(string)$uid],5);
 $all=cw_feedback_count($org);
 $surveys=cw_survey_count($org);
 $team=count(cw_members($org));
 $cv=cw_can('customers.view');
-$link=fn($args)=>cw_app_url('feedback',0,$args+['from'=>$from,'to'=>$to]+($loc!==''?['location'=>$loc]:[]));
+$link=fn($args)=>cw_app_url('feedback',0,$args+$filters);
 ?>
 <?php if($all<10 || !$surveys || $team<2):?>
 <section class="setup card" data-reveal>
@@ -49,17 +50,21 @@ $link=fn($args)=>cw_app_url('feedback',0,$args+['from'=>$from,'to'=>$to]+($loc!=
 <section class="kpis">
     <article class="kpi kpi-nps card" data-reveal>
         <p class="k-label">Net Promoter Score <span class="hint" title="% promoters (9–10) minus % detractors (0–6)"><?=cwt_icon('circle-help',14)?></span></p>
+        <?php if($m['nps_n']):?>
         <div class="k-gauge">
             <svg class="gauge" viewBox="0 0 120 70" aria-hidden="true"><path class="g-track" d="M10 62a50 50 0 0 1 100 0" pathLength="100"/><path class="g-fill" d="M10 62a50 50 0 0 1 100 0" pathLength="100" style="--v:<?=($m['nps']+100)/2?>"/><g class="g-needle" style="--deg:<?=round(($m['nps']+100)/200*180-90,1)?>deg"><line x1="60" y1="62" x2="60" y2="22"/><circle cx="60" cy="62" r="5"/></g></svg>
             <p><b data-count="<?=$m['nps']?>"><?=$m['nps']?></b><?=$m['nps_n']&&$pm['nps_n']?cwt_delta($m['nps']-$pm['nps']):''?></p>
         </div>
         <div class="seg-bar" title="Promoters, passives, detractors"><?php $t=max(1,$m['nps_n']);?><i class="sp" style="width:<?=round($m['prom']/$t*100,1)?>%"></i><i class="sa" style="width:<?=round($m['pas']/$t*100,1)?>%"></i><i class="sd" style="width:<?=round($m['det']/$t*100,1)?>%"></i></div>
-        <p class="k-foot"><a href="<?=esc_url($link(['segment'=>'promoters']))?>"><?=$m['prom']?> promoters</a> · <?=$m['pas']?> passives · <a href="<?=esc_url($link(['segment'=>'detractors']))?>"><?=$m['det']?> detractors</a></p>
+        <p class="k-foot"><a href="<?=esc_url($link(['kind'=>'nps','segment'=>'promoters']))?>"><?=$m['prom']?> promoters</a> · <?=$m['pas']?> passives · <a href="<?=esc_url($link(['kind'=>'nps','segment'=>'detractors']))?>"><?=$m['det']?> detractors</a></p>
+        <?php else:?><p class="k-num">–</p><p class="k-foot">No NPS scores in this range.</p><?php endif?>
     </article>
     <article class="kpi card" data-reveal style="--d:60ms">
         <p class="k-label">CSAT <span class="hint" title="Share of 4 and 5 answers on a 1–5 scale"><?=cwt_icon('circle-help',14)?></span></p>
-        <p class="k-num"><b data-count="<?=$m['csat']?>"><?=$m['csat']?></b><small>%</small><?=$m['csat_n']&&$pm['csat_n']?cwt_delta($m['csat']-$pm['csat'],' pts'):''?></p>
-        <p class="k-foot"><?=$m['csat_n']?> answers · average <?=esc_html($m['csat_avg']?:'–')?> / 5</p>
+        <?php if($m['csat_n']):?>
+        <p class="k-num"><b data-count="<?=$m['csat']?>"><?=$m['csat']?></b><small>%</small><?=$pm['csat_n']?cwt_delta($m['csat']-$pm['csat'],' pts'):''?></p>
+        <p class="k-foot"><?=$m['csat_n']?> answers · average <?=esc_html($m['csat_avg'])?> / 5</p>
+        <?php else:?><p class="k-num">–</p><p class="k-foot">No CSAT scores in this range.</p><?php endif?>
     </article>
     <article class="kpi card" data-reveal style="--d:120ms">
         <p class="k-label">Responses</p>
@@ -68,13 +73,15 @@ $link=fn($args)=>cw_app_url('feedback',0,$args+['from'=>$from,'to'=>$to]+($loc!=
     </article>
     <article class="kpi card" data-reveal style="--d:180ms">
         <p class="k-label">Positive comments</p>
+        <?php if($m['total']):?>
         <p class="k-num"><b data-count="<?=$m['pos_pct']?>"><?=$m['pos_pct']?></b><small>%</small><?=$pm['total']?cwt_delta($m['pos_pct']-$pm['pos_pct'],' pts'):''?></p>
+        <?php else:?><p class="k-num">–</p><?php endif?>
         <p class="k-foot"><span class="dotl pos"></span><?=$m['pos']?> <span class="dotl neu"></span><?=$m['neu']?> <span class="dotl neg"></span><?=$m['neg']?></p>
     </article>
     <article class="kpi card" data-reveal style="--d:240ms">
         <p class="k-label">Open feedback</p>
         <p class="k-num"><b data-count="<?=$m['open']?>"><?=$m['open']?></b></p>
-        <p class="k-foot"><a href="<?=esc_url(cw_app_url('feedback',0,['status'=>'new']))?>"><?=cw_feedback_count($org,['status'=>'new'])?> new</a> · first reply in <?=esc_html(cw_duration_label($m['first_h']))?></p>
+        <p class="k-foot"><a href="<?=esc_url($link(['status'=>'new']))?>"><?=$m['fresh']?> new</a> · first action in <?=esc_html(cw_duration_label($m['first_h']))?></p>
     </article>
 </section>
 
@@ -85,7 +92,7 @@ $link=fn($args)=>cw_app_url('feedback',0,$args+['from'=>$from,'to'=>$to]+($loc!=
     </section>
     <section class="card" data-reveal>
         <header class="card-head"><h2>Sentiment</h2></header>
-        <?=cwt_donut([['n'=>$m['pos'],'color'=>'var(--leaf)'],['n'=>$m['neu'],'color'=>'var(--neutral)'],['n'=>$m['neg'],'color'=>'var(--berry)']],$m['pos_pct'].'%','positive')?>
+        <?=cwt_donut([['n'=>$m['pos'],'color'=>'var(--leaf)'],['n'=>$m['neu'],'color'=>'var(--neutral)'],['n'=>$m['neg'],'color'=>'var(--berry)']],$m['total']?$m['pos_pct'].'%':'–','positive')?>
         <ul class="legend-list">
             <li><a href="<?=esc_url($link(['sentiment'=>'1']))?>"><span class="dotl pos"></span>Positive<b><?=$m['pos']?></b></a></li>
             <li><a href="<?=esc_url($link(['sentiment'=>'0']))?>"><span class="dotl neu"></span>Neutral<b><?=$m['neu']?></b></a></li>
@@ -98,6 +105,7 @@ $link=fn($args)=>cw_app_url('feedback',0,$args+['from'=>$from,'to'=>$to]+($loc!=
     <section class="card" data-reveal>
         <header class="card-head"><h2>What customers talk about</h2><a href="<?=esc_url(cw_app_url('topics'))?>">Edit topics</a></header>
         <?php if($tstats):?>
+        <div class="table-scroll" role="region" aria-label="Topic statistics" tabindex="0">
         <table class="topic-table">
             <thead><tr><th>Topic</th><th class="bar-col">Mentions</th><th>Change</th><th>Negative</th><th>NPS</th></tr></thead>
             <tbody>
@@ -112,11 +120,12 @@ $link=fn($args)=>cw_app_url('feedback',0,$args+['from'=>$from,'to'=>$to]+($loc!=
             <?php endforeach?>
             </tbody>
         </table>
+        </div>
         <p class="small muted">Change compares mentions with the previous <?=(int)$days?> days. Rising mentions of a negative topic show in red.</p>
         <?php else:?><p class="empty-state">Topics appear as soon as comments arrive.</p><?php endif?>
     </section>
     <section class="card" data-reveal>
-        <header class="card-head"><h2>Needs a reply</h2><a href="<?=esc_url(cw_app_url('feedback',0,['status'=>'open','segment'=>'detractors']))?>">All open detractors</a></header>
+        <header class="card-head"><h2>Needs a reply</h2><a href="<?=esc_url($link(['status'=>'open','segment'=>'detractors']))?>">All open detractors</a></header>
         <ul class="fb-mini">
             <?php foreach($det as $r):?>
             <li><a href="<?=esc_url(cw_app_url('item',$r->id))?>"><?=cwt_score($r)?><span><b><?=esc_html($cv && $r->cust_name?$r->cust_name:'Customer')?></b><?=esc_html(wp_trim_words($r->comment?:'No comment',13,'…'))?></span><small><?=esc_html(cw_ago($r->created))?><?=$r->assignee?' · '.esc_html(get_userdata((int)$r->assignee)->display_name??''):' · Unassigned'?></small></a></li>
@@ -141,10 +150,10 @@ $link=fn($args)=>cw_app_url('feedback',0,$args+['from'=>$from,'to'=>$to]+($loc!=
         </ul>
     </section>
     <section class="card" data-reveal>
-        <header class="card-head"><h2>Assigned to you</h2><a href="<?=esc_url(cw_app_url('feedback',0,['assignee'=>'me','status'=>'open']))?>">Your queue</a></header>
+        <header class="card-head"><h2>Assigned to you</h2><a href="<?=esc_url($link(['assignee'=>'me','status'=>'open']))?>">Your queue</a></header>
         <ul class="fb-mini">
             <?php foreach($mine as $r):?><li><a href="<?=esc_url(cw_app_url('item',$r->id))?>"><?=cwt_score($r)?><span><b><?=cwt_status($r->status)?></b><?=esc_html(wp_trim_words($r->comment?:'No comment',10,'…'))?></span></a></li><?php endforeach; if(!$mine):?><li class="empty">Nothing assigned to you right now.</li><?php endif?>
         </ul>
-        <p class="small muted">Closed in <?=esc_html(cw_duration_label($m['close_h']))?> on average · <?=$m['replied']?> replies sent</p>
+        <p class="small muted">Closed in <?=esc_html(cw_duration_label($m['close_h']))?> on average · <?=$m['replied']?> replies saved</p>
     </section>
 </div>

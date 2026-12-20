@@ -1,6 +1,6 @@
 # WordPress templates
 
-Start Apache and MySQL in WampServer, then use the local preview links below. Each named site has its own WordPress database. The five unnamed WordPress copies are clean starters.
+Start Apache and MySQL in WampServer, then use the local preview links below. Each named site has its own WordPress database. The remaining unnamed WordPress copies are clean starters.
 
 ## Local previews
 
@@ -25,8 +25,10 @@ The catalog uses the WordPress installation folder for each link. Some projects 
 | [Crumbwright baking pantry](http://localhost/wordpress-templates/crumbwright-baking-pantry/crumbwright/) | crumbwright | `wp_crumbwright_baking_pantry` |
 | [Crumbwright baking pantry animated](http://localhost/wordpress-templates/crumbwright-baking-pantry-animated/crumbwright/) | crumbwright | `wp_crumbwright_baking_pantry_animated` |
 | [Custom phone cases and accessories shop](http://localhost/wordpress-templates/Custom-phone-cases-and-accessories-shop/) | coverlore | `wp_custom_phone_cases_and_accessories_shop` |
+| [Customer feedback analytics dashboard](http://localhost/wordpress-templates/Customer-feedback-analytics-dashboard/) | chimewell | `wp_chimewell` |
 | [Cutrove video marketplace](http://localhost/wordpress-templates/cutrove-video-marketplace/cutrove/) | cutrove | `wp_cutrove` |
 | [DIY repair parts catalogue](http://localhost/wordpress-templates/DIY-repair-parts-catalogue/) | fettlebox | `wp_diy_repair_parts_catalogue` |
+| [Document expiry reminder platform](http://localhost/wordpress-templates/Document-expiry-reminder-platform/) | lapsewren | `wp_lapsewren` |
 | [Ethical skincare ingredients store](http://localhost/wordpress-templates/Ethical-skincare-ingredients-store/) | orrisi | `wp_ethical_skincare_ingredients_store` |
 | [EV charger sharing marketplace](http://localhost/wordpress-templates/EV-charger-sharing-marketplace/) | plugkin | `wp_plugkin` |
 | [Fableboard game shop](http://localhost/wordpress-templates/fableboard-game-shop/fableboard/) | fableboard | `wp_fableboard_game_shop` |
@@ -68,6 +70,7 @@ The catalog uses the WordPress installation folder for each link. Some projects 
 | [Plumbline ergonomics shop](http://localhost/wordpress-templates/plumbline-ergonomics-shop/plumbline/) | plumbline | `wp_plumbline_ergonomics_shop` |
 | [Plumbline ergonomics shop animated](http://localhost/wordpress-templates/plumbline-ergonomics-shop-animated/plumbline/) | plumbline | `wp_plumbline_ergonomics_shop_animated` |
 | [Quillbyte personalized bundles](http://localhost/wordpress-templates/quillbyte-personalized-bundles/quillbyte/) | quillbyte | `wp_quillbyte_personalized_bundles` |
+| [Recurring maintenance management software](http://localhost/wordpress-templates/Recurring-maintenance-management-software/) | rivetloop | `wp_rivetloop` |
 | [Resonest used instruments](http://localhost/wordpress-templates/resonest-used-instruments/resonest/) | resonest | `wp_resonest_used_instruments` |
 | [Rhythm form ergonomics](http://localhost/wordpress-templates/rhythm-form-ergonomics/rhythm-form/) | rhythm-form | `wp_rhythm_form_ergonomics` |
 | [Rhythm form ergonomics animated](http://localhost/wordpress-templates/rhythm-form-ergonomics-animated/rhythm-form/) | rhythm-form | `wp_rhythm_form_ergonomics_animated` |
@@ -79,6 +82,7 @@ The catalog uses the WordPress installation folder for each link. Some projects 
 | [Seedlark organic garden supply animated](http://localhost/wordpress-templates/seedlark-organic-garden-supply-animated/) | seedlark | `wp_seedlark_organic_garden_supply_animated` |
 | [Short term studio and rehearsal space marketplace](http://localhost/wordpress-templates/Short-term-studio-and-rehearsal-space-marketplace/) | riffloft | `wp_riffloft` |
 | [Simple CRM for niche distributors](http://localhost/wordpress-templates/Simple-CRM-for-niche-distributors/) | cratevale | `wp_cratevale` |
+| [Small business cash flow dashboard](http://localhost/wordpress-templates/Small-business-cash-flow-dashboard/) | floatgrove | `wp_floatgrove` |
 | [Specialty baking ingredients store](http://localhost/wordpress-templates/Specialty-baking-ingredients-store/) | crumbwright | `wp_specialty_baking_ingredients_store` |
 | [Specialty food maker marketplace](http://localhost/wordpress-templates/Specialty-food-maker-marketplace/) | larderwick | `wp_larderwick` |
 | [Specialty kitchen tools shop](http://localhost/wordpress-templates/Specialty-kitchen-tools-shop/) | panforge | `wp_specialty_kitchen_tools_shop` |

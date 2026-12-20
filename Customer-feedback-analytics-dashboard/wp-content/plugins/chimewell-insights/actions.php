@@ -30,7 +30,11 @@ add_action('template_redirect',function(){
         exit;
     }
     if(is_user_logged_in() && cw_org() && get_query_var('cw_app')==='export')cw_export();
-    if($_SERVER['REQUEST_METHOD']!=='POST' || empty($_POST['cw_action']))return;
+    if($_SERVER['REQUEST_METHOD']!=='POST')return;
+    if(get_query_var('cw_app')==='add' && empty($_POST) && (int)($_SERVER['CONTENT_LENGTH']??0)>0){
+        return cw_fail('fb_import','That upload is too large. Choose a CSV file up to 2 MB.');
+    }
+    if(empty($_POST['cw_action']))return;
     $action=cw_post('cw_action');
     if(!wp_verify_nonce($_POST['cw_nonce']??'','cw_form'))return cw_fail($action,'This form expired. Reload the page and try again.');
     $public=['signup','login','demo_book','survey_submit'];
@@ -303,11 +307,11 @@ function cw_do_fb_reply(){
     $data=['reply'=>mb_substr($text,0,5000)];
     if($row->first_touch===null)$data['first_touch']=current_time('mysql');
     cw_update_row($row->id,$data);
-    $how=$row->cust_email===''?'Reply saved (no email on file, so contact the customer another way)':($sent||str_ends_with($row->cust_email,'.invalid')?'Replied to the customer by email':'Reply saved, but the email could not be sent');
+    $how=$row->cust_email===''?'Reply saved (no email on file, so contact the customer another way)':($sent?'Replied to the customer by email':'Reply saved, but the email could not be sent');
     cw_log($row->id,$how.': "'.wp_trim_words($text,24,'…').'"',$uid);
     if(cw_post('close')==='1')cw_set_status(cw_row($row->id),'closed',$uid);
     elseif($row->status==='new')cw_set_status(cw_row($row->id),'progress',$uid);
-    cw_done(cw_app_url('item',$row->id),'replied');
+    cw_done(cw_app_url('item',$row->id),$sent?'replied':($row->cust_email===''?'reply_saved':'reply_failed'));
 }
 function cw_do_fb_delete(){
     if(!cw_need('feedback.delete','fb_delete'))return;
@@ -327,6 +331,19 @@ const CW_CSV_HEADERS=[
     'location'=>['location','store','site','branch','shop'],
     'kind'=>['type','kind','scale'],
 ];
+// Parse timezone-free spreadsheet values in the same timezone as the dashboard.
+function cw_import_date($value){
+    if($value==='')return current_time('mysql');
+    $parts=date_parse($value);
+    if($parts['error_count'] || $parts['warning_count'] || !$parts['year'] || !$parts['month'] || !$parts['day'])return null;
+    try{
+        $zone=wp_timezone();
+        $date=new DateTimeImmutable($value,$zone);
+        return $date->setTimezone($zone)->format('Y-m-d H:i:s');
+    }catch(Exception $error){
+        return null;
+    }
+}
 function cw_do_fb_import(){
     if(!cw_need('reports.export','fb_import'))return;
     $org=cw_org();
@@ -335,43 +352,45 @@ function cw_do_fb_import(){
     if(!$f || ($f['error']??1)!==UPLOAD_ERR_OK || !is_uploaded_file($f['tmp_name']))return cw_fail('fb_import','Choose a CSV file to import.');
     if($f['size']>2*1048576)return cw_fail('fb_import','That file is over 2 MB. Split it into smaller files.');
     $h=fopen($f['tmp_name'],'r');
-    $head=fgetcsv($h,0,',','"','\\');
-    if(!$head)return cw_fail('fb_import','That file is empty.');
+    $head=fgetcsv($h,0,',','"','');
+    if(!$head){fclose($h);return cw_fail('fb_import','That file is empty.');}
     $head=array_map(fn($x)=>strtolower(trim(preg_replace('/^\xEF\xBB\xBF/','',(string)$x))),$head);
     $map=[];
     foreach(CW_CSV_HEADERS as $field=>$names)foreach($head as $i=>$col)if(in_array($col,$names,true) && !isset($map[$field]))$map[$field]=$i;
     if(!isset($map['comment']) && !isset($map['score'])){fclose($h);return cw_fail('fb_import','The file needs a "comment" or a "score" column. See the column list next to the form.');}
     $default=cw_post('default_kind','csat');
     $default=isset(CW_KINDS[$default])?$default:'csat';
+    $scale=isset($map['score'])?$head[$map['score']]:'';
+    if(in_array($scale,['nps','csat'],true))$default=$scale;
     $channel=cw_post('channel','review');
     $month=cw_now()->format('Y-m');
     $this_month=cw_month_responses($org);
     $max=(int)cw_limit($org,'responses');
     $added=0;$skipped=0;$rows=0;
-    while(($r=fgetcsv($h,0,',','"','\\'))!==false && $rows<2000){
-        $rows++;
+    while(($r=fgetcsv($h,0,',','"',''))!==false){
+        if($r===[null])continue;
+        if(++$rows>2000){$skipped++;continue;}
         $get=fn($k)=>isset($map[$k])?trim((string)($r[$map[$k]]??'')):'';
-        $comment=$get('comment');$score=$get('score');
+        $comment=sanitize_textarea_field($get('comment'));$score=$get('score');
         if($comment==='' && $score===''){$skipped++;continue;}
         $kind=strtolower($get('kind'));
         $kind=isset(CW_KINDS[$kind])?$kind:$default;
         if($score!=='' && !is_numeric($score)){$skipped++;continue;}
         if($score==='')$kind='text';
+        if($kind==='text' && $comment===''){$skipped++;continue;}
         if($kind==='nps' && ((float)$score<0 || (float)$score>10)){$skipped++;continue;}
         if($kind==='csat' && ((float)$score<1 || (float)$score>5)){$skipped++;continue;}
-        $ts=$get('created')!==''?strtotime($get('created')):false;
-        $created=$ts?wp_date('Y-m-d H:i:s',$ts):current_time('mysql');
-        if($created>current_time('mysql'))$created=current_time('mysql');
+        $created=cw_import_date($get('created'));
+        if(!$created || $created>current_time('mysql')){$skipped++;continue;}
         if(substr($created,0,7)===$month){
             if($max && $this_month>=$max){$skipped++;continue;}
-            $this_month++;
         }
         $ch=strtolower($get('channel'));
         $email=sanitize_email($get('cust_email'));
-        $id=cw_add_feedback($org,['kind'=>$kind,'score'=>$kind==='text'?null:(int)round((float)$score),'comment'=>mb_substr(sanitize_textarea_field($comment),0,5000),
+        $id=cw_add_feedback($org,['kind'=>$kind,'score'=>$kind==='text'?null:(int)round((float)$score),'comment'=>mb_substr($comment,0,5000),
             'channel'=>isset(CW_CHANNELS[$ch])?$ch:$channel,'location'=>sanitize_text_field($get('location')),'cust_name'=>sanitize_text_field($get('cust_name')),
             'cust_email'=>is_email($email)?$email:'','created'=>$created,'author'=>get_current_user_id()],false);
-        if($id){$added++;cw_log($id,'Imported from '.sanitize_file_name($f['name']),get_current_user_id());}
+        if($id){$added++;if(substr($created,0,7)===$month)$this_month++;cw_log($id,'Imported from '.sanitize_file_name($f['name']),get_current_user_id());}
         else $skipped++;
     }
     fclose($h);
@@ -654,7 +673,8 @@ function cw_do_demo_book(){
     }
     foreach(['date'=>$date,'time'=>$time,'email'=>$email,'company'=>$company,'size'=>cw_post('size'),'industry'=>cw_post('industry'),'notes'=>mb_substr(cw_post_text('notes'),0,1000)] as $k=>$v)cw_set($id,$k,$v);
     $when=cw_date_label($date,'l, F j').' at '.cw_time_label($time);
-    cw_mail($email,'Your Chimewell demo on '.$when,"Hi $name,\n\nYou're booked for a 25-minute Chimewell walkthrough on $when (".wp_timezone_string()." time). We'll send the meeting link the day before. Bring a few real customer comments if you can; we'll tag them live.");
+    $confirmed=cw_mail($email,'Your Chimewell demo on '.$when,"Hi $name,\n\nYou're booked for a 25-minute Chimewell walkthrough on $when (".wp_timezone_string()." time). We'll send the meeting link the day before. Bring a few real customer comments if you can; we'll tag them live.");
+    cw_set($id,'confirmation_mail',$confirmed?'sent':'failed');
     cw_mail(get_option('admin_email'),'New demo: '.$company,"$name ($email) booked $when.\n".cw_post_text('notes'));
     wp_safe_redirect(add_query_arg(['booked'=>$date.'_'.str_replace(':','',$time)],cw_url('book-a-demo')));
     exit;
@@ -678,14 +698,14 @@ function cw_export(){
     header('Content-Disposition: attachment; filename="chimewell-feedback-'.cw_today().'.csv"');
     $out=fopen('php://output','w');
     fwrite($out,"\xEF\xBB\xBF");
-    fputcsv($out,['id','date','kind','score','segment','sentiment','topics','channel','location','status','assignee','customer','email','comment','reply'],',','"','\\');
+    fputcsv($out,['id','date','kind','score','segment','sentiment','topics','channel','location','status','assignee','customer','email','comment','reply'],',','"','');
     $offset=0;
     do{
         $rows=cw_feedback($org,$f,500,$offset);
         foreach($rows as $r){
             $a=$r->assignee?get_userdata((int)$r->assignee):null;
             fputcsv($out,array_map('cw_csv_cell',[$r->id,$r->created,$r->kind,$r->score,cw_segment($r),['-1'=>'negative','0'=>'neutral','1'=>'positive'][(string)$r->sentiment],
-                implode('; ',array_map(fn($k)=>$topics[$k]['name']??$k,cw_row_topics($r))),$r->channel,$r->location,$r->status,$a?$a->display_name:'',$r->cust_name,$r->cust_email,$r->comment,$r->reply]),',','"','\\');
+                implode('; ',array_map(fn($k)=>$topics[$k]['name']??$k,cw_row_topics($r))),$r->channel,$r->location,$r->status,$a?$a->display_name:'',$r->cust_name,$r->cust_email,$r->comment,$r->reply]),',','"','');
         }
         $offset+=500;
     }while(count($rows)===500);

@@ -77,7 +77,7 @@ $sample="date,score,comment,name,email,channel,location\n".cw_now()->modify('-3 
                 <summary>Which columns are read?</summary>
                 <ul>
                     <li><b>comment</b> or <b>score</b>, at least one</li>
-                    <li><b>date</b>: most formats work; rows from earlier months don't count toward your limit</li>
+                    <li>Use <b>date</b> for the date received, for example 2026-04-01. Blank dates use today. Invalid and future dates are skipped.</li>
                     <li><b>name</b>, <b>email</b>, <b>location</b>, <b>channel</b>, and <b>type</b> (nps, csat or text)</li>
                 </ul>
                 <p>Headings like “Review”, “Rating” or “Store” are understood too.</p>

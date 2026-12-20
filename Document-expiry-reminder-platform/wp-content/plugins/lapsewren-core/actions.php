@@ -49,6 +49,7 @@ add_action('template_redirect',function(){
 // An upload larger than post_max_size empties $_POST entirely. Catch it so the page can say what happened.
 add_action('template_redirect',function(){
     if($_SERVER['REQUEST_METHOD']==='POST' && empty($_POST) && (int)($_SERVER['CONTENT_LENGTH']??0)>0){
+        if(get_query_var('lw_app')==='import')return lw_fail('import_csv','Keep the CSV under 1 MB.');
         lw_fail(get_query_var('lw_renew')?'renew_submit':'doc_save','That file is larger than '.lw_size_label(lw_upload_limit()).'. Save it as a smaller PDF or photo and try again.');
     }
 },4);
@@ -584,16 +585,19 @@ function lw_do_import_csv(){
     if(!lw_limit($org,'csv'))return lw_fail('import_csv','CSV import is on the Team and Business plans.');
     $text='';
     $f=$_FILES['csv_file']??null;
-    if($f && is_array($f) && ($f['error']??4)===UPLOAD_ERR_OK && is_uploaded_file($f['tmp_name'])){
-        if($f['size']>1048576)return lw_fail('import_csv','Keep the CSV under 1 MB.');
+    if(is_array($f) && ($f['error']??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_NO_FILE){
+        if(in_array($f['error'],[UPLOAD_ERR_INI_SIZE,UPLOAD_ERR_FORM_SIZE],true) || $f['size']>1048576)return lw_fail('import_csv','Keep the CSV under 1 MB.');
+        if($f['error']!==UPLOAD_ERR_OK || !is_uploaded_file($f['tmp_name']))return lw_fail('import_csv','The CSV upload failed. Choose the file again or paste the rows below.');
         $text=(string)file_get_contents($f['tmp_name']);
     }else $text=isset($_POST['csv_text']) && is_string($_POST['csv_text'])?wp_unslash($_POST['csv_text']):'';
+    if(strlen($text)>1048576)return lw_fail('import_csv','Keep the CSV under 1 MB.');
     if(!mb_check_encoding($text,'UTF-8'))$text=mb_convert_encoding($text,'UTF-8','Windows-1252');
     $rows=lw_csv_rows($text);
     if(count($rows)<2)return lw_fail('import_csv','Add a header row and at least one document.');
+    if(count($rows)>501)return lw_fail('import_csv','Split the CSV into files of up to 500 documents each. Nothing has been imported.');
     $map=[];
     foreach($rows[0] as $i=>$h){
-        $h=mb_strtolower(trim($h));
+        $h=str_replace('_',' ',mb_strtolower(trim($h)));
         foreach(LW_CSV_COLUMNS as $key=>$names)if(in_array($h,$names,true) && !isset($map[$key]))$map[$key]=$i;
     }
     if(!isset($map['title'],$map['expires']))return lw_fail('import_csv','The header row needs at least a "title" and an "expires" column.');
@@ -602,24 +606,26 @@ function lw_do_import_csv(){
     foreach(lw_members($org) as $m)$members[strtolower($m->user_email)]=$m->ID;
     $room=lw_limit($org,'docs')?max(0,lw_limit($org,'docs')-lw_doc_count($org)):PHP_INT_MAX;
     $added=0;$skipped=[];
-    foreach(array_slice($rows,1,500) as $n=>$r){
+    foreach(array_slice($rows,1) as $n=>$r){
         $line=$n+2;
         $get=fn($k)=>isset($map[$k])?sanitize_text_field($r[$map[$k]]??''):'';
         $title=mb_substr($get('title'),0,140);
         $exp=lw_parse_date($get('expires'));
         if(mb_strlen($title)<2){$skipped[]='Row '.$line.': no title';continue;}
         if(!$exp){$skipped[]='Row '.$line.' ('.$title.'): expiry date "'.$get('expires').'" isn\'t a date';continue;}
-        if($added>=$room){$skipped[]='Row '.$line.' and after: your plan is full';break;}
+        if($added>=$room){$skipped[]='Row '.$line.': your plan is full';continue;}
         $type=lw_match_type($get('type'));
         $cat=$get('category');
         $found='';
         foreach($cats as $c)if(strcasecmp($c,$cat)===0)$found=$c;
         if(!$found)$found=in_array(LW_TYPES[$type][2],$cats,true)?LW_TYPES[$type][2]:$cats[0];
         $issued=lw_parse_date($get('issued'));
+        if($get('issued')!=='' && (!$issued || $issued>$exp)){$skipped[]='Row '.$line.': the issue date must be a valid date on or before expiry.';continue;}
         $he=sanitize_email($get('holder_email'));
         $owner=$members[strtolower($get('owner_email'))]??get_current_user_id();
-        $id=lw_insert('doc',$org,$title,['type'=>$type,'category'=>$found,'expires'=>$exp,'issued'=>$issued && $issued<=$exp?$issued:'','holder_name'=>mb_substr($get('holder_name'),0,100),'holder_email'=>is_email($he)?$he:'','owner'=>$owner,'ref'=>mb_substr($get('ref'),0,60),'notes'=>'','state'=>'active']);
+        $id=lw_insert('doc',$org,$title,['type'=>$type,'category'=>$found,'expires'=>$exp,'issued'=>$issued,'holder_name'=>mb_substr($get('holder_name'),0,100),'holder_email'=>is_email($he)?$he:'','owner'=>$owner,'ref'=>mb_substr($get('ref'),0,60),'notes'=>'','state'=>'active']);
         if($id){$added++;lw_history($id,'Imported from CSV',get_current_user_id());}
+        else $skipped[]='Row '.$line.': could not save the document';
     }
     set_transient('lw_import_'.get_current_user_id(),['added'=>$added,'skipped'=>$skipped],HOUR_IN_SECONDS);
     if($added)lw_alert($org,'import',wp_get_current_user()->display_name.' imported '.$added.' '.($added===1?'document':'documents').' from a CSV.','doc');
@@ -677,7 +683,8 @@ function lw_do_demo_book(){
         return lw_fail('demo_book','Someone just booked that time. Pick another one.');
     }
     $when=lw_date_label($date,'l, F j').' at '.lw_time_label($time);
-    lw_mail($email,'Your Lapsewren demo on '.$when,'Hi '.strtok($name,' ').",\n\nYou're booked for a 25-minute Lapsewren walkthrough on ".$when.' ('.wp_timezone_string().'). We\'ll email the video link the day before. Bring a list of the documents you track today, and we\'ll set up your first reminders together.');
+    $confirmed=lw_mail($email,'Your Lapsewren demo on '.$when,'Hi '.strtok($name,' ').",\n\nYou're booked for a 25-minute Lapsewren walkthrough on ".$when.' ('.wp_timezone_string().'). We\'ll email the video link the day before. Bring a list of the documents you track today, and we\'ll set up your first reminders together.');
+    lw_set($id,'confirmation_mail',$confirmed?'sent':'failed');
     lw_mail(get_option('admin_email'),'Demo booked: '.$company.' on '.$when,$name.' <'.$email.'> from '.$company.' booked a demo for '.$when.'. Documents tracked: '.(lw_post('docs_count')?:'not given').'.');
     wp_safe_redirect(add_query_arg(['done'=>'booked','when'=>rawurlencode($date.' '.$time)],lw_url('book-a-demo')));
     exit;

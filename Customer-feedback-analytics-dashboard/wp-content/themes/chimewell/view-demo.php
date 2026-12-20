@@ -3,6 +3,7 @@ $cal=cw_demo_calendar();
 $booked=cw_query('booked');
 $bk=null;
 if(preg_match('/^(\d{4}-\d{2}-\d{2})_(\d{2})(\d{2})$/',$booked,$m))$bk=[$m[1],$m[2].':'.$m[3]];
+$booking=$bk && cw_date($bk[0]) && in_array($bk[1],CW_DEMO_TIMES,true)?(int)get_option(cw_demo_key($bk[0],$bk[1])):0;
 $sel_day=cw_old('demo_day');$sel_slot=cw_old('slot');
 ?>
 <section class="wrap page-pad demo-grid">
@@ -19,12 +20,13 @@ $sel_day=cw_old('demo_day');$sel_slot=cw_old('slot');
         <p class="small demo-tz" data-reveal>Times are shown in <?=esc_html(wp_date('T'))?> (<?=esc_html(str_replace('_',' ',wp_timezone_string()))?>). We send the video call link by email the day before.</p>
     </div>
     <div class="demo-card" data-reveal>
-        <?php if($bk && cw_demo_taken($bk[0],$bk[1])):?>
+        <?php if($booking && get_post_type($booking)==='cw_demo'):?>
             <div class="booked" role="status">
                 <span class="booked-ico"><?=cwt_icon('calendar-check',34)?></span>
                 <h2>You're booked</h2>
-                <p><b><?=esc_html(cw_date_label($bk[0],'l, F j'))?></b> at <b><?=esc_html(cw_time_label($bk[1]))?></b></p>
-                <p>A confirmation is on its way. Meanwhile, try the <a href="<?=esc_url(cw_url('guides/nps-calculator'))?>">NPS calculator</a> with your own scores.</p>
+                <p><b><?=esc_html(cw_date_label($bk[0],'l, F j'))?></b> at <b><?=esc_html(cw_time_label($bk[1]))?></b> (<?=esc_html(wp_timezone_string())?>)</p>
+                <p role="status"><?=cw_meta($booking,'confirmation_mail')==='failed'?'Your booking is saved, but we couldn’t send the confirmation email. Please save the date and time.':'Your demo is reserved.'?></p>
+                <p>Try the <a href="<?=esc_url(cw_url('guides/nps-calculator'))?>">NPS calculator</a> with your own scores.</p>
             </div>
         <?php else:?>
         <form method="post" class="form" data-demo>
@@ -32,14 +34,14 @@ $sel_day=cw_old('demo_day');$sel_slot=cw_old('slot');
             <fieldset>
                 <legend>1. Pick a day</legend>
                 <div class="days" role="radiogroup" aria-label="Day">
-                    <?php $first=true; foreach($cal as $ymd=>$times): $d=cw_date($ymd);?>
-                        <label class="day<?=$times?'':' full'?>"><input type="radio" name="demo_day" value="<?=esc_attr($ymd)?>" <?=$times?'':'disabled'?> <?=$sel_day===$ymd?'checked':''?> data-times="<?=esc_attr(wp_json_encode($times))?>"><span><small><?=esc_html($d->format('D'))?></small><b><?=esc_html($d->format('j'))?></b><small><?=esc_html($d->format('M'))?></small></span></label>
+                    <?php foreach($cal as $ymd=>$times): $d=cw_date($ymd);?>
+                        <label class="day<?=$times?'':' full'?>"><input type="radio" name="demo_day" value="<?=esc_attr($ymd)?>" <?=$times?'required':'disabled'?> <?=$sel_day===$ymd?'checked':''?> data-times="<?=esc_attr(wp_json_encode($times))?>"><span><small><?=esc_html($d->format('D'))?></small><b><?=esc_html($d->format('j'))?></b><small><?=esc_html($d->format('M'))?></small></span></label>
                     <?php endforeach?>
                 </div>
             </fieldset>
             <fieldset>
                 <legend>2. Pick a time</legend>
-                <div class="slots" data-slots data-selected="<?=esc_attr($sel_slot)?>"><p class="small">Choose a day first.</p></div>
+                <div class="slots" data-slots data-selected="<?=esc_attr($sel_slot)?>"><p class="small"><?=array_filter($cal)?'Choose a day first.':'No times are available. Please check back later.'?></p></div>
                 <template data-slot-tpl><?php foreach(CW_DEMO_TIMES as $t):?><label class="slot" data-t="<?=esc_attr($t)?>"><input type="radio" name="slot" value="<?=esc_attr($t)?>"><span><?=esc_html(cw_time_label($t))?></span></label><?php endforeach?></template>
             </fieldset>
             <fieldset>
@@ -54,7 +56,7 @@ $sel_day=cw_old('demo_day');$sel_slot=cw_old('slot');
                 <label>What would you like to see? <span class="opt">Optional</span><textarea name="notes" rows="3"><?=esc_textarea(cw_old_text('notes'))?></textarea></label>
                 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
             </fieldset>
-            <button class="btn primary big wide" type="submit"><?=cwt_icon('calendar-check',18)?>Book my demo</button>
+            <button class="btn primary big wide" type="submit" <?=array_filter($cal)?'':'disabled'?>><?=cwt_icon('calendar-check',18)?>Book my demo</button>
         </form>
         <?php endif?>
     </div>

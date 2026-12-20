@@ -269,6 +269,15 @@ function lw_doc_count($org){
     return count(lw_posts('doc',$org,['fields'=>'ids','meta_query'=>[['key'=>'_lw_state','value'=>'archived','compare'=>'!=']]]));
 }
 function lw_versions($doc){ $v=lw_meta($doc,'versions'); return is_array($v)?$v:[]; }
+// The dashboard's 30-day windows are independent of each rule's lead time.
+function lw_due_in_30_days($doc){
+    $days=lw_days_until(lw_meta($doc,'expires'));
+    return $days!==null && $days>=0 && $days<=30;
+}
+function lw_renewed_recently($doc){
+    $last=lw_versions($doc)[0]['replaced']??'';
+    return $last>=lw_now()->modify('-29 days')->format('Y-m-d') && $last<=lw_today();
+}
 function lw_sort_by_expiry($docs){
     usort($docs,fn($a,$b)=>strcmp((string)lw_meta($a,'expires'),(string)lw_meta($b,'expires')));
     return $docs;
@@ -308,17 +317,23 @@ function lw_rule_sentence($rule){
     $when=$rule['days']===[0]?'on the day it expires':lw_days_phrase($rule['days']).(in_array(0,array_map('intval',$rule['days']),true)?'':' before it expires');
     return 'When '.lw_rule_scope_label($rule).' is '.$when.', remind '.$who.'.';
 }
-// The reminders a document has coming, in date order: [date, days, rule, sent].
+// Existing schedules store the send date. Other outcomes are recorded explicitly so a skipped slot is never retried as a new reminder.
 function lw_schedule($doc){
     $exp=lw_date((string)lw_meta($doc,'expires'));
     if(!$exp)return [];
     $sent=(array)lw_meta($doc,'sent');
+    $paused_until=(string)lw_meta($doc,'snooze');
+    $archived=lw_meta($doc,'state')==='archived';
     $out=[];
     foreach(lw_doc_rules($doc) as $r){
         foreach($r['days'] as $d){
             $d=(int)$d;
             $key=$r['id'].':'.$d;
-            $out[]=['date'=>$exp->modify('-'.$d.' days')->format('Y-m-d'),'days'=>$d,'rule'=>$r,'key'=>$key,'sent'=>$sent[$key]??''];
+            $date=$exp->modify('-'.$d.' days')->format('Y-m-d');
+            $result=$sent[$key]??'';
+            $state=lw_date($result)?'sent':$result;
+            if(!$state)$state=($archived || $paused_until>=$date)?'paused':'next';
+            $out[]=['date'=>$date,'days'=>$d,'rule'=>$r,'key'=>$key,'state'=>$state,'sent'=>$state==='sent'?$result:''];
         }
     }
     usort($out,fn($a,$b)=>strcmp($a['date'],$b['date']));
@@ -326,7 +341,7 @@ function lw_schedule($doc){
 }
 function lw_next_reminder($doc){
     $today=lw_today();
-    foreach(lw_schedule($doc) as $s)if(!$s['sent'] && $s['date']>=$today)return $s;
+    foreach(lw_schedule($doc) as $s)if($s['state']==='next' && $s['date']>=$today)return $s;
     return null;
 }
 
@@ -575,27 +590,33 @@ function lw_sweep_org($org,$force=false){
         $days=lw_days_until($exp);
         if($days===null)continue;
         $title=lw_name($doc->ID);
-        $snoozed=lw_meta($doc,'snooze') && lw_meta($doc,'snooze')>=$today;
         $sent=(array)lw_meta($doc,'sent');
         $due=[];
         foreach(lw_schedule($doc) as $s){
-            if($s['sent'] || $s['date']>$today)continue;
-            $sent[$s['key']]=$today;
+            if(isset($sent[$s['key']]) || $s['date']>$today)continue;
+            $sent[$s['key']]='skipped';
             // The schedule runs from the earliest date, so each rule keeps only its latest due reminder:
             // a document added late gets one reminder, not three at once. Expired documents get the expiry alert instead.
-            if(!$snoozed && $days>=0)$due[$s['rule']['id']]=$s;
+            if($s['state']==='next' && $days>=0)$due[$s['rule']['id']]=$s;
         }
+        // Record due slots before sending so a second sweep cannot repeat them during mail delivery.
+        foreach($due as $s)$sent[$s['key']]='processing';
         if($sent!==(array)lw_meta($doc,'sent'))lw_set($doc,'sent',$sent);
         foreach($due as $s){
             $link=lw_app_url('doc',$doc->ID);
-            $names=[];
+            $names=[];$failed=0;
             foreach(lw_recipients($doc,$s['rule'],$org) as $email=>$who){
                 $h=$who==='holder';
-                lw_mail($email,$days<=0?$title.' expires today':$title.' expires in '.$days.' '.($days===1?'day':'days'),lw_reminder_text($doc,$days,$h?'holder':'team',$org),$h?(lw_meta($doc,'token')?lw_renew_url($doc):''):$link,$org);
+                $accepted=lw_mail($email,$days<=0?$title.' expires today':$title.' expires in '.$days.' '.($days===1?'day':'days'),lw_reminder_text($doc,$days,$h?'holder':'team',$org),$h?(lw_meta($doc,'token')?lw_renew_url($doc):''):$link,$org);
+                if(!$accepted){$failed++;continue;}
                 $names[]=$h?'the holder':($who==='extra'?$email:$who);
             }
-            lw_history($doc,'Reminder sent'.($names?' to '.implode(', ',array_unique($names)):' in the app').' ('.($s['days']===0?'on the day':$s['days'].' days before').')',0,'reminder');
+            $sent[$s['key']]=$failed?($names?'partial':'failed'):($names?$today:'in_app');
+            $message=$names?'Reminder sent to '.implode(', ',array_unique($names)):'Reminder posted in the app';
+            if($failed)$message.='. Email failed for '.$failed.' '.($failed===1?'recipient':'recipients');
+            lw_history($doc,$message.' ('.lw_countdown($days).')',0,'reminder');
         }
+        if($due)lw_set($doc,'sent',$sent);
         if($due)lw_alert($org,'expiring',$title.(lw_meta($doc,'holder_name')?' for '.lw_meta($doc,'holder_name'):'').' '.($days===0?'expires today.':'expires in '.$days.' '.($days===1?'day':'days').' ('.lw_date_label($exp).').'),'doc',['doc'=>$doc->ID]);
         if($days<0 && !lw_meta($doc,'expired_flag')){
             lw_set($doc,'expired_flag',1);

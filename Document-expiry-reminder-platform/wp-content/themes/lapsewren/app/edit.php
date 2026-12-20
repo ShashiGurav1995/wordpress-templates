@@ -2,6 +2,7 @@
 $is_new=$screen==='new';
 $v=fn($k,$d='')=>lw_old($k,$is_new?$d:(string)lw_meta($doc,$k));
 $type=lw_old('doc_type',$is_new?lw_query('type','business_license'):lw_type($doc));
+if(!isset(LW_TYPES[$type]))$type='other';
 $members=lw_members($org);
 $file=$is_new?null:lw_meta($doc,'file');
 $types_js=[];

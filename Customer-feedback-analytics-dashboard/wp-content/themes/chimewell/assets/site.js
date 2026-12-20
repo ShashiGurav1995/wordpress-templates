@@ -83,7 +83,7 @@ if(live){
         var s=sentiment(it.m),seg=it.k==='nps'?(it.s>=9?'promoter':(it.s>=7?'passive':'detractor')):(it.s>=5?'promoter':(it.s>=3?'passive':'detractor'));
         var el=document.createElement('div');
         el.className='lf-card'+(seg==='detractor'?' bad':'')+(tagged?' tagged':'');
-        el.innerHTML='<p class="lf-top"><span class="score s-'+seg+'"><b>'+it.s+'</b><small>/'+(it.k==='nps'?10:5)+'</small></span>'+esc(it.l)+' · just now'
+        el.innerHTML='<p class="lf-top"><span class="score s-'+seg+'"><b>'+it.s+'</b><small>/'+(it.k==='nps'?10:5)+'</small></span><span class="lf-location">'+esc(it.l)+' · just now</span>'
             +'<span class="senti se-'+s[0]+'"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="'+s[2]+'"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg><span>'+s[1]+'</span></span></p>'
             +'<p class="lf-text">'+esc(it.c)+'</p><p class="lf-tags">'+it.t.map(function(t){return '<span class="chip" style="--c:'+t[1]+'">'+esc(t[0])+'</span>';}).join('')+'</p>';
         return el;

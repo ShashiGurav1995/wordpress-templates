@@ -122,6 +122,8 @@ function cw_metrics($org,$from,$to,$extra=[]){
         AVG(CASE WHEN first_touch IS NOT NULL THEN TIMESTAMPDIFF(MINUTE,created,first_touch) END) first_min,
         AVG(CASE WHEN closed_at IS NOT NULL THEN TIMESTAMPDIFF(MINUTE,created,closed_at) END) close_min
         FROM ".cw_table()." WHERE $where",ARRAY_A);
+    $first=$r['first_min']??null;
+    $close=$r['close_min']??null;
     $r=array_map(fn($v)=>$v===null?0:(float)$v,(array)$r);
     $total=(int)$r['total'];
     return [
@@ -129,7 +131,7 @@ function cw_metrics($org,$from,$to,$extra=[]){
         'csat_n'=>(int)$r['csat_n'],'csat'=>cw_csat($r['sat'],$r['csat_n']),'csat_avg'=>round($r['csat_avg'],1),
         'pos'=>(int)$r['pos'],'neu'=>(int)$r['neu'],'neg'=>(int)$r['neg'],'neg_pct'=>$total?(int)round($r['neg']/$total*100):0,'pos_pct'=>$total?(int)round($r['pos']/$total*100):0,
         'open'=>(int)$r['open'],'fresh'=>(int)$r['fresh'],'replied'=>(int)$r['replied'],
-        'first_h'=>$r['first_min']?$r['first_min']/60:null,'close_h'=>$r['close_min']?$r['close_min']/60:null,
+        'first_h'=>$first===null?null:$first/60,'close_h'=>$close===null?null:$close/60,
     ];
 }
 // The same length of time just before [$from, $to], for "compared with" deltas.
@@ -150,7 +152,9 @@ function cw_trend($org,$from,$to,$extra=[]){
     $days=(int)$a->diff($b)->format('%a')+1;
     $unit=$days<=31?'day':($days<=120?'week':'month');
     $buckets=[];
-    $cur=$a;
+    // Include the six preceding days in the first rolling average, then hide those buckets.
+    $cur=$unit==='day'?$a->modify('-6 days'):$a;
+    $query_start=$cur->format('Y-m-d');
     if($unit==='week')$cur=$a->modify('monday this week');
     if($unit==='month')$cur=$a->modify('first day of this month');
     while($cur<=$b){
@@ -159,7 +163,7 @@ function cw_trend($org,$from,$to,$extra=[]){
         $buckets[$key]=['label'=>$label,'from'=>$key,'n'=>0,'nps_n'=>0,'prom'=>0,'det'=>0,'csat_n'=>0,'sat'=>0,'pos'=>0,'neg'=>0,'neu'=>0];
         $cur=$cur->modify('+1 '.$unit);
     }
-    $rows=$wpdb->get_results('SELECT kind,score,sentiment,created FROM '.cw_table().' WHERE '.cw_feedback_where($org,$extra+['from'=>$from,'to'=>$to]));
+    $rows=$wpdb->get_results('SELECT kind,score,sentiment,created FROM '.cw_table().' WHERE '.cw_feedback_where($org,$extra+['from'=>$query_start,'to'=>$to]));
     $keys=array_keys($buckets);
     foreach($rows as $r){
         $d=substr($r->created,0,10);
@@ -182,8 +186,9 @@ function cw_trend($org,$from,$to,$extra=[]){
     // A day holds only a handful of scores, so daily points plot the NPS of the 7 days ending that day.
     if($unit==='day'){
         $orig=$points;
+        $points=array_slice($orig,6);
         foreach($points as $i=>&$p){
-            $win=array_slice($orig,max(0,$i-6),min(7,$i+1));
+            $win=array_slice($orig,$i,7);
             $n=array_sum(array_column($win,'nps_n'));
             $p['nps_day']=$p['nps'];
             $p['nps']=$n?cw_nps(array_sum(array_column($win,'prom')),array_sum(array_column($win,'det')),$n):null;
@@ -194,14 +199,14 @@ function cw_trend($org,$from,$to,$extra=[]){
     return ['unit'=>$unit,'points'=>$points,'rolling'=>$unit==='day'];
 }
 /* Per topic: mentions, share of negative comments, NPS among mentions and the change in mentions from the previous range. */
-function cw_topic_stats($org,$from,$to){
+function cw_topic_stats($org,$from,$to,$extra=[]){
     global $wpdb;
     [$pf,$pt]=cw_prev_range($from,$to);
     $topics=cw_topics($org);
     $stat=[];
     foreach($topics as $k=>$t)$stat[$k]=['key'=>$k,'name'=>$t['name'],'color'=>$t['color'],'n'=>0,'prev'=>0,'neg'=>0,'pos'=>0,'nps_n'=>0,'prom'=>0,'det'=>0];
     foreach([[$from,$to,'n'],[$pf,$pt,'prev']] as [$f,$t2,$col]){
-        $rows=$wpdb->get_results('SELECT topics,sentiment,kind,score FROM '.cw_table().' WHERE '.cw_feedback_where($org,['from'=>$f,'to'=>$t2])." AND topics<>''");
+        $rows=$wpdb->get_results('SELECT topics,sentiment,kind,score FROM '.cw_table().' WHERE '.cw_feedback_where($org,$extra+['from'=>$f,'to'=>$t2])." AND topics<>''");
         foreach($rows as $r)foreach(cw_row_topics($r) as $k){
             if(!isset($stat[$k]))continue;
             $stat[$k][$col]++;
@@ -220,11 +225,11 @@ function cw_topic_stats($org,$from,$to){
     usort($stat,fn($a,$b)=>$b['n']<=>$a['n']);
     return $stat;
 }
-function cw_group_counts($org,$from,$to,$col){
+function cw_group_counts($org,$from,$to,$col,$extra=[]){
     global $wpdb;
     if(!in_array($col,['channel','location'],true))return [];
     $rows=$wpdb->get_results("SELECT $col g, COUNT(*) n, SUM(kind='nps') nps_n, SUM(kind='nps' AND score>=9) prom, SUM(kind='nps' AND score<=6) det, SUM(sentiment=-1) neg
-        FROM ".cw_table().' WHERE '.cw_feedback_where($org,['from'=>$from,'to'=>$to])." GROUP BY $col ORDER BY n DESC");
+        FROM ".cw_table().' WHERE '.cw_feedback_where($org,$extra+['from'=>$from,'to'=>$to])." GROUP BY $col ORDER BY n DESC");
     return array_map(fn($r)=>['g'=>$r->g,'n'=>(int)$r->n,'nps'=>$r->nps_n?cw_nps($r->prom,$r->det,$r->nps_n):null,'neg_pct'=>$r->n?(int)round($r->neg/$r->n*100):0],$rows);
 }
 // NPS segment of a single row: promoter, passive or detractor (CSAT 5 / 3-4 / 1-2). Text-only rows have none.
