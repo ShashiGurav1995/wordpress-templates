@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 280">
+<ellipse cx="132" cy="260" rx="97" ry="9" fill="#1a1844" opacity=".15"/>
+<g stroke="#15172c" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="#fff">
+<!-- legs and trainers -->
+<path d="M111 182q-3 23-30 56m42-52q34 15 36 48" stroke-width="12" fill="none"/>
+<g transform="rotate(6 73 242)">
+<path d="M100 237q9 9 5 20Q41 268 24 253q-2-23 30-20l20-12q11 10 22 6Z" fill="#405aff"/>
+<path d="M24 247q18 11 81 3l1 8q-50 11-84-2Z"/><path d="M25 248q4-20 29-14l5 19q-20 2-34-5Z"/>
+<path d="m59 231 5 6m2-11 5 6" stroke="white"/></g>
+<g transform="rotate(-5 174 244)">
+<path d="M143 231q14 5 24-9l24 9q33-3 33 21l-79 5q-8-5-2-26Z" fill="#405aff"/>
+<path d="M141 250q48 4 83-5l1 10q-32 9-84 4Z"/><path d="M193 250q1-14 7-19 18-1 24 14Z"/>
+<path d="m186 230-6 7m-3-11-5 7" stroke="white"/></g>
+<!-- arms -->
+<path d="M148 139q69 5 43 53M99 143Q49 175 35 125" fill="none" stroke-width="11"/>
+<g transform="rotate(14 135 128)">
+<rect x="89" y="12" width="87" height="72" rx="20" fill="#ff807d"/>
+<path d="M154 13q21 1 21 24v19h-16q9-28-5-43Z" stroke="none" fill="#fa525b"/>
+<path d="M101 36q0-11 11-11" fill="none" stroke="#ffc1af" stroke-width="7"/>
+<path d="M89 53h87v112l-43 58-44-58Z" fill="#ffcd39"/>
+<path d="M154 59h21v105l-20 20Z" fill="#ff9f13" stroke="none"/>
+<path d="M97 58v97" stroke="#ffed8f" stroke-width="7"/>
+<rect x="85" y="49" width="95" height="27" rx="6" fill="#c8d5f9"/>
+<path d="M89 58h88" stroke="#fff" stroke-width="4"/><path d="M95 69h76" stroke-width="2"/>
+<path d="M89 165q11-17 23 0 18-24 39 0 13-17 25 0l-39 55q-4 6-9 0Z" fill="#ffe2b4"/>
+<path d="m114 199 16 22q3 4 7-1l15-22q-19 7-38 1Z" fill="#15172c"/>
+<!-- face -->
+<g fill="#15172c" stroke="none"><ellipse cx="109" cy="108" rx="6.4" ry="13"/><ellipse cx="136" cy="105" rx="6.4" ry="13"/>
+<g fill="white"><circle cx="107" cy="103" r="2.4"/><circle cx="134" cy="100" r="2.4"/></g>
+<g fill="#ff8470"><ellipse cx="101" cy="127" rx="7" ry="4"/><ellipse cx="149" cy="121" rx="8" ry="4"/></g></g>
+<path d="M113 128q14 1 27-6-1 17-12 19-10 1-15-13Z" fill="#15172c"/>
+<path d="M120 137q4-7 15-5-6 13-15 5Z" fill="#ff8883" stroke="none"/>
+<path d="M103 88q5-4 11-2m16-2q6-3 11 0" fill="none" stroke-width="2.7"/></g>
+<!-- gloves -->
+<g transform="rotate(-21 36 117)"><rect x="12" y="125" width="38" height="13" rx="6"/>
+<path d="M19 126Q4 114 13 100l2-22q4-15 13-5l2 22q16-7 21 6l8-6q13 0 4 16l-17 15Z"/>
+<path d="M28 95q-10 24 5 18 5 4 12-1m-11-16-2 12m12-11-2 10m13-8q-10 6-5 15" fill="none" stroke-width="2.4"/></g>
+<g transform="rotate(28 189 194)"><rect x="173" y="181" width="35" height="13" rx="6"/>
+<path d="M178 194q-17 5-11 21 5 8 11 1 6 12 16 9 12 4 16-10 2-13-7-21Z"/><path d="M178 216v-7m10 13-1-10m11 12-1-10" fill="none" stroke-width="2.4"/></g>
+<path d="M27 59 17 47m24 9-2-15M15 70 4 65" fill="none"/>
+</g></svg>

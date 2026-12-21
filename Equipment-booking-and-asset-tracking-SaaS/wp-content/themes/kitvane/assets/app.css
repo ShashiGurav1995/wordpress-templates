@@ -1,0 +1,93 @@
+.auth{display:flex;align-items:center;flex-direction:column;min-height:100svh;padding:45px 16px 72px;background:linear-gradient(#ffffff66,transparent),#f7f4ee}
+.auth .logo{margin-bottom:34px}
+.auth .card{width:min(100%,464px);padding:36px;box-shadow:0 18px 65px #24427826;animation:arrive .5s ease}
+.auth h1,.desk h1{font-size:36px}
+.auth p{margin:10px 0 22px;font-size:15px}
+.auth form a,.alternate a,.danger{color:var(--blue);font-weight:650}
+.auth .alternate{text-align:center;margin-top:20px}
+.auth .alternate,.auth .bar,.auth .bar label{font-size:14px}
+.app-shell{min-height:100svh;display:grid;grid-template-columns:242px minmax(0,1fr);background:#f7f6f2}
+.side{border-right:1px solid var(--line);padding:32px 18px;display:flex;flex-direction:column;background:#fff;gap:30px}
+.side .logo{font-size:25px;padding-left:10px}
+.side .logo img{width:34px}
+.org,.user,.desk{overflow-wrap:anywhere}
+.org,.tab-list a,.user a{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:15px;font-weight:600;border-radius:10px}
+.org{background:var(--soft)}
+.tab-list a,.user a{color:var(--muted);margin-bottom:6px}
+.tab-list a.active,.tab-list a:hover,.user a:hover{background:var(--shade);color:var(--blue)}
+.tab-list b{margin-left:auto;font-size:12px;background:var(--blue);padding:2px 6px;color:white;border-radius:7px}
+.user{margin-top:auto;padding:22px 12px 0;border-top:1px solid var(--line)}
+.user small{display:block}
+.user a{margin:14px 0 0 -12px}
+.desk{width:min(100%,1250px);margin:0 auto;padding:48px clamp(25px,4vw,60px)}
+.title{margin-bottom:34px;gap:10px}
+.desk .card{margin:18px 0;box-shadow:0 4px 15px #0b284705}
+.desk .btn{font-size:15px;min-height:44px;padding:12px 20px}
+.desk .light{border:1px solid var(--line)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.metrics a.card{padding:22px;margin-top:0}
+.metrics a:hover{transform:translateY(-3px);border-color:#aec2f8}
+.metrics span{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--muted);font-weight:600}
+.metrics .icon,.empty .icon{color:var(--blue)}
+.metrics strong{font-size:36px;letter-spacing:-.05em;display:block;margin-top:10px}
+.list{padding:0;overflow:hidden}
+.review-line{display:flex;align-items:center;gap:16px;padding:22px 26px}
+.review-line+.review-line,.member{border-top:1px solid var(--line)}
+.review-line:hover,.fresh{background:#edf4ff}
+.review-line>div{flex:1}
+.review-line .stars{margin:5px 0}
+.review-line small{display:inline-block;margin-top:5px}
+.empty{text-align:center;padding:65px 10px}
+.empty svg,.empty h3,.empty p{margin:0 auto 14px}
+.inline{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.inline input,.inline select{flex:1;width:auto!important;margin:0!important}
+.inline input{flex-basis:210px}
+.inline select{min-width:145px}
+.danger{color:#bd3243}
+.member{padding:18px 0 0;gap:12px;flex-wrap:wrap}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.verbatim{white-space:pre-wrap;color:var(--ink)}
+.desk .plans{gap:14px;margin-top:8px}
+.desk .plans article{padding:22px}
+.desk .plans li{font-size:14px}
+.desk .plans p{font-size:15px}
+.desk .plans .btn{white-space:normal}
+@media(max-width:1120px){
+.metrics{grid-template-columns:repeat(2,1fr);margin-bottom:25px}
+.metrics a.card{margin:0;padding:18px}
+.desk .plans{grid-template-columns:1fr}
+.desk .plans p{min-height:auto}
+}
+@media(max-width:850px){
+.app-shell{display:block}.side{padding:18px 4% 0;gap:16px;display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line)}
+.org{display:none}.side .logo{padding:0}.user{grid-area:1/2;padding:0;border:none}.user a{margin:0;padding:6px}
+.user strong,.user small{display:none}
+.tab-list{display:flex;grid-column:span 2;gap:2px;overflow:auto}
+.tab-list a{font-size:14px;padding:10px;white-space:nowrap}
+.desk{padding:30px 4%}.desk h1{font-size:29px}.title{margin-bottom:22px}
+.desk .bar h3{font-size:20px}.desk .btn{padding:10px 14px;font-size:14px}
+.desk .card.stack{padding:20px}
+}
+@media(max-width:550px){
+.auth .card{padding:24px}.auth h1{font-size:30px}
+.metrics{gap:10px}.metrics a.card{padding:13px}.metrics strong{font-size:27px}.metrics span{font-size:12px;gap:6px}
+.review-line{padding:18px 14px;gap:6px;font-size:14px}
+.review-line .i-chevron-right{display:none}
+.desk .pair{grid-template-columns:1fr}.desk .inline{gap:10px}.desk input,.desk textarea,.desk select,.auth input{font-size:16px}
+}
+.app-shell .review-line{justify-content:space-between}
+.app-shell .review-line>div:last-child{flex:none}
+.app-shell .review-line .stack{gap:5px}
+.desk .inline .text-link{font-size:15px}
+.desk .btn.light{background:white}
+.auth{background:linear-gradient(130deg,#faf8ef,#ffe6d4)}
+@media(max-width:720px){.app-shell .review-line{flex-direction:column;align-items:start;gap:14px}.desk .title h1{font-size:24px}.desk .title .btn{font-size:13px;padding:10px}.desk .title .btn svg{display:none}.desk .card.stack{min-width:0}.desk .pair input{min-width:0}}
+.desk .schedule{padding:0;overflow:auto}
+.schedule table{border-collapse:collapse;width:100%;min-width:890px;text-align:left;font-size:14px;table-layout:fixed}
+.schedule td,.schedule th{padding:9px;border:1px solid var(--line);vertical-align:top}
+.schedule th{background:#fcfbf8}
+.schedule th:first-child{position:sticky;left:0;width:135px}
+.schedule .this-day,.review-line:target{background:#fff7ea}
+.schedule .add{display:grid;min-height:42px;place-items:center;color:#776f65;border-radius:7px}
+.schedule .add:hover{background:#f1efe9}
+.schedule .block{display:block;padding:7px;color:#873f1c;background:#ffe5cf;border-radius:6px;font-size:12px;font-weight:600;margin-bottom:3px}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+<g id="art0" stroke="#17182a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-12 40 40)">
+<path fill="#425df6" d="M17 32v22q21 17 46 0V33Z"/><path fill="#253dbe" d="M18 40v14l7 4V40Z" stroke="none"/>
+<path fill="#637aff" d="m3 30 37-16 37 16-37 16Z"/><path d="M39 30 12 41v16" fill="none"/><ellipse cx="39" cy="30" rx="4" ry="2.5" fill="#ffe07d"/>
+<path fill="#ffbd22" d="m8 66 2-11h4l3 11Z"/><circle cx="12" cy="54" r="3" fill="#ffe859"/>
+</g>
+<g id="art1" stroke="#19182a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="36" cy="44" r="30" fill="#ff866d"/><circle cx="36" cy="44" r="22" fill="#fff"/><circle cx="36" cy="44" r="14" fill="#ff755e"/><circle cx="36" cy="44" r="6" fill="#fff"/>
+<path d="M36 44 68 10"/><path d="m55 24 1-10L68 3v10l9 1-11 11Z" fill="#ffcc37"/></g>
+<g id="art2" stroke="#19182a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(9 40 40)">
+<path d="M13 47H64V66H13Q1 56 13 47Z" fill="#57d8b0"/><path d="M22 50H69Q65 57 69 63H22Z" fill="#fff"/>
+<path d="M69 30H18V48H69Q81 38 69 30Z" fill="#ffaf58"/><path d="M58 34H14Q19 39 14 45H58Z" fill="#fff"/>
+<path d="M14 12H65V30H14Q2 22 14 12Z" fill="#9873f7"/><path d="M24 16H68Q64 21 68 27H24Z" fill="#fff"/><path d="M46 21v17l5-4 5 4V21Z" fill="#ffcb32"/></g>
+<g id="art3" stroke="#19182a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="m60 7-40 58m45-54a35 35 0 0 1-42 58m17 5V63m-16 12h32" fill="none" stroke-width="4"/>
+<circle cx="39" cy="35" r="28" fill="#51c2ff"/><path fill="#63dca5" d="M14 23q8-16 27-16l-3 9-12 7-2 6 6 4 4 9-9 2-7-9-7-4Zm48-4q9 14 1 30H53l-4-9-7-1 2-10 8-5Z"/><path d="m39 63-6-10 7-7 9 4-1 11Z" fill="#63dca5"/></g>
+<g id="art4" stroke="#19182a" stroke-width="3"><rect x="17" y="8" width="46" height="64" rx="7" fill="#ffcb4c"/><rect x="24" y="16" width="32" height="13" fill="white"/><path d="M26 40h28M26 49h28M26 58h28" stroke-dasharray="5 6" stroke-width="5"/></g>
+<g id="art5" stroke="#19182a" stroke-width="3"><path d="M10 9h60v45H37L20 70V54H10Z" fill="#c5b0ff"/><path d="M21 25h38M21 39h26"/></g>
+<g id="art6"><use href="#art0"/></g>
+</svg>
