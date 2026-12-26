@@ -266,6 +266,7 @@ h1, h2, h3 { font-weight: 640; letter-spacing: -.035em; line-height: 1.12; }
 	.hero__in, .pockets, .clock__in, .share__in, .twocol, .asks { grid-template-columns: minmax(0, 1fr); gap: 2.6rem; }
 	.hero__in { padding-block: 2.4rem 3.5rem; }
 	.hero__text { padding-top: 0; }
+	.pockets__pic { margin-right: 22px; }
 	.helper { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
 	.helper dl div { justify-content: flex-start; }
 }

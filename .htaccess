@@ -1,0 +1,9 @@
+# The theme folders contain theme entry points, not WordPress front controllers.
+# Only use a local preview where it exists and there is no native installation.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^localhost(:[0-9]+)?$ [NC]
+RewriteCond %{DOCUMENT_ROOT}/wordpress-templates/$1/wp-config.php !-f
+RewriteCond %{DOCUMENT_ROOT}/template-previews/$1/wp-config.php -f
+RewriteRule ^(cardamemo|cuspwell|daymoss|dosedial|farstill|fridgeworthy|gatebell|hourloom|houselights|kindlatch|kinporch|ladlewise|lampdown|lamplane|limbary|matfolk|mendstride|nearvein|nestweeks|nextward|noonfold|papertuck|porchbell|vialane|warmchair|waywide)(?:/(.*))?$ /template-previews/$1/$2 [R=302,L]
+</IfModule>

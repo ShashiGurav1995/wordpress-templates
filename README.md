@@ -4,6 +4,8 @@ Start Apache and MySQL in WampServer, then use the local preview links below. Ea
 
 ## Local previews
 
+See the [26 December preview and test report](template-checks-2026-12-26.md) for the new education, health and wellness sites.
+
 The catalog uses the WordPress installation folder for each link. Some projects keep WordPress one level below the project root.
 
 | Template | Theme | Local database |
