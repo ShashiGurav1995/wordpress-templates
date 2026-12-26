@@ -1,0 +1,3 @@
+# Keep the catalog and stored WooCommerce URLs working after the core move.
+RewriteEngine On
+RewriteRule ^hearth-hollow/(.*)$ /wordpress-templates/hearth-hollow/$1 [L]
