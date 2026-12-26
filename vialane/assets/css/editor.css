@@ -1,0 +1,9 @@
+:root {
+	--ink: #0c1f33; --paper: #fff; --ice: #e8f1f6; --soft: #4d6176; --line: #cbd9e3;
+	--lavender: #8b55cf; --gold: #e3a92b; --grey: #8b949e; --sky: #63b4ea; --green: #2f9e6e; --redcap: #d9402e; --cup: #f1d15e;
+	--act: #0c1f33; --on-act: #fff; --focus: #8b55cf; --btn-radius: 8px;
+	--display: "Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif; --body: "Sofia Sans Variable", "Segoe UI", sans-serif;
+	--cpk-ink: var(--ink); --cpk-soft: var(--soft); --cpk-line: var(--line); --cpk-tint: var(--ice); --cpk-accent: var(--ink); --cpk-radius: 12px; --cpk-field-radius: 8px;
+}
+body { font-family: var(--body); color: var(--ink); background: var(--paper); line-height: 1.6; }
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.1; }

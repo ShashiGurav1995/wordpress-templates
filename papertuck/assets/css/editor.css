@@ -1,0 +1,9 @@
+:root {
+	--ink: #141a42; --paper: #fff; --carbon: #1c2f9e; --desk: #edf2ff; --soft: #525a80; --line: #ccd4ee;
+	--canary: #ffe76b; --pink: #ffb9cd; --green: #bfe8c6; --blue: #c4dcff;
+	--act: #1c2f9e; --on-act: #fff; --focus: #d6336c; --btn-radius: 3px;
+	--display: "Hepta Slab Variable", Rockwell, Georgia, serif; --body: "Public Sans Variable", "Segoe UI", sans-serif;
+	--cpk-ink: var(--ink); --cpk-soft: var(--soft); --cpk-line: var(--line); --cpk-tint: var(--desk); --cpk-accent: var(--carbon); --cpk-radius: 4px; --cpk-field-radius: 3px;
+}
+body { font-family: var(--body); color: var(--ink); background: var(--paper); line-height: 1.6; }
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.1; }

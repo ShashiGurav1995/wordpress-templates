@@ -11,4 +11,9 @@ function orrisi_menu() {
     }
     echo '</ul>';
 }
+function orrisi_page_url( $slug ) {
+    $page = get_page_by_path( $slug );
+    return $page && 'publish' === $page->post_status ? get_permalink( $page ) : '';
+}
+
 function orrisi_meta(){if(is_front_page())echo '<meta name="description" content="Ethical skincare ingredients with clear sourcing, considered formulas and honest skin support.">' . "\n";}add_action('wp_head','orrisi_meta',2);

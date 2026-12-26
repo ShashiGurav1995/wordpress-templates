@@ -1,0 +1,562 @@
+{
+	"name": "Lampdown",
+	"tagline": "Learn how sleep works, keep a diary, and find help when you need it",
+	"profile": {
+		"kind": "sleep",
+		"provider": {
+			"one": "specialist",
+			"many": "specialists",
+			"slug": "specialists"
+		},
+		"service": {
+			"one": "service",
+			"many": "services",
+			"slug": "sleep-help"
+		},
+		"city": {
+			"one": "city",
+			"many": "cities",
+			"slug": "sleep-specialists-in"
+		},
+		"visit": "appointment",
+		"price_unit": "first visit",
+		"modes": {
+			"video": "Video call",
+			"clinic": "At the practice"
+		},
+		"classes": false,
+		"schema": "MedicalBusiness",
+		"for_whom": {
+			"me": "Me",
+			"child": "My child",
+			"other": "Someone I care for"
+		},
+		"features": {
+			"checked": "Qualification checked",
+			"cbti": "Trained in CBT-I",
+			"doctor": "Can order tests",
+			"evening": "Evening times",
+			"children": "Works with children",
+			"diary": "Reviews your diary"
+		},
+		"intake": [
+			{
+				"id": "trouble",
+				"label": "What is the main trouble?",
+				"type": "many",
+				"options": [
+					"Falling asleep",
+					"Waking at night",
+					"Waking too early",
+					"Sleepy in the day",
+					"Snoring",
+					"Shift work"
+				]
+			},
+			{
+				"id": "long",
+				"label": "How long has it been going on?",
+				"type": "choice",
+				"options": [
+					"Under a month",
+					"One to three months",
+					"Longer"
+				]
+			},
+			{
+				"id": "breath",
+				"label": "Has anyone noticed you stop breathing or gasp in your sleep?",
+				"type": "choice",
+				"options": [
+					"Yes",
+					"No",
+					"Not sure"
+				]
+			},
+			{
+				"id": "drive",
+				"label": "Have you nearly fallen asleep while driving?",
+				"type": "choice",
+				"options": [
+					"Yes",
+					"No"
+				]
+			},
+			{
+				"id": "medicines",
+				"label": "Medicines and sleep aids",
+				"type": "long"
+			},
+			{
+				"id": "diary",
+				"label": "Paste your diary summary here, if you have one",
+				"type": "long"
+			}
+		],
+		"consents": [
+			{
+				"id": "gp",
+				"label": "Share a summary with my regular doctor",
+				"text": "I agree that the specialist may send a short summary to my regular doctor after the appointment.",
+				"required": false,
+				"version": 1
+			}
+		]
+	},
+	"services": [
+		{
+			"slug": "first-consultation",
+			"name": "First consultation",
+			"text": "A long first conversation about your nights, days, health and habits, ending in a plan.",
+			"low": 80,
+			"high": 250,
+			"minutes": 50,
+			"affects": "Doctors charge more than coaches. Video visits can cost less."
+		},
+		{
+			"slug": "insomnia-programme",
+			"name": "Insomnia programme (CBT-I)",
+			"text": "Cognitive behavioural therapy for insomnia: a structured course that changes the habits and worries that keep insomnia going.",
+			"low": 600,
+			"high": 1600,
+			"minutes": 50,
+			"affects": "Number of sessions, usually four to eight, and whether it is one-to-one or in a group."
+		},
+		{
+			"slug": "sleep-apnoea-check",
+			"name": "Sleep apnoea check",
+			"text": "Finds out whether your breathing stops and starts at night, often with a test you take home.",
+			"low": 200,
+			"high": 1200,
+			"minutes": 40,
+			"affects": "A home test costs much less than a night in a sleep clinic."
+		},
+		{
+			"slug": "shift-work-plan",
+			"name": "Shift work plan",
+			"text": "A light, nap and sleep schedule built around your rota.",
+			"low": 90,
+			"high": 220,
+			"minutes": 45,
+			"affects": "How often your shifts change, and follow-up visits."
+		},
+		{
+			"slug": "childrens-sleep",
+			"name": "Children’s sleep",
+			"text": "Help with bedtime battles, night waking and early rising.",
+			"low": 90,
+			"high": 260,
+			"minutes": 50,
+			"affects": "Whether a home visit is included."
+		}
+	],
+	"providers": [
+		{
+			"name": "Dr. Helen Marsh",
+			"photo": "marsh.jpg",
+			"credential": "MD, Sleep medicine",
+			"headline": "Snoring, gasping and the kind of tired that coffee does not fix.",
+			"area": "Medical quarter",
+			"address": "9 Beacon Road",
+			"city": 1,
+			"languages": "English",
+			"since": 2005,
+			"price": 220,
+			"slot": 40,
+			"services": {
+				"first-consultation": 220,
+				"sleep-apnoea-check": 480
+			},
+			"hours": {
+				"124": "09:00-12:30, 13:30-17:00"
+			},
+			"modes": [
+				"clinic",
+				"video"
+			],
+			"features": [
+				"checked",
+				"doctor"
+			],
+			"about": "Many of my patients were sent by the person who sleeps next to them. We talk, we test at home if we can, and we go through the results together.",
+			"colour": "#C9C3F2"
+		},
+		{
+			"name": "Yvonne Grant",
+			"photo": "grant.jpg",
+			"credential": "Clinical psychologist, CBT-I",
+			"headline": "Insomnia that has outlived every tip you have tried.",
+			"area": "Northside",
+			"address": "21 Lantern Street",
+			"city": 2,
+			"languages": "English",
+			"since": 2001,
+			"price": 160,
+			"slot": 50,
+			"services": {
+				"first-consultation": 160,
+				"insomnia-programme": 1100
+			},
+			"hours": {
+				"1235": "13:00-20:00"
+			},
+			"modes": [
+				"video",
+				"clinic"
+			],
+			"features": [
+				"checked",
+				"cbti",
+				"evening",
+				"diary"
+			],
+			"about": "You already know about caffeine and screens. We will work on the part that keeps insomnia going: long hours in bed, and the dread of another bad night.\n\nIt is a course, and there is homework.",
+			"colour": "#F6C9A8"
+		},
+		{
+			"name": "Dr. Emil Weiss",
+			"photo": "weiss.jpg",
+			"credential": "MD, Neurology and sleep",
+			"headline": "Restless legs, sleep-talking and nights that do not add up.",
+			"area": "Riverside",
+			"address": "3 Quiet Lane",
+			"city": 1,
+			"languages": "English, German",
+			"since": 2004,
+			"price": 240,
+			"slot": 40,
+			"services": {
+				"first-consultation": 240,
+				"sleep-apnoea-check": 520
+			},
+			"hours": {
+				"235": "09:00-12:30, 13:30-17:00"
+			},
+			"modes": [
+				"clinic"
+			],
+			"features": [
+				"checked",
+				"doctor",
+				"diary"
+			],
+			"about": "Bring a video if someone can take one. It often tells me more than an hour of questions.",
+			"colour": "#BFD9E8"
+		},
+		{
+			"name": "Kofi Osei",
+			"photo": "osei.jpg",
+			"credential": "Occupational therapist, Sleep coach",
+			"headline": "Rotas, night shifts and new-parent chaos.",
+			"area": "Docklands",
+			"address": "Unit 2, Harbour House",
+			"city": 3,
+			"languages": "English, Twi",
+			"since": 2014,
+			"price": 95,
+			"slot": 45,
+			"services": {
+				"first-consultation": 95,
+				"shift-work-plan": 140
+			},
+			"hours": {
+				"12345": "13:00-20:00"
+			},
+			"modes": [
+				"video",
+				"clinic"
+			],
+			"features": [
+				"checked",
+				"evening",
+				"diary"
+			],
+			"about": "I worked nights in a hospital for six years. I will not tell you to go to bed at ten. We will build something that fits the rota you actually have.",
+			"colour": "#FFE2A0"
+		},
+		{
+			"name": "Anna Lowry",
+			"photo": "lowry.jpg",
+			"credential": "Children’s nurse, Sleep practitioner",
+			"headline": "Kind, workable bedtimes for families with small children.",
+			"area": "Elm Park",
+			"address": "15 Elm Park Road",
+			"city": 4,
+			"languages": "English, Irish",
+			"since": 2012,
+			"price": 110,
+			"slot": 50,
+			"services": {
+				"first-consultation": 110,
+				"childrens-sleep": 170
+			},
+			"hours": {
+				"1234": "09:30-14:30"
+			},
+			"modes": [
+				"video",
+				"clinic"
+			],
+			"features": [
+				"checked",
+				"children",
+				"diary"
+			],
+			"about": "No single method, no guilt. We choose something you can keep doing at three in the morning.",
+			"colour": "#F3C6CF"
+		},
+		{
+			"name": "Leena Patel",
+			"photo": "patel.jpg",
+			"credential": "Psychotherapist, CBT-I",
+			"headline": "Worry that waits until the light goes out.",
+			"area": "Old Town",
+			"address": "8 Almond Court",
+			"city": 2,
+			"languages": "English, Gujarati, Hindi",
+			"since": 2016,
+			"price": 130,
+			"slot": 50,
+			"services": {
+				"first-consultation": 130,
+				"insomnia-programme": 920
+			},
+			"hours": {
+				"2456": "09:00-12:30, 13:30-17:00"
+			},
+			"modes": [
+				"video"
+			],
+			"features": [
+				"checked",
+				"cbti",
+				"diary"
+			],
+			"about": "Sleep and anxiety feed each other. We take them apart gently, one night at a time.",
+			"colour": "#CDE5CF"
+		}
+	],
+	"reviews": [
+		[
+			"Yvonne Grant",
+			"Mark E.",
+			5,
+			"Week two was hard. By week six I was sleeping through most nights for the first time in years."
+		],
+		[
+			"Dr. Helen Marsh",
+			"Judith C.",
+			5,
+			"Clear, unhurried, and she explained the test results with drawings."
+		],
+		[
+			"Kofi Osei",
+			"Nurse R.",
+			5,
+			"Finally a plan that works with nights. Dark glasses on the way home made me laugh, but I use them."
+		],
+		[
+			"Leena Patel",
+			"Tom V.",
+			4,
+			"Helpful and warm. I would have liked a longer first session."
+		],
+		[
+			"Dr. Emil Weiss",
+			"Ingrid H.",
+			4,
+			"Very thorough. It took a while to get an appointment."
+		],
+		[
+			"Anna Lowry",
+			"Beth and Sam",
+			5,
+			"She never made us feel like bad parents. Bedtime takes twenty minutes now."
+		],
+		[
+			"Yvonne Grant",
+			"Louis P.",
+			3,
+			"Good method, but be ready for the homework. I dropped out halfway."
+		]
+	],
+	"requests": [
+		{
+			"name": "Carla Mendes",
+			"status": "requested",
+			"for": "me",
+			"intake": {
+				"trouble": [
+					"Falling asleep",
+					"Waking at night"
+				],
+				"long": "Longer",
+				"breath": "No",
+				"drive": "No",
+				"medicines": "None",
+				"diary": "14 nights: average 5 h 40 min asleep, 72% efficiency, usual bedtime 23:10."
+			},
+			"messages": [
+				[
+					"guest",
+					"I have tried apps and herbal tea. Do I need a referral?"
+				]
+			]
+		},
+		{
+			"name": "Peter Vance",
+			"status": "requested",
+			"for": "other",
+			"intake": {
+				"trouble": [
+					"Snoring"
+				],
+				"breath": "Yes",
+				"drive": "Yes"
+			},
+			"messages": [
+				[
+					"guest",
+					"My husband stops breathing in his sleep. Could we be seen soon?"
+				]
+			]
+		},
+		{
+			"name": "Nadia Farouk",
+			"status": "confirmed",
+			"for": "me",
+			"intake": {},
+			"messages": []
+		},
+		{
+			"name": "Will Tanner",
+			"status": "confirmed",
+			"for": "me",
+			"intake": {
+				"trouble": [
+					"Shift work"
+				],
+				"long": "Longer"
+			},
+			"messages": [
+				[
+					"guest",
+					"My rota changes every two weeks."
+				],
+				[
+					"staff",
+					"Please bring the next month’s rota and we will plan around it."
+				]
+			]
+		},
+		{
+			"name": "June Abbott",
+			"status": "requested",
+			"for": "child",
+			"intake": {},
+			"messages": []
+		}
+	],
+	"stock": {
+		"room.jpg": [
+			6753357,
+			"Woman lying in bed under a blanket"
+		]
+	},
+	"posts": [
+		{
+			"slug": "cbti-or-sleeping-pills",
+			"title": "CBT-I or sleeping pills: what is the difference?",
+			"excerpt": "Two common treatments for insomnia compared: how each works, how long it takes and what to ask your doctor.",
+			"category": "Compare treatments",
+			"image": "guide-help.jpg",
+			"alt": "Pillow in a dim wood-panelled room"
+		},
+		{
+			"slug": "why-you-wake-at-3am",
+			"title": "Why you wake at 3am, and what to do in the next ten minutes",
+			"excerpt": "Waking in the night is normal. Lying there fighting it is the part you can change.",
+			"category": "Night waking",
+			"image": "guide-night.jpg",
+			"alt": "Window seat with lanterns on a winter evening"
+		},
+		{
+			"slug": "bedroom-that-helps-you-sleep",
+			"title": "A bedroom that helps you sleep, without buying much",
+			"excerpt": "Dark, cool, quiet and boring. A one-evening checklist, cheapest things first.",
+			"category": "Your room",
+			"image": "guide-room.jpg",
+			"alt": "Calm wooden bedroom with sea view"
+		}
+	],
+	"pages": {
+		"home": {
+			"title": "Home",
+			"pattern": "lampdown/home",
+			"template": "page-sections",
+			"excerpt": "Free sleep diary, plain guides to how sleep works, and a directory of sleep specialists you can book online."
+		},
+		"diary": {
+			"title": "Sleep diary",
+			"template": "page-wide",
+			"pattern": "lampdown/diary",
+			"excerpt": "Log last night in a minute. Everything stays in your own browser."
+		},
+		"book": {
+			"title": "Book an appointment",
+			"template": "page-wide",
+			"pattern": "lampdown/book",
+			"excerpt": ""
+		},
+		"my-booking": {
+			"title": "My booking",
+			"template": "page-wide",
+			"pattern": "lampdown/my-booking",
+			"excerpt": ""
+		},
+		"for-specialists": {
+			"title": "List your practice",
+			"pattern": "lampdown/join",
+			"template": "page-wide",
+			"excerpt": "Join the Lampdown directory of sleep specialists."
+		},
+		"workspace": {
+			"title": "Workspace",
+			"template": "page-wide",
+			"pattern": "lampdown/workspace",
+			"excerpt": ""
+		},
+		"compare": {
+			"title": "Compare sleep specialists",
+			"template": "page-wide",
+			"pattern": "lampdown/compare",
+			"excerpt": "Approach, price, rating and next free time, in one table."
+		},
+		"prices": {
+			"title": "What sleep help costs",
+			"template": "page-wide",
+			"pattern": "lampdown/prices",
+			"excerpt": "Usual prices for consultations, insomnia programmes and sleep apnoea tests."
+		},
+		"reviews": {
+			"title": "Reviews of sleep specialists",
+			"template": "page-wide",
+			"pattern": "lampdown/reviews",
+			"excerpt": "Every review comes from a completed appointment."
+		},
+		"about": {
+			"title": "About Lampdown",
+			"pattern": "lampdown/about",
+			"excerpt": ""
+		},
+		"guides": {
+			"title": "Learn",
+			"excerpt": ""
+		},
+		"privacy": {
+			"title": "Privacy",
+			"pattern": "lampdown/privacy",
+			"excerpt": "What we store when you book, why, and how to have it removed."
+		}
+	}
+}

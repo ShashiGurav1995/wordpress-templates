@@ -1,0 +1,696 @@
+{
+	"name": "Nestweeks",
+	"tagline": "Prenatal classes for every week of pregnancy",
+	"profile": {
+		"kind": "prenatal",
+		"provider": {
+			"one": "teacher",
+			"many": "teachers",
+			"slug": "teachers"
+		},
+		"service": {
+			"one": "class type",
+			"many": "class types",
+			"slug": "classes-about"
+		},
+		"city": {
+			"one": "city",
+			"many": "cities",
+			"slug": "prenatal-classes-in"
+		},
+		"class": {
+			"one": "class",
+			"many": "classes",
+			"slug": "class"
+		},
+		"visit": "class",
+		"price_unit": "private session",
+		"modes": {
+			"room": "In a room",
+			"video": "Live online",
+			"home": "At your home"
+		},
+		"classes": true,
+		"schema": "HealthAndBeautyBusiness",
+		"for_whom": {
+			"me": "Me",
+			"couple": "Me and a partner",
+			"other": "Someone I support"
+		},
+		"features": {
+			"checked": "Registration checked",
+			"midwife": "Practising midwife",
+			"partner": "Partners welcome",
+			"twins": "Experience with twins",
+			"csection": "Covers caesarean birth",
+			"evening": "Evening or weekend times"
+		},
+		"intake": [
+			{
+				"id": "due",
+				"label": "Due date",
+				"type": "date"
+			},
+			{
+				"id": "first",
+				"label": "Is this your first baby?",
+				"type": "choice",
+				"options": [
+					"Yes",
+					"No",
+					"Prefer not to say"
+				]
+			},
+			{
+				"id": "twins",
+				"label": "How many babies?",
+				"type": "choice",
+				"options": [
+					"One",
+					"Two or more"
+				]
+			},
+			{
+				"id": "told",
+				"label": "Has your midwife or doctor given you any limits on exercise?",
+				"type": "choice",
+				"options": [
+					"No",
+					"Yes",
+					"Not sure"
+				]
+			},
+			{
+				"id": "place",
+				"label": "Where do you plan to give birth?",
+				"type": "text"
+			},
+			{
+				"id": "notes",
+				"label": "Anything that would help your teacher",
+				"type": "long"
+			}
+		],
+		"consents": [
+			{
+				"id": "cleared",
+				"label": "I will check with my midwife or doctor",
+				"text": "I understand that classes are for learning and gentle movement. I will ask my midwife or doctor if I am unsure whether a class is right for me.",
+				"required": true,
+				"version": 1
+			}
+		]
+	},
+	"services": [
+		{
+			"slug": "pregnancy-yoga",
+			"name": "Pregnancy yoga",
+			"text": "Gentle movement, breathing and rest, adapted to a changing body.",
+			"low": 15,
+			"high": 35,
+			"minutes": 60,
+			"affects": "Group size, and whether you buy a single class or a block."
+		},
+		{
+			"slug": "birth-preparation",
+			"name": "Birth preparation",
+			"text": "Labour, pain relief, induction, assisted birth and caesarean, with practice for two.",
+			"low": 80,
+			"high": 320,
+			"minutes": 120,
+			"affects": "Number of sessions and group size."
+		},
+		{
+			"slug": "newborn-care",
+			"name": "Newborn care",
+			"text": "Nappies, bathing, safer sleep, crying and when to call for help.",
+			"low": 40,
+			"high": 140,
+			"minutes": 120,
+			"affects": "Whether infant first aid is included."
+		},
+		{
+			"slug": "feeding",
+			"name": "Feeding your baby",
+			"text": "Breast, bottle or both: positions, supply, pumping and where to get help.",
+			"low": 35,
+			"high": 120,
+			"minutes": 90,
+			"affects": "Group class or one-to-one visit."
+		},
+		{
+			"slug": "pelvic-floor",
+			"name": "Pelvic floor and recovery",
+			"text": "How to find, use and rest these muscles before and after birth.",
+			"low": 25,
+			"high": 130,
+			"minutes": 60,
+			"affects": "A session with a physiotherapist costs more than a group class."
+		}
+	],
+	"providers": [
+		{
+			"name": "Rosalind Kerr",
+			"photo": "rosa.jpg",
+			"credential": "Registered midwife, 24 years",
+			"headline": "Birth classes with no surprises left in them.",
+			"area": "Riverside",
+			"address": "The Old Dairy, Ferry Lane",
+			"city": 1,
+			"languages": "English",
+			"since": 2002,
+			"price": 95,
+			"slot": 60,
+			"services": {
+				"birth-preparation": 190,
+				"newborn-care": 70
+			},
+			"hours": {
+				"1345": "09:00-13:00, 14:00-17:00"
+			},
+			"modes": [
+				"room",
+				"home",
+				"video"
+			],
+			"features": [
+				"checked",
+				"midwife",
+				"partner",
+				"twins",
+				"csection",
+				"evening"
+			],
+			"about": "I have been at more than a thousand births and no two were alike. We cover the calm ones, the fast ones and the ones that change direction.\n\nAsk me anything. Someone else in the room is wondering too.",
+			"colour": "#CFE8DC"
+		},
+		{
+			"name": "Maya Fernandes",
+			"photo": "maya.jpg",
+			"credential": "Prenatal yoga teacher, 300-hour certificate",
+			"headline": "Soft, strong classes for tired bodies.",
+			"area": "Garden quarter",
+			"address": "18 Orchard Lane",
+			"city": 1,
+			"languages": "English, Portuguese",
+			"since": 2014,
+			"price": 65,
+			"slot": 60,
+			"services": {
+				"pregnancy-yoga": 22
+			},
+			"hours": {
+				"2346": "08:30-13:00"
+			},
+			"modes": [
+				"room",
+				"video"
+			],
+			"features": [
+				"checked",
+				"partner",
+				"evening"
+			],
+			"about": "We move, we breathe, we lie on a mountain of cushions. Every pose has an easier version and a chair version.",
+			"colour": "#FFDF85"
+		},
+		{
+			"name": "Hannah Doyle",
+			"photo": "hannah.jpg",
+			"credential": "Lactation consultant",
+			"headline": "Feeding, however you end up doing it.",
+			"area": "Old Town",
+			"address": "6 Market Row",
+			"city": 2,
+			"languages": "English, Irish",
+			"since": 2011,
+			"price": 85,
+			"slot": 60,
+			"services": {
+				"feeding": 55
+			},
+			"hours": {
+				"1235": "09:00-13:00, 14:00-17:00"
+			},
+			"modes": [
+				"room",
+				"home",
+				"video"
+			],
+			"features": [
+				"checked",
+				"partner",
+				"twins"
+			],
+			"about": "Breast, bottle, pump or all three in one day. I will not judge. I will show you how to tell if your baby is getting enough, and who to call if not.",
+			"colour": "#FBE2DD"
+		},
+		{
+			"name": "Joy Adebayo",
+			"photo": "joy.jpg",
+			"credential": "Registered midwife and doula trainer",
+			"headline": "Courses for couples, with plenty of practice.",
+			"area": "Station district",
+			"address": "Room 3, The Exchange",
+			"city": 3,
+			"languages": "English, Yoruba",
+			"since": 2013,
+			"price": 90,
+			"slot": 60,
+			"services": {
+				"birth-preparation": 210,
+				"newborn-care": 75
+			},
+			"hours": {
+				"2456": "12:00-19:00"
+			},
+			"modes": [
+				"room",
+				"video"
+			],
+			"features": [
+				"checked",
+				"midwife",
+				"partner",
+				"csection",
+				"evening"
+			],
+			"about": "Partners leave my class with a job list. We practise positions, back pressure and what to say when labour gets loud.",
+			"colour": "#F9C3A9"
+		},
+		{
+			"name": "Elif Aydin",
+			"photo": "elif.jpg",
+			"credential": "Pelvic health physiotherapist",
+			"headline": "Leaks, aches and stitches, talked about plainly.",
+			"area": "Medical quarter",
+			"address": "9 Beacon Road",
+			"city": 2,
+			"languages": "English, Turkish",
+			"since": 2015,
+			"price": 110,
+			"slot": 45,
+			"services": {
+				"pelvic-floor": 35
+			},
+			"hours": {
+				"1345": "09:00-13:00, 14:00-17:00"
+			},
+			"modes": [
+				"room",
+				"video"
+			],
+			"features": [
+				"checked",
+				"csection"
+			],
+			"about": "You should not have to cross your legs when you sneeze. It is common, it is usually treatable, and I have heard it all.",
+			"colour": "#D9D5F0"
+		},
+		{
+			"name": "Nils Bergman",
+			"photo": "nils.jpg",
+			"credential": "Paediatric nurse, Infant first aid trainer",
+			"headline": "The class for whoever is holding the baby at 4am.",
+			"area": "Docklands",
+			"address": "Unit 2, Harbour House",
+			"city": 4,
+			"languages": "English, Swedish",
+			"since": 2012,
+			"price": 75,
+			"slot": 60,
+			"services": {
+				"newborn-care": 65
+			},
+			"hours": {
+				"36": "10:00-18:00"
+			},
+			"modes": [
+				"room",
+				"video"
+			],
+			"features": [
+				"checked",
+				"partner",
+				"twins",
+				"evening"
+			],
+			"about": "Swaddling, bathing, choking, fever: we practise with dolls until your hands know what to do.",
+			"colour": "#C9E4EE"
+		}
+	],
+	"classes": [
+		{
+			"title": "Birth preparation, evenings",
+			"service": "birth-preparation",
+			"day": 2,
+			"time": "18:30",
+			"minutes": 120,
+			"weeks": 4,
+			"capacity": 8,
+			"price": 190,
+			"mode": "room",
+			"place": "The Old Dairy",
+			"short": "Four evenings on labour, choices and the first hours.",
+			"text": "Week one: how labour starts and what helps. Week two: pain relief and positions. Week three: induction, assisted birth and caesarean. Week four: the first hours and your plan.\n\nThe price covers you and one support person. Tea and very good biscuits included.",
+			"with": "Rosalind Kerr",
+			"from": 28,
+			"to": 36,
+			"image": "family.jpg",
+			"alt": "Parents lifting a laughing toddler"
+		},
+		{
+			"title": "Soft Saturday yoga",
+			"service": "pregnancy-yoga",
+			"day": 6,
+			"time": "09:30",
+			"minutes": 60,
+			"weeks": 1,
+			"capacity": 12,
+			"price": 22,
+			"mode": "room",
+			"place": "18 Orchard Lane",
+			"short": "A gentle hour with too many cushions.",
+			"text": "Suitable for beginners. Tell Maya your week and anything that hurts.\n\nCheck with your midwife or doctor before you start if you have been told to limit exercise.",
+			"with": "Maya Fernandes",
+			"from": 14,
+			"to": 40,
+			"image": "bunny.jpg",
+			"alt": "Crocheted rabbit in a patchwork dress"
+		},
+		{
+			"title": "Birth in a weekend",
+			"service": "birth-preparation",
+			"day": 6,
+			"time": "10:00",
+			"minutes": 300,
+			"weeks": 1,
+			"capacity": 6,
+			"price": 210,
+			"mode": "room",
+			"place": "The Exchange",
+			"short": "Everything in one Saturday, with lunch.",
+			"text": "For couples who cannot do weeknights. We cover the same ground as the evening course, with more practice and a long lunch.",
+			"with": "Joy Adebayo",
+			"from": 26,
+			"to": 37,
+			"image": "trio.jpg",
+			"alt": "Three crocheted woodland animals"
+		},
+		{
+			"title": "Feeding, the first two weeks",
+			"service": "feeding",
+			"day": 3,
+			"time": "19:00",
+			"minutes": 90,
+			"weeks": 1,
+			"capacity": 14,
+			"price": 45,
+			"mode": "video",
+			"place": "Live video",
+			"short": "What is normal, what helps and who to call.",
+			"text": "Positions, signs that feeding is going well, pumping, bottles and mixed feeding. The recording is yours for a month.",
+			"with": "Hannah Doyle",
+			"from": 30,
+			"to": 40,
+			"image": "newborn.jpg",
+			"alt": "Sleeping newborn wrapped in white"
+		},
+		{
+			"title": "Newborn basics and first aid",
+			"service": "newborn-care",
+			"day": 7,
+			"time": "11:00",
+			"minutes": 150,
+			"weeks": 1,
+			"capacity": 10,
+			"price": 75,
+			"mode": "room",
+			"place": "Harbour House",
+			"short": "Bath, sleep, crying and infant first aid.",
+			"text": "You practise on dolls: washing, winding, wrapping, and what to do if a baby chokes. Bring your partner or whoever will help at home.",
+			"with": "Nils Bergman",
+			"from": 28,
+			"to": 40,
+			"image": "teddy.jpg",
+			"alt": "White teddy bear"
+		},
+		{
+			"title": "Pelvic floor, before and after",
+			"service": "pelvic-floor",
+			"day": 4,
+			"time": "12:15",
+			"minutes": 60,
+			"weeks": 2,
+			"capacity": 12,
+			"price": 70,
+			"mode": "video",
+			"place": "Live video",
+			"short": "Two lunchtimes on muscles nobody explains.",
+			"text": "How to find them, how to work them and how to let go of them. The second session covers recovery after birth.",
+			"with": "Elif Aydin",
+			"from": 16,
+			"to": 40,
+			"image": "moon.jpg",
+			"alt": "Newborn asleep among knitted stars and a moon"
+		},
+		{
+			"title": "Yoga for early weeks",
+			"service": "pregnancy-yoga",
+			"day": 2,
+			"time": "18:00",
+			"minutes": 45,
+			"weeks": 1,
+			"capacity": 12,
+			"price": 18,
+			"mode": "video",
+			"place": "Live video",
+			"short": "Slow stretches for the queasy weeks.",
+			"text": "Short, seated and lying down. Keep a snack nearby. Leave whenever you need to.",
+			"with": "Maya Fernandes",
+			"from": 6,
+			"to": 16,
+			"image": "triplets.jpg",
+			"alt": "Three small children playing in a tent"
+		}
+	],
+	"reviews": [
+		[
+			"Rosalind Kerr",
+			"Alice M.",
+			5,
+			"Labour did not go to plan, and I was calm because she had walked us through exactly that."
+		],
+		[
+			"Maya Fernandes",
+			"Jo K.",
+			5,
+			"The only hour of the week my back did not hurt."
+		],
+		[
+			"Joy Adebayo",
+			"Sam and Lee",
+			5,
+			"My partner knew what to do and I did not have to explain anything."
+		],
+		[
+			"Hannah Doyle",
+			"Fatima B.",
+			4,
+			"Reassuring and practical. The video froze once, but she stayed late to make up for it."
+		],
+		[
+			"Nils Bergman",
+			"Chris O.",
+			5,
+			"I was terrified of the first bath. Now it is my job and I love it."
+		],
+		[
+			"Elif Aydin",
+			"Megan T.",
+			4,
+			"Straight answers to questions I was too embarrassed to ask my friends."
+		],
+		[
+			"Joy Adebayo",
+			"Pia N.",
+			3,
+			"Good content, but five hours is long when you are 35 weeks. Bring a cushion."
+		]
+	],
+	"requests": [
+		{
+			"name": "Laura Finch",
+			"status": "requested",
+			"for": "couple",
+			"intake": {
+				"first": "Yes",
+				"twins": "One",
+				"told": "No",
+				"place": "St Anne’s Hospital",
+				"notes": "Nervous about induction."
+			},
+			"messages": [
+				[
+					"guest",
+					"I am 27 weeks. Is it too early to start the evening course?"
+				]
+			]
+		},
+		{
+			"name": "Imogen Clarke",
+			"status": "confirmed",
+			"for": "me",
+			"intake": {},
+			"messages": []
+		},
+		{
+			"name": "Sara Haddad",
+			"status": "requested",
+			"for": "couple",
+			"intake": {
+				"first": "No",
+				"twins": "Two or more",
+				"told": "Not sure"
+			},
+			"messages": [
+				[
+					"guest",
+					"We are having twins. Will you cover that?"
+				]
+			]
+		},
+		{
+			"name": "Bea Lindqvist",
+			"status": "confirmed",
+			"for": "me",
+			"intake": {
+				"first": "Yes",
+				"told": "No"
+			},
+			"messages": [
+				[
+					"guest",
+					"Can my mum come instead of my partner?"
+				],
+				[
+					"staff",
+					"Of course. Mums are excellent at this."
+				]
+			]
+		},
+		{
+			"name": "Tess Moreau",
+			"status": "requested",
+			"for": "other",
+			"intake": {},
+			"messages": []
+		}
+	],
+	"stock": {
+		"dad.jpg": [
+			20631997,
+			"Partner touching a pregnant belly"
+		],
+		"family.jpg": [
+			33385873,
+			"Couple embracing during pregnancy"
+		]
+	},
+	"posts": [
+		{
+			"slug": "hospital-or-private-birth-classes",
+			"title": "Hospital classes or a private course: how to choose",
+			"excerpt": "What each one tends to include, what it costs and the questions that separate a good course from a glossy one.",
+			"category": "Compare classes",
+			"image": "g-plan.jpg",
+			"alt": "Parents lifting a toddler"
+		},
+		{
+			"slug": "which-class-in-which-week",
+			"title": "Which prenatal class in which week",
+			"excerpt": "A trimester-by-trimester plan, so you are not learning to swaddle at 39 weeks and 6 days.",
+			"category": "Planning",
+			"image": "g-feed.jpg",
+			"alt": "Sleeping newborn"
+		},
+		{
+			"slug": "what-to-pack-for-birth",
+			"title": "What to pack for birth, and what to leave at home",
+			"excerpt": "A short list for you, your partner and the baby. No candles.",
+			"category": "Getting ready",
+			"image": "g-bag.jpg",
+			"alt": "White teddy bear"
+		}
+	],
+	"pages": {
+		"home": {
+			"title": "Home",
+			"pattern": "nestweeks/home",
+			"template": "page-sections",
+			"excerpt": "Enter your due date and see which prenatal classes fit your week. Compare teachers, prices and reviews, then book online."
+		},
+		"book": {
+			"title": "Book your place",
+			"template": "page-wide",
+			"pattern": "nestweeks/book",
+			"excerpt": ""
+		},
+		"my-booking": {
+			"title": "My booking",
+			"template": "page-wide",
+			"pattern": "nestweeks/my-booking",
+			"excerpt": ""
+		},
+		"for-teachers": {
+			"title": "Add your class",
+			"pattern": "nestweeks/join",
+			"template": "page-wide",
+			"excerpt": "List prenatal and newborn classes on Nestweeks."
+		},
+		"workspace": {
+			"title": "Workspace",
+			"template": "page-wide",
+			"pattern": "nestweeks/workspace",
+			"excerpt": ""
+		},
+		"timetable": {
+			"title": "Prenatal class timetable",
+			"template": "page-wide",
+			"pattern": "nestweeks/timetable",
+			"excerpt": "Every class, soonest first, with the weeks it suits and the places left."
+		},
+		"compare": {
+			"title": "Compare prenatal teachers",
+			"template": "page-wide",
+			"pattern": "nestweeks/compare",
+			"excerpt": "Training, price, reviews and what each teacher covers, in one table."
+		},
+		"prices": {
+			"title": "What prenatal classes cost",
+			"template": "page-wide",
+			"pattern": "nestweeks/prices",
+			"excerpt": "Usual prices for birth, feeding, newborn and pregnancy exercise classes."
+		},
+		"reviews": {
+			"title": "Prenatal class reviews",
+			"template": "page-wide",
+			"pattern": "nestweeks/reviews",
+			"excerpt": "Every review comes from a completed booking."
+		},
+		"about": {
+			"title": "About Nestweeks",
+			"pattern": "nestweeks/about",
+			"excerpt": ""
+		},
+		"guides": {
+			"title": "Guides",
+			"excerpt": ""
+		},
+		"privacy": {
+			"title": "Privacy",
+			"pattern": "nestweeks/privacy",
+			"excerpt": "What we store when you book, why, and how to have it removed."
+		}
+	}
+}

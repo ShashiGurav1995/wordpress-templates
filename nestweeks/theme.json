@@ -1,0 +1,232 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.5/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": false,
+		"layout": {
+			"contentSize": "720px",
+			"wideSize": "1220px"
+		},
+		"color": {
+			"palette": [
+				{
+					"slug": "ink",
+					"name": "Plum ink",
+					"color": "#2B1A25"
+				},
+				{
+					"slug": "paper",
+					"name": "White",
+					"color": "#FFFFFF"
+				},
+				{
+					"slug": "primary",
+					"name": "Leaf",
+					"color": "#1C5A4D"
+				},
+				{
+					"slug": "on-primary",
+					"name": "On leaf",
+					"color": "#FFFFFF"
+				},
+				{
+					"slug": "persimmon",
+					"name": "Persimmon",
+					"color": "#F2603C"
+				},
+				{
+					"slug": "butter",
+					"name": "Butter",
+					"color": "#FFDF85"
+				},
+				{
+					"slug": "blush",
+					"name": "Blush",
+					"color": "#FBE2DD"
+				},
+				{
+					"slug": "mintleaf",
+					"name": "New leaf",
+					"color": "#CFE8DC"
+				},
+				{
+					"slug": "soft",
+					"name": "Soft ink",
+					"color": "#6B5562"
+				}
+			],
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false
+		},
+		"spacing": {
+			"blockGap": null,
+			"units": [
+				"px",
+				"rem",
+				"em",
+				"%",
+				"vw"
+			]
+		},
+		"shadow": {
+			"defaultPresets": false
+		},
+		"typography": {
+			"fluid": false,
+			"defaultFontSizes": false,
+			"fontFamilies": [
+				{
+					"name": "Parkinsans",
+					"slug": "display",
+					"fontFamily": "\"Parkinsans\", \"Trebuchet MS\", sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Parkinsans",
+							"fontStyle": "normal",
+							"fontWeight": "300 800",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/parkinsans.woff2"
+							]
+						}
+					]
+				},
+				{
+					"name": "Hanken Grotesk",
+					"slug": "body",
+					"fontFamily": "\"Hanken Grotesk\", system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Hanken Grotesk",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/hanken-grotesk.woff2"
+							]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{
+					"slug": "small",
+					"name": "Small",
+					"size": "0.92rem"
+				},
+				{
+					"slug": "medium",
+					"name": "Medium",
+					"size": "1.0938rem"
+				},
+				{
+					"slug": "large",
+					"name": "Large",
+					"size": "1.35rem"
+				},
+				{
+					"slug": "x-large",
+					"name": "Extra large",
+					"size": "2rem"
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--paper)",
+			"text": "var(--wp--preset--color--ink)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--body)",
+			"fontSize": "1.0938rem",
+			"lineHeight": "1.58"
+		},
+		"elements": {
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--primary)"
+				}
+			},
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--display)",
+					"fontWeight": "640",
+					"lineHeight": "1.08",
+					"letterSpacing": "-0.022em"
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--primary)",
+					"text": "var(--wp--preset--color--on-primary)"
+				},
+				"border": {
+					"radius": "99px",
+					"width": "2px",
+					"style": "solid",
+					"color": "var(--wp--preset--color--primary)"
+				},
+				"typography": {
+					"fontWeight": "650",
+					"fontSize": "inherit",
+					"lineHeight": "1.2"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0.7em",
+						"bottom": "0.7em",
+						"left": "1.5em",
+						"right": "1.5em"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/button": {
+				"variations": {
+					"outline": {
+						"color": {
+							"background": "transparent",
+							"text": "var(--wp--preset--color--primary)"
+						},
+						"border": {
+							"width": "2px",
+							"color": "var(--wp--preset--color--primary)"
+						}
+					}
+				}
+			}
+		}
+	},
+	"templateParts": [
+		{
+			"name": "header",
+			"title": "Header",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Footer",
+			"area": "footer"
+		}
+	],
+	"customTemplates": [
+		{
+			"name": "page-sections",
+			"title": "Full-width sections",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "page-wide",
+			"title": "Wide page",
+			"postTypes": [
+				"page"
+			]
+		}
+	]
+}

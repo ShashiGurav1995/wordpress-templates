@@ -1,0 +1,1 @@
+<form role="search" method="get" class="searchform" action="<?php echo esc_url( home_url( '/' ) ); ?>"><label class="screen-reader-text" for="s"><?php esc_html_e( 'Search', 'porchbell' ); ?></label><input id="s" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>"><button class="lce-btn"><?php esc_html_e( 'Search', 'porchbell' ); ?></button></form>

@@ -78,6 +78,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
 .more-stories{background:#fff}
 
 /* WooCommerce */
+.woocommerce section.related.products, .woocommerce section.up-sells.products { display: block; }
 .woocommerce ul.products:before,.woocommerce ul.products:after{display:none!important}
 .woocommerce ul.products li.product .woocommerce-loop-product__title{font:normal 19px/1.1 var(--serif)!important;padding-top:12px!important}
 .woocommerce ul.products li.product .price{color:var(--ink);font-weight:bold}

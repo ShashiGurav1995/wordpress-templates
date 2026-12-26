@@ -214,6 +214,7 @@
 .pl-motion [data-reveal="tick"]:not(.is-in) { opacity: 0; transform: translateX(-34px); }
 
 /* slide — FAQ rows skate in skewed */
+.pl-motion .faq-grid { overflow-x: clip; }
 .pl-motion [data-reveal="slide"]:not(.is-in) { opacity: 0; transform: translateX(60px) skewX(-10deg); }
 
 /* pop — springy scale */

@@ -98,6 +98,7 @@
 	.item-card:hover .item-card__badges .badge { animation: cm-wiggle .45s ease; }
 
 	/* How it works: the dashed studio ring turns slowly; numbers pop in. */
+	.how, .mission { overflow-x: clip; }
 	.how__ring { animation: cm-spin 40s linear infinite; }
 	.how__visual:hover .how__ring { animation-duration: 8s; }
 	.how-steps [data-cm] .how-num { display: inline-block; scale: .4; opacity: 0; }

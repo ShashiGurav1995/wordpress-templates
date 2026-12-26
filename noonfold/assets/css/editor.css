@@ -1,0 +1,8 @@
+:root {
+	--ink: #2a1a4e; --paper: #fff; --sky: #ebe5fb; --noon: #ffb81c; --shade: #8e74d6; --soft: #62567f; --line: #d9d0ef;
+	--act: #2a1a4e; --on-act: #fff; --focus: #8e5bff; --btn-radius: 4px;
+	--display: "Bricolage Grotesque Variable", "Trebuchet MS", sans-serif; --body: "Bricolage Grotesque Variable", "Trebuchet MS", sans-serif;
+	--cpk-ink: var(--ink); --cpk-soft: var(--soft); --cpk-line: var(--line); --cpk-tint: #f4f0fd; --cpk-accent: var(--ink); --cpk-radius: 4px; --cpk-field-radius: 4px;
+}
+body { font-family: var(--body); color: var(--ink); background: var(--paper); line-height: 1.6; }
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.1; }

@@ -1,0 +1,8 @@
+:root {
+	--ink: #3a0615; --paper: #fff; --red: #c60f2b; --venous: #4b0a1c; --plasma: #f6cf65; --gauze: #f4eef0; --soft: #7a4e5a; --line: #e4d3d8;
+	--act: #c60f2b; --on-act: #fff; --focus: #1b6fd1; --btn-radius: 999px;
+	--display: "Archivo Variable", "Arial Black", sans-serif; --body: "Archivo Variable", Arial, sans-serif;
+	--cpk-ink: var(--ink); --cpk-soft: var(--soft); --cpk-line: var(--line); --cpk-tint: var(--gauze); --cpk-accent: var(--red); --cpk-radius: 18px; --cpk-field-radius: 12px;
+}
+body { font-family: var(--body); color: var(--ink); background: var(--paper); line-height: 1.6; }
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.1; }

@@ -1,0 +1,27 @@
+PHOTOS
+
+Bundled photos come from two openly licensed collections. Check the licence yourself before you redistribute this theme commercially.
+
+1. Automattic/themes on GitHub (https://github.com/Automattic/themes). Each source theme lists its photo licences (CC0, Unsplash, Pexels, or AI-generated images released with the theme) in its readme.txt.
+   bain-marie/assets/images/foodblog-aboutme-1-1024x1024.jpg
+   bark/assets/images/pexels-samson-katt-5255596-1.jpg
+   barnsbury23/assets/images/avatar-user.jpg
+   fixmate/assets/images/profile-photo_woman-one.jpg
+   foam/assets/images/speaker_2.webp
+   foam/assets/images/speaker_6.webp
+   luxus/assets/images/nail-salon.jpeg
+   lynx/assets/images/woman-with-glasses.jpg
+   lynx/assets/images/woman-with-red-hair.jpg
+   margarethe/assets/images/margarethe-img-9.jpg
+   nook/assets/images/pexels-andrea-piacquadio-3762804-1024x682.jpg
+   portia/assets/images/image2.jpg
+
+People in the photos have no connection to the sample listings and do not endorse this theme. Replace them with your own team.
+
+Optional set-up photos are downloaded from Pexels (https://www.pexels.com/license/).
+
+FONTS (SIL Open Font License 1.1, https://openfontlicense.org)
+   Gabarito
+   Instrument Sans
+
+Logo, icons and illustrations were drawn for this theme (GPLv2 or later).

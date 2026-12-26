@@ -1,0 +1,620 @@
+{
+	"name": "Cuspwell",
+	"tagline": "Find a dentist, see the price range and book online",
+	"profile": {
+		"kind": "dental",
+		"provider": {
+			"one": "dentist",
+			"many": "dentists",
+			"slug": "dentists"
+		},
+		"service": {
+			"one": "treatment",
+			"many": "treatments",
+			"slug": "treatment"
+		},
+		"city": {
+			"one": "city",
+			"many": "cities",
+			"slug": "dentists-in"
+		},
+		"visit": "dental visit",
+		"price_unit": "check-up",
+		"modes": {
+			"clinic": "At the clinic",
+			"video": "Video consult"
+		},
+		"classes": false,
+		"schema": "Dentist",
+		"for_whom": {
+			"me": "Me",
+			"child": "My child",
+			"other": "Someone I care for"
+		},
+		"features": {
+			"checked": "Registration checked",
+			"evening": "Evening or weekend times",
+			"children": "Sees children",
+			"nervous": "Takes extra time with nervous patients",
+			"stepfree": "Step-free entrance",
+			"plans": "Lets you pay in stages"
+		},
+		"intake": [
+			{
+				"id": "worry",
+				"label": "How do you feel about dental visits?",
+				"type": "choice",
+				"options": [
+					"Fine",
+					"A bit nervous",
+					"Very nervous"
+				]
+			},
+			{
+				"id": "pain",
+				"label": "Are you in pain now?",
+				"type": "choice",
+				"options": [
+					"No",
+					"Mild",
+					"Strong"
+				]
+			},
+			{
+				"id": "conditions",
+				"label": "Do any of these apply?",
+				"type": "many",
+				"options": [
+					"Heart condition",
+					"Diabetes",
+					"Blood thinners",
+					"Pregnant",
+					"Latex allergy",
+					"None of these"
+				]
+			},
+			{
+				"id": "medicines",
+				"label": "Medicines you take",
+				"type": "long"
+			},
+			{
+				"id": "allergies",
+				"label": "Allergies",
+				"type": "text"
+			},
+			{
+				"id": "last",
+				"label": "Roughly when was your last check-up?",
+				"type": "text"
+			}
+		],
+		"consents": [
+			{
+				"id": "xrays",
+				"label": "Ask my old clinic for X-rays",
+				"text": "I agree that the clinic may ask my previous dentist for recent X-rays, so I do not need new ones without a reason.",
+				"required": false,
+				"version": 1
+			}
+		]
+	},
+	"services": [
+		{
+			"slug": "check-up-and-cleaning",
+			"name": "Check-up and cleaning",
+			"text": "A look at teeth, gums and fillings, plus a scale and polish. The usual starting point if you are not sure what you need.",
+			"low": 90,
+			"high": 200,
+			"minutes": 45,
+			"affects": "Whether X-rays are included, and how much cleaning is needed."
+		},
+		{
+			"slug": "filling",
+			"name": "Filling",
+			"text": "Repairs a tooth after decay is removed, or after a small chip.",
+			"low": 150,
+			"high": 450,
+			"minutes": 45,
+			"affects": "Size and position of the filling, and the material."
+		},
+		{
+			"slug": "root-canal",
+			"name": "Root canal",
+			"text": "Cleans and seals the inside of a tooth when the nerve is infected or badly inflamed, so the tooth can stay.",
+			"low": 700,
+			"high": 1600,
+			"minutes": 90,
+			"affects": "Back teeth have more canals and take longer. A crown afterwards is often extra."
+		},
+		{
+			"slug": "crown",
+			"name": "Crown",
+			"text": "A made-to-fit cover for a tooth that is cracked, heavily filled or root-treated.",
+			"low": 900,
+			"high": 2000,
+			"minutes": 60,
+			"affects": "Material, lab fees and whether the tooth needs building up first."
+		},
+		{
+			"slug": "tooth-removal",
+			"name": "Tooth removal",
+			"text": "Taking out a tooth that cannot be saved, or a wisdom tooth that keeps causing trouble.",
+			"low": 150,
+			"high": 650,
+			"minutes": 45,
+			"affects": "Whether the tooth is through the gum, and the type of sedation."
+		},
+		{
+			"slug": "implant",
+			"name": "Dental implant",
+			"text": "A small post placed in the jaw that holds a replacement tooth.",
+			"low": 3000,
+			"high": 5500,
+			"minutes": 90,
+			"affects": "Scans, bone grafting and the crown on top may be billed separately."
+		},
+		{
+			"slug": "braces-and-aligners",
+			"name": "Braces and aligners",
+			"text": "Moves teeth into better positions over months, with fixed braces or removable aligners.",
+			"low": 3000,
+			"high": 7500,
+			"minutes": 45,
+			"affects": "How far teeth need to move, the length of treatment and the retainers afterwards."
+		},
+		{
+			"slug": "whitening",
+			"name": "Teeth whitening",
+			"text": "Lightens natural tooth colour. It does not change crowns, veneers or fillings.",
+			"low": 300,
+			"high": 700,
+			"minutes": 60,
+			"affects": "In-clinic sessions cost more than custom trays used at home."
+		},
+		{
+			"slug": "gum-care",
+			"name": "Gum care",
+			"text": "Deep cleaning and follow-up for gums that bleed, swell or are pulling away.",
+			"low": 200,
+			"high": 1000,
+			"minutes": 60,
+			"affects": "How many areas need treatment, and how often you come back."
+		}
+	],
+	"providers": [
+		{
+			"name": "Dr. Samuel Okoro",
+			"photo": "okoro.jpg",
+			"credential": "BDS, MSc Endodontics",
+			"headline": "Calm hands for root canals and cracked teeth.",
+			"area": "Riverside",
+			"address": "12 Alder Street",
+			"city": 1,
+			"languages": "English, French",
+			"since": 2011,
+			"price": 110,
+			"slot": 30,
+			"services": {
+				"check-up-and-cleaning": 110,
+				"filling": 190,
+				"root-canal": 980,
+				"crown": 1250
+			},
+			"hours": {
+				"12345": "09:00-13:00, 14:00-17:30"
+			},
+			"modes": [
+				"clinic",
+				"video"
+			],
+			"features": [
+				"checked",
+				"nervous",
+				"stepfree",
+				"plans"
+			],
+			"about": "I spend most of my week saving teeth other people have given up on. Before we start I will show you the X-ray, tell you the odds and give you the price in writing.\n\nIf you are nervous, book the last slot of the morning. We will not be rushed.",
+			"colour": "#BFD8FF"
+		},
+		{
+			"name": "Dr. Lena Ferrand",
+			"photo": "ferrand.jpg",
+			"credential": "DDS, Family dentistry",
+			"headline": "Whole-family check-ups, from first tooth to dentures.",
+			"area": "Old Town",
+			"address": "4 Market Row",
+			"city": 2,
+			"languages": "English, Spanish",
+			"since": 2006,
+			"price": 95,
+			"slot": 30,
+			"services": {
+				"check-up-and-cleaning": 95,
+				"filling": 160,
+				"tooth-removal": 220,
+				"gum-care": 320
+			},
+			"hours": {
+				"1245": "09:00-13:00, 14:00-17:30",
+				"6": "08:00-14:00"
+			},
+			"modes": [
+				"clinic"
+			],
+			"features": [
+				"checked",
+				"evening",
+				"children",
+				"stepfree"
+			],
+			"about": "Bring everyone. I see children, parents and grandparents on the same morning if it helps.\n\nMy surgery has a step-free door, a quiet room and a cupboard full of picture books.",
+			"colour": "#FFD9C9"
+		},
+		{
+			"name": "Dr. Kenji Mori",
+			"photo": "mori.jpg",
+			"credential": "DMD, Implant dentistry",
+			"headline": "Implants and crowns, planned in 3D before anyone picks up a drill.",
+			"area": "Harbour side",
+			"address": "88 Quay Road",
+			"city": 1,
+			"languages": "English, Japanese",
+			"since": 2009,
+			"price": 140,
+			"slot": 30,
+			"services": {
+				"check-up-and-cleaning": 140,
+				"crown": 1500,
+				"implant": 4200,
+				"tooth-removal": 380
+			},
+			"hours": {
+				"234": "12:00-20:00",
+				"5": "09:00-13:00, 14:00-17:30"
+			},
+			"modes": [
+				"clinic",
+				"video"
+			],
+			"features": [
+				"checked",
+				"evening",
+				"plans",
+				"stepfree"
+			],
+			"about": "I plan every implant on a scan first and talk you through it on screen. You will know each stage, each date and each cost before you say yes.",
+			"colour": "#CFE9DD"
+		},
+		{
+			"name": "Dr. Amira Haddad",
+			"photo": "haddad.jpg",
+			"credential": "BChD, Orthodontics",
+			"headline": "Braces and aligners for teenagers and late starters.",
+			"area": "University quarter",
+			"address": "31 College Lane",
+			"city": 3,
+			"languages": "English, Arabic, French",
+			"since": 2015,
+			"price": 120,
+			"slot": 30,
+			"services": {
+				"check-up-and-cleaning": 120,
+				"braces-and-aligners": 4800,
+				"whitening": 390
+			},
+			"hours": {
+				"1234": "12:00-20:00",
+				"6": "08:00-14:00"
+			},
+			"modes": [
+				"clinic",
+				"video"
+			],
+			"features": [
+				"checked",
+				"evening",
+				"children",
+				"plans"
+			],
+			"about": "About half of my patients are over thirty. It is not too late, and I will tell you honestly if a smaller fix would do.\n\nThe first chat can be on video.",
+			"colour": "#FFE3A3"
+		},
+		{
+			"name": "Dr. Paul Reiner",
+			"photo": "reiner.jpg",
+			"credential": "DDS, Periodontology",
+			"headline": "Bleeding or receding gums, treated early and gently.",
+			"area": "Parkside",
+			"address": "7 Linden Avenue",
+			"city": 4,
+			"languages": "English, German",
+			"since": 2003,
+			"price": 130,
+			"slot": 30,
+			"services": {
+				"check-up-and-cleaning": 130,
+				"gum-care": 420,
+				"implant": 3900
+			},
+			"hours": {
+				"1235": "09:00-13:00, 14:00-17:30"
+			},
+			"modes": [
+				"clinic"
+			],
+			"features": [
+				"checked",
+				"nervous",
+				"stepfree"
+			],
+			"about": "Gums rarely hurt until late, so people come to me embarrassed. Please do not be. We measure, we clean, we check again in a few months.",
+			"colour": "#D9D3F5"
+		},
+		{
+			"name": "Dr. Ruth Adler",
+			"photo": "adler.jpg",
+			"credential": "BDS, General dentistry",
+			"headline": "Same-week appointments for sudden pain and broken teeth.",
+			"area": "Station district",
+			"address": "52 Platform Street",
+			"city": 2,
+			"languages": "English, Hebrew",
+			"since": 2012,
+			"price": 100,
+			"slot": 30,
+			"services": {
+				"check-up-and-cleaning": 100,
+				"filling": 175,
+				"root-canal": 1050,
+				"tooth-removal": 260
+			},
+			"hours": {
+				"12345": "12:00-20:00",
+				"7": "10:00-15:00"
+			},
+			"modes": [
+				"clinic",
+				"video"
+			],
+			"features": [
+				"checked",
+				"evening",
+				"nervous"
+			],
+			"about": "I keep two slots free every day for people who woke up in pain. If it can be fixed in one visit, I will fix it in one visit.",
+			"colour": "#C9ECF2"
+		}
+	],
+	"reviews": [
+		[
+			"Dr. Samuel Okoro",
+			"Marta P.",
+			5,
+			"He showed me the crack on the screen and explained both options. The root canal was long but it did not hurt."
+		],
+		[
+			"Dr. Lena Ferrand",
+			"Joel T.",
+			5,
+			"Took my two kids and me in one morning. My youngest asked when we can go back."
+		],
+		[
+			"Dr. Kenji Mori",
+			"Priya S.",
+			4,
+			"Very thorough planning and a clear price list. The waiting room gets busy in the evening."
+		],
+		[
+			"Dr. Ruth Adler",
+			"Owen H.",
+			5,
+			"Chipped a tooth on Sunday, had it repaired on Sunday. Friendly and quick."
+		],
+		[
+			"Dr. Amira Haddad",
+			"Celia R.",
+			4,
+			"Told me I did not need the full aligner course. I left with a cheaper plan than I expected."
+		],
+		[
+			"Dr. Paul Reiner",
+			"Ines M.",
+			5,
+			"First dentist who did not lecture me. My gums stopped bleeding after the second visit."
+		],
+		[
+			"Dr. Lena Ferrand",
+			"Anton K.",
+			3,
+			"Good dentist, but we waited twenty-five minutes past our time."
+		],
+		[
+			"Dr. Samuel Okoro",
+			"Becca L.",
+			5,
+			"I am very nervous. He stopped every time I raised my hand, like he promised."
+		]
+	],
+	"requests": [
+		{
+			"name": "Tomas Berg",
+			"status": "requested",
+			"for": "me",
+			"intake": {
+				"worry": "Very nervous",
+				"pain": "Mild",
+				"conditions": [
+					"None of these"
+				],
+				"medicines": "None",
+				"last": "About three years ago"
+			},
+			"messages": [
+				[
+					"guest",
+					"I get very anxious about needles. Is there anything I can do beforehand?"
+				]
+			]
+		},
+		{
+			"name": "Alia Rahman",
+			"status": "requested",
+			"for": "child",
+			"intake": {},
+			"messages": []
+		},
+		{
+			"name": "Greta Nilsson",
+			"status": "confirmed",
+			"for": "me",
+			"intake": {
+				"worry": "Fine",
+				"pain": "No",
+				"conditions": [
+					"Blood thinners"
+				],
+				"medicines": "Apixaban, morning and evening"
+			},
+			"messages": [
+				[
+					"guest",
+					"Do I need to stop my tablets before the cleaning?"
+				],
+				[
+					"staff",
+					"Please do not stop anything on your own. We will go through your medicines together first."
+				]
+			]
+		},
+		{
+			"name": "Marcus Hale",
+			"status": "confirmed",
+			"for": "me",
+			"intake": {},
+			"messages": []
+		},
+		{
+			"name": "Yuki Tanaka",
+			"status": "requested",
+			"for": "me",
+			"intake": {
+				"worry": "A bit nervous",
+				"pain": "Strong"
+			},
+			"messages": [
+				[
+					"guest",
+					"The pain woke me up twice last night. Any earlier time is fine."
+				]
+			]
+		},
+		{
+			"name": "Dana Whitfield",
+			"status": "confirmed",
+			"for": "other",
+			"intake": {},
+			"messages": []
+		}
+	],
+	"stock": {
+		"waiting.jpg": [
+			6627381,
+			"Dentist treating a patient in a clinic"
+		],
+		"smile-3.jpg": [
+			3881325,
+			"Dentist treating her patient"
+		]
+	},
+	"posts": [
+		{
+			"slug": "implant-bridge-or-denture",
+			"title": "Implant, bridge or denture: how to compare them",
+			"excerpt": "Three ways to replace a missing tooth, side by side: what each involves, how long it takes and what to ask before you agree.",
+			"category": "Compare treatments",
+			"image": "guide-gap.jpg",
+			"alt": "Woman with glasses smiling"
+		},
+		{
+			"slug": "what-a-root-canal-costs",
+			"title": "What a root canal costs, and why quotes differ",
+			"excerpt": "The parts of a root canal bill, which tooth costs more, and four questions that make two quotes comparable.",
+			"category": "Prices",
+			"image": "guide-price.jpg",
+			"alt": "Smiling woman in a bright kitchen"
+		},
+		{
+			"slug": "first-visit-in-years",
+			"title": "Your first dental visit in years: what will happen",
+			"excerpt": "No lecture, no surprises. A step-by-step look at a first appointment after a long gap.",
+			"category": "First visits",
+			"image": "guide-first.jpg",
+			"alt": "Bright clinic reception"
+		}
+	],
+	"pages": {
+		"home": {
+			"title": "Home",
+			"pattern": "cuspwell/home",
+			"template": "page-sections",
+			"excerpt": "Tap a sore tooth, see likely treatments and price ranges, and book a dentist with a free time this week."
+		},
+		"book": {
+			"title": "Book a visit",
+			"template": "page-wide",
+			"pattern": "cuspwell/book",
+			"excerpt": ""
+		},
+		"my-booking": {
+			"title": "My booking",
+			"template": "page-wide",
+			"pattern": "cuspwell/my-booking",
+			"excerpt": ""
+		},
+		"for-dentists": {
+			"title": "List your clinic",
+			"pattern": "cuspwell/join",
+			"template": "page-wide",
+			"excerpt": "Join the Cuspwell directory: show your prices and free times, and answer requests from one workspace."
+		},
+		"workspace": {
+			"title": "Workspace",
+			"template": "page-wide",
+			"pattern": "cuspwell/workspace",
+			"excerpt": ""
+		},
+		"compare": {
+			"title": "Compare dentists side by side",
+			"template": "page-wide",
+			"pattern": "cuspwell/compare",
+			"excerpt": "Price, rating, next free time and what each clinic offers, in one table."
+		},
+		"prices": {
+			"title": "Dental price guide",
+			"template": "page-wide",
+			"pattern": "cuspwell/prices",
+			"excerpt": "Usual price ranges for common dental treatments, and what moves them up or down."
+		},
+		"reviews": {
+			"title": "Dentist reviews",
+			"template": "page-wide",
+			"pattern": "cuspwell/reviews",
+			"excerpt": "Every review here comes from a completed appointment."
+		},
+		"about": {
+			"title": "About Cuspwell",
+			"pattern": "cuspwell/about",
+			"excerpt": ""
+		},
+		"guides": {
+			"title": "Guides",
+			"excerpt": ""
+		},
+		"privacy": {
+			"title": "Privacy",
+			"pattern": "cuspwell/privacy",
+			"excerpt": "What we store when you book, why, and how to have it removed."
+		}
+	}
+}

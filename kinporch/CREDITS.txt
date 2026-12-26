@@ -1,0 +1,26 @@
+PHOTOS
+
+Bundled photos come from two openly licensed collections. Check the licence yourself before you redistribute this theme commercially.
+
+1. Automattic/themes on GitHub (https://github.com/Automattic/themes). Each source theme lists its photo licences (CC0, Unsplash, Pexels, or AI-generated images released with the theme) in its readme.txt.
+   cottage/assets/images/cottage_post_1-min.jpg
+   fixmate/assets/images/profile-photo_woman-two.jpg
+   foam/assets/images/speaker_1.webp
+   portia/assets/images/image1.jpg
+   portia/assets/images/image3.jpg
+   ron/assets/images/ron_1.webp
+
+2. yavuzceliker/sample-images on GitHub (https://github.com/yavuzceliker/sample-images). Modified Pixabay images, shared under the Pixabay Content License (https://pixabay.com/service/license-summary/).
+   image-1102.jpg
+   image-1314.jpg
+   image-1421.jpg
+
+People in the photos have no connection to the sample listings and do not endorse this theme. Replace them with your own team.
+
+Optional set-up photos are downloaded from Pexels (https://www.pexels.com/license/).
+
+FONTS (SIL Open Font License 1.1, https://openfontlicense.org)
+   Besley
+   Atkinson Hyperlegible Next
+
+Logo, icons and illustrations were drawn for this theme (GPLv2 or later).

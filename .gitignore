@@ -21,6 +21,13 @@ wp-content/backups/
 *.log
 *.sql
 *.zip
+# Companion plugins required by the themes' setup screens
+!/*/bundled/learncore-engine.zip
+!/*/bundled/coursebench.zip
+!/*/bundled/carebench.zip
+!/*/bundled/care-portal-kit.zip
+!/*/bundled/frontdesk-care.zip
+!/*/plugins/carekit.zip
 
 # System files
 .DS_Store

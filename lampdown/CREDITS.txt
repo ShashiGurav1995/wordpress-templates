@@ -1,0 +1,27 @@
+PHOTOS
+
+Bundled photos come from two openly licensed collections. Check the licence yourself before you redistribute this theme commercially.
+
+1. Automattic/themes on GitHub (https://github.com/Automattic/themes). Each source theme lists its photo licences (CC0, Unsplash, Pexels, or AI-generated images released with the theme) in its readme.txt.
+   barnsbury23/assets/images/avatar-user.jpg
+   foam/assets/images/speaker_4.webp
+   foam/assets/images/speaker_6.webp
+   margarethe/assets/images/margarethe-img-6-scaled.jpg
+   nook/assets/images/pexels-andrea-piacquadio-3762804-1024x682.jpg
+   portia/assets/images/image1.jpg
+   portia/assets/images/image2.jpg
+   the-shore/assets/images/hotel_image_4.jpg
+
+2. yavuzceliker/sample-images on GitHub (https://github.com/yavuzceliker/sample-images). Modified Pixabay images, shared under the Pixabay Content License (https://pixabay.com/service/license-summary/).
+   image-1212.jpg
+   image-1834.jpg
+
+People in the photos have no connection to the sample listings and do not endorse this theme. Replace them with your own team.
+
+Optional set-up photos are downloaded from Pexels (https://www.pexels.com/license/).
+
+FONTS (SIL Open Font License 1.1, https://openfontlicense.org)
+   Literata
+   Figtree
+
+Logo, icons and illustrations were drawn for this theme (GPLv2 or later).
