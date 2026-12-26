@@ -8,7 +8,7 @@ The catalog uses the WordPress installation folder for each link. Some projects 
 
 | Template | Theme | Local database |
 | --- | --- | --- |
-| [Accessible travel services marketplace](http://localhost/wordpress-templates/Accessible-travel-services-marketplace/) | roambrio | `roambrio_market` |
+| [Accessible travel services marketplace](http://localhost/wordpress-templates/Accessible-travel-services-marketplace/) | levelwend | `levelwend_market` |
 | [Art commission marketplace](http://localhost/wordpress-templates/Art-commission-marketplace/) | gessowren | `wp_gessowren` |
 | [B2B surplus inventory marketplace](http://localhost/wordpress-templates/B2B-surplus-inventory-marketplace/) | lotfold | `lotfold_marketplace` |
 | [Baby safe home products storefront](http://localhost/wordpress-templates/Baby-safe-home-products-storefront/) | lullhaven | `wp_baby_safe_home_products_storefront` |
@@ -21,6 +21,7 @@ The catalog uses the WordPress installation folder for each link. Some projects 
 | [Cairnwild outdoor gear animated](http://localhost/wordpress-templates/cairnwild-outdoor-gear-animated/cairnwild-motion/) | cairnwild-motion | `wp_cairnwild_outdoor_gear_animated` |
 | [Coding practice platform for beginners](http://localhost/wordpress-templates/Coding-practice-platform-for-beginners/) | loopmunk | `wp_loopmunk` |
 | [Corporate gift supplier marketplace](http://localhost/wordpress-templates/Corporate-gift-supplier-marketplace/) | bowfolk | `bowfolk_market` |
+| [Corporate skills assessment portal](http://localhost/wordpress-templates/Corporate-skills-assessment-portal/) | skilvane | `wp_skilvane` |
 | [Coverlore motion](http://localhost/wordpress-templates/coverlore-motion/coverlore/) | coverlore-motion | `wp_coverlore_motion` |
 | [Coverlore phone accessories](http://localhost/wordpress-templates/coverlore-phone-accessories/coverlore/) | coverlore | `wp_coverlore_phone_accessories` |
 | [Crumbwright baking pantry](http://localhost/wordpress-templates/crumbwright-baking-pantry/crumbwright/) | crumbwright | `wp_crumbwright_baking_pantry` |
@@ -47,6 +48,7 @@ The catalog uses the WordPress installation folder for each link. Some projects 
 | [Hemkind adaptive clothing animated](http://localhost/wordpress-templates/hemkind-adaptive-clothing-animated/hemkind-motion/) | hemkind-motion | `wp_hemkind_adaptive_clothing_animated` |
 | [Home chef booking marketplace](http://localhost/wordpress-templates/Home-chef-booking-marketplace/) | supperlark | `wp_supperlark` |
 | [Independent board games shop](http://localhost/wordpress-templates/Independent-board-games-shop/) | fableboard | `wp_independent_board_games_shop` |
+| [Kids reading challenge platform](http://localhost/wordpress-templates/Kids-reading-challenge-platform/) | fabletwig | `wp_fabletwig` |
 | [Kitroam camera rental](http://localhost/wordpress-templates/kitroam-camera-rental/kitroam/) | kitroam | `wp_kitroam_rentals` |
 | [Local crafts and handmade decor shop](http://localhost/wordpress-templates/Local-crafts-and-handmade-decor-shop/) | mossmorrow | `wp_local_crafts_and_handmade_decor_shop` |
 | [Local repair technician marketplace](http://localhost/wordpress-templates/Local-repair-technician-marketplace/) | benchcall | `wp_benchcall` |

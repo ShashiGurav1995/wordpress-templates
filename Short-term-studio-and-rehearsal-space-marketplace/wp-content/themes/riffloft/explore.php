@@ -123,7 +123,12 @@ if($host && $results): ?>
 <?php endif;
 $title=$saved?'Saved spaces':($host?'Hosted spaces':($filtered?($type?"$type spaces":'All spaces'):'Popular spaces'));
 ?>
-    <div class="row heading"><h2><?= esc_html($title) ?><?php if($filtered && $discover): ?> <span class="muted">(<?= count($results) ?>)</span><?php endif; ?></h2>
+    <div class="row heading">
+    <?php if($saved): ?>
+        <h1><?= esc_html($title) ?></h1>
+    <?php else: ?>
+        <h2><?= esc_html($title) ?><?php if($filtered && $discover): ?> <span class="muted">(<?= count($results) ?>)</span><?php endif; ?></h2>
+    <?php endif; ?>
     <?php if($discover && $query): ?><a class="link" href="<?= esc_url(rl_url()) ?>#spaces">Clear search</a>
     <?php elseif($discover && !$filtered && count($results)>8): ?><a class="more" href="<?= esc_url(rl_url(['browse'=>1])) ?>#spaces">View all <?= riff_icon('arrow',18) ?></a>
     <?php elseif(!$discover): ?><a class="link" href="<?= esc_url(rl_url()) ?>">Explore spaces</a><?php endif; ?></div>

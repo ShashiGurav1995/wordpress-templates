@@ -1,0 +1,12 @@
+/wp-config.php
+/wp-content/uploads/
+/wp-content/cache/
+/wp-content/upgrade/
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/index.php
+/xmlrpc.php
+/license.txt
+/wp-content/index.php
+/wp-content/themes/twentytwentyfive/

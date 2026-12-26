@@ -95,8 +95,11 @@ function reportError(err){
     app.innerHTML=`<div class="empty"><h2>Unable to open portal</h2><p>${h(err.message)}</p><a class="button" href="${h(RIDGE.home)}">Return home</a></div>`;
 }
 if(app){
-    if(RIDGE.page==='report') api('public',{key:params.get('key')||''}).then(d=>publicView(d.name,d.report)).catch(reportError);
-    else dashboard().catch(reportError);
+    if(RIDGE.page==='report'){
+        const key=params.get('key');
+        if(key) api('public',{key}).then(d=>publicView(d.name,d.report)).catch(reportError);
+        else reportError(new Error('Open the complete report link shared by your workspace.'));
+    }else dashboard().catch(reportError);
 }
 
 async function dashboard(){

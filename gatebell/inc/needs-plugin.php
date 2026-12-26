@@ -1,0 +1,21 @@
+<?php
+/**
+ * Shown until Coursebench is active.
+ *
+ * @package Gatebell
+ */
+
+defined( 'ABSPATH' ) || exit;
+get_header();
+?>
+<main id="main" class="cbt-narrow">
+	<h1><?php bloginfo( 'name' ); ?></h1>
+	<?php if ( current_user_can( 'activate_plugins' ) ) : ?>
+		<p><?php esc_html_e( 'One step left: switch on the learning tools.', 'gatebell' ); ?></p>
+		<p><a href="<?php echo esc_url( admin_url( 'themes.php?page=cbt-setup' ) ); ?>"><?php esc_html_e( 'Open theme setup', 'gatebell' ); ?></a></p>
+	<?php else : ?>
+		<p><?php esc_html_e( 'This site is being set up. Please come back soon.', 'gatebell' ); ?></p>
+	<?php endif; ?>
+</main>
+<?php
+get_footer();

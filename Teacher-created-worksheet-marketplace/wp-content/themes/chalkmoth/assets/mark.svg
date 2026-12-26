@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Chalkmoth">
+  <title>Chalkmoth</title>
+  <g stroke="#1B2436" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <g class="wing wl" transform="rotate(18 22 42)"><rect x="10" y="35" width="17" height="13" rx="2.5" fill="#FFF7D6"/><path d="M14 40h9M14 44h6" stroke="#7FA6DA" stroke-width="1.6"/></g>
+    <g class="wing wr" transform="rotate(-18 42 42)"><rect x="37" y="35" width="17" height="13" rx="2.5" fill="#FFF7D6"/><path d="M41 40h9M41 44h6" stroke="#7FA6DA" stroke-width="1.6"/></g>
+    <g class="wing wl" transform="rotate(-14 18 22)"><rect x="4" y="10" width="25" height="22" rx="3" fill="#FFFFFF"/><path d="M8.5 16.5h17M8.5 21h17M8.5 25.5h12" stroke="#7FA6DA" stroke-width="1.6"/><path d="M10.5 10.5v21" stroke="#D23C2F" stroke-width="1.4"/></g>
+    <g class="wing wr" transform="rotate(14 46 22)"><rect x="35" y="10" width="25" height="22" rx="3" fill="#FFFFFF"/><path d="M38.5 16.5h17M38.5 21h17M42.5 25.5h13" stroke="#7FA6DA" stroke-width="1.6"/><path d="M53.5 10.5v21" stroke="#D23C2F" stroke-width="1.4"/></g>
+    <path d="M30 11c-2-5-6-7-10-6" fill="none"/><path d="M34 11c2-5 6-7 10-6" fill="none"/>
+    <rect x="28.5" y="9.5" width="7" height="5" rx="1.5" fill="#F29CA3"/>
+    <path d="M28.5 14.5h7v27l-3.5 8-3.5-8z" fill="#F4C430"/>
+    <path d="M28.5 41.5h7l-3.5 8z" fill="#F6DDB3"/>
+  </g>
+  <path d="M31 46.6h2l-1 2.6z" fill="#1B2436"/>
+  <circle cx="19.5" cy="5" r="1.9" fill="#1B2436"/><circle cx="44.5" cy="5" r="1.9" fill="#1B2436"/>
+</svg>

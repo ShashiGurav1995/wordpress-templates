@@ -1,0 +1,32 @@
+PHOTOS
+
+Bundled photos come from two openly licensed collections. Check the licence yourself before you redistribute this theme commercially.
+
+1. Automattic/themes on GitHub (https://github.com/Automattic/themes). Each source theme lists its photo licences (CC0, Unsplash, Pexels, or AI-generated images released with the theme) in its readme.txt.
+   bark/assets/images/pexels-samson-katt-5255596-1.jpg
+   fixmate/assets/images/profile-photo_woman-two.jpg
+   foam/assets/images/speaker_6.webp
+   goodskin/assets/images/skin-blog-about-image-792x1024.jpg
+   nook/assets/images/pexels-andrea-piacquadio-3762804-1024x682.jpg
+   stitchery/assets/images/product_rabbit.jpeg
+   stitchery/assets/images/woodland_creatures3.jpeg
+   stitchery/assets/images/woodland_creatures4.jpeg
+
+2. yavuzceliker/sample-images on GitHub (https://github.com/yavuzceliker/sample-images). Modified Pixabay images, shared under the Pixabay Content License (https://pixabay.com/service/license-summary/).
+   image-386.jpg
+   image-517.jpg
+   image-644.jpg
+   image-1024.jpg
+   image-1121.jpg
+   image-1131.jpg
+   image-1289.jpg
+
+People in the photos have no connection to the sample listings and do not endorse this theme. Replace them with your own team.
+
+Optional set-up photos are downloaded from Pexels (https://www.pexels.com/license/).
+
+FONTS (SIL Open Font License 1.1, https://openfontlicense.org)
+   Parkinsans
+   Hanken Grotesk
+
+Logo, icons and illustrations were drawn for this theme (GPLv2 or later).

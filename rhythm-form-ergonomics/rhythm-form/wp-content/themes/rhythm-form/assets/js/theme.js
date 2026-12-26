@@ -17,7 +17,19 @@ document.addEventListener('DOMContentLoaded', function () {
       if (open) searchPanel.querySelector('input[type="search"]').focus();
     });
   }
-  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-    link.addEventListener('click', function () { if (nav) nav.classList.remove('is-open'); });
-  });
+  if (toggle && nav) {
+    function closeMenu() {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+    nav.addEventListener('click', function (event) {
+      if (event.target.closest('a')) closeMenu();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+  }
 });

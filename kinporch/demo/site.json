@@ -1,0 +1,598 @@
+{
+	"name": "Kinporch",
+	"tagline": "Find care for the people who used to look after you",
+	"profile": {
+		"kind": "senior",
+		"provider": {
+			"one": "care service",
+			"many": "care services",
+			"slug": "care"
+		},
+		"service": {
+			"one": "type of care",
+			"many": "types of care",
+			"slug": "care-type"
+		},
+		"city": {
+			"one": "city",
+			"many": "cities",
+			"slug": "care-in"
+		},
+		"visit": "visit",
+		"price_unit": "hour",
+		"modes": {
+			"home": "They visit you",
+			"tour": "You visit them",
+			"phone": "Phone call"
+		},
+		"classes": false,
+		"schema": "LocalBusiness",
+		"for_whom": {
+			"parent": "My parent",
+			"partner": "My partner",
+			"me": "Me",
+			"other": "Someone else I care for"
+		},
+		"features": {
+			"checked": "Licence checked",
+			"background": "Background checks on staff",
+			"dementia": "Dementia training",
+			"nights": "Night cover",
+			"same": "Same carer each week",
+			"trial": "Trial period"
+		},
+		"intake": [
+			{
+				"id": "knows",
+				"label": "Does the person know about this request?",
+				"type": "choice",
+				"options": [
+					"Yes",
+					"Not yet",
+					"They cannot decide this themselves"
+				]
+			},
+			{
+				"id": "help",
+				"label": "What do they need help with?",
+				"type": "many",
+				"options": [
+					"Washing and dressing",
+					"Meals",
+					"Medicines",
+					"Getting around",
+					"Company",
+					"Night-time"
+				]
+			},
+			{
+				"id": "memory",
+				"label": "Memory or confusion",
+				"type": "choice",
+				"options": [
+					"No concerns",
+					"Some",
+					"A diagnosis"
+				]
+			},
+			{
+				"id": "falls",
+				"label": "Any falls in the last six months?",
+				"type": "choice",
+				"options": [
+					"No",
+					"One",
+					"More than one"
+				]
+			},
+			{
+				"id": "home",
+				"label": "Who else lives at home?",
+				"type": "text"
+			},
+			{
+				"id": "notes",
+				"label": "What does a good day look like for them?",
+				"type": "long"
+			}
+		],
+		"consents": [
+			{
+				"id": "authority",
+				"label": "I can make this request for them",
+				"text": "If I am booking for someone else, I confirm that they have agreed, or that I am allowed to act for them.",
+				"required": true,
+				"version": 1
+			},
+			{
+				"id": "coordinator",
+				"label": "Let a care coordinator help",
+				"text": "I agree that a Kinporch care coordinator may read this request and suggest other services if this one is not a fit.",
+				"required": false,
+				"version": 1
+			}
+		]
+	},
+	"services": [
+		{
+			"slug": "home-help",
+			"name": "Help at home",
+			"text": "Someone comes in to help with washing, dressing, meals, shopping and company.",
+			"low": 28,
+			"high": 42,
+			"unit": "hour",
+			"affects": "Minimum visit length, evenings, weekends and travel."
+		},
+		{
+			"slug": "nursing-at-home",
+			"name": "Nursing at home",
+			"text": "A nurse visits for wounds, injections, medicines or care after a hospital stay.",
+			"low": 45,
+			"high": 120,
+			"unit": "hour",
+			"affects": "The nurse’s level and whether equipment is included."
+		},
+		{
+			"slug": "day-centre",
+			"name": "Day centre",
+			"text": "Company, meals and activities in the daytime, back home by evening.",
+			"low": 70,
+			"high": 140,
+			"unit": "day",
+			"affects": "Transport, and extra support for memory problems."
+		},
+		{
+			"slug": "respite",
+			"name": "Short break stay",
+			"text": "A few days or weeks in a care home while the family carer rests or travels.",
+			"low": 180,
+			"high": 400,
+			"unit": "night",
+			"affects": "Minimum stay and level of care."
+		},
+		{
+			"slug": "assisted-living",
+			"name": "Assisted living",
+			"text": "A flat or room of their own, with staff on hand and meals together.",
+			"low": 3500,
+			"high": 7500,
+			"unit": "month",
+			"affects": "Room size, location and the level of care, which can rise over time."
+		},
+		{
+			"slug": "memory-care",
+			"name": "Memory care",
+			"text": "A secure, calmer home for people living with dementia, with specially trained staff.",
+			"low": 4500,
+			"high": 10000,
+			"unit": "month",
+			"affects": "Staff numbers, especially at night."
+		},
+		{
+			"slug": "care-planning",
+			"name": "Care planning",
+			"text": "A care manager looks at the whole picture and helps you choose and arrange support.",
+			"low": 80,
+			"high": 200,
+			"unit": "hour",
+			"affects": "Whether it includes a home visit and a written plan."
+		}
+	],
+	"providers": [
+		{
+			"name": "Harbor Lane Home Help",
+			"photo": "harbor.jpg",
+			"credential": "Licensed home care agency",
+			"headline": "The same two carers every week, never a stranger at the door.",
+			"area": "Riverside",
+			"address": "14 Harbor Lane",
+			"city": 1,
+			"languages": "English, Spanish",
+			"since": 2009,
+			"price": 32,
+			"unit": "hour",
+			"slot": 45,
+			"services": {
+				"home-help": 32,
+				"care-planning": 90
+			},
+			"hours": {
+				"12345": "09:00-12:30, 13:30-17:00"
+			},
+			"modes": [
+				"home",
+				"phone"
+			],
+			"features": [
+				"checked",
+				"background",
+				"dementia",
+				"same",
+				"trial"
+			],
+			"about": "We introduce two carers at the start, so there is always someone your mother already knows. Visits are at least an hour, because nobody can wash, dress and chat in fifteen minutes.\n\nMarisol, who runs the office, answers the phone herself.",
+			"colour": "#F2D3B8"
+		},
+		{
+			"name": "Fernhill House",
+			"photo": "fernhill.jpg",
+			"credential": "Licensed assisted living, 24 residents",
+			"headline": "A white house with a big porch and a loud lunch table.",
+			"area": "Old Town",
+			"address": "2 Fernhill Road",
+			"city": 2,
+			"languages": "English",
+			"since": 1998,
+			"price": 4200,
+			"unit": "month",
+			"slot": 45,
+			"services": {
+				"assisted-living": 4200,
+				"respite": 220
+			},
+			"hours": {
+				"23456": "10:00-12:00, 14:00-16:00"
+			},
+			"modes": [
+				"tour",
+				"phone"
+			],
+			"features": [
+				"checked",
+				"background",
+				"nights",
+				"trial"
+			],
+			"about": "Twenty-four people live here, plus one cat. Everyone has their own front door and nobody has to join in with anything.\n\nCome for lunch before you decide. We do not dress it up for visitors.",
+			"colour": "#DCE8C9"
+		},
+		{
+			"name": "Lindgren Nursing",
+			"photo": "lindgren.jpg",
+			"credential": "Registered nurses",
+			"headline": "Skilled nursing in your own front room.",
+			"area": "Medical quarter",
+			"address": "60 Beacon Road",
+			"city": 1,
+			"languages": "English, French",
+			"since": 2006,
+			"price": 70,
+			"unit": "hour",
+			"slot": 45,
+			"services": {
+				"nursing-at-home": 70
+			},
+			"hours": {
+				"12345": "09:00-12:30, 13:30-17:00",
+				"6": "09:00-12:00"
+			},
+			"modes": [
+				"home",
+				"phone"
+			],
+			"features": [
+				"checked",
+				"background",
+				"nights"
+			],
+			"about": "We look after people just out of hospital, people with wounds that will not heal and people who want to stay at home until the end.",
+			"colour": "#C8D3F0"
+		},
+		{
+			"name": "The Garden Room",
+			"photo": "garden.jpg",
+			"credential": "Registered day centre",
+			"headline": "Five days a week of company, soup and dominoes.",
+			"area": "Parkside",
+			"address": "Garden Hall, Park Street",
+			"city": 3,
+			"languages": "English, Polish",
+			"since": 2012,
+			"price": 85,
+			"unit": "day",
+			"slot": 30,
+			"services": {
+				"day-centre": 85
+			},
+			"hours": {
+				"12345": "10:00-15:00"
+			},
+			"modes": [
+				"tour",
+				"phone"
+			],
+			"features": [
+				"checked",
+				"background",
+				"dementia",
+				"trial"
+			],
+			"about": "Families tell us their father does not do groups. Then he comes for a trial day and complains when it is Saturday. We collect people within five miles.",
+			"colour": "#CDE7D6"
+		},
+		{
+			"name": "Rowan Court",
+			"photo": "rowan.jpg",
+			"credential": "Licensed memory care, 16 residents",
+			"headline": "A small, quiet home where wandering is allowed.",
+			"area": "Northside",
+			"address": "1 Rowan Court",
+			"city": 4,
+			"languages": "English, Hindi, Punjabi",
+			"since": 2015,
+			"price": 6100,
+			"unit": "month",
+			"slot": 45,
+			"services": {
+				"memory-care": 6100,
+				"respite": 310
+			},
+			"hours": {
+				"1234": "10:30-15:30"
+			},
+			"modes": [
+				"tour",
+				"phone"
+			],
+			"features": [
+				"checked",
+				"background",
+				"dementia",
+				"nights",
+				"trial"
+			],
+			"about": "The corridors run in a loop, so a walk never ends at a locked door. Staff wear their own clothes. The kitchen is open and somebody is usually baking.",
+			"colour": "#E3D9F2"
+		},
+		{
+			"name": "Reed Care Planning",
+			"photo": "reed.jpg",
+			"credential": "Certified care manager",
+			"headline": "One calm person who has done this four hundred times.",
+			"area": "Station district",
+			"address": "Suite 5, 31 Platform Street",
+			"city": 2,
+			"languages": "English",
+			"since": 2004,
+			"price": 130,
+			"unit": "hour",
+			"slot": 60,
+			"services": {
+				"care-planning": 130
+			},
+			"hours": {
+				"1235": "09:00-12:30, 13:30-17:00"
+			},
+			"modes": [
+				"home",
+				"phone"
+			],
+			"features": [
+				"checked",
+				"background",
+				"dementia"
+			],
+			"about": "I sit with you and the person who needs care, ask a lot of questions and leave you with a two-page plan. Sometimes the plan is a handrail and a weekly lunch.",
+			"colour": "#F5D7D0"
+		}
+	],
+	"reviews": [
+		[
+			"Harbor Lane Home Help",
+			"Karen W.",
+			5,
+			"Mum was dead against it. Now she makes scones for Ana before every visit."
+		],
+		[
+			"Fernhill House",
+			"Robert and Jill",
+			5,
+			"We stayed for lunch, as they suggested. It was noisy and kind and Dad had seconds."
+		],
+		[
+			"The Garden Room",
+			"Marek S.",
+			5,
+			"My father says he hates it. He is ready with his coat on by eight."
+		],
+		[
+			"Lindgren Nursing",
+			"Denise A.",
+			4,
+			"Excellent nurses. The first bill was hard to read, but they went through it with me."
+		],
+		[
+			"Reed Care Planning",
+			"Tom H.",
+			5,
+			"I live four hours away. She was my eyes and ears, and she saved us money."
+		],
+		[
+			"Rowan Court",
+			"Simran K.",
+			4,
+			"My grandmother can walk where she likes. I wish the garden were bigger."
+		],
+		[
+			"Harbor Lane Home Help",
+			"Ellen P.",
+			3,
+			"Lovely carers. Weekend cover was patchy in August."
+		]
+	],
+	"requests": [
+		{
+			"name": "Claire Osborne",
+			"status": "requested",
+			"for": "parent",
+			"intake": {
+				"knows": "Not yet",
+				"help": [
+					"Meals",
+					"Medicines",
+					"Company"
+				],
+				"memory": "Some",
+				"falls": "One",
+				"home": "Lives alone",
+				"notes": "Crossword, radio on, a walk to the shop."
+			},
+			"messages": [
+				[
+					"guest",
+					"Mum has not agreed yet. Could the first visit just be a chat?"
+				]
+			]
+		},
+		{
+			"name": "David Kim",
+			"status": "confirmed",
+			"for": "parent",
+			"intake": {},
+			"messages": [
+				[
+					"guest",
+					"Is there parking for a wheelchair van?"
+				],
+				[
+					"staff",
+					"Yes, right by the front door. We will keep the space for you."
+				]
+			]
+		},
+		{
+			"name": "Moira Kelly",
+			"status": "requested",
+			"for": "partner",
+			"intake": {
+				"knows": "Yes",
+				"help": [
+					"Washing and dressing",
+					"Night-time"
+				],
+				"memory": "A diagnosis",
+				"falls": "More than one"
+			},
+			"messages": []
+		},
+		{
+			"name": "Alan Whitmore",
+			"status": "requested",
+			"for": "me",
+			"intake": {},
+			"messages": [
+				[
+					"guest",
+					"I am booking for myself. I would like to see the rooms before my children do."
+				]
+			]
+		},
+		{
+			"name": "Rina Shah",
+			"status": "confirmed",
+			"for": "parent",
+			"intake": {},
+			"messages": []
+		}
+	],
+	"stock": {
+		"smile.jpg": [
+			29372727,
+			"Caregiver helping an older woman at home"
+		],
+		"hands.jpg": [
+			29372692,
+			"Older woman solving a crossword with a caregiver"
+		]
+	},
+	"posts": [
+		{
+			"slug": "home-care-or-assisted-living",
+			"title": "Home care or assisted living: an honest comparison",
+			"excerpt": "Cost, company, safety and control, side by side, plus the point where the sums usually change.",
+			"category": "Compare care",
+			"image": "g-compare.jpg",
+			"alt": "White house with a porch in autumn"
+		},
+		{
+			"slug": "what-senior-care-really-costs",
+			"title": "What senior care really costs, line by line",
+			"excerpt": "The fees that appear after the brochure, and how to get two quotes you can compare.",
+			"category": "Costs",
+			"image": "g-cost.jpg",
+			"alt": "Reading glasses on an open book"
+		},
+		{
+			"slug": "talking-to-a-parent-about-care",
+			"title": "How to talk to a parent about getting help",
+			"excerpt": "Words that tend to work, words that tend not to, and what to do when the answer is no.",
+			"category": "Family",
+			"image": "g-talk.jpg",
+			"alt": "Older couple sitting side by side looking at mountains"
+		}
+	],
+	"pages": {
+		"home": {
+			"title": "Home",
+			"pattern": "kinporch/home",
+			"template": "page-sections",
+			"excerpt": "Find home care, day centres, assisted living and memory care near your family. Compare prices and reviews and book a first visit."
+		},
+		"book": {
+			"title": "Book a first visit",
+			"template": "page-wide",
+			"pattern": "kinporch/book",
+			"excerpt": ""
+		},
+		"my-booking": {
+			"title": "My booking",
+			"template": "page-wide",
+			"pattern": "kinporch/my-booking",
+			"excerpt": ""
+		},
+		"for-providers": {
+			"title": "Add your service",
+			"pattern": "kinporch/join",
+			"template": "page-wide",
+			"excerpt": "Join the Kinporch directory of senior care services."
+		},
+		"workspace": {
+			"title": "Workspace",
+			"template": "page-wide",
+			"pattern": "kinporch/workspace",
+			"excerpt": ""
+		},
+		"compare": {
+			"title": "Compare care services",
+			"template": "page-wide",
+			"pattern": "kinporch/compare",
+			"excerpt": "Price, rating, staff checks and next free visit, in one table."
+		},
+		"costs": {
+			"title": "What senior care costs",
+			"template": "page-wide",
+			"pattern": "kinporch/costs",
+			"excerpt": "Usual prices for each type of care, and a calculator for help at home."
+		},
+		"reviews": {
+			"title": "Reviews from families",
+			"template": "page-wide",
+			"pattern": "kinporch/reviews",
+			"excerpt": "Every review comes from a family that completed a visit."
+		},
+		"about": {
+			"title": "About Kinporch",
+			"pattern": "kinporch/about",
+			"excerpt": ""
+		},
+		"guides": {
+			"title": "Guides",
+			"excerpt": ""
+		},
+		"privacy": {
+			"title": "Privacy",
+			"pattern": "kinporch/privacy",
+			"excerpt": "What we store when you book, why, and how to have it removed."
+		}
+	}
+}

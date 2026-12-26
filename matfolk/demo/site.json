@@ -1,0 +1,722 @@
+{
+	"name": "Matfolk",
+	"tagline": "Yoga teachers near you, side by side",
+	"profile": {
+		"kind": "yoga",
+		"provider": {
+			"one": "teacher",
+			"many": "teachers",
+			"slug": "teachers"
+		},
+		"service": {
+			"one": "style",
+			"many": "styles",
+			"slug": "yoga"
+		},
+		"city": {
+			"one": "city",
+			"many": "cities",
+			"slug": "yoga-in"
+		},
+		"class": {
+			"one": "class",
+			"many": "classes",
+			"slug": "classes"
+		},
+		"visit": "yoga session",
+		"price_unit": "private session",
+		"modes": {
+			"studio": "In a studio",
+			"video": "Live online",
+			"home": "At your home"
+		},
+		"classes": true,
+		"schema": "HealthAndBeautyBusiness",
+		"for_whom": {
+			"me": "Me",
+			"other": "Someone I care for",
+			"group": "A small group"
+		},
+		"features": {
+			"checked": "Certificate checked",
+			"beginners": "Good for beginners",
+			"prenatal": "Prenatal training",
+			"chair": "Chair yoga",
+			"mats": "Mats provided",
+			"touch": "Asks before hands-on help"
+		},
+		"intake": [
+			{
+				"id": "level",
+				"label": "How much yoga have you done?",
+				"type": "choice",
+				"options": [
+					"None",
+					"A few classes",
+					"Regular"
+				]
+			},
+			{
+				"id": "injury",
+				"label": "Injuries or sore areas",
+				"type": "many",
+				"options": [
+					"Neck",
+					"Shoulder",
+					"Lower back",
+					"Wrist",
+					"Knee",
+					"Hip",
+					"None"
+				]
+			},
+			{
+				"id": "condition",
+				"label": "Does any of this apply?",
+				"type": "many",
+				"options": [
+					"Pregnant",
+					"High blood pressure",
+					"Recent surgery",
+					"Balance problems",
+					"None of these"
+				]
+			},
+			{
+				"id": "touch",
+				"label": "Hands-on help",
+				"type": "choice",
+				"options": [
+					"Fine with me",
+					"Ask me each time",
+					"No, thank you"
+				]
+			},
+			{
+				"id": "hope",
+				"label": "What do you hope to get from it?",
+				"type": "long"
+			}
+		],
+		"consents": [
+			{
+				"id": "waiver",
+				"label": "I will work within my limits",
+				"text": "I understand that yoga is physical. I will tell the teacher about injuries that matter, rest when I need to and stop if something hurts.",
+				"required": true,
+				"version": 1
+			}
+		]
+	},
+	"services": [
+		{
+			"slug": "restorative",
+			"name": "Restorative yoga",
+			"text": "Long, supported rests with blankets and bolsters. Almost no effort, very slow.",
+			"low": 18,
+			"high": 35,
+			"minutes": 75,
+			"affects": "Smaller groups and more props push the price up."
+		},
+		{
+			"slug": "yin",
+			"name": "Yin yoga",
+			"text": "Quiet floor poses held for several minutes to work on flexibility.",
+			"low": 16,
+			"high": 30,
+			"minutes": 75,
+			"affects": "Studio and class length."
+		},
+		{
+			"slug": "hatha",
+			"name": "Hatha yoga",
+			"text": "Basic poses at a steady pace, one at a time. A sensible place to begin.",
+			"low": 14,
+			"high": 28,
+			"minutes": 60,
+			"affects": "Group size and whether mats are included."
+		},
+		{
+			"slug": "iyengar",
+			"name": "Iyengar yoga",
+			"text": "Precise alignment with blocks, straps and chairs, and plenty of explanation.",
+			"low": 18,
+			"high": 34,
+			"minutes": 90,
+			"affects": "Teachers train for years. Classes are often longer."
+		},
+		{
+			"slug": "vinyasa",
+			"name": "Vinyasa yoga",
+			"text": "Poses linked with the breath in a flowing sequence. You will get warm.",
+			"low": 16,
+			"high": 32,
+			"minutes": 60,
+			"affects": "City centre studios and peak evening times."
+		},
+		{
+			"slug": "ashtanga",
+			"name": "Ashtanga yoga",
+			"text": "A fixed, demanding sequence practised in the same order each time.",
+			"low": 18,
+			"high": 36,
+			"minutes": 90,
+			"affects": "Guided classes and self-practice sessions are priced differently."
+		}
+	],
+	"providers": [
+		{
+			"name": "Noa Santos",
+			"photo": "noa.jpg",
+			"credential": "500-hour certificate, Vinyasa",
+			"headline": "Flowing classes with loud music and a long, silent ending.",
+			"area": "Canal district",
+			"address": "Unit 6, Weavers Yard",
+			"city": 1,
+			"languages": "English, Portuguese",
+			"since": 2016,
+			"price": 70,
+			"slot": 60,
+			"services": {
+				"vinyasa": 22,
+				"yin": 20
+			},
+			"hours": {
+				"1234": "07:00-12:00, 16:00-20:00",
+				"6": "08:00-12:00"
+			},
+			"modes": [
+				"studio",
+				"video"
+			],
+			"features": [
+				"checked",
+				"mats",
+				"touch"
+			],
+			"about": "I came to yoga from contemporary dance, so expect to move. We start slowly, build to something surprising and finish flat on the floor for ten full minutes.",
+			"colour": "#F0664F"
+		},
+		{
+			"name": "Imani Brooks",
+			"photo": "imani.jpg",
+			"credential": "300-hour certificate, Restorative and Yin",
+			"headline": "Slow, supported classes for people who are tired.",
+			"area": "Hillside",
+			"address": "3 Fern Terrace",
+			"city": 2,
+			"languages": "English",
+			"since": 2018,
+			"price": 65,
+			"slot": 60,
+			"services": {
+				"restorative": 28,
+				"yin": 22
+			},
+			"hours": {
+				"2357": "10:00-13:00, 17:00-20:30"
+			},
+			"modes": [
+				"studio",
+				"home"
+			],
+			"features": [
+				"checked",
+				"beginners",
+				"mats",
+				"touch"
+			],
+			"about": "Half my students work nights. The room is warm, there are more blankets than people and nobody will mind if you fall asleep.",
+			"colour": "#F5B21A"
+		},
+		{
+			"name": "Meera Kulkarni",
+			"photo": "meera.jpg",
+			"credential": "Iyengar Level 2",
+			"headline": "Careful alignment, clear words and a cupboard full of props.",
+			"area": "Garden quarter",
+			"address": "18 Orchard Lane",
+			"city": 1,
+			"languages": "English, Hindi, Marathi",
+			"since": 2008,
+			"price": 85,
+			"slot": 60,
+			"services": {
+				"iyengar": 30,
+				"hatha": 24
+			},
+			"hours": {
+				"12345": "07:00-12:00, 16:00-20:00"
+			},
+			"modes": [
+				"studio",
+				"video",
+				"home"
+			],
+			"features": [
+				"checked",
+				"beginners",
+				"chair",
+				"mats",
+				"touch"
+			],
+			"about": "I will move your foot two centimetres and you will wonder how you ever stood any other way. I teach many people over sixty and many with bad backs.",
+			"colour": "#9CCFE2"
+		},
+		{
+			"name": "Clara Whitlock",
+			"photo": "clara.jpg",
+			"credential": "200-hour certificate, Prenatal training",
+			"headline": "Gentle hatha and pregnancy yoga in a bright front room.",
+			"area": "Mill Street",
+			"address": "41 Mill Street",
+			"city": 3,
+			"languages": "English, French",
+			"since": 2017,
+			"price": 60,
+			"slot": 60,
+			"services": {
+				"hatha": 20,
+				"restorative": 24
+			},
+			"hours": {
+				"1245": "09:00-14:00"
+			},
+			"modes": [
+				"studio",
+				"home",
+				"video"
+			],
+			"features": [
+				"checked",
+				"beginners",
+				"prenatal",
+				"mats",
+				"touch"
+			],
+			"about": "Groups of six, tea afterwards. I trained in prenatal yoga after teaching through my own pregnancy and learning what I had been getting wrong.",
+			"colour": "#7E9A4B"
+		},
+		{
+			"name": "Arjun Sethi",
+			"photo": "arjun.jpg",
+			"credential": "Ashtanga, 12 years of daily practice",
+			"headline": "Early-morning Ashtanga for people who like a routine.",
+			"area": "Old wharf",
+			"address": "Boathouse 2, Old Wharf",
+			"city": 4,
+			"languages": "English, Punjabi, Hindi",
+			"since": 2013,
+			"price": 75,
+			"slot": 60,
+			"services": {
+				"ashtanga": 24,
+				"hatha": 20
+			},
+			"hours": {
+				"12345": "06:00-10:00",
+				"7": "07:00-10:00"
+			},
+			"modes": [
+				"studio"
+			],
+			"features": [
+				"checked",
+				"touch"
+			],
+			"about": "The same sequence, six mornings a week. It is dull, then hard, then it quietly changes your day. Beginners start with twenty minutes, not ninety.",
+			"colour": "#C9B6DD"
+		},
+		{
+			"name": "Jonas Lind",
+			"photo": "jonas.jpg",
+			"credential": "200-hour certificate, Chair yoga",
+			"headline": "Yoga for stiff people, at a desk or on a mat.",
+			"area": "Station district",
+			"address": "Room 4, The Exchange",
+			"city": 2,
+			"languages": "English, Swedish, German",
+			"since": 2019,
+			"price": 58,
+			"slot": 45,
+			"services": {
+				"hatha": 18,
+				"vinyasa": 20
+			},
+			"hours": {
+				"1234": "12:00-19:00",
+				"5": "12:00-16:00"
+			},
+			"modes": [
+				"studio",
+				"video"
+			],
+			"features": [
+				"checked",
+				"beginners",
+				"chair",
+				"mats",
+				"touch"
+			],
+			"about": "I was a programmer with a sore neck. Now I teach other people with sore necks. Lunchtime classes last forty-five minutes so you can get back.",
+			"colour": "#F2A48F"
+		}
+	],
+	"classes": [
+		{
+			"title": "Slow Sunday",
+			"service": "restorative",
+			"day": 7,
+			"time": "17:30",
+			"minutes": 75,
+			"weeks": 1,
+			"capacity": 10,
+			"price": 26,
+			"mode": "studio",
+			"level": "All levels",
+			"place": "The Drying Room",
+			"short": "Five supported poses, a lot of blankets.",
+			"text": "Five poses in seventy-five minutes. Bolsters, blankets and eye pillows are there for you.\n\nBring warm socks. If lying on your back is uncomfortable, tell Imani and she will set you up on your side.",
+			"with": "Imani Brooks",
+			"image": "bowl.jpg",
+			"alt": "Teacher holding a brass singing bowl"
+		},
+		{
+			"title": "Foundations of Hatha",
+			"service": "hatha",
+			"day": 2,
+			"time": "10:00",
+			"minutes": 60,
+			"weeks": 6,
+			"capacity": 8,
+			"price": 108,
+			"mode": "studio",
+			"level": "Beginners",
+			"place": "41 Mill Street",
+			"short": "Six weeks, from standing still to a short sequence of your own.",
+			"text": "A course for people who have never done yoga, or did it once and felt lost.\n\nEach week adds a few poses. By week six you will have a twenty-minute routine you can do at home.",
+			"with": "Clara Whitlock",
+			"image": "feet.jpg",
+			"alt": "Bare feet on a green yoga mat"
+		},
+		{
+			"title": "Friday Flow",
+			"service": "vinyasa",
+			"day": 5,
+			"time": "18:15",
+			"minutes": 60,
+			"weeks": 1,
+			"capacity": 18,
+			"price": 20,
+			"mode": "studio",
+			"level": "Some experience",
+			"place": "Weavers Yard",
+			"short": "Shake off the week in an hour.",
+			"text": "A steady build, a tricky balance in the middle and a long rest. You should know a sun salutation before you come.",
+			"with": "Noa Santos",
+			"image": "class.jpg",
+			"alt": "Outdoor yoga class on mats"
+		},
+		{
+			"title": "Backs and Blocks",
+			"service": "iyengar",
+			"day": 3,
+			"time": "18:30",
+			"minutes": 90,
+			"weeks": 4,
+			"capacity": 10,
+			"price": 112,
+			"mode": "studio",
+			"level": "All levels",
+			"place": "18 Orchard Lane",
+			"short": "Four weeks on standing, sitting and lying without strain.",
+			"text": "Lots of props, lots of explaining, no rushing. Useful if you sit all day.\n\nIf you have had back surgery or have pain down your leg, check with your doctor before you book.",
+			"with": "Meera Kulkarni",
+			"image": "studio.jpg",
+			"alt": "White studio with plants"
+		},
+		{
+			"title": "Desk Break Online",
+			"service": "hatha",
+			"day": 4,
+			"time": "12:30",
+			"minutes": 30,
+			"weeks": 1,
+			"capacity": 40,
+			"price": 8,
+			"mode": "video",
+			"level": "Beginners",
+			"place": "Live video",
+			"short": "Thirty minutes in a chair, camera optional.",
+			"text": "Neck, wrists, hips, back to work. You need a chair without wheels.",
+			"with": "Jonas Lind",
+			"image": "hall.jpg",
+			"alt": "Open wooden hall used for yoga"
+		},
+		{
+			"title": "First Light Ashtanga",
+			"service": "ashtanga",
+			"day": 1,
+			"time": "06:30",
+			"minutes": 75,
+			"weeks": 1,
+			"capacity": 12,
+			"price": 22,
+			"mode": "studio",
+			"level": "Regular practice",
+			"place": "Boathouse 2",
+			"short": "The first half of the primary series, counted aloud.",
+			"text": "Doors open at 6:15 and close at 6:30. Eat afterwards.",
+			"with": "Arjun Sethi",
+			"image": "dawn.jpg",
+			"alt": "Person meditating at sunrise on a wooden deck"
+		},
+		{
+			"title": "Yin and Quiet",
+			"service": "yin",
+			"day": 2,
+			"time": "20:00",
+			"minutes": 75,
+			"weeks": 1,
+			"capacity": 14,
+			"price": 22,
+			"mode": "studio",
+			"level": "All levels",
+			"place": "Weavers Yard",
+			"short": "Seven floor poses held for minutes at a time.",
+			"text": "Low light, no music. Good the evening after a hard workout.",
+			"with": "Noa Santos",
+			"image": "sea.jpg",
+			"alt": "Woman in a lunge by the sea"
+		}
+	],
+	"reviews": [
+		[
+			"Meera Kulkarni",
+			"Diane F.",
+			5,
+			"She fixed the way I stand. My lower back complains far less than it did in spring."
+		],
+		[
+			"Imani Brooks",
+			"Karl J.",
+			5,
+			"I fell asleep twice and nobody minded. Best hour of my week."
+		],
+		[
+			"Noa Santos",
+			"Tess W.",
+			4,
+			"Fast and fun. The music is a bit loud if you stand near the front."
+		],
+		[
+			"Clara Whitlock",
+			"Amy O.",
+			5,
+			"Small group, kind teacher, and she remembered my wrist from the week before."
+		],
+		[
+			"Jonas Lind",
+			"Peter N.",
+			4,
+			"I do the lunchtime class at my desk. Short, simple, and my neck thanks me."
+		],
+		[
+			"Arjun Sethi",
+			"Lina G.",
+			4,
+			"Strict about starting on time, very patient with beginners."
+		],
+		[
+			"Noa Santos",
+			"Marco D.",
+			3,
+			"Good class, but it was too advanced for me. Read the level before you book."
+		],
+		[
+			"Imani Brooks",
+			"Shona B.",
+			5,
+			"She set me up with four cushions so my knee was comfortable. It was."
+		]
+	],
+	"requests": [
+		{
+			"name": "Elena Cruz",
+			"status": "requested",
+			"for": "me",
+			"intake": {
+				"level": "A few classes",
+				"injury": [
+					"Wrist"
+				],
+				"touch": "Ask me each time",
+				"hope": "Learn how to do downward dog without my wrist hurting."
+			},
+			"messages": [
+				[
+					"guest",
+					"Is there a way to do the class without putting weight on my left wrist?"
+				]
+			]
+		},
+		{
+			"name": "Ben Ashworth",
+			"status": "confirmed",
+			"for": "me",
+			"intake": {},
+			"messages": []
+		},
+		{
+			"name": "Sofia Lund",
+			"status": "requested",
+			"for": "group",
+			"intake": {},
+			"messages": [
+				[
+					"guest",
+					"There are four of us. Could you come to our garden instead?"
+				]
+			]
+		},
+		{
+			"name": "Hana Mori",
+			"status": "confirmed",
+			"for": "me",
+			"intake": {
+				"level": "None",
+				"injury": [
+					"Lower back"
+				],
+				"touch": "Fine with me"
+			},
+			"messages": [
+				[
+					"guest",
+					"What should I wear?"
+				],
+				[
+					"staff",
+					"Anything you can bend in. Bare feet are best, and I have mats."
+				]
+			]
+		},
+		{
+			"name": "Theo Grant",
+			"status": "requested",
+			"for": "me",
+			"intake": {},
+			"messages": []
+		}
+	],
+	"stock": {
+		"class.jpg": [
+			8436426,
+			"Yoga teacher helping a student in class"
+		],
+		"studio.jpg": [
+			14461284,
+			"Women sitting on the floor in a yoga class"
+		],
+		"hall.jpg": [
+			3822194,
+			"Yoga teacher adjusting a student"
+		]
+	},
+	"posts": [
+		{
+			"slug": "hatha-vinyasa-yin-compared",
+			"title": "Hatha, vinyasa or yin: which class should you try first?",
+			"excerpt": "Three common styles side by side, with the pace, the effort and who tends to enjoy each one.",
+			"category": "Compare styles",
+			"image": "guide-style.jpg",
+			"alt": "Outdoor class in three-legged dog"
+		},
+		{
+			"slug": "what-yoga-classes-cost",
+			"title": "What yoga classes cost, and when a pass pays off",
+			"excerpt": "Drop-in, pass, course or private session: work out the real price per class before you pay.",
+			"category": "Prices",
+			"image": "guide-price.jpg",
+			"alt": "Open wooden yoga hall"
+		},
+		{
+			"slug": "your-first-yoga-class",
+			"title": "Your first yoga class, minute by minute",
+			"excerpt": "What to bring, where to put your mat, and what to do when you get lost.",
+			"category": "First class",
+			"image": "guide-first.jpg",
+			"alt": "Feet on a green mat"
+		}
+	],
+	"pages": {
+		"home": {
+			"title": "Home",
+			"pattern": "matfolk/home",
+			"template": "page-sections",
+			"excerpt": "Find a yoga teacher near you. Compare styles, prices and reviews, then book a class or a private session."
+		},
+		"book": {
+			"title": "Book a session",
+			"template": "page-wide",
+			"pattern": "matfolk/book",
+			"excerpt": ""
+		},
+		"my-booking": {
+			"title": "My booking",
+			"template": "page-wide",
+			"pattern": "matfolk/my-booking",
+			"excerpt": ""
+		},
+		"for-teachers": {
+			"title": "List your classes",
+			"pattern": "matfolk/join",
+			"template": "page-wide",
+			"excerpt": "Join the Matfolk directory of yoga teachers."
+		},
+		"workspace": {
+			"title": "Workspace",
+			"template": "page-wide",
+			"pattern": "matfolk/workspace",
+			"excerpt": ""
+		},
+		"timetable": {
+			"title": "Yoga timetable",
+			"template": "page-wide",
+			"pattern": "matfolk/timetable",
+			"excerpt": "Every class this week, soonest first, with the places left."
+		},
+		"compare": {
+			"title": "Compare yoga teachers",
+			"template": "page-wide",
+			"pattern": "matfolk/compare",
+			"excerpt": "Training, price, languages and next free time, in one table."
+		},
+		"prices": {
+			"title": "Yoga class prices",
+			"template": "page-wide",
+			"pattern": "matfolk/prices",
+			"excerpt": "Usual prices for a group class in each style, and what changes them."
+		},
+		"reviews": {
+			"title": "Yoga teacher reviews",
+			"template": "page-wide",
+			"pattern": "matfolk/reviews",
+			"excerpt": "Every review comes from a completed booking."
+		},
+		"about": {
+			"title": "About Matfolk",
+			"pattern": "matfolk/about",
+			"excerpt": ""
+		},
+		"guides": {
+			"title": "Guides",
+			"excerpt": ""
+		},
+		"privacy": {
+			"title": "Privacy",
+			"pattern": "matfolk/privacy",
+			"excerpt": "What we store when you book, why, and how to have it removed."
+		}
+	}
+}

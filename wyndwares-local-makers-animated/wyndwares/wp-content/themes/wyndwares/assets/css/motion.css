@@ -209,6 +209,12 @@ html.wy-motion [data-wy="wipe"]:not(.is-in) { opacity: 1; clip-path: inset(0 100
 html.wy-motion [data-wy="wipe"].is-in { clip-path: inset(0 0 0 0); }
 html.wy-motion [data-wy="fade"]:not(.is-in) { transform: none; }
 
+@media (max-width: 960px) {
+	html.wy-motion [data-wy="left"]:not(.is-in) { transform: translate3d(-16px, 0, 0); }
+	html.wy-motion [data-wy="right"]:not(.is-in) { transform: translate3d(16px, 0, 0); }
+	html.wy-motion .site-main { overflow-x: clip; }
+}
+
 /* Hanging plate: swings on its nail, then settles */
 html.wy-motion [data-wy="swing"] { transform-origin: 50% -4px; }
 html.wy-motion [data-wy="swing"]:not(.is-in) { transform: translateY(-16px) rotate(-16deg); }

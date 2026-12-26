@@ -1060,7 +1060,8 @@ section>.h-sec{font-size:1.15rem;margin-bottom:12px}
     .setup-list{grid-template-columns:1fr 1fr}
 }
 @media (max-width:980px){
-    .menu-btn{display:grid}
+    .menu-btn{display:grid;margin-left:auto}
+    .nav{max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto}
     .nav{position:fixed;inset:70px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 20px 20px;box-shadow:var(--shadow-lg);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.25s var(--ease)}
     .nav.open{transform:none;opacity:1;visibility:visible}
     .nav>a{padding:13px 0;border-bottom:1px solid var(--line-2)}
@@ -1147,7 +1148,7 @@ section>.h-sec{font-size:1.15rem;margin-bottom:12px}
 
 /* Reduced motion: keep the states, drop the movement. */
 @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}
     .js .reveal{opacity:1;transform:none}
     .marquee-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
     .marquee-track span:nth-child(n+13){display:none}

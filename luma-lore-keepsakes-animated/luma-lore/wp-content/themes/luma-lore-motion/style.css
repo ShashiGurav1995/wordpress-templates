@@ -46,7 +46,7 @@ Text Domain: luma-lore-motion
 .footer-studio{font-size:13px;color:#d7d3e4;margin:16px 0 0;line-height:1.6}
 .footer-studio a:hover{text-decoration:underline}
 .footer-pay{margin-left:10px;padding-left:10px;border-left:1px solid #5f5a70}
-.footer-grid{grid-template-columns:1.6fr repeat(3,1fr)}
+@media(min-width:801px){.footer-grid{grid-template-columns:1.6fr repeat(3,1fr)}}
 @media(max-width:900px){.concierge-grid{grid-template-columns:1fr;gap:30px}.concierge-aside{position:static}}
 @media(max-width:800px){.footer-pay{display:block;margin:6px 0 0;padding:0;border:0}.search-panel form{flex-wrap:wrap}.search-panel button{padding:12px 22px}}
 

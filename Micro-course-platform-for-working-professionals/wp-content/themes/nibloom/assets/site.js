@@ -3,9 +3,11 @@
 'use strict';
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let calm=motion.matches;
+motion.addEventListener('change',()=>{calm=motion.matches;});
 const money=n=>'$'+Math.round(n).toLocaleString('en-US');
-window.nb={$, $$, calm, money};
+window.nb={$, $$, get calm(){return calm;}, money};
 
 /* ---------- Reveal on scroll, blooms, count-up ---------- */
 const countUp=el=>{
@@ -13,7 +15,7 @@ const countUp=el=>{
     const to=parseFloat(el.dataset.count);if(isNaN(to))return;
     if(calm||to===0){el.textContent=to;return;}
     const dec=(String(el.dataset.count).split('.')[1]||'').length,t0=performance.now(),dur=1100;
-    const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(dec);if(p<1)requestAnimationFrame(step);};
+    const step=t=>{const p=calm?1:Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(dec);if(p<1)requestAnimationFrame(step);};
     requestAnimationFrame(step);
 };
 $$('[data-stagger]').forEach(g=>Array.from(g.children).forEach((c,i)=>c.style.setProperty('--n',i%6)));
@@ -57,7 +59,8 @@ if(hero){
         petals[5]&&petals[5].classList.toggle('on',done);
         pct&&(pct.textContent=done?100:83);
     };
-    const play=()=>{clearTimeout(timer);step=0;set(0);const go=()=>{step++;set(step);if(step<6)timer=setTimeout(go,times[step]);};timer=setTimeout(go,times[0]);};
+    const play=()=>{clearTimeout(timer);if(calm){set(6);return;}step=0;set(0);const go=()=>{step++;set(step);if(step<6)timer=setTimeout(go,times[step]);};timer=setTimeout(go,times[0]);};
+    motion.addEventListener('change',()=>{if(calm){clearTimeout(timer);set(6);}});
     if(calm||!('IntersectionObserver' in window))set(6);
     else{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();play();}},{threshold:.3});io.observe(hero);}
     $('[data-hero-replay]',hero)?.addEventListener('click',play);
@@ -68,9 +71,16 @@ const steps=$$('[data-how]');
 if(steps.length){
     const panels=$$('[data-hv]');let cur=0,auto=0;
     const show=i=>{cur=i;steps.forEach((s,k)=>s.classList.toggle('on',k===i));panels.forEach((p,k)=>p.classList.toggle('on',k===i));};
-    const loop=()=>{clearInterval(auto);if(!calm)auto=setInterval(()=>show((cur+1)%steps.length),4200);};
+    const box=steps[0].closest('.how');
+    const loop=()=>{
+        clearInterval(auto);
+        if(!calm&&!box.matches(':hover, :focus-within'))auto=setInterval(()=>show((cur+1)%steps.length),4200);
+    };
+    motion.addEventListener('change',loop);
     steps.forEach((s,i)=>{s.tabIndex=0;s.setAttribute('role','button');s.addEventListener('click',()=>{show(i);loop();});s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i);loop();}});});
-    const box=steps[0].closest('.how');box.addEventListener('mouseenter',()=>clearInterval(auto));box.addEventListener('mouseleave',loop);
+    box.addEventListener('mouseenter',()=>clearInterval(auto));box.addEventListener('mouseleave',loop);
+    box.addEventListener('focusin',()=>clearInterval(auto));
+    box.addEventListener('focusout',()=>requestAnimationFrame(loop));
     show(0);loop();
 }
 

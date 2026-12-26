@@ -2,7 +2,9 @@
 'use strict';
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let calm=motion.matches;
+motion.addEventListener('change',()=>{calm=motion.matches;});
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
@@ -11,7 +13,7 @@ const label=d=>months[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
 // Adds months, clamping to the end of a shorter month (Jan 31 + 1 month = Feb 28), as the server does.
 const addMonths=(d,m)=>{const t=new Date(d.getFullYear(),d.getMonth()+m,1);const last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(d.getDate(),last));return t};
 const days=(a,b)=>Math.round((b-a)/864e5);
-window.Drillwren={addMonths,parse,ymd,label,calm};
+window.Drillwren={addMonths,parse,ymd,label,get calm(){return calm;}};
 
 /* Header */
 const head=$('[data-head]');
@@ -41,7 +43,7 @@ const count=(el,to,ms=900)=>{
     if(calm){el.textContent=to;return}
     const from=+el.textContent.replace(/\D/g,'')||0, t0=performance.now();
     if(from===to){el.textContent=to;return}
-    const step=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};
+    const step=t=>{const k=calm?1:Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};
     requestAnimationFrame(step);
 };
 window.Drillwren.count=count;
@@ -72,13 +74,16 @@ if(hero){
     const reset=()=>{timers.forEach(clearTimeout);timers=[];hero.classList.remove('s1','s2','s3','s4','s5');chip.textContent=base.chip;chip.className=base.cls;note.textContent=base.note;rate.textContent='92'};
     const finish=()=>{hero.classList.add('go','s4','s5');chip.textContent='Valid';chip.className='chip st-valid sm';note.textContent='Forklift operator, renewed';rate.textContent='100'};
     const play=()=>{
-        reset();hero.classList.add('go');
+        reset();
+        if(calm){finish();return;}
+        hero.classList.add('go');
         at(900,()=>hero.classList.add('s1'));
         at(2300,()=>hero.classList.add('s2'));
         at(3300,()=>{hero.classList.add('s3');chip.textContent='Booked';chip.className='chip st-pending sm'});
         at(4800,()=>{hero.classList.remove('s1','s2','s3');hero.classList.add('s4');chip.textContent='Valid';chip.className='chip st-valid sm';note.textContent='Forklift operator, renewed'});
         at(5600,()=>{hero.classList.add('s5');count(rate,100,700)});
     };
+    motion.addEventListener('change',()=>{if(calm){reset();finish();}});
     if(calm)finish();
     else{const ho=new IntersectionObserver(es=>{if(es[0].isIntersecting){ho.disconnect();play()}},{threshold:.35});ho.observe(hero)}
     $('[data-replay]',hero)?.addEventListener('click',()=>calm?finish():play());

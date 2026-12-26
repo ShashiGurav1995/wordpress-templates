@@ -14,7 +14,7 @@ svg{flex:none;vertical-align:middle}
 h1,h2,h3,p{margin:0}
 h1,h2,h3,.logo{line-height:1.16;font-weight:730;letter-spacing:-.045em}
 h1{font-size:clamp(35px,4vw,58px)}
-h2{font-size:clamp(27px,2.35vw,36px)}
+h2,.heading h1{font-size:clamp(27px,2.35vw,36px)}
 h3{font-size:21px;letter-spacing:-.03em}
 p{line-height:1.6}
 [hidden]{display:none!important}
@@ -229,7 +229,7 @@ th{background:#f9f8fc}
   .chip{height:40px;font-size:13.5px;gap:7px;padding:0 14px}
   .filter{font-size:0;gap:0;width:41px;flex:none;padding:0}
   .filter svg{width:20px}
-  .heading{margin:25px 0 17px}.heading h2{font-size:25px}
+  .heading{margin:25px 0 17px}.heading h2,.heading h1{font-size:25px}
   .more{font-size:14px}.cardtitle{margin-top:11px}
   .cardtitle h3{font-size:18px}
   .card .save{top:11px;right:11px}

@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"layout": { "contentSize": "720px", "wideSize": "1180px" },
+		"color": { "defaultPalette": false, "defaultGradients": false, "palette": [ { "slug": "aubergine", "name": "Aubergine", "color": "#2a1a4e" }, { "slug": "noon", "name": "Noon", "color": "#ffb81c" }, { "slug": "sky", "name": "Sky", "color": "#ebe5fb" }, { "slug": "shade", "name": "Shade", "color": "#8e74d6" }, { "slug": "white", "name": "White", "color": "#ffffff" } ] },
+		"typography": { "defaultFontSizes": false, "fontFamilies": [ { "slug": "bricolage", "name": "Bricolage Grotesque", "fontFamily": "\"Bricolage Grotesque Variable\", sans-serif" } ], "fontSizes": [
+			{ "slug": "small", "size": "0.9rem", "name": "Small" },
+			{ "slug": "medium", "size": "1.0625rem", "name": "Text" },
+			{ "slug": "large", "size": "1.4rem", "name": "Large" },
+			{ "slug": "x-large", "size": "clamp(1.8rem, 3vw, 2.6rem)", "name": "Heading" }
+		] }
+	}
+}

@@ -1,0 +1,253 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"color": {
+			"palette": [
+				{
+					"slug": "ink",
+					"name": "Bottle green",
+					"color": "#0c2f2a"
+				},
+				{
+					"slug": "soft",
+					"name": "Sage grey",
+					"color": "#48655f"
+				},
+				{
+					"slug": "paper",
+					"name": "White",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "wash",
+					"name": "Mint",
+					"color": "#e3f1ec"
+				},
+				{
+					"slug": "line",
+					"name": "Line",
+					"color": "#bdd3cb"
+				},
+				{
+					"slug": "main",
+					"name": "Pharmacy green",
+					"color": "#00695a"
+				},
+				{
+					"slug": "on-main",
+					"name": "On green",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "pop",
+					"name": "Capsule amber",
+					"color": "#f2a516"
+				},
+				{
+					"slug": "night",
+					"name": "Night",
+					"color": "#17324f"
+				},
+				{
+					"slug": "label",
+					"name": "Label red",
+					"color": "#c7364a"
+				}
+			],
+			"defaultPalette": false,
+			"defaultGradients": false
+		},
+		"layout": {
+			"contentSize": "720px",
+			"wideSize": "1200px"
+		},
+		"typography": {
+			"fluid": true,
+			"defaultFontSizes": false,
+			"fontFamilies": [
+				{
+					"fontFamily": "Lexend, system-ui, sans-serif",
+					"name": "Lexend",
+					"slug": "display",
+					"fontFace": [
+						{
+							"fontFamily": "Lexend",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/lexend-latin-wght-normal.woff2"
+							],
+							"unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2190-2193,U+2212"
+						},
+						{
+							"fontFamily": "Lexend",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/lexend-latin-ext-wght-normal.woff2"
+							],
+							"unicodeRange": "U+0100-02BA,U+1E00-1E9F,U+20A0-20C0"
+						}
+					]
+				},
+				{
+					"fontFamily": "Lexend, system-ui, sans-serif",
+					"name": "Lexend Text",
+					"slug": "body"
+				}
+			],
+			"fontSizes": [
+				{
+					"slug": "small",
+					"name": "Small",
+					"size": "0.94rem",
+					"fluid": false
+				},
+				{
+					"slug": "medium",
+					"name": "Medium",
+					"size": "1.0625rem",
+					"fluid": false
+				},
+				{
+					"slug": "large",
+					"name": "Large",
+					"size": "1.35rem",
+					"fluid": {
+						"min": "1.18rem",
+						"max": "1.35rem"
+					}
+				},
+				{
+					"slug": "x-large",
+					"name": "Extra large",
+					"size": "2.55rem",
+					"fluid": {
+						"min": "1.75rem",
+						"max": "2.55rem"
+					}
+				},
+				{
+					"slug": "huge",
+					"name": "Huge",
+					"size": "4.1rem",
+					"fluid": {
+						"min": "2.4rem",
+						"max": "4.1rem"
+					}
+				}
+			]
+		},
+		"spacing": {
+			"units": [
+				"px",
+				"rem",
+				"%",
+				"vw"
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--paper)",
+			"text": "var(--wp--preset--color--ink)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--body)",
+			"fontSize": "1.0625rem",
+			"lineHeight": "1.6"
+		},
+		"spacing": {
+			"blockGap": "1.1rem",
+			"padding": {
+				"left": "clamp(1.15rem, 4vw, 3rem)",
+				"right": "clamp(1.15rem, 4vw, 3rem)"
+			}
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--display)",
+					"fontWeight": "600",
+					"lineHeight": "1.14",
+					"letterSpacing": "-0.025em"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--huge)",
+					"fontWeight": "650",
+					"lineHeight": "1.06",
+					"letterSpacing": "-0.035em"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--x-large)"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "1.3rem",
+					"lineHeight": "1.25"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--main)"
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--main)",
+					"text": "var(--wp--preset--color--on-main)"
+				},
+				"typography": {
+					"fontWeight": "600",
+					"fontSize": "inherit",
+					"lineHeight": "1.2"
+				},
+				"border": {
+					"radius": "99px",
+					"width": "2px",
+					"style": "solid",
+					"color": "var(--wp--preset--color--main)"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0.8rem",
+						"bottom": "0.8rem",
+						"left": "1.4rem",
+						"right": "1.4rem"
+					}
+				}
+			}
+		}
+	},
+	"templateParts": [
+		{
+			"name": "header",
+			"title": "Header",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Footer",
+			"area": "footer"
+		}
+	],
+	"customTemplates": [
+		{
+			"name": "full",
+			"title": "Full width, no title",
+			"postTypes": [
+				"page"
+			]
+		}
+	]
+}

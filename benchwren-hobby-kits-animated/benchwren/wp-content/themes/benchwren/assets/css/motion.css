@@ -308,9 +308,9 @@ html.bw-flaps-in.bw-flaps-open .bwf--r { animation: bw-flap-out-y .42s .46s cubi
 .bw-in[data-bw="ruled"] { animation-name: bw-ruled; animation-timing-function: ease-out; animation-duration: .5s; }
 
 @keyframes bw-stand {
-	0% { opacity: 0; transform: perspective(900px) rotateX(-84deg); }
-	55% { opacity: 1; transform: perspective(900px) rotateX(9deg); }
-	78% { transform: perspective(900px) rotateX(-3deg); }
+	0% { opacity: 0; transform: perspective(900px) rotateX(84deg); }
+	55% { opacity: 1; transform: perspective(900px) rotateX(-4deg); }
+	78% { transform: perspective(900px) rotateX(3deg); }
 	100% { opacity: 1; transform: none; }
 }
 @keyframes bw-drawer {

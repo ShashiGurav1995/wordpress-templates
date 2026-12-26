@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"layout": { "contentSize": "720px", "wideSize": "1180px" },
+		"color": { "defaultPalette": false, "defaultGradients": false, "palette": [ { "slug": "spruce", "name": "Spruce", "color": "#0d3b36" }, { "slug": "mist", "name": "Mist", "color": "#dfe9ee" }, { "slug": "yellow band", "name": "Yellow band", "color": "#f7c81e" }, { "slug": "red band", "name": "Red band", "color": "#e2452f" }, { "slug": "green band", "name": "Green band", "color": "#1f9a57" }, { "slug": "blue band", "name": "Blue band", "color": "#1f62cf" }, { "slug": "white", "name": "White", "color": "#ffffff" } ] },
+		"typography": { "defaultFontSizes": false, "fontFamilies": [ { "slug": "gabarito", "name": "Gabarito", "fontFamily": "\"Gabarito Variable\", sans-serif" }, { "slug": "atkinson", "name": "Atkinson Hyperlegible Next", "fontFamily": "\"Atkinson Hyperlegible Next Variable\", sans-serif" } ], "fontSizes": [
+			{ "slug": "small", "size": "0.9rem", "name": "Small" },
+			{ "slug": "medium", "size": "1.0625rem", "name": "Text" },
+			{ "slug": "large", "size": "1.4rem", "name": "Large" },
+			{ "slug": "x-large", "size": "clamp(1.8rem, 3vw, 2.6rem)", "name": "Heading" }
+		] }
+	}
+}

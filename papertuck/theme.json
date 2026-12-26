@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"layout": { "contentSize": "720px", "wideSize": "1180px" },
+		"color": { "defaultPalette": false, "defaultGradients": false, "palette": [ { "slug": "carbon blue", "name": "Carbon blue", "color": "#1c2f9e" }, { "slug": "night ink", "name": "Night ink", "color": "#141a42" }, { "slug": "canary", "name": "Canary", "color": "#ffe76b" }, { "slug": "pink copy", "name": "Pink copy", "color": "#ffb9cd" }, { "slug": "green copy", "name": "Green copy", "color": "#bfe8c6" }, { "slug": "blue copy", "name": "Blue copy", "color": "#c4dcff" }, { "slug": "white", "name": "White", "color": "#ffffff" } ] },
+		"typography": { "defaultFontSizes": false, "fontFamilies": [ { "slug": "hepta", "name": "Hepta Slab", "fontFamily": "\"Hepta Slab Variable\", sans-serif" }, { "slug": "public", "name": "Public Sans", "fontFamily": "\"Public Sans Variable\", sans-serif" } ], "fontSizes": [
+			{ "slug": "small", "size": "0.9rem", "name": "Small" },
+			{ "slug": "medium", "size": "1.0625rem", "name": "Text" },
+			{ "slug": "large", "size": "1.4rem", "name": "Large" },
+			{ "slug": "x-large", "size": "clamp(1.8rem, 3vw, 2.6rem)", "name": "Heading" }
+		] }
+	}
+}

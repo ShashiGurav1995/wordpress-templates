@@ -1,7 +1,7 @@
 (() => {
   const find = selector => document.querySelector(selector);
   const nav = find('#links');
-  const menu = find('.mobile');
+  const menu = find('button[aria-controls="links"]');
   const browse = find('.browse');
   const closeMenu = () => {
     nav.classList.remove('open');

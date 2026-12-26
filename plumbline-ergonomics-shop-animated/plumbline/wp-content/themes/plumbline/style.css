@@ -285,7 +285,7 @@ label { font-weight: 600; font-size: 14px; }
 body.is-locked { overflow: hidden; }
 
 @media (max-width: 1080px) {
-	.primary-nav, .header-book { display: none; }
+	.primary-nav, .header-actions .button.header-book { display: none; }
 	.nav-toggle { display: inline-grid; }
 	.header-row { gap: 8px; }
 	.brand { margin-inline: auto 0; }

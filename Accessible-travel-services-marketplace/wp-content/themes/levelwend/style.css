@@ -787,6 +787,15 @@ body.tray-open .jump-bar{bottom:96px}
     .foot{grid-template-columns:1fr}
 }
 
+@media (max-width:380px){
+    .bar .brand{gap:5px;font-size:1rem}
+    .bar .brand img{width:28px;height:28px}
+    .bar .tools{gap:2px}
+    .bar .tools .btn.small{padding-inline:8px}
+    .width-field{grid-template-columns:1fr}
+    .fit-result{padding:18px}
+}
+
 /* Reduced motion: no movement, no count-ups, everything visible at once. */
 @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}

@@ -178,6 +178,8 @@ html.cw-motion .trust-item.is-in .icon { animation: cw-hop .8s cubic-bezier(.3, 
    7. Category tiles: orbit-out entrance + rotating compass bezel
    -------------------------------------------------------------------------- */
 html.cw-motion .cat-card { position: relative; transition: transform 1.1s cubic-bezier(.2, .9, .25, 1.05), opacity .8s ease; transition-delay: calc(var(--i, 0) * 60ms); }
+/* Keep the compass reveal within its section when the viewport changes. */
+html.cw-motion .section:has(.cat-grid) { overflow-x: clip; }
 html.cw-motion .cat-grid.is-pre .cat-card { opacity: 0; transform: translate(var(--ox, 0), var(--oy, 0)) rotate(-200deg) scale(.25); }
 html.cw-motion .cw-bezel { position: absolute; top: -8px; left: -8px; width: calc(100% + 16px); aspect-ratio: 1; pointer-events: none; transition: transform 1s cubic-bezier(.2, 1.4, .4, 1); color: var(--pine); }
 html.cw-motion .cw-bezel text { font-family: var(--font-head); font-weight: 800; fill: var(--ember); }
